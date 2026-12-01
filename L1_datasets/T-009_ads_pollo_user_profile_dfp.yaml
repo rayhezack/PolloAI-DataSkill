@@ -31,6 +31,7 @@ key_fields:
 not_for:
   - 首付、首创作、积分余额、审核等级 moderation_level 等字段尚未评审，不用于任何口径
   - 不要用 is_subscribed_now 代替在订用户数（M-PAY-019，用户活跃日表 vpu）
+traps: [P-43]
 producer: CNB bigdata_etl main@29f97589bc61d7537844958bb646ea4e9fd4b052 bigdata_dw/04_ADS/用户增长/Sq_ads_pollo_user_profile_dfp.sql；DDL确认reg_platform统一为WEB/IOS/ANDROID/UNKNOWN
 status: pilot
 owner: 数据组

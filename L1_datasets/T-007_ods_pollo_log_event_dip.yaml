@@ -18,7 +18,7 @@ key_fields:
   properties: 事件属性 JSON，用 GET_JSON_OBJECT 读取（v1 G-13）
   is_first_day: 是否首日访问
   entry_source / ad_id: 来源、广告 ID
-traps: [P-14, P-15]
+traps: [P-14, P-15, P-42]
 producer: 未核对（CNB 无权限）
 status: pilot
 owner: 数据组

@@ -1,6 +1,6 @@
 schema_version: 1
-coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section14 Agent指标、Section12续费金额与用户续订率、Section13支付金额组成；其他术语继续查指标卡 synonyms，未命中按 README R7 回问。
-usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
+coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作、新用户须先确认当日新/期间新、转化率须写明环节（提交支付率/曝光支付率等）；不带“Agent”的裸词走大盘指标，带“Agent”走Agent指标；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section12续费金额与用户续订率、Section13支付金额组成、Section14/15 Agent指标、Section15 用户域与用户属性维度（dimension_terms）；其他术语继续查指标卡 synonyms 和维度卡 synonyms，未命中按 README R7 回问。
+usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms、dimension_terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
 terms:
   - term: Agent访问用户数
     metric: M-AGT-001
@@ -50,7 +50,7 @@ terms:
   - term: 成功率
     metric: M-CRE-011
     aliases: [任务成功率, 生成成功率]
-    meaning: DS 2026-12-01 默认：成功任务数 ÷ 创作任务数（分母含被拦截、失败的任务）。问“作品成功率”用 M-CRE-018。
+    meaning: DS 2026-12-01 默认：成功任务数 ÷ 创作任务数（分母含被拦截、失败的任务）。问“作品成功率”用 M-CRE-018。Agent 的是：用户视角 Agent 生成成功率（用户）M-AGT-007，任务视角 Agent 任务成功率 M-AGT-024。
     reviewed_source: governance/changelog.md
   - term: 作品数
     metric: M-CRE-005
@@ -69,7 +69,7 @@ terms:
     reviewed_source: review/Section02_创作域_注册访问UV.md
   - term: 获客成本 CAC
     metric: M-AD-007
-    aliases: [CAC, 获客成本, 大盘总CAC, Web CAC, 大盘CAC, App CAC]
+    aliases: [获客成本, 大盘总CAC, Web CAC, 大盘CAC, App CAC]
     meaning: DS 2026-12-01：投放日表花费 ÷ 当天广告归因注册（reg_user_cnt_d0），Web、App、总体分别给；不含自然注册。指明某个渠道时用渠道CAC M-AD-014。
     reviewed_source: governance/changelog.md
   - term: 广告ROAS
@@ -91,6 +91,7 @@ terms:
     metric: M-PAY-028
     aliases: [当日续费, 当天续费金额, 当日自动扣费金额]
     meaning: DS 2026-12-01：当天全部自动扣费（RENEW）金额，按付款日从订单表取；订单量 M-PAY-030、用户数 M-PAY-029。和到期批次的当日续订率不是同一批订阅。
+    reviewed_source: governance/changelog.md
   - term: 7日续费金额
     metric: M-PAY-018
     aliases: [7日续费, 7日自动续费金额]
@@ -121,6 +122,31 @@ terms:
     aliases: [扣退款收入, 实收, 净收入, net revenue, 净营收, 扣退款后的收入, 当天实收GMV]
     meaning: DS 2026-12-01：日常报表用当天口径，当天实收GMV = 当日支付GMV − 当日退款金额（退款按退款完成日）；“净收入/net revenue”指本指标，暂不扣税费等其他费用，不等于净利润。分析某批订单退款时用按支付日实收GMV M-PAY-027。
     reviewed_source: review/Section13_支付域_GMV含税说明.md
+  - term: 提交支付率
+    metric: M-PAY-015
+    aliases: [提交后支付率, 提交→支付率]
+    meaning: DS 2026-12-01：付费墙提交后的支付转化 = 支付人日 ÷ 提交人日（付费墙日表）。问 Agent 时用 Agent 提交支付率 M-AGT-016。
+    reviewed_source: governance/changelog.md
+  - term: 客单价
+    metric: M-PAY-008
+    aliases: [ARPPU]
+    meaning: 支付GMV ÷ 支付用户数（R1 修订）。不带“Agent”的 ARPPU 指本指标；Agent 的是 Agent ARPPU M-AGT-017（Agent 归因 GMV ÷ Agent 支付用户数）。
+    reviewed_source: governance/changelog.md
+  - term: 付费墙提交率
+    metric: M-PAY-014
+    aliases: [提交率]
+    meaning: 看到付费墙的用户中点过提交的比例（付费墙日表）。Agent 的是 Agent 付费墙提交率 M-AGT-026。
+    reviewed_source: governance/changelog.md
+  - term: 创作任务数
+    metric: M-CRE-001
+    aliases: [生成任务数, 任务数]
+    meaning: 大盘有效创作任务数（任务表，只排除内部账号和内部 IP）。问 Agent 时用 Agent 生成任务数 M-AGT-008。
+    reviewed_source: governance/changelog.md
+  - term: 成功任务数
+    metric: M-CRE-003
+    aliases: [成功创作任务数, 生成成功数]
+    meaning: 大盘成功任务数（临时口径，见指标卡）。问 Agent 时用 Agent 成功任务数 M-AGT-009。
+    reviewed_source: governance/changelog.md
 ambiguous_terms:
   - term: 续费率
     aliases: [业务续费率, 金额续费率, 续费金额率, 金额续订率]
@@ -164,7 +190,68 @@ ambiguous_terms:
     aliases: [访问留存率, 活跃留存]
     candidate_metrics: [M-USR-007, M-USR-010]
     action: answer_both_or_follow_context
-    prompt: 用户明确说访客/未登录口径用M-USR-007，明确说登录用户用M-USR-010；未说明时同时给出两种口径并分别标注。M-USR-010尚为draft，无可执行SQL时如实说明。
+    prompt: 用户明确说访客/未登录口径用M-USR-007，明确说登录用户用M-USR-010；未说明时同时给出两种口径并分别标注。两种都已可试用（M-USR-010 DS 2026-12-01 转试用，按埋点 uid 自算，不用留存表 register 人群）。
+    reviewed_source: governance/changelog.md
+  - term: 支付转化率
+    aliases: [付费转化率, 支付转化, 主动支付转化率, Agent支付转化率, Agent付费转化率]
+    candidate_metrics: [M-PAY-015, M-AGT-016, M-AGT-027]
+    action: clarify
+    prompt: DS 2026-12-01：转化必须写明是哪一步之后的转化，没有笼统的“支付转化率”。付费墙提交后的叫提交支付率（大盘 M-PAY-015，Agent M-AGT-016）；付费墙曝光后的叫曝光支付率（Agent M-AGT-027，大盘暂无此指标卡）。请确认要哪一种。
+    reviewed_source: governance/changelog.md
+  - term: 曝光支付率
+    aliases: [付费墙曝光支付率, 曝光后支付率]
+    candidate_metrics: [M-AGT-027]
+    action: clarify
+    prompt: 付费墙曝光后的支付转化。Agent 有现成指标（Agent 曝光支付率 M-AGT-027）；大盘目前没有这张指标卡，不要自行拼公式，说明当前不提供并确认是否改看提交支付率（M-PAY-015）或 Agent 口径。
+    reviewed_source: governance/changelog.md
+  - term: 转化率
+    aliases: [转化]
+    candidate_metrics: [M-USR-003, M-PAY-015, M-AD-018]
+    action: clarify
+    prompt: 转化必须写明环节。例如访客到注册（访客注册转化率 M-USR-003）、付费墙提交到支付（提交支付率 M-PAY-015）、广告点击到注册（点击注册率 M-AD-018）。请确认是哪一步的转化。
+    reviewed_source: governance/changelog.md
+  - term: 月活
+    aliases: [MAU, 月活跃用户, 月活跃]
+    candidate_metrics: [M-USR-005]
+    action: clarify
+    prompt: 你要看的人群和窗口是？知识库现有的是滚动30日访客活跃数（统计日及前29天的访客去重，M-USR-005），不是自然月，也不是登录账号月活；如需自然月或登录口径，说明当前没有现成指标。
+    reviewed_source: review/Section07_用户域_月活与访客留存.md
+dimension_terms:
+  - term: 新用户
+    aliases: [新客, 老用户, 新老用户, 新老, 新用户占比]
+    dimensions: [D-004, D-005]
+    action: clarify
+    prompt: 你指当日新（当天注册）还是期间新（注册日不早于期间起始日）？DS 2026-12-01 参考口径：截止日前注册为老用户，否则新用户，画像表里没有为未识别用户。注册日取用户画像表；不用付费墙日表区分新老。若问的是“新注册了多少人”，用注册用户数 M-USR-001。
+    reviewed_source: governance/changelog.md
+  - term: 擦边
+    aliases: [borderline, 擦边标记]
+    dimensions: [D-008, D-015]
+    action: resolve_from_context
+    prompt: 按任务拆（擦边任务）用任务表 is_borderline（D-008）；按人拆（擦边用户）用画像表 is_borderline_user（D-015）。擦边只作分析维度，默认不剔除。
+    reviewed_source: governance/changelog.md
+  - term: 擦边用户
+    aliases: [是否擦边, 擦边人群, 非擦边用户]
+    dimensions: [D-015]
+    action: use_dimension
+    prompt: 画像表 is_borderline_user：累计任务 >= 6 且擦边占比 >= 30%；行为日关联当天快照。
+    reviewed_source: governance/changelog.md
+  - term: 分层
+    aliases: [用户分层, 用户分群]
+    dimensions: [D-016, D-017, D-019, D-021]
+    action: clarify
+    prompt: 按哪种分层？近30日创作次数（D-016）、近30日付费金额（D-017）、注册国家 T1/T2/T3（D-019）、生命周期阶段（D-021）。
+    reviewed_source: governance/changelog.md
+  - term: 近30日创作次数分层
+    aliases: [创作分层, 创作次数分层, 30日创作分层, 近30天创作分层]
+    dimensions: [D-016]
+    action: use_dimension
+    prompt: 看板口径 creation_tier_30d_dashboard：行为日之前30天全端任务数，0/1-10/11-30/31-100/101+；关联行为日当天快照。
+    reviewed_source: governance/changelog.md
+  - term: 近30日付费分层
+    aliases: [付费分层, 30日付费分层, 近30天付费分层, GMV分层]
+    dimensions: [D-017]
+    action: use_dimension
+    prompt: pay_gmv_30d_label（左开右闭）；含快照日当天付款，所以关联行为日前一天快照（DS 2026-12-01）。
     reviewed_source: governance/changelog.md
 table_routes:
   - intent: 广告域全部指标（DS 2026-12-01 唯一主表）

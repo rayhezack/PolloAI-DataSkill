@@ -9,7 +9,7 @@ metrics:
   - Agent支付GMV
   - Agent收入
   - Agent GMV
-  definition: 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交来自 Agent 曝光；最近一次提交同一时刻混有非 Agent 来源时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × 付费墙提交率 × 提交后支付率 × ARPPU。
+  definition: 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交来自 Agent 曝光；最近一次提交同一时刻混有非 Agent 来源时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × Agent 付费墙提交率 × Agent 提交支付率 × Agent ARPPU。
   table: T-015
   type: atomic
   expr: SUM(agent_gmv_usd)
@@ -128,7 +128,7 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 227；App 796；总体 1,021
 - id: M-AGT-026
-  name: 付费墙提交率
+  name: Agent 付费墙提交率
   synonyms:
   - Agent付费墙提交率
   - Agent提交率
@@ -179,11 +179,11 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 40；App 343；总体 383
 - id: M-AGT-016
-  name: 提交后支付率
+  name: Agent 提交支付率
   synonyms:
+  - Agent提交支付率
   - Agent提交后支付率
-  - Agent支付转化率
-  definition: Agent 支付用户数 ÷ 付费墙提交用户数。“支付转化率”指它（DS 2026-12-01）。
+  definition: Agent 支付用户数 ÷ 付费墙提交用户数，即提交后的支付转化。DS 2026-12-01：“支付转化率”必须写明环节，提交后叫提交支付率、付费墙曝光后叫曝光支付率（M-AGT-027）；裸词“支付转化率”先回问。
   table: T-015
   type: ratio
   expr: M-AGT-013 / M-AGT-012
@@ -205,10 +205,11 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 17.62%；App 43.09%；总体 37.51%
 - id: M-AGT-027
-  name: Agent 支付率
+  name: Agent 曝光支付率
   synonyms:
+  - Agent曝光支付率
   - Agent支付率
-  definition: Agent 支付用户数 ÷ 付费墙曝光用户数。
+  definition: Agent 支付用户数 ÷ 付费墙曝光用户数，即付费墙曝光后的支付转化（DS 2026-12-01 命名：曝光支付率）。
   table: T-015
   type: ratio
   expr: M-AGT-013 / M-AGT-011
@@ -254,9 +255,9 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 47；App 415；总体 462
 - id: M-AGT-017
-  name: ARPPU
+  name: Agent ARPPU
   synonyms:
-  - Agent ARPPU
+  - AgentARPPU
   - Agent付费用户ARPPU
   definition: Agent 归因 GMV ÷ Agent 支付用户数。
   table: T-015
@@ -474,11 +475,11 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 21.76%；App 18.46%；总体 19.85%
 - id: M-AGT-007
-  name: 生成成功率（用户）
+  name: Agent 生成成功率（用户）
   synonyms:
   - Agent生成成功率
-  - 生成成功率
-  definition: Agent 成功创作用户数 ÷ 发起生成用户数（用户视角，北极星拆解用）。任务视角另见任务成功率。
+  - Agent用户生成成功率
+  definition: Agent 成功创作用户数 ÷ 发起生成用户数（用户视角，北极星拆解用）。任务视角另见 Agent 任务成功率。
   table: T-014
   type: ratio
   expr: M-AGT-004 / M-AGT-003
@@ -499,7 +500,7 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 96.06%；App 96.48%；总体 96.30%
 - id: M-AGT-008
-  name: 生成任务数
+  name: Agent 生成任务数
   synonyms:
   - Agent生成任务数
   - Agent生成工具调用任务数
@@ -522,7 +523,7 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6,927；App 5,841；总体 12,776
 - id: M-AGT-009
-  name: 成功任务数
+  name: Agent 成功任务数
   synonyms:
   - Agent成功任务数
   - Agent生成成功任务数
@@ -545,11 +546,11 @@ metrics:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6,451；App 5,194；总体 11,653
 - id: M-AGT-024
-  name: 任务成功率
+  name: Agent 任务成功率
   synonyms:
   - Agent任务成功率
-  - 生成任务成功率
-  definition: 成功任务数 ÷ 生成任务数（任务视角，与用户视角的生成成功率并列，DS 2026-12-01）。
+  - Agent生成任务成功率
+  definition: Agent 成功任务数 ÷ Agent 生成任务数（任务视角，与用户视角的 Agent 生成成功率并列，DS 2026-12-01）。
   table: T-014
   type: ratio
   expr: M-AGT-009 / M-AGT-008

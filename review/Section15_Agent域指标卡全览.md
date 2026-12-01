@@ -2,6 +2,8 @@
 
 更新：2026-12-01。口径依据你提供的《Agent创作链路口径》《Agent付费链路》；数据来自数仓已上线的 Agent 创作漏斗日报、支付漏斗日报、留存日报和运行明细（生产数据从 2026-11-01 起）。每张卡写明含义、算法、用表、口径、时间、单位、状态、限制、实跑值和一段可运行的 SQL；SQL 都在 2026-12-01 生产实跑（日指标取 2026-11-30，留存取首次使用日 2026-11-20）。编号只在标题后的括号里。
 
+更新（2026-12-01 第 4 步）：与大盘同名的 Agent 卡都加了“Agent”前缀；Agent 支付率改名 Agent 曝光支付率，提交后支付率改名 Agent 提交支付率（转化须写明环节）。
+
 **结论：Agent 域 52 个指标，46 个可试用、6 个草稿（积分不足、发起生成 session、session 生成耗时、下载作品数，等数仓补齐）。用户视角为主，任务和 session 视角并列。**
 
 ## 两条北极星怎么拆
@@ -9,7 +11,7 @@
 | 北极星 | 拆解 |
 |---|---|
 | Agent 成功创作用户数 | Agent 访问用户 × 发消息率 × 生成发起率 × 生成成功率（用户） |
-| Agent 归因 GMV | 全站注册访问用户 × Agent 访问率 × 付费墙触达率 × 付费墙提交率 × 提交后支付率 × ARPPU |
+| Agent 归因 GMV | 全站注册访问用户 × Agent 访问率 × 付费墙触达率 × Agent 付费墙提交率 × Agent 提交支付率 × Agent ARPPU |
 
 ## 用到的表
 
@@ -39,10 +41,10 @@
 | Agent 归因 GMV | 可试用 | 11/30 Web $1,666.51；App $9,006.97；总体 $10,673.48 |
 | Agent 访问率 | 可试用 | 11/30 Web 10.11%；App 27.94%；总体 13.85% |
 | 付费墙触达率 | 可试用 | 11/30 Web 47.39%；App 69.53%；总体 68.36% |
-| 付费墙提交率 | 可试用 | 11/30 Web 6.97%；App 15.87%；总体 12.39% |
-| 提交后支付率 | 可试用 | 11/30 Web 17.62%；App 43.09%；总体 37.51% |
-| ARPPU | 可试用 | 11/30 Web $41.66；App $26.26；总体 $27.87 |
-| Agent 支付率 | 可试用 | 11/30 Web 1.23%；App 6.84%；总体 4.65% |
+| Agent 付费墙提交率 | 可试用 | 11/30 Web 6.97%；App 15.87%；总体 12.39% |
+| Agent 提交支付率 | 可试用 | 11/30 Web 17.62%；App 43.09%；总体 37.51% |
+| Agent ARPPU | 可试用 | 11/30 Web $41.66；App $26.26；总体 $27.87 |
+| Agent 曝光支付率 | 可试用 | 11/30 Web 1.23%；App 6.84%；总体 4.65% |
 | Agent 收入占比 | 可试用 | 11/30 Web 1.47%；App 24.12%；总体 7.10% |
 | Agent 访问用户数 | 可试用 | 11/30 Web 6,875；App 7,216；总体 12,053 |
 | 付费墙曝光用户数 | 可试用 | 11/30 Web 3,258；App 5,017；总体 8,240 |
@@ -55,10 +57,10 @@
 | 发消息率 | 可试用 | 11/30 Web 62.76%；App 93.90%；总体 91.45% |
 | 发起生成用户数 | 可试用 | 11/30 Web 939；App 1,251；总体 2,188 |
 | 生成发起率 | 可试用 | 11/30 Web 21.76%；App 18.46%；总体 19.85% |
-| 生成成功率（用户） | 可试用 | 11/30 Web 96.06%；App 96.48%；总体 96.30% |
-| 生成任务数 | 可试用 | 11/30 Web 6,927；App 5,841；总体 12,776 |
-| 成功任务数 | 可试用 | 11/30 Web 6,451；App 5,194；总体 11,653 |
-| 任务成功率 | 可试用 | 11/30 Web 93.13%；App 88.92%；总体 91.21% |
+| Agent 生成成功率（用户） | 可试用 | 11/30 Web 96.06%；App 96.48%；总体 96.30% |
+| Agent 生成任务数 | 可试用 | 11/30 Web 6,927；App 5,841；总体 12,776 |
+| Agent 成功任务数 | 可试用 | 11/30 Web 6,451；App 5,194；总体 11,653 |
+| Agent 任务成功率 | 可试用 | 11/30 Web 93.13%；App 88.92%；总体 91.21% |
 | 失败任务数 | 可试用 | 11/30 Web 476；App 647；总体 1,123 |
 | 生成任务失败率 | 可试用 | 11/30 Web 6.87%；App 11.08%；总体 8.79% |
 | 生成等待时长 P50 / P90 | 可试用 | 11/30 Web P50 32 秒 / P90 118 秒；App P50 35 秒 / P90 373 秒；总体 P50 33 秒 / P90 149.80 秒 |
@@ -95,7 +97,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交来自 Agent 曝光；最近一次提交同一时刻混有非 Agent 来源时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × 付费墙提交率 × 提交后支付率 × ARPPU。 |
+| 含义 | 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交来自 Agent 曝光；最近一次提交同一时刻混有非 Agent 来源时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × Agent 付费墙提交率 × Agent 提交支付率 × Agent ARPPU。 |
 | 算法 | `SUM(agent_gmv_usd)` |
 | 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
 | 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
@@ -187,7 +189,7 @@ GROUP BY p_date, platform_group
 ORDER BY stat_date, platform_group
 ```
 
-### 付费墙提交率（M-AGT-026）
+### Agent 付费墙提交率（M-AGT-026）
 
 | 项目 | 内容 |
 |---|---|
@@ -213,11 +215,11 @@ GROUP BY p_date, platform_group
 ORDER BY stat_date, platform_group
 ```
 
-### 提交后支付率（M-AGT-016）
+### Agent 提交支付率（M-AGT-016）
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | Agent 支付用户数 ÷ 付费墙提交用户数。“支付转化率”指它（DS 2026-12-01）。 |
+| 含义 | Agent 支付用户数 ÷ 付费墙提交用户数，即提交后的支付转化。DS 2026-12-01：转化要写明环节，提交后叫提交支付率，付费墙曝光后叫曝光支付率；只说“支付转化率”时先回问。 |
 | 算法 | `M-AGT-013 / M-AGT-012` |
 | 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
 | 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
@@ -225,7 +227,7 @@ ORDER BY stat_date, platform_group
 | 单位 | % |
 | 状态 | 可试用 |
 | 实跑 | 11/30 Web 17.62%；App 43.09%；总体 37.51% |
-| 用户这样问也指它 | Agent提交后支付率、Agent支付转化率 |
+| 用户这样问也指它 | Agent提交支付率、Agent提交后支付率 |
 
 ```sql
 -- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
@@ -239,7 +241,7 @@ GROUP BY p_date, platform_group
 ORDER BY stat_date, platform_group
 ```
 
-### ARPPU（M-AGT-017）
+### Agent ARPPU（M-AGT-017）
 
 | 项目 | 内容 |
 |---|---|
@@ -251,7 +253,7 @@ ORDER BY stat_date, platform_group
 | 单位 | USD/人 |
 | 状态 | 可试用 |
 | 实跑 | 11/30 Web $41.66；App $26.26；总体 $27.87 |
-| 用户这样问也指它 | Agent ARPPU、Agent付费用户ARPPU |
+| 用户这样问也指它 | Agent付费用户ARPPU |
 
 ```sql
 -- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
@@ -265,11 +267,11 @@ GROUP BY p_date, platform_group
 ORDER BY stat_date, platform_group
 ```
 
-### Agent 支付率（M-AGT-027）
+### Agent 曝光支付率（M-AGT-027）
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | Agent 支付用户数 ÷ 付费墙曝光用户数。 |
+| 含义 | Agent 支付用户数 ÷ 付费墙曝光用户数，即付费墙曝光后的支付转化（曝光支付率）。 |
 | 算法 | `M-AGT-013 / M-AGT-011` |
 | 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
 | 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
@@ -277,7 +279,7 @@ ORDER BY stat_date, platform_group
 | 单位 | % |
 | 状态 | 可试用 |
 | 实跑 | 11/30 Web 1.23%；App 6.84%；总体 4.65% |
-| 用户这样问也指它 | Agent支付率 |
+| 用户这样问也指它 | Agent曝光支付率、Agent支付率 |
 
 ```sql
 -- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
@@ -605,11 +607,11 @@ GROUP BY p_date, platform_group
 ORDER BY stat_date, platform_group
 ```
 
-### 生成成功率（用户）（M-AGT-007）
+### Agent 生成成功率（用户）（M-AGT-007）
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | Agent 成功创作用户数 ÷ 发起生成用户数（用户视角，北极星拆解用）。任务视角另见任务成功率。 |
+| 含义 | Agent 成功创作用户数 ÷ 发起生成用户数（用户视角，北极星拆解用）。任务视角另见 Agent 任务成功率。 |
 | 算法 | `M-AGT-004 / M-AGT-003` |
 | 用表 | Agent 创作漏斗日报 `ads_pollo_creation_agent_funnel_daily_dip` |
 | 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group；内部账号已在表内剔除（任一规则命中） |
@@ -617,7 +619,7 @@ ORDER BY stat_date, platform_group
 | 单位 | % |
 | 状态 | 可试用 |
 | 实跑 | 11/30 Web 96.06%；App 96.48%；总体 96.30% |
-| 用户这样问也指它 | Agent生成成功率、生成成功率 |
+| 用户这样问也指它 | Agent生成成功率、Agent用户生成成功率 |
 
 ```sql
 -- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
@@ -633,7 +635,7 @@ ORDER BY stat_date, platform_group
 
 ## 四、创作链路：任务视角
 
-### 生成任务数（M-AGT-008）
+### Agent 生成任务数（M-AGT-008）
 
 | 项目 | 内容 |
 |---|---|
@@ -656,7 +658,7 @@ WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
 ORDER BY stat_date, platform_group
 ```
 
-### 成功任务数（M-AGT-009）
+### Agent 成功任务数（M-AGT-009）
 
 | 项目 | 内容 |
 |---|---|
@@ -679,11 +681,11 @@ WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
 ORDER BY stat_date, platform_group
 ```
 
-### 任务成功率（M-AGT-024）
+### Agent 任务成功率（M-AGT-024）
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 成功任务数 ÷ 生成任务数（任务视角，与用户视角的生成成功率并列，DS 2026-12-01）。 |
+| 含义 | Agent 成功任务数 ÷ Agent 生成任务数（任务视角，与用户视角的 Agent 生成成功率并列，DS 2026-12-01）。 |
 | 算法 | `M-AGT-009 / M-AGT-008` |
 | 用表 | Agent 创作漏斗日报 `ads_pollo_creation_agent_funnel_daily_dip` |
 | 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group；内部账号已在表内剔除（任一规则命中） |
@@ -691,7 +693,7 @@ ORDER BY stat_date, platform_group
 | 单位 | % |
 | 状态 | 可试用 |
 | 实跑 | 11/30 Web 93.13%；App 88.92%；总体 91.21% |
-| 用户这样问也指它 | Agent任务成功率、生成任务成功率 |
+| 用户这样问也指它 | Agent任务成功率、Agent生成任务成功率 |
 
 ```sql
 -- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除

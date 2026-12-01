@@ -77,6 +77,7 @@ dimensions:
     values: {新用户: 注册日 = 行为日, 老用户: 注册日 < 行为日, 未识别用户: 画像表里没有该账号（未注册或游客账号），单列展示}
     applies_to: [T-001, T-002, T-006, T-007]
     notes: DS 2026-12-01 参考口径：截止日 cutoff 之前注册为老用户，之后为新用户，注册日为空为未识别用户；当日新老的截止日 = 行为日。注册日取用户画像表（shared_cte.signup，与用户表 email 非空、date_created 逐账号一致）。活跃人群用各域自己的表（登录活跃用埋点表 T-007）；付费墙日表只用于支付链路，只有分析付费墙漏斗时才在该表上按新老拆。用户直接说「新用户」时，要回问当日新还是期间新（B-06）。
+    traps: [P-45]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -90,6 +91,7 @@ dimensions:
     values: {新用户: 注册日不早于期间起始日, 老用户: 注册日早于期间起始日, 未识别用户: 画像表里没有该账号，单列展示}
     applies_to: [T-001, T-002, T-006, T-007]
     notes: DS 2026-12-01 参考口径，截止日 cutoff = 期间起始日。注册日取用户画像表（shared_cte.signup）。例如 Q3 的期间是 2026-07-01 至 2026-09-30。周度按业务周，从周日开始到周六结束（R1 C5）。付费墙日表只在分析付费墙漏斗时按新老拆。
+    traps: [P-45]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -181,7 +183,7 @@ dimensions:
     expr: "LOWER(ad_platform)"
     values: {google: Google, meta: Meta, bing: Bing, tiktok: TikTok, asa: Apple Search Ads, naver: Naver, yahoo: Yahoo, kwai: Kwai}
     applies_to: [T-008, T-010]
-    notes: 本轮已确认Web广告平台维度。与v1 G-12付费/自然等渠道大类分开；LTV/ROAS的平台范围读指标卡，不把全Web注册重复用作各平台分母。
+    notes: 本轮已确认Web广告平台维度。与用户获客一级渠道（D-020）分开（v1 G-12 渠道归并已废止）；LTV/ROAS的平台范围读指标卡，不把全Web注册重复用作各平台分母。
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -223,6 +225,7 @@ dimensions:
     values: {擦边用户: "累计任务 >= 6 且累计擦边任务占比 >= 30%（10-28 起）", 非擦边用户: 其余已注册用户, 未识别用户: 画像表里没有该账号}
     applies_to: [T-009]
     notes: 按人的擦边标记，行为日 d 关联 d 当天快照（截至当天的累计状态），与用户活跃日表 borderline_tag 同一来源（擦边标签表 DA 口径）。is_borderline_90d 是参考口径，不用于看板，不作默认。任务级擦边用 D-008。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -236,6 +239,7 @@ dimensions:
     values: {"0": 前 30 天没有任务, "1-10": 1~10 个任务, "11-30": 11~30 个, "31-100": 31~100 个, "101+": 101 个及以上}
     applies_to: [T-009]
     notes: 用看板口径 creation_tier_30d_dashboard：行为日之前 30 天 [d-30, d) 全端有效任务数，不含当天，所以关联行为日 d 当天快照即可、不会把当天行为算进去。付费墙日表的 creation_cnt_30d_label 是同一口径。画像表另有 onepager（含当天、无 0 档）、da / label（只算 Web）、7 日共 4 套分层，用户明确要求才用。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -249,6 +253,7 @@ dimensions:
     values: {未付费: 近 30 天实收为 0, "(0,10]": 0~10 美元（左开右闭）, "(10,50]": 10~50, "(50,100]": 50~100, "(100,300]": 100~300, "(300,1000]": 300~1000, "(1000,+inf)": 1000 以上}
     applies_to: [T-009]
     notes: 金额 gmv_30d_usd = 支付日在 [快照日-29, 快照日] 的非风控实付订单实收（含快照日当天）。为了和创作分层一样表示“行为日之前 30 天”的状态、不把当天付款算进分层，行为日 d 关联 d-1 的快照。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -262,6 +267,7 @@ dimensions:
     values: {Web: WEB, App: IOS 或 ANDROID, 未知: UNKNOWN}
     applies_to: [T-009]
     notes: 一个用户只有一个注册端，读昨日快照。注册用户数、访客注册转化率的分子按它分端。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -275,6 +281,7 @@ dimensions:
     values: {T1: 国家分层维 T1, T2: 国家分层维 T2（清单外及未知也记 T2）, T3: 国家分层维 T3}
     applies_to: [T-009]
     notes: 按注册国家映射，读昨日快照。付费墙日表 country_tier 同一分层维。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -288,6 +295,7 @@ dimensions:
     values: {SEM: 搜索广告, 信息流: 信息流广告, 自然量: 无渠道证据, KOL: 达人, AI引荐: AI 产品引荐, 自有: 自有渠道, 其他: 其他, UNKNOWN: 没有渠道记录}
     applies_to: [T-009]
     notes: 11-02 起才有值；归类规则 11 月中改过（11-03 快照“其他”1,328 万、“自然量”62 万，11-29 快照分别为 0.6 万、1,340 万），历史快照前后不可比，一律读昨日快照。广告投放分析仍用投放日表，不用本维度算 CAC。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -301,6 +309,7 @@ dimensions:
     values: {NEW: 账号创建 7 天内, ACTIVE: 30 天内活跃过, SILENT: 31~60 天未活跃, CHURNED: 超过 60 天未活跃, NEVER_ACTIVE: 从未活跃}
     applies_to: [T-009]
     notes: 以快照日为准，账号创建日含游客账号创建（08-01 起），所以登录活跃用户里 NEW 占比较高。行为日 d 关联 d 当天快照。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -309,11 +318,12 @@ dimensions:
 
   - id: D-022
     name: 订阅状态
-    synonyms: [是否在订, 在订用户, 订阅档位, 计费周期, 当前套餐]
+    synonyms: [是否在订, 订阅档位, 计费周期, 当前套餐, 当前订阅状态]
     expr: "is_subscribed_now（1 在订 / 0 未在订）；current_plan_tier（LITE/PRO/ULTRA）；current_billing_period（周订/月订/年订）"
     values: {在订: 快照日有效订阅（含试用）, 未在订: 其余, 档位: LITE / PRO / ULTRA, 周期: 周订 / 月订 / 年订}
     applies_to: [T-009]
     notes: 快照日在效订阅，含试用，行为日 d 关联 d 当天快照。与支付域在订用户数（用户活跃日表 vpu）、用户域活跃在订用户数（subscribed_active_user_cnt）来源不同，20261031 登录活跃中在订 11,641，活跃在订用户数为 11,244，不要混用。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -327,6 +337,7 @@ dimensions:
     values: {付费过: 截至快照日有过非风控实付订单, 未付费过: 从未实付}
     applies_to: [T-009]
     notes: 截至快照日的累计状态，含快照日当天付款，所以行为日 d 关联 d-1 的快照（DS 2026-12-01，与近30日付费分层一致），避免把当天首付算成“付费过”。注意与支付域“付费用户数”（当天有支付）不同。
+    traps: [P-43]
     status: pilot
     owner: 数据组
     reviewed_by: DS

@@ -38,7 +38,7 @@
 | R6 | 去重键：账号用户用 `COUNT(DISTINCT user_id)`，访客用 `anon_id`（M-USR-002），登录活跃用埋点 `uid`（M-USR-008），订单用 `COUNT(DISTINCT payment_id)`，任务用 `COUNT(DISTINCT record_id)`。漏斗按人日累加。 |
 | R7 | 口径没覆盖到的问题：可以借用最接近的 ID，但必须写「沿用 X + 假设」。涉及决策级指标，或命中 `governance/open_questions.md` 里的事项时，必须回问，不能自己定口径。 |
 | R8 | 交付物必须写明五项：口径 ID、时间窗（UTC+8）、端别范围、过滤条件、单位和币种。 |
-| R9 | 「新用户」「付费用户」这类裸词按 L3 术语表映射。映射不到的要回问。 |
+| R9 | 「新用户」「付费用户」这类裸词按 L3 术语表映射（维度词在 `dimension_terms`，`scripts/lookup.py` 也能查维度卡）。映射不到的要回问。 |
 
 ## 检索流程（指标优先，schema 兜底）
 1. 先查 `L3_glossary.yaml`（可用 `python3 scripts/lookup.py '词'`）：已删除术语按删除说明处理；歧义词按条目的 action 回问或按默认处理；收入、DAU、续费/续订、留存等泛称的默认口径以术语表为准，不自行理解。未命中再查指标卡 synonyms，仍未命中按 R7 处理。

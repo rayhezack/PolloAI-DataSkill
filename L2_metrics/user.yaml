@@ -64,6 +64,7 @@ metrics:
     unit: 人
     aggregation: total
     dimensions: [D-004, D-005]
+    traps: [P-42, P-45]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -135,6 +136,7 @@ metrics:
     time_axis: event_time（UTC+8）
     unit: 人（跨天相加为人日）
     aggregation: total
+    traps: [P-42]
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -175,6 +177,7 @@ metrics:
     unit: "%"
     aggregation: rate
     disclaimer: 自算口径，SQL 见 L5_evals/evidence/section15_user_metric_cards.sql。数仓留存表 user_group=register 每访客只取代表 uid，基期偏少、留存偏低，不作本指标来源（DW-15）。
+    traps: [P-42, P-44]
     status: pilot
     owner: 数据组
     reviewed_by: DS

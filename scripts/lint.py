@@ -85,6 +85,18 @@ for path, it in tables + dims + metrics:
     if st in ("draft", "pending_review") and not is_table and not it.get("evidence"):
         warnings.append(f"{path} [{iid}]: no evidence yet")
 
+# 指标名称与同义词不能跨卡重复（G-16：Agent 与大盘同名时 Agent 卡须带前缀）
+seen_terms = {}
+for path, it in metrics:
+    for v in [it.get("name", ""), *it.get("synonyms", [])]:
+        k = "".join(str(v).split()).casefold()
+        if not k:
+            continue
+        other = seen_terms.get(k)
+        if other and other != it.get("id"):
+            errors.append(f"{path} [{it.get('id')}]: name/synonym '{v}' also used by {other} (G-16)")
+        seen_terms.setdefault(k, it.get("id"))
+
 golden_cases = 0
 if (ROOT / "L5_evals/golden.yaml").exists():
     from check_golden import validate_golden

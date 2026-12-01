@@ -271,8 +271,8 @@ metrics:
     evidence: ["v1 K-014；R1 Q6"]
 
   - id: M-PAY-015
-    name: 提交→支付率
-    synonyms: [支付成功率, 提交转化率, 主动支付转化率]
+    name: 提交支付率
+    synonyms: [提交→支付率, 提交后支付率, 支付成功率, 提交转化率]   # DS 2026-12-01：“支付转化率”不指定环节时须回问，见 L3_glossary
     table: T-002
     type: ratio
     expr: SUM(is_pay) / SUM(is_paywall_submit)
@@ -288,7 +288,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["R0 P1；R1 Q6/C1"]
+    evidence: ["R0 P1；R1 Q6/C1", "DS 2026-12-01：转化率须写明环节，提交后的支付转化叫提交支付率（原名“提交→支付率”保留为同义词）"]
 
   - id: M-PAY-016
     name: 到期用户数
