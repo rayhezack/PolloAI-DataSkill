@@ -9,10 +9,10 @@
     "AGT": 8
   },
   "expected_behaviors": {
-    "answer": 19,
+    "answer": 21,
     "clarify": 4,
     "plan": 10,
-    "explain_unavailable": 3,
+    "explain_unavailable": 1,
     "explain_removed": 2
   },
   "stored_value_checks": 23,

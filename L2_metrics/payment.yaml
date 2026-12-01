@@ -370,19 +370,19 @@ metrics:
   - id: M-PAY-020
     name: 当日自动续订率
     synonyms: [当日续订率, 当天续订率, 当天自动续订率, 当日业务续订率]
-    definition: 默认口径（DS 2026-12-01）：当日自动扣费续订用户数 ÷ 当天到期用户数，统一用续费表。四类合计的财务口径另见当期续订率（财务口径）。
+    definition: 默认口径（DS 2026-12-01）：当日自动扣费续订用户数 ÷ 当天到期用户数，统一用续费表，分子是到期批次的“当日自动扣费”字段（当天到期、到期前 1 天到当天续上的那一笔），和分母是同一批订阅（数仓 2026-12-01 确认维持此口径）。四类合计的财务口径另见当期续订率（财务口径）。
     table: T-003
     type: ratio
     expr: SUM(renew_same_day_auto_user_cnt) / NULLIF(SUM(expire_user_cnt), 0)
     numerator: M-PAY-029
     denominator: M-PAY-016
     filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
-    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    time_axis: stat_date 为订阅到期日（到期批次，数仓 2026-12-01 确认维持）
     unit: "%"
     aggregation: rate
     dimensions: [D-006]
     traps: [P-20, P-21]
-    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    disclaimer: 分子只算当天到期订阅按时续上的自动扣费，不等于当天全部自动扣费（后者见当日续费金额/用户/订单，按付款日取订单表）。
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -528,61 +528,58 @@ metrics:
 
   - id: M-PAY-028
     name: 当日续费金额
-    synonyms: [当日续费, 当天续费金额, 当日自动续费金额, 当日自动扣费金额]
-    definition: 默认口径（DS 2026-12-01）：当期（当天）发生的自动扣费（RENEW）金额，USD。统一取续费表现成字段。
-    table: T-003
+    synonyms: [当日续费, 当天续费金额, 当日自动续费金额, 当日自动扣费金额, 自动扣费金额]
+    definition: 当天实际发生的全部自动扣费（RENEW），按付款日统计，不限定到期日，包括到期后才补扣成功的（DS 2026-12-01；数仓建议按付款日从订单表取）。
+    table: T-001
     type: atomic
-    expr: SUM(renew_same_day_auto_amount_usd)
-    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
-    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    expr: SUM(CAST(amount_received_usd AS DOUBLE))
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'RENEW'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（付款日，UTC+8）
     unit: USD
     aggregation: total
-    dimensions: [D-006]
-    traps: [P-20, P-21]
-    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    dimensions: [D-001]
+    disclaimer: 和到期批次的当日自动续订率不是同一批订阅，不能拿本指标除以到期用户；续订率用续费表（M-PAY-020/032）。用户数跨日相加为人·天。
     status: pilot
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 $25,237.66、20261031 $17,767.38（section15_cohort_renewal_k115_result.json）"]
+    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）"]
   - id: M-PAY-029
     name: 当日续订用户数
     synonyms: [当日续订人数, 当天续订用户数, 当日自动续订用户数, 当日自动扣费用户数]
-    definition: 默认口径（DS 2026-12-01）：当期（当天）自动扣费续订的去重用户数；跨日相加为用户·天。
-    table: T-003
+    definition: 当天实际发生的全部自动扣费（RENEW），按付款日统计，不限定到期日，包括到期后才补扣成功的（DS 2026-12-01；数仓建议按付款日从订单表取）。
+    table: T-001
     type: atomic
-    expr: SUM(renew_same_day_auto_user_cnt)
-    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
-    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    expr: COUNT(DISTINCT user_id)
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'RENEW'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（付款日，UTC+8）
     unit: 人
     aggregation: total
-    dimensions: [D-006]
-    traps: [P-20, P-21]
-    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    dimensions: [D-001]
+    disclaimer: 和到期批次的当日自动续订率不是同一批订阅，不能拿本指标除以到期用户；续订率用续费表（M-PAY-020/032）。用户数跨日相加为人·天。
     status: pilot
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 896 人、20261031 623 人（section15_cohort_renewal_k115_result.json）"]
+    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）"]
   - id: M-PAY-030
     name: 当日续订订单量
     synonyms: [当日续订订单数, 当天续订订单量, 当日自动续订订单量, 当日自动扣费订单量]
-    definition: 默认口径（DS 2026-12-01）：当期（当天）自动扣费续订的笔数。续费表以订阅数计，每个续上的订阅对应续上那一笔订单。
-    table: T-003
+    definition: 当天实际发生的全部自动扣费（RENEW），按付款日统计，不限定到期日，包括到期后才补扣成功的（DS 2026-12-01；数仓建议按付款日从订单表取）。
+    table: T-001
     type: atomic
-    expr: SUM(renew_same_day_auto_sub_cnt)
-    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
-    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    expr: COUNT(DISTINCT payment_id)
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'RENEW'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（付款日，UTC+8）
     unit: 单
     aggregation: total
-    dimensions: [D-006]
-    traps: [P-20, P-21]
-    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    dimensions: [D-001]
+    disclaimer: 和到期批次的当日自动续订率不是同一批订阅，不能拿本指标除以到期用户；续订率用续费表（M-PAY-020/032）。用户数跨日相加为人·天。
     status: pilot
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 898 单、20261031 625 单（section15_cohort_renewal_k115_result.json）"]
+    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）"]
   - id: M-PAY-031
     name: 到期应续金额
     synonyms: [应续金额, 到期金额, 到期应续费金额]
@@ -606,19 +603,19 @@ metrics:
   - id: M-PAY-032
     name: 当日金额续费率
     synonyms: [当天金额续费率, 当日续费金额率, 当日金额续订率]
-    definition: 默认口径（DS 2026-12-01）：当日自动扣费金额 ÷ 当天到期应续金额，统一用续费表。四类合计的财务口径另见当期续费率（财务口径）。
+    definition: 默认口径（DS 2026-12-01）：当日自动扣费金额 ÷ 当天到期应续金额，统一用续费表，分子是到期批次的“当日自动扣费”字段（当天到期、到期前 1 天到当天续上的那一笔），和分母是同一批订阅（数仓 2026-12-01 确认维持此口径）。四类合计的财务口径另见当期续费率（财务口径）。
     table: T-003
     type: ratio
     expr: SUM(renew_same_day_auto_amount_usd) / NULLIF(SUM(expire_amount_usd), 0)
     numerator: M-PAY-028
     denominator: M-PAY-031
     filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
-    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    time_axis: stat_date 为订阅到期日（到期批次，数仓 2026-12-01 确认维持）
     unit: "%"
     aggregation: rate
     dimensions: [D-006]
     traps: [P-20, P-21]
-    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    disclaimer: 分子只算当天到期订阅按时续上的自动扣费，不等于当天全部自动扣费（后者见当日续费金额/用户/订单，按付款日取订单表）。
     status: pilot
     owner: 数据组
     reviewed_by: DS

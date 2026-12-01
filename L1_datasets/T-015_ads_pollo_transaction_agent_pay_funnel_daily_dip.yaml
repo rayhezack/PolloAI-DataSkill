@@ -1,0 +1,32 @@
+id: T-015
+table: mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
+domain: AGT
+purpose: Agent 支付链路日报。访问 → 付费墙曝光 → 提交 → 支付用户，Agent 归因订单与归因 GMV，全站 GMV 与收入占比。Agent 支付链路指标的默认来源（DS 2026-12-01）。
+grain: 一行 = stat_date × platform_group × agent_user_type × sub_status；三个维度都带“汇总”行
+primary_key: [stat_date, platform_group, agent_user_type, sub_status]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date = TO_CHAR(stat_date,'yyyymmdd')；只写当天，不回写
+default_filters:
+  - 三个维度必须全部钉住：platform_group、agent_user_type、sub_status，每个取“汇总”或具体值
+  - 内部账号已在表内剔除（任一规则命中即剔除）
+time_axis: stat_date（UTC+8）；访问、曝光、提交按行为日，订单与 GMV 按支付日
+key_fields:
+  platform_group: WEB / APP / 汇总。注意：本表 APP = 非 Web（含端别未知），和知识库“App = iOS + Android、未知单列”不一致，已记数仓待办
+  agent_visit_uv: Agent 访问用户（新旧版任一）；agent_visit_v2_uv / agent_visit_v1_uv 分新旧版
+  paywall_expose_uv / paywall_submit_uv / agent_pay_uv: 曝光、提交、支付用户数
+  agent_pay_order_cnt / agent_gmv_usd: Agent 归因订单数、归因 GMV（实收，不扣退款；订单级最近一次提交归因，只含主动付费）
+  site_pay_order_cnt / site_gmv_usd: 全站有效订单数、全站 GMV（收入占比分母）
+  active_uv: 全站登录活跃，只用于和参考 SQL 对账，不作为 Agent 访问率分母
+not_for:
+  - 端别按 iOS + Android 拆 App（表内 App 含未知端）
+  - 跨日相加用户数当期间去重人数
+producer: CNB bigdata_etl main bigdata_dw/04_ADS/支付链路/Sq_ads_pollo_transaction_agent_pay_funnel_daily_dip.sql（2026-12-01 读取）；需求来源《Agent 数据基建：数仓表设计》（11-20），2026-11-25 初版
+status: pilot
+owner: 数据组
+reviewed_by: DS
+reviewed_at: "2026-12-01"
+evidence:
+  - "生产有 2026-11-01~11-30 数据；11/30 汇总行：曝光 8,240、提交 1,021、支付 383、归因订单 462、归因 GMV $10,673.48、收入占比 7.10%"
+  - "DS 2026-12-01：Agent 指标按口径文档《Agent付费链路》接入本表"

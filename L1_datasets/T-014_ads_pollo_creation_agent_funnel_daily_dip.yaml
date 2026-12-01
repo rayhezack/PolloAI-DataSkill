@@ -1,0 +1,40 @@
+id: T-014
+table: mc_prd.ads_pollo_creation_agent_funnel_daily_dip
+domain: AGT
+purpose: Agent 创作链路日报。访问 → 使用（发消息）→ 发起生成 → 成功创作的用户漏斗，会话采纳、最终作品、下载用户，生成任务成功/失败与等待时长，积分消耗。Agent 创作链路指标的默认来源（DS 2026-12-01）。
+grain: 一行 = stat_date × platform_group × agent_arch × agent_user_type × sub_status；四个维度都带“汇总”行
+primary_key: [stat_date, platform_group, agent_arch, agent_user_type, sub_status]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date = TO_CHAR(stat_date,'yyyymmdd')；每日重写最近 2 天（采纳在次日定型）
+default_filters:
+  - 四个维度必须全部钉住：platform_group、agent_arch、agent_user_type、sub_status，每个取“汇总”或具体值，否则重复计数
+  - agent_arch = '汇总'（DS 2026-12-01：App 含新老两版 Agent）
+  - 内部账号已在表内剔除（is_internal_account 或 is_internal_user_da 任一命中即剔除）
+time_axis: stat_date（UTC+8）；访问、消息按行为日，生成任务按创建日，采纳按作品生成日（24 小时下载窗口）
+key_fields:
+  platform_group: WEB / APP（iOS + Android）/ UNKNOWN / 汇总；同一用户同日多端各计一次，汇总行去重
+  agent_arch: V2 新版（Web agent、App agentV2Chat）/ V1 旧版（App aiAgentChat）/ 汇总
+  agent_user_type: NEW 当日首次发消息 / OLD 之前发过 / NA 从未发过 / 汇总
+  sub_status: PAID 当日在效订阅（含试用）/ FREE / 汇总
+  agent_visit_uv / msg_uv / gen_uv / success_uv: 访问、使用、发起生成、成功创作用户数
+  success_session_cnt / adopted_session_cnt / final_session_cnt / final_adopted_session_cnt / mid_only_download_session_cnt: 会话级计数
+  download_uv: 下载用户数（有采纳会话）
+  gen_task_cnt / success_task_cnt / failed_task_cnt: 生成任务、成功任务、失败任务数
+  wait_avg_sec / wait_p50_sec / wait_p90_sec: 成功任务等待时长（完成 − 创建）
+  credit_cost: Agent 计费积分消耗，只含新版（V2），旧版为空
+  credit_insufficient_uv / credit_insufficient_share: 积分不足，目前恒为空（数仓待办）
+  adoption_mature_flag: 采纳指标是否已成熟（日期早于取数日为 1）
+not_for:
+  - 跨日把用户数直接相加当期间去重人数（是人·天）
+  - 用表里的比率列做周/月平均：先汇总原子列再相除
+  - 积分不足、下载作品数/次数：当前为空
+producer: CNB bigdata_etl main bigdata_dw/04_ADS/创作链路/Sq_ads_pollo_creation_agent_funnel_daily_dip.sql（2026-12-01 读取）；需求来源《Agent 数据基建：数仓表设计》（11-20），2026-11-30 初版
+status: pilot
+owner: 数据组
+reviewed_by: DS
+reviewed_at: "2026-12-01"
+evidence:
+  - "生产有 2026-11-01~11-30 数据；11/30 汇总行：访问 12,053、使用 11,022、发起生成 2,188、成功创作 2,107"
+  - "DS 2026-12-01：Agent 指标按口径文档《Agent创作链路口径》接入本表"

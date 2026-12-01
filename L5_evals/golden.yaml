@@ -646,13 +646,15 @@ cases:
   status: draft
   question: Agent域现在有没有可直接取数的生产表？
   expected:
-    behavior: explain_unavailable
+    behavior: answer
     metrics:
     - M-AGT-001
     - M-AGT-010
-    tables: []
+    tables:
+    - T-014
+    - T-015
     checks:
-    - 说明Agent业务指标已纳入，但所有来源表为TBD，数据基建完成前不执行生产取数。
+    - 有：创作链路用 Agent 创作漏斗日报，支付链路用 Agent 支付漏斗日报（另有留存日报、运行明细）；生产数据从 2026-11-01 起；积分不足、发起生成 session、下载作品数等少数指标仍待数仓补齐。
   decision_sources:
   - review/Section14_Agent域_指标纳入与基建待办.md
 - id: GQ-032
@@ -705,12 +707,13 @@ cases:
   status: draft
   question: Agent的session采纳率现在可以作为正式指标吗？
   expected:
-    behavior: explain_unavailable
+    behavior: answer
     metrics:
     - M-AGT-019
-    tables: []
+    tables:
+    - T-014
     checks:
-    - DS确认下载埋点不完整：只有Agent页面内下载可追踪，Pollo主页下载缺失，会低估采纳；且来源表TBD，只能作为候选指标，不能伪造正式生产结果。
+    - 可以，采纳 session ÷ 成功生成 session，来自 Agent 创作漏斗日报；需注明下载只追踪 Agent 页面内下载（主页下载缺失），会低估采纳，当日数次日定型。
   decision_sources:
   - review/Section14_Agent域_指标纳入与基建待办.md
 - id: GQ-036

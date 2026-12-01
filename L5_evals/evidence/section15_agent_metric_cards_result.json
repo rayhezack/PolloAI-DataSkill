@@ -1,0 +1,1425 @@
+{
+ "M-AGT-010": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "agent_gmv_usd": "9006.9699"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "agent_gmv_usd": "1666.5138"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "agent_gmv_usd": "10673.4837"
+   }
+  ]
+ },
+ "M-AGT-028": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "agent_uv": 7216,
+    "site_uv": 25831,
+    "agent_visit_rate": 0.27935426425612636
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "agent_uv": 6875,
+    "site_uv": 68017,
+    "agent_visit_rate": 0.10107767175853095
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "agent_uv": 12053,
+    "site_uv": 87047,
+    "agent_visit_rate": 0.1384654267234942
+   }
+  ]
+ },
+ "M-AGT-011": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "paywall_expose_uv": 5017
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "paywall_expose_uv": 3258
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "paywall_expose_uv": 8240
+   }
+  ]
+ },
+ "M-AGT-015": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 5017,
+    "den": 7216,
+    "paywall_reach_rate": 0.6952605321507761
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 3258,
+    "den": 6875,
+    "paywall_reach_rate": 0.4738909090909091
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 8240,
+    "den": 12053,
+    "paywall_reach_rate": 0.6836472247573219
+   }
+  ]
+ },
+ "M-AGT-012": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "paywall_submit_uv": 796
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "paywall_submit_uv": 227
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "paywall_submit_uv": 1021
+   }
+  ]
+ },
+ "M-AGT-026": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 796,
+    "den": 5017,
+    "submit_rate": 0.15866055411600558
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 227,
+    "den": 3258,
+    "submit_rate": 0.06967464702271332
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 1021,
+    "den": 8240,
+    "submit_rate": 0.12390776699029127
+   }
+  ]
+ },
+ "M-AGT-013": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "agent_pay_uv": 343
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "agent_pay_uv": 40
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "agent_pay_uv": 383
+   }
+  ]
+ },
+ "M-AGT-016": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 343,
+    "den": 796,
+    "submit_to_pay_rate": 0.43090452261306533
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 40,
+    "den": 227,
+    "submit_to_pay_rate": 0.1762114537444934
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 383,
+    "den": 1021,
+    "submit_to_pay_rate": 0.3751224289911851
+   }
+  ]
+ },
+ "M-AGT-027": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 343,
+    "den": 5017,
+    "pay_rate": 0.0683675503288818
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 40,
+    "den": 3258,
+    "pay_rate": 0.012277470841006752
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 383,
+    "den": 8240,
+    "pay_rate": 0.04648058252427185
+   }
+  ]
+ },
+ "M-AGT-014": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "agent_pay_order_cnt": 415
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "agent_pay_order_cnt": 47
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "agent_pay_order_cnt": 462
+   }
+  ]
+ },
+ "M-AGT-017": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": "9006.9699",
+    "den": 343,
+    "arppu_usd": "26.259387463556851312"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": "1666.5138",
+    "den": 40,
+    "arppu_usd": "41.662845"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": "10673.4837",
+    "den": 383,
+    "arppu_usd": "27.868103655352480418"
+   }
+  ]
+ },
+ "M-AGT-018": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": "9006.9699",
+    "den": "37345.9318",
+    "agent_gmv_share": "0.24117673507881252"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": "1666.5138",
+    "den": "113061.4873",
+    "agent_gmv_share": "0.014739889239012337"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": "10673.4837",
+    "den": "150407.4191",
+    "agent_gmv_share": "0.070963811252579362"
+   }
+  ]
+ },
+ "M-AGT-004": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "success_uv": 1207
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "success_uv": 1
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "success_uv": 902
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "success_uv": 2107
+   }
+  ]
+ },
+ "M-AGT-001": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "agent_visit_uv": 7216
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "agent_visit_uv": 0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "agent_visit_uv": 6875
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "agent_visit_uv": 12053
+   }
+  ]
+ },
+ "M-AGT-002": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "msg_uv": 6776
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "msg_uv": 3
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "msg_uv": 4315
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "msg_uv": 11022
+   }
+  ]
+ },
+ "M-AGT-029": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "agent_uv": 6776,
+    "site_uv": 25831,
+    "agent_use_penetration": 0.26232046765514305
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "agent_uv": 4315,
+    "site_uv": 68017,
+    "agent_use_penetration": 0.06344002234735434
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "agent_uv": 11022,
+    "site_uv": 87047,
+    "agent_use_penetration": 0.1266212505887624
+   }
+  ]
+ },
+ "M-AGT-005": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 6776,
+    "den": 7216,
+    "msg_rate": 0.9390243902439024
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 3,
+    "den": 0,
+    "msg_rate": null
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 4315,
+    "den": 6875,
+    "msg_rate": 0.6276363636363637
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 11022,
+    "den": 12053,
+    "msg_rate": 0.9144611300091263
+   }
+  ]
+ },
+ "M-AGT-003": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "gen_uv": 1251
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "gen_uv": 1
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "gen_uv": 939
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "gen_uv": 2188
+   }
+  ]
+ },
+ "M-AGT-006": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 1251,
+    "den": 6776,
+    "gen_rate": 0.18462219598583235
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 1,
+    "den": 3,
+    "gen_rate": 0.3333333333333333
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 939,
+    "den": 4315,
+    "gen_rate": 0.21761297798377752
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 2188,
+    "den": 11022,
+    "gen_rate": 0.19851206677553984
+   }
+  ]
+ },
+ "M-AGT-007": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 1207,
+    "den": 1251,
+    "success_rate": 0.964828137490008
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 1,
+    "den": 1,
+    "success_rate": 1.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 902,
+    "den": 939,
+    "success_rate": 0.9605963791267306
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 2107,
+    "den": 2188,
+    "success_rate": 0.9629798903107861
+   }
+  ]
+ },
+ "M-AGT-008": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "gen_task_cnt": 5841
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "gen_task_cnt": 8
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "gen_task_cnt": 6927
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "gen_task_cnt": 12776
+   }
+  ]
+ },
+ "M-AGT-009": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "success_task_cnt": 5194
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "success_task_cnt": 8
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "success_task_cnt": 6451
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "success_task_cnt": 11653
+   }
+  ]
+ },
+ "M-AGT-024": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 5194,
+    "den": 5841,
+    "task_success_rate": 0.8892312960109571
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 8,
+    "den": 8,
+    "task_success_rate": 1.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 6451,
+    "den": 6927,
+    "task_success_rate": 0.931283383860257
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 11653,
+    "den": 12776,
+    "task_success_rate": 0.9121008140262993
+   }
+  ]
+ },
+ "M-AGT-020": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "failed_task_cnt": 647
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "failed_task_cnt": 0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "failed_task_cnt": 476
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "failed_task_cnt": 1123
+   }
+  ]
+ },
+ "M-AGT-025": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 647,
+    "den": 5841,
+    "task_fail_rate": 0.11076870398904297
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 0,
+    "den": 8,
+    "task_fail_rate": 0.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 476,
+    "den": 6927,
+    "task_fail_rate": 0.06871661613974303
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 1123,
+    "den": 12776,
+    "task_fail_rate": 0.0878991859737007
+   }
+  ]
+ },
+ "M-AGT-032": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "success_session_cnt": 1451
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "success_session_cnt": 1
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "success_session_cnt": 1047
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "success_session_cnt": 2499
+   }
+  ]
+ },
+ "M-AGT-033": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "adopted_session_cnt": 553
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "adopted_session_cnt": 1
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "adopted_session_cnt": 277
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "adopted_session_cnt": 831
+   }
+  ]
+ },
+ "M-AGT-019": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 553,
+    "den": 1451,
+    "session_adoption_rate": 0.38111647139903515
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 1,
+    "den": 1,
+    "session_adoption_rate": 1.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 277,
+    "den": 1047,
+    "session_adoption_rate": 0.26456542502387775
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 831,
+    "den": 2499,
+    "session_adoption_rate": 0.3325330132052821
+   }
+  ]
+ },
+ "M-AGT-034": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "final_session_cnt": 471
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "final_session_cnt": 0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "final_session_cnt": 829
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "final_session_cnt": 1300
+   }
+  ]
+ },
+ "M-AGT-035": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "final_adopted_session_cnt": 110
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "final_adopted_session_cnt": 0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "final_adopted_session_cnt": 179
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "final_adopted_session_cnt": 289
+   }
+  ]
+ },
+ "M-AGT-036": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 110,
+    "den": 471,
+    "final_adoption_rate": 0.23354564755838642
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 0,
+    "den": 0,
+    "final_adoption_rate": null
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 179,
+    "den": 829,
+    "final_adoption_rate": 0.21592279855247287
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 289,
+    "den": 1300,
+    "final_adoption_rate": 0.22230769230769232
+   }
+  ]
+ },
+ "M-AGT-037": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "mid_only_download_session_cnt": 11
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "mid_only_download_session_cnt": 0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "mid_only_download_session_cnt": 12
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "mid_only_download_session_cnt": 23
+   }
+  ]
+ },
+ "M-AGT-038": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 11,
+    "den": 553,
+    "mid_only_download_share": 0.019891500904159132
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 0,
+    "den": 1,
+    "mid_only_download_share": 0.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 12,
+    "den": 277,
+    "mid_only_download_share": 0.04332129963898917
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 23,
+    "den": 831,
+    "mid_only_download_share": 0.027677496991576414
+   }
+  ]
+ },
+ "M-AGT-039": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "download_uv": 459
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "download_uv": 1
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "download_uv": 251
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "download_uv": 711
+   }
+  ]
+ },
+ "M-AGT-040": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 459,
+    "den": 1207,
+    "user_adoption_rate": 0.38028169014084506
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 1,
+    "den": 1,
+    "user_adoption_rate": 1.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 251,
+    "den": 902,
+    "user_adoption_rate": 0.27827050997782704
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 711,
+    "den": 2107,
+    "user_adoption_rate": 0.3374466065495966
+   }
+  ]
+ },
+ "M-AGT-041": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 1451,
+    "den": 1207,
+    "sessions_per_success_user": 1.2021541010770505
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 1,
+    "den": 1,
+    "sessions_per_success_user": 1.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 1047,
+    "den": 902,
+    "sessions_per_success_user": 1.1607538802660753
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 2499,
+    "den": 2107,
+    "sessions_per_success_user": 1.186046511627907
+   }
+  ]
+ },
+ "M-AGT-042": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": 553,
+    "den": 459,
+    "adopted_sessions_per_download_user": 1.2047930283224402
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": 1,
+    "den": 1,
+    "adopted_sessions_per_download_user": 1.0
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": 277,
+    "den": 251,
+    "adopted_sessions_per_download_user": 1.1035856573705178
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": 831,
+    "den": 711,
+    "adopted_sessions_per_download_user": 1.1687763713080168
+   }
+  ]
+ },
+ "M-AGT-022": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "wait_avg_sec": "104.7898",
+    "wait_p50_sec": "35",
+    "wait_p90_sec": "373"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "wait_avg_sec": "138.5",
+    "wait_p50_sec": "140.5",
+    "wait_p90_sec": "143.6"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "wait_avg_sec": "57.5588",
+    "wait_p50_sec": "32",
+    "wait_p90_sec": "118"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "wait_avg_sec": "78.6663",
+    "wait_p50_sec": "33",
+    "wait_p90_sec": "149.8"
+   }
+  ]
+ },
+ "M-AGT-045": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "credit_cost": "7767.52"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "credit_cost": null
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "credit_cost": "19831.21"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "credit_cost": "27598.73"
+   }
+  ]
+ },
+ "M-AGT-023": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "num": "7767.52",
+    "den": 1207,
+    "credit_per_success_user": "6.435393537696768848"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "UNKNOWN",
+    "num": null,
+    "den": 1,
+    "credit_per_success_user": null
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "num": "19831.21",
+    "den": 902,
+    "credit_per_success_user": "21.98582039911308204"
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "num": "27598.73",
+    "den": 2107,
+    "credit_per_success_user": "13.098590412909349786"
+   }
+  ]
+ },
+ "M-AGT-046": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "turn_cnt": 33147
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "turn_cnt": 17390
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "turn_cnt": 50537
+   }
+  ]
+ },
+ "M-AGT-047": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "duration_sec": 694479
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "duration_sec": 628479
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "duration_sec": 1322958
+   }
+  ]
+ },
+ "M-AGT-048": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "data": [
+   {
+    "stat_date": "20261130",
+    "platform_group": "APP",
+    "turn_cnt": 33147,
+    "duration_sec": 694479,
+    "avg_sec_per_turn": 20.951488822517874
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "WEB",
+    "turn_cnt": 17390,
+    "duration_sec": 628479,
+    "avg_sec_per_turn": 36.14025301897642
+   },
+   {
+    "stat_date": "20261130",
+    "platform_group": "汇总",
+    "turn_cnt": 50537,
+    "duration_sec": 1322958,
+    "avg_sec_per_turn": 26.178008192017728
+   }
+  ]
+ },
+ "M-AGT-050": {
+  "params": {
+   "start_date": "20261120",
+   "end_date": "20261120"
+  },
+  "data": [
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "APP",
+    "first_use_uv": 1501,
+    "d1_retained_uv": 56,
+    "d7_retained_uv": 3,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 112,
+    "d1_retention_rate": "0.037308",
+    "d7_retention_rate": "0.001999",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.074617"
+   },
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "WEB",
+    "first_use_uv": 5874,
+    "d1_retained_uv": 161,
+    "d7_retained_uv": 10,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 261,
+    "d1_retention_rate": "0.027409",
+    "d7_retention_rate": "0.001702",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.044433"
+   },
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "汇总",
+    "first_use_uv": 7361,
+    "d1_retained_uv": 217,
+    "d7_retained_uv": 13,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 372,
+    "d1_retention_rate": "0.02948",
+    "d7_retention_rate": "0.001766",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.050537"
+   }
+  ]
+ },
+ "M-AGT-051": {
+  "params": {
+   "start_date": "20261120",
+   "end_date": "20261120"
+  },
+  "data": [
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "APP",
+    "first_use_uv": 1501,
+    "d1_retained_uv": 56,
+    "d7_retained_uv": 3,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 112,
+    "d1_retention_rate": "0.037308",
+    "d7_retention_rate": "0.001999",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.074617"
+   },
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "WEB",
+    "first_use_uv": 5874,
+    "d1_retained_uv": 161,
+    "d7_retained_uv": 10,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 261,
+    "d1_retention_rate": "0.027409",
+    "d7_retention_rate": "0.001702",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.044433"
+   },
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "汇总",
+    "first_use_uv": 7361,
+    "d1_retained_uv": 217,
+    "d7_retained_uv": 13,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 372,
+    "d1_retention_rate": "0.02948",
+    "d7_retention_rate": "0.001766",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.050537"
+   }
+  ]
+ },
+ "M-AGT-052": {
+  "params": {
+   "start_date": "20261120",
+   "end_date": "20261120"
+  },
+  "data": [
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "APP",
+    "first_use_uv": 1501,
+    "d1_retained_uv": 56,
+    "d7_retained_uv": 3,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 112,
+    "d1_retention_rate": "0.037308",
+    "d7_retention_rate": "0.001999",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.074617"
+   },
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "WEB",
+    "first_use_uv": 5874,
+    "d1_retained_uv": 161,
+    "d7_retained_uv": 10,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 261,
+    "d1_retention_rate": "0.027409",
+    "d7_retention_rate": "0.001702",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.044433"
+   },
+   {
+    "cohort_date": "2026-11-20",
+    "platform_group": "汇总",
+    "first_use_uv": 7361,
+    "d1_retained_uv": 217,
+    "d7_retained_uv": 13,
+    "d30_retained_uv": null,
+    "within_7d_retained_uv": 372,
+    "d1_retention_rate": "0.02948",
+    "d7_retention_rate": "0.001766",
+    "d30_retention_rate": null,
+    "within_7d_retention_rate": "0.050537"
+   }
+  ]
+ }
+}

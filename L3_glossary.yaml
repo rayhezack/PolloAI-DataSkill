@@ -5,18 +5,18 @@ terms:
   - term: Agent访问用户数
     metric: M-AGT-001
     aliases: [Agent访问UV, Agent活跃用户]
-    meaning: Agent有效事件下按用户×自然日去重；当前来源表TBD，指标定义先行。
-    reviewed_source: review/Section14_Agent域_指标纳入与基建待办.md
+    meaning: 当日进入 Agent 对话页的去重登录用户（Web agent；App 新旧两版），创作与支付链路共用；Agent 创作漏斗日报 agent_visit_uv。
+    reviewed_source: governance/changelog.md
   - term: Agent成功创作用户数
     metric: M-AGT-004
     aliases: [成功创作用户, Agent生成成功用户]
-    meaning: 当天至少一个生成任务最终成功的去重用户数；Agent创作北极星，来源表TBD。
-    reviewed_source: review/Section14_Agent域_指标纳入与基建待办.md
+    meaning: 创作北极星：当日至少 1 个 Agent 生成任务最终成功的去重用户；Agent 创作漏斗日报 success_uv。
+    reviewed_source: governance/changelog.md
   - term: Agent归因GMV
     metric: M-AGT-010
     aliases: [Agent支付GMV, Agent收入]
-    meaning: 订单级同日支付前最近一次提交回连Agent曝光的有效订单金额；App/Web分开，来源表TBD。
-    reviewed_source: review/Section14_Agent域_指标纳入与基建待办.md
+    meaning: 商业化北极星：支付前同日最近一次提交来自 Agent 曝光的有效订单实收；Agent 支付漏斗日报 agent_gmv_usd。
+    reviewed_source: governance/changelog.md
   - term: 访客注册转化率
     metric: M-USR-003
     aliases: [注册转化率, 访客注册率, 新注册转化率]
@@ -89,9 +89,8 @@ terms:
     reviewed_source: governance/changelog.md
   - term: 当日续费金额
     metric: M-PAY-028
-    aliases: [当日续费, 当天续费金额]
-    meaning: DS 2026-12-01：当日续费为自动扣费金额，统一取续费表 renew_same_day_auto_amount_usd；人数用M-PAY-029、订单量用M-PAY-030。该字段现按到期批次计，已记数仓待办DW-08，交付时注明。四类合计只在财务口径下给（M-PAY-022）。
-    reviewed_source: review/Section12_支付域_财务续费率统计单位.md
+    aliases: [当日续费, 当天续费金额, 当日自动扣费金额]
+    meaning: DS 2026-12-01：当天全部自动扣费（RENEW）金额，按付款日从订单表取；订单量 M-PAY-030、用户数 M-PAY-029。和到期批次的当日续订率不是同一批订阅。
   - term: 7日续费金额
     metric: M-PAY-018
     aliases: [7日续费, 7日自动续费金额]
@@ -100,7 +99,7 @@ terms:
   - term: 当日续订率
     metric: M-PAY-020
     aliases: [当天续订率, 当日自动续订率]
-    meaning: DS 2026-12-01 默认口径：当日自动扣费续订用户 / 当天到期用户，统一用续费表（字段现按到期批次，见DW-08）。财务口径另见“财务续订率”。
+    meaning: DS 2026-12-01 默认口径：当日自动扣费续订用户 / 当天到期用户，统一用续费表，按到期批次（分子分母同一批订阅）。财务口径另见“财务续订率”。
     reviewed_source: governance/changelog.md
   - term: 7日续订率
     metric: M-PAY-017
@@ -137,7 +136,7 @@ ambiguous_terms:
     aliases: [续费金额, 续费GMV]
     candidate_metrics: [M-PAY-028, M-PAY-018]
     action: follow_reviewed_amount_meaning
-    prompt: 续费指金额（USD），不是订单数或用户数。当日续费（M-PAY-028）与7日续费（M-PAY-018）默认都只看自动扣费，统一用续费表；明确要财务口径时给当期与7日四类合计（M-PAY-022、M-PAY-023）。要比率时见“续费率”。
+    prompt: 续费指金额（USD），不是订单数或用户数。当日续费（M-PAY-028，订单表按付款日的全部自动扣费）与7日续费（M-PAY-018，续费表到期批次）默认都只看自动扣费；明确要财务口径时给当期与7日四类合计（M-PAY-022、M-PAY-023）。要比率时见“续费率”。
   - term: 续订率
     candidate_metrics: [M-PAY-020, M-PAY-017]
     action: answer_both_or_follow_context

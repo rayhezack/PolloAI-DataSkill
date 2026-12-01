@@ -1,5 +1,7 @@
 # PolloAI-DataSkill 交接文档：Codex → Claude Code
 
+> **2026-12-01 更新**：本文件是 Codex 交接时的状态，很多内容已过时。最新进度、DS 决定和待办见 [HANDOFF_SESSION_20261201.md](HANDOFF_SESSION_20261201.md)。
+
 交接日期：2026-12-01（Asia/Shanghai）
 仓库：[rayhezack/PolloAI-DataSkill](https://github.com/rayhezack/PolloAI-DataSkill)
 本地工作目录：`/Users/ray/Desktop/Pollo Claude Projects/数据基建/26Q4/A:B实验平台/semantic`（2026-12-01 由 Codex 目录迁入；原目录不再编辑）
@@ -425,10 +427,10 @@ SQL 不能只看文件名；必须核对参数、端、时间窗口、过滤、�
 
 当前报告：
 
-- 19 道预期直接回答（2026-12-01 GQ-036/037 由回问改为回答，GQ-030 由越界改为回答）；
+- 21 道预期直接回答（2026-12-01 GQ-030/031/035/036/037 由越界、不可用、回问改为回答）；
 - 10 道预期先规划；
 - 4 道预期先回问；
-- 3 道预期解释不可用；
+- 1 道预期解释不可用；
 - 2 道预期解释已删除；
 - 26 个固定值检查；
 - 尚未执行问数 Agent；

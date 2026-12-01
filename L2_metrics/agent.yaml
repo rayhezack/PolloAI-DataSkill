@@ -1,365 +1,1249 @@
-# Agent域指标。业务定义来源：飞书「Pollo AI Agent 数据基建」（2026-11-27读取）及本地镜像。
-# 当前数据基建为0：来源表统一TBD，指标只固化业务语义、颗粒度、公式和待办，不伪造可执行SQL。
-# 全部Agent用户口径排除内部用户：与Web端统一，按T-009 is_internal_user_da=1排除（Section14 DS 2026-12-01）；不用飞书参考SQL的邮箱域名/用户ID名单。
-# App Agent包含新老架构，不只ShowMaker（agentV2Chat）（Section14 DS）。
+# Agent 域指标。DS 2026-12-01：口径以《Agent创作链路口径》《Agent付费链路》两份文档为准；
+# 来源为数仓已上线的 Agent 创作漏斗日报（T-014）、支付漏斗日报（T-015）、留存日报（T-016）、运行明细（T-017）。
+# 用户视角为主，任务 / session 视角并列；App 含新老两版 Agent；内部账号任一规则命中即剔除；端按知识库规则（App = iOS + Android，未知单列）。
 metrics:
-  - id: M-AGT-001
-    name: Agent访问用户数
-    synonyms: [Agent访问UV, Agent活跃用户, Agent DAU]
-    definition: 对应端当天发生至少一条有效Agent事件的去重用户数；用户×自然日。默认全量Agent用户，不以is_payer限制。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT user_id) WHERE valid_agent_event = 1
-    filters: ["端别必须明确APP/WEB；App含新老架构Agent，不只ShowMaker", "排除内部用户：T-009 is_internal_user_da=1（与Web统一）", "事件有效性待基建确认", "按user_id×自然日去重"]
-    unit: 人
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：两棵北极星共用Agent访问用户；本地镜像SQL查询/Agent基建/agent_metrics_definition.md"]
-
-  - id: M-AGT-002
-    name: Agent发消息用户数
-    synonyms: [Agent发消息UV, Agent消息用户]
-    definition: 当天至少发送一条有效Agent消息的去重用户数；用户×自然日。作为访问用户到生成发起的中间漏斗，不作为北极星分母起点。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT user_id) WHERE valid_user_message = 1
-    filters: ["端别、消息角色、有效事件和自然日字段待基建确认", "按user_id×自然日去重"]
-    unit: 人
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：创作北极星拆解含发消息率；创作链路按用户×日"]
-
-  - id: M-AGT-003
-    name: Agent生成发起用户数
-    synonyms: [Agent生成请求用户, 生成工具调用用户]
-    definition: 当天至少成功发起一次生成工具调用的去重用户数；用户×自然日。工具调用尝试和失败另作诊断指标。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT user_id) WHERE generation_tool_call = 1
-    filters: ["生成工具识别、成功发起状态和日期字段待基建确认"]
-    unit: 人
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：生成发起率是创作北极星拆解因子"]
-
-  - id: M-AGT-004
-    name: Agent成功创作用户数
-    synonyms: [成功创作用户, Agent生成成功用户]
-    definition: 当天至少有一个生成任务最终成功完成的去重用户数；用户×自然日。Agent创作北极星，不用生成任务数替代。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT user_id) WHERE generation_task_final_status = 'success'
-    filters: ["排除内部用户：T-009 is_internal_user_da=1（与Web统一）", "生成任务最终成功状态、完成日期待基建确认"]
-    unit: 人
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：创作北极星选成功创作用户数；用户先拿到可用视频再可能付费"]
-
-  - id: M-AGT-005
-    name: Agent发消息率
-    synonyms: [Agent消息转化率]
-    definition: Agent发消息用户数 ÷ Agent访问用户数；同端、同日、同一用户范围。
-    table: TBD
-    type: ratio
-    expr: M-AGT-002 / NULLIF(M-AGT-001, 0)
-    numerator: M-AGT-002
-    denominator: M-AGT-001
-    filters: ["同端、同日；分母不能替换为发消息用户"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：成功创作用户数=访问用户数×发消息率×生成发起率×生成成功率"]
-
-  - id: M-AGT-006
-    name: Agent生成发起率
-    synonyms: [Agent生成请求率]
-    definition: Agent生成发起用户数 ÷ Agent发消息用户数；同端、同日、同一用户范围。
-    table: TBD
-    type: ratio
-    expr: M-AGT-003 / NULLIF(M-AGT-002, 0)
-    numerator: M-AGT-003
-    denominator: M-AGT-002
-    filters: ["同端、同日；生成工具调用定义待基建确认"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：生成发起率最直接反映Agent自身能力"]
-
-  - id: M-AGT-007
-    name: Agent生成成功率
-    synonyms: [Agent生成任务成功率]
-    definition: Agent生成成功任务数 ÷ Agent生成请求任务数；任务×自然日，同源任务范围。
-    table: TBD
-    type: ratio
-    expr: M-AGT-009 / NULLIF(M-AGT-008, 0)
-    numerator: M-AGT-009
-    denominator: M-AGT-008
-    filters: ["同源生成任务；最终成功状态和任务归日待基建确认"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：生成成功率是创作北极星拆解因子；失败按原因另诊断"]
-
-  - id: M-AGT-008
-    name: Agent生成工具调用任务数
-    synonyms: [Agent生成请求任务数]
-    definition: 当天成功发起生成工具调用的任务数；tool_call_id颗粒度。不是用户数或会话数。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT tool_call_id) WHERE generation_tool_call = 1
-    filters: ["tool_call_id、工具类型、成功发起状态待基建确认"]
-    unit: 个
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系创作链路：生成请求按tool_call_id统计"]
-
-  - id: M-AGT-009
-    name: Agent生成成功任务数
-    synonyms: [Agent成功生成任务数]
-    definition: 当天最终成功完成的生成任务数；生成任务颗粒度。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT generation_task_id) WHERE final_status = 'success'
-    filters: ["成功状态、任务完成日和任务ID待基建确认"]
-    unit: 个
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：生成成功任务按任务颗粒度统计"]
-
-  - id: M-AGT-010
-    name: Agent归因GMV
-    synonyms: [Agent支付GMV, Agent带来的GMV]
-    definition: 通过同端、同用户、同支付日、支付前最近一次订阅提交，并能回连Agent曝光的有效订单金额；订单颗粒度，单位USD。跨日支付不进入当前核心归因。
-    table: TBD
-    type: atomic
-    expr: SUM(amount_received_usd) WHERE agent_order_attributed = 1
-    filters: ["is_valid_order=1；同端同用户同支付日；提交时间<=支付时间；最近一次提交必须回连Agent曝光", "支付GMV含税款和服务费，不扣退款；App/Web分开"]
-    time_axis: pay_date
-    unit: USD
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系支付链路：订单级最近提交归因；本地镜像已有App/Web SQL，基建表尚未纳入本库"]
-
-  - id: M-AGT-011
-    name: Agent付费墙触达用户数
-    synonyms: [Agent订阅弹窗曝光UV, Agent曝光UV]
-    definition: 当天被识别为Agent订阅弹窗曝光的去重用户数；用户×日期。共同北极星起点使用访问用户，不使用发消息用户。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT user_id) WHERE agent_exposure = 1
-    filters: ["App用sub_start_expose且sub_feature_code=ai_agent；App/Web分开", "Web（DS 2026-12-01 参考SQL）：event_id='sub_start' AND page_name='agent'，或 event_id='page_view' AND page_name IN ('account/billing','pricing') AND GET_JSON_OBJECT(properties,'$.referrer_page_name')='agent'；不用source_function", "Web曝光须发生在当日Agent活跃之后（expose_time >= active_time），按user_id×event_date去重"]
-    unit: 人
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：共同起点为访问用户，付费墙可能早于发消息；App/Web曝光识别不同"]
-
-  - id: M-AGT-012
-    name: Agent付费墙提交用户数
-    synonyms: [Agent订阅提交UV, Agent付费意向用户]
-    definition: 当天发生订阅提交且可通过同用户、同sub_start_id回连Agent曝光的去重用户数；用户×日期。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT user_id) WHERE agent_submit_attributed = 1
-    filters: ["event_id IN (sub_submit, refresh_billing_click)；提交不早于活跃/曝光；同端、同sub_start_id回连", "Web：曝光sub_start_id非空；submit_time >= expose_time 且 >= active_time；提交日=活跃日（DS 2026-12-01 参考SQL）", "所有场景的提交都保留：非Agent提交也参与订单归因的最近提交竞争"]
-    unit: 人
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系支付链路：提交UV必须回连Agent曝光，非Agent提交仍参与最近提交竞争判断"]
-
-  - id: M-AGT-013
-    name: Agent支付用户数
-    synonyms: [Agent付费UV, Agent支付用户]
-    definition: 当天至少有一笔有效订单被归因给Agent的去重用户数；用户×支付日期。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT user_id) WHERE agent_order_attributed = 1
-    filters: ["有效订单；订单级最近一次支付前提交归因；App/Web分开"]
-    unit: 人
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：Agent支付UV按支付日期、用户颗粒度统计"]
-
-  - id: M-AGT-014
-    name: Agent支付订单数
-    synonyms: [Agent支付订单, Agent归因订单数]
-    definition: 被归因给Agent的有效支付订单数；订单颗粒度，按payment_id去重。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT payment_id) WHERE agent_order_attributed = 1
-    filters: ["is_valid_order=1；订单级归因；App/Web分开"]
-    unit: 个
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：Agent支付订单数按订单颗粒度统计"]
-
-  - id: M-AGT-015
-    name: Agent付费墙触达率
-    synonyms: [Agent曝光率]
-    definition: Agent付费墙触达用户数 ÷ Agent访问用户数；同端、同日。
-    table: TBD
-    type: ratio
-    expr: M-AGT-011 / NULLIF(M-AGT-001, 0)
-    numerator: M-AGT-011
-    denominator: M-AGT-001
-    filters: ["同端同日；访问用户是共同起点，不用发消息用户作分母"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系商业化北极星：归因GMV=访问用户×付费墙触达率×支付转化率×ARPPU"]
-
-  - id: M-AGT-016
-    name: Agent支付用户转化率
-    synonyms: [Agent付费转化率]
-    definition: Agent支付用户数 ÷ Agent付费墙提交用户数；同端、同支付日范围。
-    table: TBD
-    type: ratio
-    expr: M-AGT-013 / NULLIF(M-AGT-012, 0)
-    numerator: M-AGT-013
-    denominator: M-AGT-012
-    filters: ["同端同日；提交和支付使用同一订单归因范围"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：Agent支付用户转化率=支付UV/付费墙提交UV"]
-
-  - id: M-AGT-017
-    name: Agent付费用户ARPPU
-    synonyms: [Agent付费ARPPU, Agent用户客单价]
-    definition: Agent归因GMV ÷ Agent支付用户数；同端同支付日期，单位USD/人。
-    table: TBD
-    type: ratio
-    expr: M-AGT-010 / NULLIF(M-AGT-013, 0)
-    numerator: M-AGT-010
-    denominator: M-AGT-013
-    filters: ["同端同支付日期、同一订单归因范围；金额USD"]
-    unit: USD/人
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：Agent付费用户ARPPU=支付GMV/支付UV"]
-
-  - id: M-AGT-018
-    name: Agent收入占比
-    synonyms: [Agent GMV占比, Agent收入贡献]
-    definition: Agent归因GMV ÷ 全站支付GMV；同端/日期范围和币种一致。属于收入贡献指标，不等同于严格因果增量收入。
-    table: TBD
-    type: ratio
-    expr: M-AGT-010 / NULLIF(M-PAY-001, 0)
-    numerator: M-AGT-010
-    denominator: M-PAY-001
-    filters: ["Agent与全站支付使用同一日期、端和有效订单范围；Agent支付只按订单级归因"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：配套指标包含Agent收入占比；归因GMV不等同于严格因果收入"]
-
-  - id: M-AGT-019
-    name: Agent会话采纳率
-    synonyms: [Session采纳率, Agent产物采纳率]
-    definition: 生成结果被用户拿走使用的session比例；session×生成日。DS确认下载埋点不完整：只有Agent页面内下载可追踪，用户在Pollo主页下载追踪不到，故本指标只能表示“Agent页面内下载”的采纳，会低估真实采纳，不可声明正式上线。
-    table: TBD
-    type: ratio
-    expr: COUNT(DISTINCT session_id WHERE session_has_download = 1) / NULLIF(COUNT(DISTINCT session_id), 0)
-    filters: ["session和生成日颗粒度；下载仅计Agent页面内下载（主页下载缺失）；App/Web分开", "最终作品可用delivery_role='final'识别（DS确认稳定且历史完整）"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：价值验证按session×生成日", "Section14 DS评审结论：下载埋点仅Agent页面准确；delivery_role=final稳定且完整"]
-
-  - id: M-AGT-020
-    name: Agent生成失败任务数
-    synonyms: [Agent生成失败率诊断, 生成失败任务]
-    definition: 已创建生成任务但最终失败的任务数；失败原因需保留，用于诊断生成成功率下滑。
-    table: TBD
-    type: atomic
-    expr: COUNT(DISTINCT generation_task_id WHERE final_status = 'failed')
-    filters: ["任务最终状态和失败原因待基建确认"]
-    unit: 个
-    aggregation: total
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：生成任务失败率用于诊断，需拆失败原因"]
-
-  - id: M-AGT-021
-    name: Agent积分不足用户占比
-    synonyms: [积分不足率, Agent积分拦截率]
-    definition: 命中积分不足的Agent用户占Agent相关用户的比例。积分不足用结构化埋点识别（不用文案匹配）：Web订阅弹窗曝光事件sub_start中sub_open_type='passive'且sub_passive_reason='insufficient_credits'，并以page_name='agent'限定Agent页面（不用source_function识别Agent，DS 2026-12-01）。
-    table: TBD
-    type: ratio
-    expr: COUNT(DISTINCT user_id WHERE insufficient_credit = 1) / NULLIF(COUNT(DISTINCT user_id), 0)
-    filters: ["Web：event_id='sub_start' AND page_name='agent' AND GET_JSON_OBJECT(properties,'$.sub_open_type')='passive' AND GET_JSON_OBJECT(properties,'$.sub_passive_reason')='insufficient_credits'", "不用source_function='Agent'限定Agent", "交叉核对：entry_name='insufficient_credits_modal'（创作内积分不足触发）", "App侧对应事件/字段待确认；埋点到数仓的表与字段映射待基建", "排除内部用户：T-009 is_internal_user_da=1"]
-    unit: "%"
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：生成发起率下降时先排除积分拦截", "Section14 DS 2026-12-01：积分不足已有结构化埋点；埋点定义库 sub_start（Web，已上线）sub_passive_reason枚举insufficient_credits、entry_name枚举insufficient_credits_modal"]
-
-  - id: M-AGT-022
-    name: Agent生成任务时长P90
-    synonyms: [Agent等待时长, 生成等待P90]
-    definition: 生成任务创建到最终完成的时长P90；用于护栏，防止通过多发起生成抬高北极星。
-    table: TBD
-    type: derived
-    expr: PERCENTILE( finished_at - created_at, 0.90 )
-    filters: ["仅纳入可计算开始/结束时间的生成任务；时长单位秒，状态范围待基建确认"]
-    unit: 秒
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：等待时长是护栏，需观察P90"]
-
-  - id: M-AGT-023
-    name: 单成功创作用户积分消耗
-    synonyms: [Agent人均成功创作积分, 成功创作用户积分成本]
-    definition: Agent视频生成积分消耗 ÷ Agent成功创作用户数；用于护栏，单位积分/人。
-    table: TBD
-    type: ratio
-    expr: SUM(agent_video_credit_consume) / NULLIF(M-AGT-004, 0)
-    denominator: M-AGT-004
-    filters: ["同端同日；积分消耗来源和失败任务处理待基建确认"]
-    unit: 积分/人
-    aggregation: rate
-    open_question: OQ-24
-    status: draft
-    owner: 数据组
-    evidence: ["飞书Agent指标体系：单成功创作用户积分消耗为护栏"]
+- id: M-AGT-010
+  name: Agent 归因 GMV
+  synonyms:
+  - Agent归因GMV
+  - Agent支付GMV
+  - Agent收入
+  - Agent GMV
+  definition: 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交来自 Agent 曝光；最近一次提交同一时刻混有非 Agent 来源时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × 付费墙提交率 × 提交后支付率 × ARPPU。
+  table: T-015
+  type: atomic
+  expr: SUM(agent_gmv_usd)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 支付日
+  unit: USD
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web $1,666.51；App $9,006.97；总体 $10,673.48
+- id: M-AGT-028
+  name: Agent 访问率
+  synonyms:
+  - Agent访问率
+  definition: Agent 访问用户数 ÷ 全站注册访问UV（埋点登录账号去重）。商业化北极星拆解的第一个比率。
+  table: T-014
+  type: ratio
+  expr: M-AGT-001 / M-USR-008
+  numerator: M-AGT-001
+  denominator: M-USR-008
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 行为发生日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 10.11%；App 27.94%；总体 13.85%
+- id: M-AGT-011
+  name: 付费墙曝光用户数
+  synonyms:
+  - Agent付费墙曝光用户数
+  - Agent付费墙触达用户数
+  - Agent曝光UV
+  definition: 当日看到 Agent 订阅弹窗的去重用户。Web：agent 页面的 sub_start，或从 agent 页面跳转的 pricing / billing 访问；App：sub_start_expose 且 sub_feature_code = ai_agent。
+  table: T-015
+  type: atomic
+  expr: SUM(paywall_expose_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 行为发生日
+  unit: 人
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 3,258；App 5,017；总体 8,240
+- id: M-AGT-015
+  name: 付费墙触达率
+  synonyms:
+  - Agent付费墙触达率
+  - Agent曝光率
+  definition: 付费墙曝光用户数 ÷ Agent 访问用户数。
+  table: T-015
+  type: ratio
+  expr: M-AGT-011 / M-AGT-001
+  numerator: M-AGT-011
+  denominator: M-AGT-001
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 行为发生日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 47.39%；App 69.53%；总体 68.36%
+- id: M-AGT-012
+  name: 付费墙提交用户数
+  synonyms:
+  - Agent付费墙提交用户数
+  - Agent订阅提交UV
+  definition: 当日订阅提交能通过同一 sub_start_id 关联到更早 Agent 曝光的去重用户。
+  table: T-015
+  type: atomic
+  expr: SUM(paywall_submit_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 行为发生日
+  unit: 人
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 227；App 796；总体 1,021
+- id: M-AGT-026
+  name: 付费墙提交率
+  synonyms:
+  - Agent付费墙提交率
+  - Agent提交率
+  definition: 付费墙提交用户数 ÷ 付费墙曝光用户数。
+  table: T-015
+  type: ratio
+  expr: M-AGT-012 / M-AGT-011
+  numerator: M-AGT-012
+  denominator: M-AGT-011
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 行为发生日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 6.97%；App 15.87%；总体 12.39%
+- id: M-AGT-013
+  name: Agent 支付用户数
+  synonyms:
+  - Agent支付用户数
+  - Agent付费UV
+  - Agent支付UV
+  definition: 当日至少有 1 笔 Agent 归因订单的去重用户。
+  table: T-015
+  type: atomic
+  expr: SUM(agent_pay_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 支付日
+  unit: 人
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 40；App 343；总体 383
+- id: M-AGT-016
+  name: 提交后支付率
+  synonyms:
+  - Agent提交后支付率
+  - Agent支付转化率
+  definition: Agent 支付用户数 ÷ 付费墙提交用户数。“支付转化率”指它（DS 2026-12-01）。
+  table: T-015
+  type: ratio
+  expr: M-AGT-013 / M-AGT-012
+  numerator: M-AGT-013
+  denominator: M-AGT-012
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 支付日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 17.62%；App 43.09%；总体 37.51%
+- id: M-AGT-027
+  name: Agent 支付率
+  synonyms:
+  - Agent支付率
+  definition: Agent 支付用户数 ÷ 付费墙曝光用户数。
+  table: T-015
+  type: ratio
+  expr: M-AGT-013 / M-AGT-011
+  numerator: M-AGT-013
+  denominator: M-AGT-011
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 支付日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 1.23%；App 6.84%；总体 4.65%
+- id: M-AGT-014
+  name: Agent 归因订单数
+  synonyms:
+  - Agent支付订单数
+  - Agent归因订单数
+  definition: 支付前同日最近一次订阅提交来自 Agent 的有效订单数（订单视角）。
+  table: T-015
+  type: atomic
+  expr: SUM(agent_pay_order_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 支付日
+  unit: 单
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 47；App 415；总体 462
+- id: M-AGT-017
+  name: ARPPU
+  synonyms:
+  - Agent ARPPU
+  - Agent付费用户ARPPU
+  definition: Agent 归因 GMV ÷ Agent 支付用户数。
+  table: T-015
+  type: ratio
+  expr: M-AGT-010 / M-AGT-013
+  numerator: M-AGT-010
+  denominator: M-AGT-013
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 支付日
+  unit: USD/人
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web $41.66；App $26.26；总体 $27.87
+- id: M-AGT-018
+  name: Agent 收入占比
+  synonyms:
+  - Agent收入占比
+  definition: Agent 归因 GMV ÷ 全站支付 GMV（同端同日有效订单实收）。是收入贡献，不等于因果增量。
+  table: T-015
+  type: ratio
+  expr: M-AGT-010 / 全站GMV
+  numerator: M-AGT-010
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  time_axis: 支付日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 是收入贡献，不等于因果增量。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 1.47%；App 24.12%；总体 7.10%
+- id: M-AGT-004
+  name: Agent 成功创作用户数
+  synonyms:
+  - Agent成功创作用户数
+  - 成功创作用户
+  - Agent北极星
+  definition: 创作北极星。当日至少有 1 个 Agent 生成任务最终成功的去重用户。拆解：访问用户 × 发消息率 × 生成发起率 × 生成成功率。
+  table: T-014
+  type: atomic
+  expr: SUM(success_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 人
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 902；App 1,207；总体 2,107
+- id: M-AGT-001
+  name: Agent 访问用户数
+  synonyms:
+  - Agent访问用户数
+  - Agent访问UV
+  - Agent活跃用户
+  - Agent DAU
+  definition: 当日进入 Agent 对话页的去重登录用户，创作和支付链路共用。Web：page_name = agent；App：agentV2Chat（新版）或 aiAgentChat（旧版），新旧都算。
+  table: T-014
+  type: atomic
+  expr: SUM(agent_visit_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 行为发生日
+  unit: 人
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6,875；App 7,216；总体 12,053
+- id: M-AGT-002
+  name: Agent 使用用户数
+  synonyms:
+  - Agent使用用户数
+  - Agent发消息用户数
+  - Agent使用UV
+  definition: 当日在 Agent 发送至少 1 条消息的去重用户，含新建会话和续聊。
+  table: T-014
+  type: atomic
+  expr: SUM(msg_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 消息发送日
+  unit: 人
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 4,315；App 6,776；总体 11,022
+- id: M-AGT-029
+  name: Agent 使用渗透率
+  synonyms:
+  - Agent使用渗透率
+  - Agent渗透率
+  definition: Agent 使用用户数 ÷ 全站注册访问UV（埋点登录账号去重）。
+  table: T-014
+  type: ratio
+  expr: M-AGT-002 / M-USR-008
+  numerator: M-AGT-002
+  denominator: M-USR-008
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 行为发生日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6.34%；App 26.23%；总体 12.66%
+- id: M-AGT-005
+  name: 发消息率
+  synonyms:
+  - Agent发消息率
+  definition: Agent 使用用户数 ÷ Agent 访问用户数。
+  table: T-014
+  type: ratio
+  expr: M-AGT-002 / M-AGT-001
+  numerator: M-AGT-002
+  denominator: M-AGT-001
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 行为发生日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 62.76%；App 93.90%；总体 91.45%
+- id: M-AGT-003
+  name: 发起生成用户数
+  synonyms:
+  - Agent发起生成用户数
+  - Agent生成发起用户数
+  definition: 创建会话后 Agent 成功发起生成工具调用的去重用户。
+  table: T-014
+  type: atomic
+  expr: SUM(gen_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 人
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 939；App 1,251；总体 2,188
+- id: M-AGT-006
+  name: 生成发起率
+  synonyms:
+  - Agent生成发起率
+  definition: 发起生成用户数 ÷ Agent 使用用户数。
+  table: T-014
+  type: ratio
+  expr: M-AGT-003 / M-AGT-002
+  numerator: M-AGT-003
+  denominator: M-AGT-002
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 行为发生日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 21.76%；App 18.46%；总体 19.85%
+- id: M-AGT-007
+  name: 生成成功率（用户）
+  synonyms:
+  - Agent生成成功率
+  - 生成成功率
+  definition: Agent 成功创作用户数 ÷ 发起生成用户数（用户视角，北极星拆解用）。任务视角另见任务成功率。
+  table: T-014
+  type: ratio
+  expr: M-AGT-004 / M-AGT-003
+  numerator: M-AGT-004
+  denominator: M-AGT-003
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 96.06%；App 96.48%；总体 96.30%
+- id: M-AGT-008
+  name: 生成任务数
+  synonyms:
+  - Agent生成任务数
+  - Agent生成工具调用任务数
+  definition: 当日创建的 Agent 生成任务数，按任务 ID 去重（任务视角）。
+  table: T-014
+  type: atomic
+  expr: SUM(gen_task_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 个
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6,927；App 5,841；总体 12,776
+- id: M-AGT-009
+  name: 成功任务数
+  synonyms:
+  - Agent成功任务数
+  - Agent生成成功任务数
+  definition: 当日创建且最终成功的生成任务数（任务视角）。
+  table: T-014
+  type: atomic
+  expr: SUM(success_task_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 个
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6,451；App 5,194；总体 11,653
+- id: M-AGT-024
+  name: 任务成功率
+  synonyms:
+  - Agent任务成功率
+  - 生成任务成功率
+  definition: 成功任务数 ÷ 生成任务数（任务视角，与用户视角的生成成功率并列，DS 2026-12-01）。
+  table: T-014
+  type: ratio
+  expr: M-AGT-009 / M-AGT-008
+  numerator: M-AGT-009
+  denominator: M-AGT-008
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 93.13%；App 88.92%；总体 91.21%
+- id: M-AGT-020
+  name: 失败任务数
+  synonyms:
+  - Agent失败任务数
+  - Agent生成失败任务数
+  definition: 生成任务中最终状态为失败的任务数。
+  table: T-014
+  type: atomic
+  expr: SUM(failed_task_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 个
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 476；App 647；总体 1,123
+- id: M-AGT-025
+  name: 生成任务失败率
+  synonyms:
+  - Agent生成任务失败率
+  - Agent任务失败率
+  definition: 失败任务数 ÷ 生成任务数；按失败原因拆分时另查明细。
+  table: T-014
+  type: ratio
+  expr: M-AGT-020 / M-AGT-008
+  numerator: M-AGT-020
+  denominator: M-AGT-008
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6.87%；App 11.08%；总体 8.79%
+- id: M-AGT-030
+  name: 发起生成 session 数
+  synonyms:
+  - Agent发起生成会话数
+  definition: 当日 Agent 成功发起生成工具调用、创建了生成任务的去重 session；跨天续聊按天分别计。
+  table: TBD
+  type: atomic
+  expr: COUNT(DISTINCT thread_id) WHERE 当日有生成任务
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 来源表与字段待数仓提供
+  time_axis: 生成任务创建日
+  unit: 个
+  aggregation: total
+  disclaimer: 暂不可出数：创作漏斗日报没有这一列，已记数仓待办。问到时说明当前不提供，不自行拼算。
+  open_question: OQ-24
+  status: draft
+  owner: 数据组
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+- id: M-AGT-031
+  name: session 生成成功率
+  synonyms:
+  - Agent会话生成成功率
+  definition: 成功生成 session 数 ÷ 发起生成 session 数（session 视角）。
+  table: TBD
+  type: ratio
+  expr: M-AGT-032 / M-AGT-030
+  numerator: M-AGT-032
+  denominator: M-AGT-030
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 来源表与字段待数仓提供
+  time_axis: 生成任务创建日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 暂不可出数：分母“发起生成 session 数”数仓未出。问到时说明当前不提供，不自行拼算。
+  open_question: OQ-24
+  status: draft
+  owner: 数据组
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+- id: M-AGT-032
+  name: 成功生成 session 数
+  synonyms:
+  - Agent成功生成会话数
+  definition: 当日至少有 1 个生成任务最终成功的去重 session；跨天续聊按天分别计。
+  table: T-014
+  type: atomic
+  expr: SUM(success_session_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 个
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 1,047；App 1,451；总体 2,499
+- id: M-AGT-033
+  name: 采纳 session 数
+  synonyms:
+  - Agent采纳会话数
+  definition: 成功生成 session 中，当日产出的任意作品（含中间作品）在生成后 24 小时内被下载过的 session 数。
+  table: T-014
+  type: atomic
+  expr: SUM(adopted_session_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: 个
+  aggregation: total
+  disclaimer: 下载只能追踪 Agent 页面内下载，Pollo 主页下载缺失，会低估采纳（DS 2026-12-01）；当日数在次日定型。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 277；App 553；总体 831
+- id: M-AGT-019
+  name: session 采纳率
+  synonyms:
+  - Agent会话采纳率
+  - Session采纳率
+  definition: 采纳 session 数 ÷ 成功生成 session 数，衡量单次交付的命中率。
+  table: T-014
+  type: ratio
+  expr: M-AGT-033 / M-AGT-032
+  numerator: M-AGT-033
+  denominator: M-AGT-032
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 下载只能追踪 Agent 页面内下载，Pollo 主页下载缺失，会低估采纳（DS 2026-12-01）；当日数在次日定型。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 26.46%；App 38.11%；总体 33.25%
+- id: M-AGT-034
+  name: 产出最终作品 session 数
+  synonyms:
+  - Agent最终作品会话数
+  definition: 当日产出最终作品（Agent 交付给用户的结果，通常是视频）的 session 数。
+  table: T-014
+  type: atomic
+  expr: SUM(final_session_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: 个
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 829；App 471；总体 1,300
+- id: M-AGT-035
+  name: 最终作品采纳 session 数
+  synonyms:
+  - Agent最终作品采纳会话数
+  definition: 产出最终作品的 session 中，最终作品在生成后 24 小时内被下载过的 session 数。
+  table: T-014
+  type: atomic
+  expr: SUM(final_adopted_session_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: 个
+  aggregation: total
+  disclaimer: 下载只能追踪 Agent 页面内下载，Pollo 主页下载缺失，会低估采纳（DS 2026-12-01）；当日数在次日定型。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 179；App 110；总体 289
+- id: M-AGT-036
+  name: 最终作品采纳率
+  synonyms:
+  - Agent最终作品采纳率
+  definition: 最终作品采纳 session 数 ÷ 产出最终作品 session 数。
+  table: T-014
+  type: ratio
+  expr: M-AGT-035 / M-AGT-034
+  numerator: M-AGT-035
+  denominator: M-AGT-034
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 下载只能追踪 Agent 页面内下载，Pollo 主页下载缺失，会低估采纳（DS 2026-12-01）；当日数在次日定型。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 21.59%；App 23.35%；总体 22.23%
+- id: M-AGT-037
+  name: 仅中间作品下载 session 数
+  synonyms:
+  - Agent仅中间作品下载会话数
+  definition: 采纳 session 中，只下载过中间作品、没有下载最终作品的 session 数。
+  table: T-014
+  type: atomic
+  expr: SUM(mid_only_download_session_cnt)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: 个
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 12；App 11；总体 23
+- id: M-AGT-038
+  name: 仅中间作品下载占比
+  synonyms:
+  - Agent仅中间作品下载占比
+  definition: 仅中间作品下载 session 数 ÷ 采纳 session 数；上升说明用户拿了半成品就离开。
+  table: T-014
+  type: ratio
+  expr: M-AGT-037 / M-AGT-033
+  numerator: M-AGT-037
+  denominator: M-AGT-033
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: '%'
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 4.33%；App 1.99%；总体 2.77%
+- id: M-AGT-039
+  name: 下载用户数
+  synonyms:
+  - Agent下载用户数
+  definition: 成功创作用户中，当日产出的任意作品在生成后 24 小时内被下载过的去重用户。
+  table: T-014
+  type: atomic
+  expr: SUM(download_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: 人
+  aggregation: total
+  disclaimer: 下载只能追踪 Agent 页面内下载，Pollo 主页下载缺失，会低估采纳（DS 2026-12-01）；当日数在次日定型。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 251；App 459；总体 711
+- id: M-AGT-040
+  name: 用户采纳率
+  synonyms:
+  - Agent用户采纳率
+  definition: 下载用户数 ÷ Agent 成功创作用户数；与 session 采纳率方向不一致时，按“用户采纳率 = session 采纳率 × 人均成功生成 session 数 ÷ 下载用户人均采纳 session 数”拆解。
+  table: T-014
+  type: ratio
+  expr: M-AGT-039 / M-AGT-004
+  numerator: M-AGT-039
+  denominator: M-AGT-004
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 下载只能追踪 Agent 页面内下载，Pollo 主页下载缺失，会低估采纳（DS 2026-12-01）；当日数在次日定型。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 27.83%；App 38.03%；总体 33.74%
+- id: M-AGT-041
+  name: 人均成功生成 session 数
+  synonyms:
+  - Agent人均成功生成会话数
+  definition: 成功生成 session 数 ÷ Agent 成功创作用户数。
+  table: T-014
+  type: ratio
+  expr: M-AGT-032 / M-AGT-004
+  numerator: M-AGT-032
+  denominator: M-AGT-004
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 个/人
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 1.16；App 1.20；总体 1.19
+- id: M-AGT-042
+  name: 下载用户人均采纳 session 数
+  synonyms:
+  - Agent下载用户人均采纳会话数
+  definition: 采纳 session 数 ÷ 下载用户数。
+  table: T-014
+  type: ratio
+  expr: M-AGT-033 / M-AGT-039
+  numerator: M-AGT-033
+  denominator: M-AGT-039
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 作品生成日
+  unit: 个/人
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 1.10；App 1.20；总体 1.17
+- id: M-AGT-043
+  name: 下载作品数 / 下载次数
+  synonyms:
+  - Agent下载作品数
+  - Agent下载次数
+  definition: 按作品去重的下载数 / 按下载事件计的次数；只看规模，不用于计算比率。
+  table: TBD
+  type: atomic
+  expr: 按下载日统计
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 来源表与字段待数仓提供
+  time_axis: 下载发生日
+  unit: 个 / 次
+  aggregation: total
+  disclaimer: 暂不可出数：创作漏斗日报本期不出，已记数仓待办。问到时说明当前不提供，不自行拼算。
+  open_question: OQ-24
+  status: draft
+  owner: 数据组
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+- id: M-AGT-044
+  name: 积分不足用户数
+  synonyms:
+  - Agent积分不足用户数
+  definition: 当日在 Agent 中至少 1 次因积分不足无法发起生成的去重用户。Web 可用订阅弹窗 sub_start 的 page_name='agent' 且 sub_passive_reason='insufficient_credits' 识别。
+  table: TBD
+  type: atomic
+  expr: COUNT(DISTINCT user_id) WHERE 积分不足
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 来源表与字段待数仓提供
+  time_axis: 行为发生日
+  unit: 人
+  aggregation: total
+  disclaimer: 暂不可出数：创作漏斗日报该列恒为空，已记数仓待办（接入 sub_start 结构化原因）。问到时说明当前不提供，不自行拼算。
+  open_question: OQ-24
+  status: draft
+  owner: 数据组
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+- id: M-AGT-021
+  name: 积分不足用户占比
+  synonyms:
+  - Agent积分不足用户占比
+  - 积分不足率
+  definition: 积分不足用户数 ÷ Agent 使用用户数；生成发起率下降时区分是积分拦截还是 Agent 没推进到生成。
+  table: TBD
+  type: ratio
+  expr: M-AGT-044 / M-AGT-002
+  numerator: M-AGT-044
+  denominator: M-AGT-002
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 来源表与字段待数仓提供
+  time_axis: 行为发生日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 暂不可出数：分子数仓未出。问到时说明当前不提供，不自行拼算。
+  open_question: OQ-24
+  status: draft
+  owner: 数据组
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+- id: M-AGT-022
+  name: 生成等待时长 P50 / P90
+  synonyms:
+  - Agent生成等待时长
+  - 生成等待P90
+  definition: 单个成功任务的完成时间减去创建时间，取 P50 / P90（秒）；护栏指标。
+  table: T-014
+  type: atomic
+  expr: wait_p50_sec / wait_p90_sec
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 秒
+  aggregation: snapshot
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web P50 32 秒 / P90 118 秒；App P50 35 秒 / P90 373 秒；总体 P50 33 秒 / P90 149.80 秒
+- id: M-AGT-045
+  name: Agent 生成积分消耗
+  synonyms:
+  - Agent积分消耗
+  - Agent生成积分消耗
+  definition: 当日创建的 Agent 生成消耗的计费积分总数。
+  table: T-014
+  type: atomic
+  expr: SUM(credit_cost)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 积分
+  aggregation: total
+  disclaimer: 积分只含新版（V2）计费积分，旧版为空。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 19,831.21；App 7,767.52；总体 27,598.73
+- id: M-AGT-023
+  name: 单成功创作用户积分消耗
+  synonyms:
+  - Agent单成功创作用户积分消耗
+  definition: Agent 生成积分消耗 ÷ Agent 成功创作用户数；护栏指标。
+  table: T-014
+  type: ratio
+  expr: M-AGT-045 / M-AGT-004
+  numerator: M-AGT-045
+  denominator: M-AGT-004
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
+  - 内部账号已在表内剔除（任一规则命中）
+  time_axis: 生成任务创建日
+  unit: 积分/人
+  aggregation: rate
+  disclaimer: 积分只含新版（V2）计费积分，旧版为空。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 21.99；App 6.44；总体 13.10
+- id: M-AGT-046
+  name: 对话轮次数
+  synonyms:
+  - Agent对话轮次数
+  definition: 当日 Agent 中的对话轮次总数；用户每发送一条消息触发一轮，按 run_id 去重。
+  table: T-017
+  type: atomic
+  expr: COUNT(DISTINCT run_id) WHERE submit_type='MESSAGE'
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 只算用户发消息触发的轮次 submit_type = 'MESSAGE'
+  - 关联用户画像表剔除内部账号（任一规则命中）
+  - 耗时 = 运行最后更新时间 − 创建时间（近似单轮耗时）
+  time_axis: 消息发送日
+  unit: 轮
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 运行明细）：11/30 Web 17,390；App 33,147；总体 50,537
+- id: M-AGT-047
+  name: 对话总耗时
+  synonyms:
+  - Agent对话总耗时
+  definition: 当日每一轮对话的耗时之和（秒）。
+  table: T-017
+  type: atomic
+  expr: SUM(duration_sec)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 只算用户发消息触发的轮次 submit_type = 'MESSAGE'
+  - 关联用户画像表剔除内部账号（任一规则命中）
+  - 耗时 = 运行最后更新时间 − 创建时间（近似单轮耗时）
+  time_axis: run 开始日
+  unit: 秒
+  aggregation: total
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 运行明细）：11/30 Web 628,479；App 694,479；总体 1,322,958
+- id: M-AGT-048
+  name: 对话均生成耗时
+  synonyms:
+  - Agent对话均耗时
+  - 平均每轮对话耗时
+  definition: 对话总耗时 ÷ 对话轮次数（秒/轮）。
+  table: T-017
+  type: ratio
+  expr: M-AGT-047 / M-AGT-046
+  numerator: M-AGT-047
+  denominator: M-AGT-046
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 只算用户发消息触发的轮次 submit_type = 'MESSAGE'
+  - 关联用户画像表剔除内部账号（任一规则命中）
+  - 耗时 = 运行最后更新时间 − 创建时间（近似单轮耗时）
+  time_axis: run 开始日
+  unit: 秒/轮
+  aggregation: rate
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 运行明细）：11/30 Web 36.14；App 20.95；总体 26.18
+- id: M-AGT-049
+  name: session 生成耗时 P50 / P90
+  synonyms:
+  - Agent会话生成耗时
+  definition: 当日发起过生成的 session，其当日所有对话轮次耗时之和，取 P50 / P90；按生成成功 / 失败拆分，失败的等待也计入。
+  table: TBD
+  type: atomic
+  expr: PERCENTILE(单 session 对话耗时)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 来源表与字段待数仓提供
+  time_axis: run 开始日
+  unit: 秒
+  aggregation: snapshot
+  disclaimer: 暂不可出数：需要“发起生成 session”标记，数仓未出。问到时说明当前不提供，不自行拼算。
+  open_question: OQ-24
+  status: draft
+  owner: 数据组
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+- id: M-AGT-050
+  name: 首次使用用户数
+  synonyms:
+  - Agent首次使用用户数
+  - Agent新用户
+  definition: 当日第一次在 Agent 发送消息的去重用户。
+  table: T-016
+  type: atomic
+  expr: SUM(first_use_uv)
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 分区即首次使用日；端看 platform_group
+  - 观察期未满的回访与留存为空，不填 0
+  - 只按新版（V2）首次发消息定义 cohort，数仓待办
+  time_axis: 首次使用日
+  unit: 人
+  aggregation: total
+  disclaimer: 2026-11 留存数值明显偏低（11/20 首次使用 7,361 人，D7 仅 0.18%），建议与数仓核对 cohort 与回访口径后再用于结论。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 留存日报）：首次使用日 11/20：总体 7,361 人（Web 5,874，App 1,501）
+- id: M-AGT-051
+  name: Agent 首次使用留存（D1 / D7 / D30）
+  synonyms:
+  - Agent留存
+  - Agent D1留存
+  - Agent D7留存
+  - Agent D30留存
+  definition: 首次使用用户中，第 1 / 7 / 30 天又在 Agent 发消息的比例（点位）；观察期未满为空，不填 0。
+  table: T-016
+  type: ratio
+  expr: d{N}_retained_uv / first_use_uv
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 分区即首次使用日；端看 platform_group
+  - 观察期未满的回访与留存为空，不填 0
+  - 只按新版（V2）首次发消息定义 cohort，数仓待办
+  time_axis: 首次使用日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 2026-11 留存数值明显偏低（11/20 首次使用 7,361 人，D7 仅 0.18%），建议与数仓核对 cohort 与回访口径后再用于结论。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 留存日报）：首次使用日 11/20（总体）：D1 2.95%（217 人），D7 0.18%（13 人），D30 未满为空
+- id: M-AGT-052
+  name: Agent 7 天内留存
+  synonyms:
+  - Agent 7日内留存
+  - Agent 1天内留存
+  definition: 首次使用用户中，首次使用后 7 天内任意一天又在 Agent 发消息的比例；“1 天内留存”与 D1 相同。
+  table: T-016
+  type: ratio
+  expr: within_7d_retained_uv / first_use_uv
+  filters:
+  - 按端组给：Web、App（iOS + Android）、未知、总体
+  - 分区即首次使用日；端看 platform_group
+  - 观察期未满的回访与留存为空，不填 0
+  - 只按新版（V2）首次发消息定义 cohort，数仓待办
+  time_axis: 首次使用日
+  unit: '%'
+  aggregation: rate
+  disclaimer: 2026-11 留存数值明显偏低（11/20 首次使用 7,361 人，D7 仅 0.18%），建议与数仓核对 cohort 与回访口径后再用于结论。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
+  - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 留存日报）：首次使用日 11/20（总体）：7 天内 5.05%（372 人）

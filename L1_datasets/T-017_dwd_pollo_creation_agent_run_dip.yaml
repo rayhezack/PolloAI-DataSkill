@@ -1,0 +1,29 @@
+id: T-017
+table: mc_prd.dwd_pollo_creation_agent_run_dip
+domain: AGT
+purpose: Agent 运行明细：一行一个 run（一轮对话），含会话、用户、端、新旧版、触发方式、时长、工具调用、生成任务、计费积分。用于对话轮次、对话耗时。
+grain: 一行 = run_id
+primary_key: [run_id]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date 与运行创建日 TO_CHAR(created_time,'yyyymmdd') 同时限定
+default_filters:
+  - 本表不剔除内部账号：需关联用户画像表 T-009，按 is_internal_account 或 is_internal_user_da 任一命中剔除
+time_axis: created_time 运行创建时间（UTC+8）
+key_fields:
+  run_id: 运行 ID（主键）
+  thread_id: 会话 ID
+  user_id: 用户 ID
+  platform_type: WEB / IOS / ANDROID / OTHER / UNKNOWN
+  agent_arch: V2 新版 / V1 旧版
+  submit_type: MESSAGE 用户发消息 / RESUME 续跑（如积分确认后）/ UNKNOWN
+  duration_sec: 运行时长秒 = 最后更新时间 − 创建时间（近似单轮耗时）
+  run_status: SUCCESS / INTERRUPTED / ERROR / OTHER / UNKNOWN
+not_for:
+  - 生成任务成功率：生成任务以创作漏斗日报为准
+producer: CNB bigdata_etl main bigdata_dw/02_DWD/creation/Sq_dwd_pollo_creation_agent_run_dip.sql（2026-12-01 读取）；需求来源《Agent 数据基建：数仓表设计》（11-20），2026-11-04 初版，11-24 并入旧版
+status: pending_review
+owner: 数据组
+evidence:
+  - "生产有 2026-01-22~11-30 分区"

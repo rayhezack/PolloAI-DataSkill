@@ -6,7 +6,7 @@
 
 | ID | 问题 | 影响的条目 | owner | 状态 | 来源 |
 |---|---|---|---|---|---|
-| OQ-24 | Agent域来源表、字段和生产分区待数据基建落地（原五项业务边界已于2026-12-01全部回复，见状态列） | M-AGT-001~023 | 业务/研发/数仓 | ✅ 已决纳入Agent业务定义；五项边界DS已于2026-12-01全部回复（见Section14评审结论及落地记录）：App含新老架构不只ShowMaker；下载埋点仅Agent页面准确；delivery_role=final稳定完整；积分不足用sub_start.sub_passive_reason结构化识别、Agent用page_name=agent限定（App侧字段待确认）；内部用户与Web统一用is_internal_user_da。仍未决：来源表与字段待基建落地，Agent来源表继续标TBD | 飞书《Pollo AI Agent 数据基建》2026-11-27读取；本地镜像SQL查询/Agent基建/agent_metrics_definition.md |
+| — | 当前没有需要 DS 拍板的未决事项 | — | — | — | — |
 
 ## 二、技术跟进（不需要 DS 拍板，由 AI 维护者跟进）
 
@@ -18,6 +18,7 @@
 
 | ID | 问题 | 影响的条目 | owner | 状态 | 来源 |
 |---|---|---|---|---|---|
+| OQ-24 | Agent域来源表、字段和生产分区 | M-AGT-* | 业务/研发/数仓 | ✅ 已决（2026-12-01）：数仓已上线 Agent 创作漏斗日报、支付漏斗日报、留存日报、运行明细，46 个 Agent 指标接入并实跑；剩余缺口转数仓待办 DW-10~14 | 《Agent创作链路口径》《Agent付费链路》；生产实跑 |
 | OQ-01 | 「在订用户数」（存量有效订阅）用哪张表、按哪个时点算 | M-PAY-019 | DS | ✅ 已决：T-005 的 vpu 字段（R1 Q2） | R0 P4 |
 | OQ-02 | 7 日续费率的分子：只算自动续费（`renew_7d_auto_sub_cnt`），还是包含升级/重置/降级（`renew_7d_sub_cnt`）。B-07 的结论倾向前者，但表的默认字段是后者 | M-PAY-017 | DS | ✅ 已决：业务口径用 `renew_7d_auto_user_cnt`，Section12将全类型用户续订率M-PAY-021/024与续费金额M-PAY-022/023分开；自动续订保留业务口径 | 2026-11-24 数据核查 |
 | OQ-03 | 注册用户里内部账号、测试账号怎么排除（`user_dfp` 没有内部标记） | M-USR-* | DS | ✅ 已决：关联画像表 `ads_pollo_user_profile_dfp`，排除 `is_internal_user_da=1`（R1 用户域 Q3） | R0 U2 |
