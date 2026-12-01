@@ -12,7 +12,7 @@
 | 未提交 | 只有 `review/Section01_口径维护与冲突裁决.md`（用户自己的改动，提交时不要带，由用户决定） |
 | 校验 | `python3 scripts/lint.py`、`python3 scripts/check_golden.py --report L5_evals/reports/R2_draft_check.json`、`git diff --check` 全部通过 |
 
-指标状态：支付 40 pilot；创作 23 pilot；广告 16 pilot + 1 暂停（CPM）；用户 9 pilot + 1 draft（登录口径访问留存）；Agent 46 pilot + 6 draft。
+指标状态：支付 40 pilot；创作 23 pilot；广告 16 pilot + 1 暂停（CPM）；用户 10 pilot；用户属性维度 9 个 pilot（D-015~D-023）；Agent 46 pilot + 6 draft。
 
 ## 二、用户的工作偏好（必须遵守）
 
@@ -31,12 +31,12 @@
 | 第 0 步 入口（README / AGENTS / CONTRIBUTING） | 完成 |
 | 第 1 步 治理（规范、待拍板、纠错、数仓待办、存量对照） | 完成；待拍板表已无未决事项 |
 | 第 2 步 表卡 | 完成；新增退款流水表（T-013）和 4 张 Agent 表（T-014~T-017） |
-| 第 3 步 指标与维度 | 支付、创作、广告已逐卡确认并提交；**Agent 全览已写好，待用户逐张看**；用户域只做了批量修订，还没出逐卡全览 |
+| 第 3 步 指标与维度 | 支付、创作、广告已逐卡确认并提交；**Agent 全览待用户逐张看**；用户域全览已逐卡确认（10 指标、9 个用户属性维度全部 pilot） |
 | 第 4 步 术语与规则（`L3_glossary.yaml`、`L3_rules.md`、分析方法） | 未开始（期间已大量修改术语表和规则，需要整体通读） |
 | 第 5 步 SQL 与证据 | 新模板已实跑；旧模板 K-101~K-106 未按新 SQL 原则复查 |
 | 第 6 步 评测资产 | 黄金题随口径同步，未做整体评审 |
 
-各域全览文档：`review/Section15_支付域口径总览.md`、`review/Section15_创作域指标卡全览.md`、`review/Section15_广告域指标卡全览.md`、`review/Section15_Agent域指标卡全览.md`。
+各域全览文档：`review/Section15_支付域口径总览.md`、`review/Section15_创作域指标卡全览.md`、`review/Section15_广告域指标卡全览.md`、`review/Section15_Agent域指标卡全览.md`、`review/Section15_用户域指标卡全览.md`。
 
 ## 四、本次 DS 已确认的关键口径（新会话不要改回）
 
@@ -51,6 +51,9 @@
 **用户**
 - DAU/日活 = 访客UV（anon_id）；明确要登录用户时 = 埋点 uid 去重（付费墙表 is_active 同口径）。
 - 留存须先问访问留存还是创作留存；访问留存给访客、登录两种口径。
+- 新老按参考口径：截止日前注册为老用户，否则新用户，画像表里没有为未识别用户；付费墙日表只用于支付链路，不用来区分新老。注册与新老统一用画像表 `ads_pollo_user_profile_dfp`（与用户表逐账号一致）。
+- 埋点表一律“事件日 = 分区日”；注册用户数按注册端 `reg_platform` 分端；登录用户访问留存按埋点自算（不用留存表 register 人群）。
+- 用户属性维度（擦边、近30日创作分层、近30日付费分层等）取画像表，见 D-015~D-023。
 
 **创作**
 - 有效任务只排除内部账号和内部 IP，被风控拦截也算一次创作。
@@ -70,9 +73,8 @@
 | 事项 | 说明 |
 |---|---|
 | 用户逐张审 Agent 全览 | 上一轮最后的产出，用户尚未反馈 |
-| 用户域逐卡全览 | 与其他域同格式，附 SQL 实跑 |
 | 第 4~6 步 | 术语规则通读 → 旧 SQL 复查 → 黄金题评审 → Section 16 |
-| 数仓待办 | DW-01/04/05 回刷、DW-07 广告成本缺失、DW-09 iOS 首订误判为升级、DW-10~14 Agent（端组、积分不足、session 列、下载数、留存只含新版且偏低）。对外页面：https://claude.ai/artifact/AjPyb8ZeUsG5y2Z2NqaBtS（源文件 `../deliverables/数仓待办清单.html`，更新后用同一路径重新发布） |
+| 数仓待办 | DW-01/04/05 回刷、DW-07 广告成本缺失、DW-09 iOS 首订误判为升级、DW-10~14 Agent（端组、积分不足、session 列、下载数、留存只含新版且偏低）、DW-15 留存表 register 人群。对外页面：https://claude.ai/artifact/AjPyb8ZeUsG5y2Z2NqaBtS（源文件 `../deliverables/数仓待办清单.html`，更新后用同一路径重新发布） |
 | 留存数值核对 | Agent 11/20 cohort D7 仅 0.18%，已写数仓待办，结论前需核实 |
 
 ## 六、工作方法

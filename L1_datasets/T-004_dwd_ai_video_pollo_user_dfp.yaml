@@ -29,6 +29,7 @@ evidence:
   - "分区只保留最近 3 天（20261122~20261124），回溯不能依赖历史快照"
   - "内部用户标记不在本表，用 T-009 画像表的 is_internal_user_da（R1 用户域 Q3）"
   - "Section 08 DS：用户域整体同意进入 pilot（限制见 Section 08）"
+  - "2026-12-01 校验（20261130）：email 非空 31,329,384 个，与画像表 is_registered=1 逐账号一致，date_created 日期 = register_date、reg_source = reg_platform 全部一致；DS 同意统一用画像表，本表只作对账"
 not_for:
   - user_group 和 account_type 不用于任何口径（R1 C6）
   - 注册用户数、注册日、新老判定：用 T-009（M-USR-001、shared_cte.signup）

@@ -18,5 +18,6 @@ DS 在评审中判定为「数据本身的问题，交给数仓处理」的事�
 | DW-12 | Agent 缺少“发起生成 session”口径 | 口径文档要求 session 生成成功率（成功生成 session / 发起生成 session）和 session 生成耗时 P50/P90，创作漏斗日报没有“发起生成 session 数”和单 session 耗时 | 两个指标暂不出数 | M-AGT-030/031/049 | 《Agent创作链路口径》 | 待数仓补列 |
 | DW-13 | Agent 下载作品数 / 下载次数为空 | 创作漏斗日报“下载作品数 / 下载次数（按下载日）本期不出” | 暂不出数 | M-AGT-043 | 《Agent创作链路口径》 | 待数仓补列 |
 | DW-14 | Agent 留存只含新版且数值偏低 | 留存日报只按新版（V2）首次发消息定义 cohort，DS 已确认 App 含新老两版；另 11/20 首次使用 7,361 人、D7 回访仅 13 人（0.18%），请核对 cohort 与回访口径 | 留存指标可出，但交付时注明只含新版、数值待核对 | M-AGT-050/051/052、T-016 | DS 2026-12-01；生产实跑 | 待数仓核对 |
+| DW-15 | 留存表“register”人群不是完整的登录用户 | `ads_pollo_user_retention_daily_dip` 的 user_group = 'register' 取访客日活标签里“代表事件带 uid”的访客，每个访客只取一个代表 uid，回访也只认代表 uid。20261031 基期 82,768 人，而当天有有效埋点的登录账号为 96,704 人；总体 D1/D3/D7 为 30.39%/26.38%/23.13%，按全部 uid 自算为 37.11%/32.69%/28.69%。建议新增按登录账号（全部 uid 去重、剔内部账号）的人群，或在说明中注明 register 人群的含义 | 登录用户访问留存用埋点表自算，不用 register 人群 | M-USR-010、T-005 | DS 2026-12-01；生产实跑 section15_user_metric_cards_result.json | 待数仓评估 |
 
 2026-11-26 核查：请求标志为 `is_submitted_to_provider`，转写需执行记录数大于 0（不能仅用 provider_task_id）；积分净消耗为 `credit_consume - return_credit`。生产 11-24/25 样本已体现修复，10-31 任务 ETL 仍为 11-04、新标志为 0；历史不能直接套新算法。DW-01/04/05 继续跟踪历史回刷，默认暂用 DS 批准的临时口径。完整查询和结果见 `governance/creation_source_check_20261126.md`。

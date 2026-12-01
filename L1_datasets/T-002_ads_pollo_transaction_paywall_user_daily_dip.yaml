@@ -25,6 +25,8 @@ key_fields:
 not_for:
   - 支付GMV、支付用户数：用 T-001（P-19）
   - 注册日、新老判定：用 T-009 用户画像表（L2_dimensions shared_cte.signup；R1 用户域第 2 版，取代 R0 U2 的 T-004）
+  - 新客登录DAU 等按新老拆的活跃人群：用埋点表 T-007（M-USR-004）。本表核心是支付链路，只在付费墙漏斗内部按新老拆（DS 2026-12-01）
+  - 用户属性维度（擦边、创作分层、付费分层）：用 T-009 画像表；本表自带的 creation_cnt_30d_label 与 D-016 同口径，仅限付费墙漏斗内使用
 traps: [P-16, P-19, P-24]
 producer: 未核对（CNB 无权限）
 status: pilot

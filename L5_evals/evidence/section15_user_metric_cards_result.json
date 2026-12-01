@@ -1,0 +1,668 @@
+{
+ "M-USR-001": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "signup_uv": 6755
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "signup_uv": 30014
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "signup_uv": 36769
+   }
+  ]
+ },
+ "M-USR-002": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "visitor_uv": 28338
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "visitor_uv": 118629
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "visitor_uv": 143308
+   }
+  ]
+ },
+ "M-USR-003": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "signup_uv": 6755,
+    "visitor_uv": 28338,
+    "visitor_signup_rate": 0.23837250335238902
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "signup_uv": 30014,
+    "visitor_uv": 118629,
+    "visitor_signup_rate": 0.25300727478104007
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "signup_uv": 36769,
+    "visitor_uv": 143308,
+    "visitor_signup_rate": 0.2565732548078265
+   }
+  ]
+ },
+ "M-USR-004": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "day_new_login_uv": 7141,
+    "period_new_login_uv": 11108,
+    "unidentified_uv": 1
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "day_new_login_uv": 29578,
+    "period_new_login_uv": 37532,
+    "unidentified_uv": 0
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "day_new_login_uv": 36119,
+    "period_new_login_uv": 47472,
+    "unidentified_uv": 1
+   }
+  ]
+ },
+ "M-USR-005": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "rolling_30d_visitor_active": 474786
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "rolling_30d_visitor_active": 2578872
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "rolling_30d_visitor_active": 2991757
+   }
+  ]
+ },
+ "M-USR-006": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "subscribed_active_uv": 3354
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "subscribed_active_uv": 8973
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "subscribed_active_uv": 11244
+   }
+  ]
+ },
+ "M-USR-007": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "visitor_uv": 28338,
+    "d1_retention": 0.2937751429176371,
+    "d3_retention": 0.25259369045098456,
+    "d7_retention": 0.2009316112640271
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "visitor_uv": 118629,
+    "d1_retention": 0.16383852177798008,
+    "d3_retention": 0.13339908454087954,
+    "d7_retention": 0.11064748080149037
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "visitor_uv": 143308,
+    "d1_retention": 0.1870516649454322,
+    "d3_retention": 0.1542551706813297,
+    "d7_retention": 0.1266014458369386
+   }
+  ]
+ },
+ "M-USR-008": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "login_visit_uv": 24962
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "login_visit_uv": 76382
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "login_visit_uv": 96704
+   }
+  ]
+ },
+ "M-USR-009": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "login_visitor_uv": 22720,
+    "visitor_uv": 28338,
+    "visitor_login_share": 0.8017502999505963
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "login_visitor_uv": 67528,
+    "visitor_uv": 118629,
+    "visitor_login_share": 0.5692368645103643
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "login_visitor_uv": 86699,
+    "visitor_uv": 143308,
+    "visitor_login_share": 0.604983671532643
+   }
+  ]
+ },
+ "M-USR-010": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "login_uv": 24962,
+    "d1_retention": 0.42724941911705794,
+    "d3_retention": 0.38614694335389793,
+    "d7_retention": 0.3327457735758353
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "login_uv": 76382,
+    "d1_retention": 0.3493100468696813,
+    "d3_retention": 0.30344845644261736,
+    "d7_retention": 0.2671833678091697
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "login_uv": 96704,
+    "d1_retention": 0.3710704831237591,
+    "d3_retention": 0.32692546326935806,
+    "d7_retention": 0.2869477994705493
+   }
+  ]
+ },
+ "CHK-USR-010-retention-table": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "client_type": "APP",
+    "active_cnt": 20941,
+    "d1": 0.3339382073444439,
+    "d3": 0.30628909794183656,
+    "d7": 0.263884246215558
+   },
+   {
+    "stat_date": "20261031",
+    "client_type": "WEB",
+    "active_cnt": 65062,
+    "d1": 0.29038455626940457,
+    "d3": 0.24636500568688327,
+    "d7": 0.2168546924472042
+   },
+   {
+    "stat_date": "20261031",
+    "client_type": "汇总",
+    "active_cnt": 82768,
+    "d1": 0.3039459694567949,
+    "d3": 0.2637855209742896,
+    "d7": 0.23134544751594818
+   }
+  ]
+ },
+ "DIM-USER-ATTR": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "dim": "用户擦边标记",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "用户擦边标记",
+    "v": "擦边用户",
+    "login_uv": 30157
+   },
+   {
+    "dim": "用户擦边标记",
+    "v": "非擦边用户",
+    "login_uv": 66546
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "0",
+    "login_uv": 58789
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "11-30",
+    "login_uv": 8944
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "101+",
+    "login_uv": 6435
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "31-100",
+    "login_uv": 7604
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "1-10",
+    "login_uv": 14931
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "未付费",
+    "login_uv": 88180
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(1000,+inf)",
+    "login_uv": 380
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(0,10]",
+    "login_uv": 297
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(10,50]",
+    "login_uv": 3556
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(100,300]",
+    "login_uv": 2058
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(300,1000]",
+    "login_uv": 876
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(50,100]",
+    "login_uv": 1356
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "T1",
+    "login_uv": 57710
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "T3",
+    "login_uv": 15645
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "T2",
+    "login_uv": 23348
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "获客一级渠道",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "获客一级渠道",
+    "v": "空",
+    "login_uv": 96703
+   },
+   {
+    "dim": "生命周期阶段",
+    "v": "ACTIVE",
+    "login_uv": 55318
+   },
+   {
+    "dim": "生命周期阶段",
+    "v": "NEW",
+    "login_uv": 41385
+   },
+   {
+    "dim": "生命周期阶段",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "是否在订",
+    "v": "在订",
+    "login_uv": 11641
+   },
+   {
+    "dim": "是否在订",
+    "v": "未在订",
+    "login_uv": 85062
+   },
+   {
+    "dim": "是否在订",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "PRO",
+    "login_uv": 7237
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "ULTRA",
+    "login_uv": 1892
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "LITE",
+    "login_uv": 2509
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "空",
+    "login_uv": 85065
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "空",
+    "login_uv": 85070
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "月订",
+    "login_uv": 6381
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "年订",
+    "login_uv": 4810
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "周订",
+    "login_uv": 442
+   },
+   {
+    "dim": "是否付费过",
+    "v": "未付费过",
+    "login_uv": 82201
+   },
+   {
+    "dim": "是否付费过",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "是否付费过",
+    "v": "付费过",
+    "login_uv": 14502
+   },
+   {
+    "dim": "注册端",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "注册端",
+    "v": "IOS",
+    "login_uv": 5536
+   },
+   {
+    "dim": "注册端",
+    "v": "WEB",
+    "login_uv": 83681
+   },
+   {
+    "dim": "注册端",
+    "v": "ANDROID",
+    "login_uv": 7486
+   }
+  ]
+ },
+ "CHK-DIM-tier-vs-paywall": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_0",
+    "creation_tier_30d_dashboard": "0",
+    "n": 58788
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[1,11)",
+    "creation_tier_30d_dashboard": "1-10",
+    "n": 14929
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[11,31)",
+    "creation_tier_30d_dashboard": "11-30",
+    "n": 8942
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[31,101)",
+    "creation_tier_30d_dashboard": "31-100",
+    "n": 7601
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[101,+inf)",
+    "creation_tier_30d_dashboard": "101+",
+    "n": 6434
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_0",
+    "creation_tier_30d_dashboard": null,
+    "n": 1
+   }
+  ]
+ },
+ "CHK-profile-vs-user-table": {
+  "params": {
+   "snapshot_date": "20261130"
+  },
+  "data": [
+   {
+    "u_cnt": 31329384,
+    "p_cnt": 31329384,
+    "only_u": 0,
+    "only_p": 0,
+    "date_diff": 0,
+    "src_diff": 0,
+    "internal": 630
+   }
+  ]
+ },
+ "CHK-acquisition-channel-class": {
+  "note": "全量账号分布；10/31 快照全为空，11-02 起有值，11 月中归类规则变化",
+  "data": {
+   "20261103": {
+    "SEM": 13375343,
+    "其他": 13277420,
+    "UNKNOWN": 2161950,
+    "信息流": 666890,
+    "自然量": 620557
+   },
+   "20261129": {
+    "SEM": 13755446,
+    "自然量": 13396615,
+    "UNKNOWN": 2173248,
+    "自有": 924324,
+    "信息流": 764301,
+    "其他": 6171
+   }
+  }
+ },
+ "_meta": {
+  "run_at": "2026-12-01",
+  "note": "M-USR-008/010 按事件日 = 分区日；M-USR-004 第二轮改埋点人群；CHK 为对照"
+ }
+}

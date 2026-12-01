@@ -7,7 +7,7 @@ primary_key: [record_id]
 partition:
   field: p_date
   suffix: _dip
-  read_rule: p_date 与 TO_CHAR(event_time,'yyyymmdd') 对齐（G-02）；单日去重 UV 即可，跨天不能直接相加
+  read_rule: TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，G-02；DS 2026-12-01）。约 0.2% 事件晚到后续分区，不计入；单日去重 UV 即可，跨天不能直接相加
 default_filters:
   - event_id IS NOT NULL     # 有效埋点（R0 U1）
 time_axis: event_time（UTC+8，R0 B-09）
@@ -28,6 +28,7 @@ evidence:
   - "2026-11-25 核查（20261031，event_id 非空）：anon_id UV 144,168；uid UV 96,779；未登录 anon UV 113,914"
   - "Section 02，2026-11-26 DS：确认本表用于注册访问 UV，按非空 uid 去重，所有有效事件都算访问"
   - "Section 08 DS：用户域整体同意进入 pilot（限制见 Section 08）"
+  - "2026-12-01 核查：20261031 的 uid 事件在 1030 分区 10 个账号、1101~1107 分区共约 3,500 个账号（去重后新增 85~217 人）；DS 确认按事件日 = 分区日，单日 uid UV 96,704"
 not_for:
   - 访客 UV 的默认来源：默认用 T-005 dau（M-USR-002），本表 anon_id 去重只在需要自定义事件过滤时使用
   - 创作任务、成功、采纳等创作指标：取 T-006 / T-012

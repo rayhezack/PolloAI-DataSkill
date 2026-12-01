@@ -7,7 +7,7 @@ metrics:
     table: T-009
     type: atomic
     expr: COUNT(DISTINCT user_id)
-    filters: ["p_date = 昨日分区", "is_registered = 1", "COALESCE(is_internal_user_da, 0) <> 1", "TO_DATE(SUBSTR(CAST(register_date AS STRING),1,10),'yyyy-mm-dd') BETWEEN <期间起> AND <期间止>"]
+    filters: ["p_date = 昨日分区", "is_registered = 1", "COALESCE(is_internal_user_da, 0) <> 1", "TO_DATE(SUBSTR(CAST(register_date AS STRING),1,10),'yyyy-mm-dd') BETWEEN <期间起> AND <期间止>", "分端按注册端 reg_platform：WEB 为 Web，IOS/ANDROID 为 App；一人一个注册端，总体 = Web + App（DS 2026-12-01）"]
     dedup_key: user_id
     unit: 人
     aggregation: total
@@ -15,7 +15,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["2026-11-25 按本写法实跑：20261031 为 36,769；2026-10 全月 1,052,429（排除内部用户 18 个）", "20261031 与注册表、T-005 new_register_user_cnt 完全一致", "画像表 register_time 与 account_create_time 在 2026-10 注册用户上 100% 相同"]
+    evidence: ["2026-11-25 按本写法实跑：20261031 为 36,769；2026-10 全月 1,052,429（排除内部用户 18 个）", "20261031 与注册表、T-005 new_register_user_cnt 完全一致", "画像表 register_time 与 account_create_time 在 2026-10 注册用户上 100% 相同", "2026-12-01 全览实跑（快照20261130，按注册端 reg_platform 分端）：20261031 Web 30,014、App 6,755、总体 36,769；section15_user_metric_cards"]
 
   - id: M-USR-002
     name: 访客UV
@@ -32,7 +32,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["20261031：143,308；埋点 anon_id 自算为 144,168（差 0.6%）", "R1 用户域 Q1 DS"]
+    evidence: ["20261031：143,308；埋点 anon_id 自算为 144,168（差 0.6%）", "R1 用户域 Q1 DS", "2026-12-01 全览实跑：20261031 WEB 118,629、APP 28,338、汇总 143,308；section15_user_metric_cards"]
 
   - id: M-USR-003
     name: 访客注册转化率
@@ -51,25 +51,24 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Q3 口径说明；R1 用户域 Q4 DS", "Section 06 DS：两个比率都保留，原公式及 ID 不变，名称改为访客注册转化率", "2026-11-26 实跑：20261031 注册36769 / 访客143308 = 25.6573%，20261124 为22.5855%；画像快照20261125，SQL和结果见 L5_evals/evidence/section06_user_ratios.sql 及JSON"]
+    evidence: ["Q3 口径说明；R1 用户域 Q4 DS", "Section 06 DS：两个比率都保留，原公式及 ID 不变，名称改为访客注册转化率", "2026-11-26 实跑：20261031 注册36769 / 访客143308 = 25.6573%，20261124 为22.5855%；画像快照20261125，SQL和结果见 L5_evals/evidence/section06_user_ratios.sql 及JSON", "2026-12-01 全览实跑：20261031 Web 25.30%、App 23.84%、总体 25.66%（分端时注册按 reg_platform）；section15_user_metric_cards"]
 
   - id: M-USR-004
     name: 期间新客登录DAU
     synonyms: [新客DAU, 新用户DAU, 当日新客DAU]
-    definition: 登录用户活跃按当日新老或期间新老拆分，必须写明是哪一种（R0 B-06）。按新老拆分时用付费墙日表的登录活跃（自带端别）；它与埋点 uid 去重的登录活跃（M-USR-008）是同一口径（DS 2026-12-01）。
-    table: T-002
+    definition: 登录用户活跃（注册访问UV M-USR-008 人群，埋点 uid 去重）中的新用户，按当日新老（D-004，截止日 = 行为日）或期间新老（D-005，截止日 = 期间起）拆，必须写明是哪一种（R0 B-06）。注册日取画像表（shared_cte.signup）。DS 2026-12-01：付费墙日表只用于支付链路，不用来区分新老。
+    table: T-007
     type: derived
-    expr: COUNT(DISTINCT user_id) WHERE 新老标签 = '当日新' / '期间新'
-    filters: ["is_active = 1", "JOIN L2_dimensions.shared_cte.signup"]
+    expr: COUNT(DISTINCT CAST(uid AS STRING)) WHERE 新老标签 = '新用户'   -- 按业务日分组，总体跨端去重
+    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日）", "LEFT JOIN L2_dimensions.shared_cte.signup ON user_id = CAST(uid AS STRING)"]
     unit: 人
     aggregation: total
     dimensions: [D-004, D-005]
-    traps: [P-24]
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-26
-    evidence: ["R0 B-06/U4"]
+    reviewed_at: "2026-12-01"
+    evidence: ["R0 B-06/U4", "DS 2026-12-01：不用付费墙日表区分新老，给出用户表参考口径；画像表与用户表注册日逐账号一致，统一用画像表", "2026-12-01 实跑（埋点人群，期间=2026-10）：20261031 当日新 Web 29,578、App 7,141、总体 36,119；期间新 Web 37,532、App 11,108、总体 47,472；未识别 1 人。与原付费墙日表写法结果相同；section15_user_metric_cards"]
 
   - id: M-USR-005
     name: 滚动30日访客活跃数
@@ -87,7 +86,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["CNB bigdata_etl 生产 SQL：MAU = [t-29,t] 30 天窗口访客去重", "Section 07 DS：纳入一期，采用滚动30日访客活跃数", "2026-11-26 实跑全站样本：20261031 为 2,991,757；结果见 L5_evals/evidence/section07_user_retention_sample_result.json"]
+    evidence: ["CNB bigdata_etl 生产 SQL：MAU = [t-29,t] 30 天窗口访客去重", "Section 07 DS：纳入一期，采用滚动30日访客活跃数", "2026-11-26 实跑全站样本：20261031 为 2,991,757；结果见 L5_evals/evidence/section07_user_retention_sample_result.json", "2026-12-01 全览实跑：20261031 WEB 2,578,872、APP 474,786、汇总 2,991,757；section15_user_metric_cards"]
 
   - id: M-USR-006
     name: 活跃在订用户数
@@ -104,7 +103,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["20261031：11,244", "R1 用户域 C3 DS"]
+    evidence: ["20261031：11,244", "R1 用户域 C3 DS", "2026-12-01 全览实跑：20261031 WEB 8,973、APP 3,354、汇总 11,244；section15_user_metric_cards"]
 
   - id: M-USR-007
     name: 访客Dn点位留存率
@@ -122,7 +121,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["CNB bigdata_etl 生产 SQL：retain_Nd = dau 群第 N 日点位回访数", "Section 07 DS：纳入一期，采用访客 D1/D3/D7 点位留存", "2026-11-26 实跑：20261031 D1/D3/D7 为18.7052%/15.4255%/12.6601%；未成熟日 D3/D7 为 NULL"]
+    evidence: ["CNB bigdata_etl 生产 SQL：retain_Nd = dau 群第 N 日点位回访数", "Section 07 DS：纳入一期，采用访客 D1/D3/D7 点位留存", "2026-11-26 实跑：20261031 D1/D3/D7 为18.7052%/15.4255%/12.6601%；未成熟日 D3/D7 为 NULL", "2026-12-01 全览实跑 20261031 D1/D3/D7：汇总 18.71%/15.43%/12.66%，WEB 16.38%/13.34%/11.06%，APP 29.38%/25.26%/20.09%；section15_user_metric_cards"]
 
   - id: M-USR-008
     name: 注册访问UV
@@ -131,7 +130,7 @@ metrics:
     table: T-007
     type: atomic
     expr: COUNT(DISTINCT CAST(uid AS STRING))   -- 必须按业务日分组
-    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "p_date 与 TO_CHAR(event_time,'yyyymmdd') 同窗约束"]
+    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，晚到其他分区的事件不计；DS 2026-12-01）"]
     dedup_key: uid × CAST(event_time AS DATE)
     time_axis: event_time（UTC+8）
     unit: 人（跨天相加为人日）
@@ -140,7 +139,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["Section 02，2026-11-26 DS 已确认分母主表、按 uid 去重及事件过滤；待 K-102 远程核验"]
+    evidence: ["Section 02，2026-11-26 DS 已确认分母主表、按 uid 去重及事件过滤", "2026-12-01 全览实跑（事件日 = 分区日）：20261031 Web 76,382、App 24,962、总体 96,704；与付费墙登录DAU 96,695 差 0.01%；section15_user_metric_cards", "2026-12-01 核查：约0.2%事件晚到后续分区（20261031 多扫 11/01 分区为 96,789）；DS 2026-12-01 确认采用“事件日 = 分区日”（Section15 用户域全览第2问）"]
 
   - id: M-USR-009
     name: 访客登录占比
@@ -160,7 +159,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 06 DS：保留 login_visitor_cnt / dau，单独命名为访客登录占比；与 M-USR-003 分开", "2026-11-26 实跑：20261031 登录访客86699 / 访客143308 = 60.4984%，20261124 为57.8300%；三个全站日样本见 L5_evals/evidence/section06_user_ratios_result.json；模板K-105"]
+    evidence: ["Section 06 DS：保留 login_visitor_cnt / dau，单独命名为访客登录占比；与 M-USR-003 分开", "2026-11-26 实跑：20261031 登录访客86699 / 访客143308 = 60.4984%，20261124 为57.8300%；三个全站日样本见 L5_evals/evidence/section06_user_ratios_result.json；模板K-105", "2026-12-01 全览实跑：20261031 WEB 56.92%、APP 80.18%、汇总 60.50%；section15_user_metric_cards"]
 
   - id: M-USR-010
     name: 登录用户Dn点位访问留存率
@@ -170,12 +169,14 @@ metrics:
     type: ratio
     expr: COUNT(DISTINCT 第N日也有有效埋点的基期uid) / NULLIF(COUNT(DISTINCT 基期uid), 0)   -- 基期日 d 与 d+N 两日按 CAST(uid AS STRING) 自关联
     denominator: M-USR-008
-    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "p_date 与 TO_CHAR(event_time,'yyyymmdd') 同窗约束", "基期日 + N ≤ 昨日，未成熟返回NULL不填0", "全站不拆端；分端时基期与第N日同端（G-14）"]
+    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，晚到其他分区的事件不计；DS 2026-12-01）", "基期日 + N ≤ 昨日，未成熟返回NULL不填0", "全站不拆端；分端时基期与第N日同端（G-14）"]
     dedup_key: uid × CAST(event_time AS DATE)
     time_axis: event_time（UTC+8）
     unit: "%"
     aggregation: rate
-    disclaimer: DS已确认需要该口径，但尚无SQL模板和生产样本；是否有数仓预计算字段（如留存表其他user_group）待核查。未核验前不出生产数值。
-    status: draft
+    disclaimer: 自算口径，SQL 见 L5_evals/evidence/section15_user_metric_cards.sql。数仓留存表 user_group=register 每访客只取代表 uid，基期偏少、留存偏低，不作本指标来源（DW-15）。
+    status: pilot
     owner: 数据组
-    evidence: ["DS 2026-12-01 聊天：访问留存分访客（未登录）与登录两种口径；登录口径看用户的访问留存"]
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01 聊天：访问留存分访客（未登录）与登录两种口径；登录口径看用户的访问留存", "2026-12-01 AI 实跑 20261031（基期 96,704 = M-USR-008）：总体 D1/D3/D7 37.11%/32.69%/28.69%，Web 34.93%/30.34%/26.72%，App 42.72%/38.61%/33.27%", "对照留存表 register 人群：基期 82,768，D1/D3/D7 30.39%/26.38%/23.13%；次日回访者 97% 有 page_view，无服务端事件混入", "DS 2026-12-01 确认按自算口径转试用（Section15 用户域全览第1问）"]

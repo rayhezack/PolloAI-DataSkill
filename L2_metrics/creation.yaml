@@ -159,7 +159,7 @@ metrics:
     expr: M-CRE-008 / M-USR-008   -- 大盘口径；期间按日计算后汇总，不把跨日用户直接去重为一个分母
     numerator: M-CRE-008
     denominator: M-USR-008
-    filters: ["T-006: is_valid_task = 1，p_date 与 CAST(created_time AS DATE) 双约束", "T-007: event_id IS NOT NULL，uid IS NOT NULL 且 uid <> ''，p_date 与 CAST(event_time AS DATE) 双约束", "同一天、同一端范围；全站按 user_id/uid 各自去重"]
+    filters: ["T-006: is_valid_task = 1，p_date 与 CAST(created_time AS DATE) 双约束", "T-007: event_id IS NOT NULL，uid IS NOT NULL 且 uid <> ''，TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，DS 2026-12-01）", "同一天、同一端范围；全站按 user_id/uid 各自去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-004]

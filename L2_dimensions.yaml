@@ -2,13 +2,24 @@
 shared_cte:
   signup: |
     -- 注册日（R1 用户域第 2 版：改用用户画像表 T-009）：每个已注册用户一行；未注册账号不在此 CTE 中
-    -- 2026-11-25 实跑：20261031 注册 36,769，与原注册表写法一致
+    -- 2026-12-01 校验：20261130 快照与用户表 dwd_ai_video_pollo_user_dfp（email 非空、date_created）逐账号一致：31,329,384 个，注册日、注册端 0 差异；DS 同意统一用画像表
+    -- 注册日不随快照变化，读昨日快照即可（用户表只留 3 天分区，画像表留 35 天）
     signup AS (
       SELECT user_id,
              TO_DATE(SUBSTR(CAST(register_date AS STRING),1,10),'yyyy-mm-dd') AS min_signup_date
       FROM mc_prd.ads_pollo_user_profile_dfp
       WHERE p_date = TO_CHAR(DATEADD(GETDATE(), -1, 'dd'), 'yyyymmdd')
         AND is_registered = 1
+    )
+  user_attr: |
+    -- 用户属性（D-015~D-023）：行为日 d 关联 d 当天的画像快照（行为当天结束时的状态）；近30日付费分层、是否付费过含当天付款，用 d-1 快照（DS 2026-12-01）
+    -- 画像表只保留 35 天分区；更早的行为日没有当时的快照，只能用最新快照并注明“属性为当前状态”
+    -- 注册类属性（注册端、国家分层、获客渠道）不随时间变，统一读昨日快照（渠道归类规则 11 月改过，历史快照不可比）
+    user_attr AS (
+      SELECT user_id, is_borderline_user, creation_tier_30d_dashboard, lifecycle_stage,
+             is_subscribed_now, current_plan_tier, current_billing_period, lifetime_pay_cnt
+      FROM mc_prd.ads_pollo_user_profile_dfp
+      WHERE p_date = '<行为日 yyyymmdd>'
     )
 
 dimensions:
@@ -62,28 +73,28 @@ dimensions:
   - id: D-004
     name: 当日新老
     synonyms: [当日新客, 当天注册, 新用户（当日）]
-    expr: "CASE WHEN s.min_signup_date IS NULL OR s.min_signup_date > <行为日> THEN '注册日未知' WHEN s.min_signup_date = <行为日> THEN '当日新' ELSE '老' END"
-    values: {当日新: 注册日 = 行为日, 老: 注册日 < 行为日, 注册日未知: 单列展示，不并入新老}
-    applies_to: [T-001, T-002]
-    notes: 注册日取用户画像表 ads_pollo_user_profile_dfp（shared_cte.signup）。JOIN shared_cte.signup ON user_id。用户直接说「新用户」这类裸词时，要回问指的是当日新还是期间新（B-06）。
+    expr: "CASE WHEN s.min_signup_date IS NULL THEN '未识别用户' WHEN s.min_signup_date < <行为日> THEN '老用户' ELSE '新用户' END"
+    values: {新用户: 注册日 = 行为日, 老用户: 注册日 < 行为日, 未识别用户: 画像表里没有该账号（未注册或游客账号），单列展示}
+    applies_to: [T-001, T-002, T-006, T-007]
+    notes: DS 2026-12-01 参考口径：截止日 cutoff 之前注册为老用户，之后为新用户，注册日为空为未识别用户；当日新老的截止日 = 行为日。注册日取用户画像表（shared_cte.signup，与用户表 email 非空、date_created 逐账号一致）。活跃人群用各域自己的表（登录活跃用埋点表 T-007）；付费墙日表只用于支付链路，只有分析付费墙漏斗时才在该表上按新老拆。用户直接说「新用户」时，要回问当日新还是期间新（B-06）。
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-26
-    evidence: ["R0 B-06 / U4 DS 采纳"]
+    reviewed_at: "2026-12-01"
+    evidence: ["R0 B-06 / U4 DS 采纳", "DS 2026-12-01 给出参考 SQL（用户表 email 非空取 date_created，按 cutoff_date 分新老）", "2026-12-01 实跑 20261031 登录活跃（埋点 uid）：新用户 36,119，未识别 1 人；section15_user_metric_cards_result.json"]
 
   - id: D-005
     name: 期间新老
     synonyms: [当月新客, 当季新客, 当周新客, 期间新客]
-    expr: "CASE WHEN s.min_signup_date IS NULL THEN '注册日未知' WHEN s.min_signup_date BETWEEN <期间起> AND <期间止> THEN '期间新' WHEN s.min_signup_date < <期间起> THEN '期间老' ELSE '注册日未知' END"
-    values: {期间新: 注册日落在当周/月/季内, 期间老: 注册日早于期间起始日, 注册日未知: 单列展示}
-    applies_to: [T-001, T-002]
-    notes: 注册日取用户画像表 ads_pollo_user_profile_dfp（shared_cte.signup）。例如 Q3 的期间是 2026-07-01 至 2026-09-30。周度按业务周，从周日开始到周六结束（R1 C5）。
+    expr: "CASE WHEN s.min_signup_date IS NULL THEN '未识别用户' WHEN s.min_signup_date < <期间起> THEN '老用户' ELSE '新用户' END"
+    values: {新用户: 注册日不早于期间起始日, 老用户: 注册日早于期间起始日, 未识别用户: 画像表里没有该账号，单列展示}
+    applies_to: [T-001, T-002, T-006, T-007]
+    notes: DS 2026-12-01 参考口径，截止日 cutoff = 期间起始日。注册日取用户画像表（shared_cte.signup）。例如 Q3 的期间是 2026-07-01 至 2026-09-30。周度按业务周，从周日开始到周六结束（R1 C5）。付费墙日表只在分析付费墙漏斗时按新老拆。
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-26
-    evidence: ["R0 B-06 / U4 DS 采纳"]
+    reviewed_at: "2026-12-01"
+    evidence: ["R0 B-06 / U4 DS 采纳", "DS 2026-12-01 参考 SQL：注册日 < cutoff 为老用户，否则新用户，空为未识别用户", "2026-12-01 实跑 20261031 登录活跃（期间 2026-10）：新用户 47,472；section15_user_metric_cards_result.json"]
 
   - id: D-006
     name: 续费表维度
@@ -114,11 +125,11 @@ dimensions:
 
   - id: D-008
     name: 擦边标记
-    synonyms: [擦边, borderline, 擦边用户, 擦边任务]
+    synonyms: [擦边, borderline, 擦边任务]
     expr: "T-006: is_borderline（1=擦边任务）；T-003/T-005: borderline_tag"
     values: {"1 / BORDERLINE_RAW": 擦边, "0 / NON_BORDERLINE_RAW": 非擦边}
     applies_to: [T-006, T-003, T-005]
-    notes: 擦边 ≠ 风控，擦边任务仍属有效任务（P-30）。任务级标记与用户级标记口径不同。
+    notes: 擦边 ≠ 风控，擦边任务仍属有效任务（P-30）。任务级标记与用户级标记口径不同：按人分析擦边用户用 D-015（画像表 is_borderline_user，与 T-005 borderline_tag 同为 DA 口径）。
     traps: [P-30]
     status: pilot
     owner: 数据组
@@ -203,3 +214,121 @@ dimensions:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     evidence: ["2026-11-25 核查 T-010：20261031 取值"]
+
+  # ---- 用户属性（画像表 T-009）。DS 2026-12-01：常见用户属性作为分析维度加入知识库 ----
+  - id: D-015
+    name: 用户擦边标记
+    synonyms: [擦边用户, 是否擦边, 擦边人群, 非擦边用户]
+    expr: "CASE WHEN a.user_id IS NULL THEN '未识别用户' WHEN a.is_borderline_user = 1 THEN '擦边用户' ELSE '非擦边用户' END   -- a = shared_cte.user_attr"
+    values: {擦边用户: "累计任务 >= 6 且累计擦边任务占比 >= 30%（10-28 起）", 非擦边用户: 其余已注册用户, 未识别用户: 画像表里没有该账号}
+    applies_to: [T-009]
+    notes: 按人的擦边标记，行为日 d 关联 d 当天快照（截至当天的累计状态），与用户活跃日表 borderline_tag 同一来源（擦边标签表 DA 口径）。is_borderline_90d 是参考口径，不用于看板，不作默认。任务级擦边用 D-008。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01 要求加入：是否擦边", "CNB Sq_ads_pollo_user_profile_dfp.sql：取 dws_pollo_creation_user_borderline_dfp 同日分区", "2026-12-01 实跑 20261031 登录活跃 96,704：擦边 30,157、非擦边 66,546、未识别 1"]
+
+  - id: D-016
+    name: 近30日创作次数分层
+    synonyms: [创作分层, 创作次数分层, 30日创作分层, 近30天创作分层, 创作活跃度分层]
+    expr: "COALESCE(a.creation_tier_30d_dashboard, '未识别用户')   -- a = shared_cte.user_attr"
+    values: {"0": 前 30 天没有任务, "1-10": 1~10 个任务, "11-30": 11~30 个, "31-100": 31~100 个, "101+": 101 个及以上}
+    applies_to: [T-009]
+    notes: 用看板口径 creation_tier_30d_dashboard：行为日之前 30 天 [d-30, d) 全端有效任务数，不含当天，所以关联行为日 d 当天快照即可、不会把当天行为算进去。付费墙日表的 creation_cnt_30d_label 是同一口径。画像表另有 onepager（含当天、无 0 档）、da / label（只算 Web）、7 日共 4 套分层，用户明确要求才用。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01 要求加入：近30d创作次数分层", "CNB：分档规则维 dim_pollo_common_tier_bucket_nfn 方案 creation_30d_dashboard（Ray 看板 / DA 4.4）", "2026-12-01 实跑 20261031 登录活跃：0 档 58,789、1-10 14,931、11-30 8,944、31-100 7,604、101+ 6,435", "2026-12-01 对照：付费墙日表同日活跃用户的 creation_cnt_30d_label 与画像表分层逐人一致"]
+
+  - id: D-017
+    name: 近30日付费分层
+    synonyms: [付费分层, 30日付费分层, 近30天付费分层, GMV分层, 付费金额分层]
+    expr: "COALESCE(b.pay_gmv_30d_label, '未识别用户')   -- b = 画像表 p_date = 行为日前一天"
+    values: {未付费: 近 30 天实收为 0, "(0,10]": 0~10 美元（左开右闭）, "(10,50]": 10~50, "(50,100]": 50~100, "(100,300]": 100~300, "(300,1000]": 300~1000, "(1000,+inf)": 1000 以上}
+    applies_to: [T-009]
+    notes: 金额 gmv_30d_usd = 支付日在 [快照日-29, 快照日] 的非风控实付订单实收（含快照日当天）。为了和创作分层一样表示“行为日之前 30 天”的状态、不把当天付款算进分层，行为日 d 关联 d-1 的快照。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01 要求加入：近30d付费分层", "CNB：分档规则维方案 pay_gmv_30d（Ray 30 日 GMV 分桶，左开右闭）；dws_pollo_user_lifecycle_dfp gmv_30d", "2026-12-01 实跑 20261031 登录活跃（同日快照）：未付费 88,180，付费各档合计 8,523", "DS 2026-12-01：确认取行为日前一天的快照"]
+
+  - id: D-018
+    name: 注册端
+    synonyms: [注册平台, reg_platform]
+    expr: "CASE WHEN reg_platform = 'WEB' THEN 'Web' WHEN reg_platform IN ('IOS','ANDROID') THEN 'App' ELSE '未知' END"
+    values: {Web: WEB, App: IOS 或 ANDROID, 未知: UNKNOWN}
+    applies_to: [T-009]
+    notes: 一个用户只有一个注册端，读昨日快照。注册用户数、访客注册转化率的分子按它分端。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：注册用户数按注册端分 Web / App", "2026-12-01 校验：与用户表 reg_source 逐账号一致；20261031 注册 Web 30,014、App 6,755"]
+
+  - id: D-019
+    name: 注册国家分层
+    synonyms: [国家分层, T1国家, T2国家, T3国家, country_tier]
+    expr: "country_tier"
+    values: {T1: 国家分层维 T1, T2: 国家分层维 T2（清单外及未知也记 T2）, T3: 国家分层维 T3}
+    applies_to: [T-009]
+    notes: 按注册国家映射，读昨日快照。付费墙日表 country_tier 同一分层维。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["CNB：账号维 country_tier，国家分层维 dim_pollo_common_country_tier_nfn", "2026-12-01 实跑 20261031 登录活跃：T1 57,710、T2 23,348、T3 15,645", "DS 2026-12-01：同意纳入分析维度"]
+
+  - id: D-020
+    name: 获客一级渠道
+    synonyms: [获客渠道, 一级渠道, 注册渠道, acquisition_channel_class]
+    expr: "acquisition_channel_class"
+    values: {SEM: 搜索广告, 信息流: 信息流广告, 自然量: 无渠道证据, KOL: 达人, AI引荐: AI 产品引荐, 自有: 自有渠道, 其他: 其他, UNKNOWN: 没有渠道记录}
+    applies_to: [T-009]
+    notes: 11-02 起才有值；归类规则 11 月中改过（11-03 快照“其他”1,328 万、“自然量”62 万，11-29 快照分别为 0.6 万、1,340 万），历史快照前后不可比，一律读昨日快照。广告投放分析仍用投放日表，不用本维度算 CAC。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["CNB：账号维 acquisition_channel_class，统一渠道维 channel_class，11-03 新增", "2026-12-01 实跑：20261031 快照全为空；11-02/11-03/11-29 快照分布见本卡 notes", "DS 2026-12-01：同意纳入分析维度"]
+
+  - id: D-021
+    name: 生命周期阶段
+    synonyms: [生命周期, lifecycle, 沉默用户, 流失用户]
+    expr: "lifecycle_stage"
+    values: {NEW: 账号创建 7 天内, ACTIVE: 30 天内活跃过, SILENT: 31~60 天未活跃, CHURNED: 超过 60 天未活跃, NEVER_ACTIVE: 从未活跃}
+    applies_to: [T-009]
+    notes: 以快照日为准，账号创建日含游客账号创建（08-01 起），所以登录活跃用户里 NEW 占比较高。行为日 d 关联 d 当天快照。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["CNB Sq_dws_pollo_user_lifecycle_dfp.sql 第 155~160 行", "2026-12-01 实跑 20261031 登录活跃：ACTIVE 55,318、NEW 41,385", "DS 2026-12-01：同意纳入分析维度"]
+
+  - id: D-022
+    name: 订阅状态
+    synonyms: [是否在订, 在订用户, 订阅档位, 计费周期, 当前套餐]
+    expr: "is_subscribed_now（1 在订 / 0 未在订）；current_plan_tier（LITE/PRO/ULTRA）；current_billing_period（周订/月订/年订）"
+    values: {在订: 快照日有效订阅（含试用）, 未在订: 其余, 档位: LITE / PRO / ULTRA, 周期: 周订 / 月订 / 年订}
+    applies_to: [T-009]
+    notes: 快照日在效订阅，含试用，行为日 d 关联 d 当天快照。与支付域在订用户数（用户活跃日表 vpu）、用户域活跃在订用户数（subscribed_active_user_cnt）来源不同，20261031 登录活跃中在订 11,641，活跃在订用户数为 11,244，不要混用。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["CNB：生命周期 DWS is_subscribed_now / current_plan_tier / current_billing_period", "2026-12-01 实跑 20261031 登录活跃：在订 11,641（LITE 2,509、PRO 7,237、ULTRA 1,892；周订 442、月订 6,381、年订 4,810）", "DS 2026-12-01：同意纳入分析维度"]
+
+  - id: D-023
+    name: 是否付费过
+    synonyms: [付费过, 历史付费用户, 未付费用户, 付费用户与非付费用户]
+    expr: "CASE WHEN lifetime_pay_cnt > 0 THEN '付费过' ELSE '未付费过' END"
+    values: {付费过: 截至快照日有过非风控实付订单, 未付费过: 从未实付}
+    applies_to: [T-009]
+    notes: 截至快照日的累计状态，含快照日当天付款，所以行为日 d 关联 d-1 的快照（DS 2026-12-01，与近30日付费分层一致），避免把当天首付算成“付费过”。注意与支付域“付费用户数”（当天有支付）不同。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["CNB：生命周期 DWS lifetime_pay_cnt（累计实付订单数，非风控）", "2026-12-01 实跑 20261031 登录活跃（同日快照）：付费过 14,502、未付费过 82,201", "DS 2026-12-01：同意纳入分析维度"]

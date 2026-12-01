@@ -13,7 +13,7 @@ WITH active_user_day AS (
            CAST(uid AS STRING) AS user_id
     FROM mc_prd.ods_pollo_log_event_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-      AND TO_CHAR(event_time, 'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
+      AND TO_CHAR(event_time, 'yyyymmdd') = p_date   -- 事件日 = 分区日（DS 2026-12-01）
       AND LOWER(platform_type) = 'web'
       AND event_id IS NOT NULL
       AND uid IS NOT NULL
