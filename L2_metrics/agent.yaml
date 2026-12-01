@@ -1,5 +1,7 @@
 # Agent域指标。业务定义来源：飞书「Pollo AI Agent 数据基建」（2026-11-27读取）及本地镜像。
 # 当前数据基建为0：来源表统一TBD，指标只固化业务语义、颗粒度、公式和待办，不伪造可执行SQL。
+# 全部Agent用户口径排除内部用户：与Web端统一，按T-009 is_internal_user_da=1排除（Section14 DS 2026-12-01）；不用飞书参考SQL的邮箱域名/用户ID名单。
+# App Agent包含新老架构，不只ShowMaker（agentV2Chat）（Section14 DS）。
 metrics:
   - id: M-AGT-001
     name: Agent访问用户数
@@ -8,7 +10,7 @@ metrics:
     table: TBD
     type: atomic
     expr: COUNT(DISTINCT user_id) WHERE valid_agent_event = 1
-    filters: ["端别必须明确APP/WEB", "事件有效性与外部用户过滤待基建确认", "按user_id×自然日去重"]
+    filters: ["端别必须明确APP/WEB；App含新老架构Agent，不只ShowMaker", "排除内部用户：T-009 is_internal_user_da=1（与Web统一）", "事件有效性待基建确认", "按user_id×自然日去重"]
     unit: 人
     aggregation: total
     open_question: OQ-24
@@ -53,7 +55,7 @@ metrics:
     table: TBD
     type: atomic
     expr: COUNT(DISTINCT user_id) WHERE generation_task_final_status = 'success'
-    filters: ["生成任务最终成功状态、完成日期、外部用户过滤待基建确认"]
+    filters: ["排除内部用户：T-009 is_internal_user_da=1（与Web统一）", "生成任务最终成功状态、完成日期待基建确认"]
     unit: 人
     aggregation: total
     open_question: OQ-24
@@ -165,7 +167,7 @@ metrics:
     table: TBD
     type: atomic
     expr: COUNT(DISTINCT user_id) WHERE agent_exposure = 1
-    filters: ["App用sub_start_expose且sub_feature_code=ai_agent；Web用Agent页面识别逻辑；App/Web分开"]
+    filters: ["App用sub_start_expose且sub_feature_code=ai_agent；App/Web分开", "Web（DS 2026-12-01 参考SQL）：event_id='sub_start' AND page_name='agent'，或 event_id='page_view' AND page_name IN ('account/billing','pricing') AND GET_JSON_OBJECT(properties,'$.referrer_page_name')='agent'；不用source_function", "Web曝光须发生在当日Agent活跃之后（expose_time >= active_time），按user_id×event_date去重"]
     unit: 人
     aggregation: total
     open_question: OQ-24
@@ -180,7 +182,7 @@ metrics:
     table: TBD
     type: atomic
     expr: COUNT(DISTINCT user_id) WHERE agent_submit_attributed = 1
-    filters: ["event_id IN (sub_submit, refresh_billing_click)；提交不早于活跃/曝光；同端、同sub_start_id回连"]
+    filters: ["event_id IN (sub_submit, refresh_billing_click)；提交不早于活跃/曝光；同端、同sub_start_id回连", "Web：曝光sub_start_id非空；submit_time >= expose_time 且 >= active_time；提交日=活跃日（DS 2026-12-01 参考SQL）", "所有场景的提交都保留：非Agent提交也参与订单归因的最近提交竞争"]
     unit: 人
     aggregation: total
     open_question: OQ-24
@@ -289,17 +291,17 @@ metrics:
   - id: M-AGT-019
     name: Agent会话采纳率
     synonyms: [Session采纳率, Agent产物采纳率]
-    definition: 生成结果被用户拿走使用的session比例；session×生成日。下载埋点完整性待研发确认，当前不可声明正式上线。
+    definition: 生成结果被用户拿走使用的session比例；session×生成日。DS确认下载埋点不完整：只有Agent页面内下载可追踪，用户在Pollo主页下载追踪不到，故本指标只能表示“Agent页面内下载”的采纳，会低估真实采纳，不可声明正式上线。
     table: TBD
     type: ratio
     expr: COUNT(DISTINCT session_id WHERE session_has_download = 1) / NULLIF(COUNT(DISTINCT session_id), 0)
-    filters: ["session和生成日颗粒度；下载事件完整性待确认；App/Web分开"]
+    filters: ["session和生成日颗粒度；下载仅计Agent页面内下载（主页下载缺失）；App/Web分开", "最终作品可用delivery_role='final'识别（DS确认稳定且历史完整）"]
     unit: "%"
     aggregation: rate
     open_question: OQ-24
     status: draft
     owner: 数据组
-    evidence: ["飞书Agent指标体系：价值验证按session×生成日；下载埋点完整性是待确认问题"]
+    evidence: ["飞书Agent指标体系：价值验证按session×生成日", "Section14 DS评审结论：下载埋点仅Agent页面准确；delivery_role=final稳定且完整"]
 
   - id: M-AGT-020
     name: Agent生成失败任务数
@@ -319,17 +321,17 @@ metrics:
   - id: M-AGT-021
     name: Agent积分不足用户占比
     synonyms: [积分不足率, Agent积分拦截率]
-    definition: 命中积分不足的Agent用户占Agent相关用户的比例；当前文案识别仅作临时候选，结构化事件待研发支持。
+    definition: 命中积分不足的Agent用户占Agent相关用户的比例。积分不足用结构化埋点识别（不用文案匹配）：Web订阅弹窗曝光事件sub_start中sub_open_type='passive'且sub_passive_reason='insufficient_credits'，并以page_name='agent'限定Agent页面（不用source_function识别Agent，DS 2026-12-01）。
     table: TBD
     type: ratio
     expr: COUNT(DISTINCT user_id WHERE insufficient_credit = 1) / NULLIF(COUNT(DISTINCT user_id), 0)
-    filters: ["积分不足识别规则待结构化事件；不以文案长期稳定性作已确认事实"]
+    filters: ["Web：event_id='sub_start' AND page_name='agent' AND GET_JSON_OBJECT(properties,'$.sub_open_type')='passive' AND GET_JSON_OBJECT(properties,'$.sub_passive_reason')='insufficient_credits'", "不用source_function='Agent'限定Agent", "交叉核对：entry_name='insufficient_credits_modal'（创作内积分不足触发）", "App侧对应事件/字段待确认；埋点到数仓的表与字段映射待基建", "排除内部用户：T-009 is_internal_user_da=1"]
     unit: "%"
     aggregation: rate
     open_question: OQ-24
     status: draft
     owner: 数据组
-    evidence: ["飞书Agent指标体系：生成发起率下降时先排除积分拦截；结构化事件仍待研发支持"]
+    evidence: ["飞书Agent指标体系：生成发起率下降时先排除积分拦截", "Section14 DS 2026-12-01：积分不足已有结构化埋点；埋点定义库 sub_start（Web，已上线）sub_passive_reason枚举insufficient_credits、entry_name枚举insufficient_credits_modal"]
 
   - id: M-AGT-022
     name: Agent生成任务时长P90

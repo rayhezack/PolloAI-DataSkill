@@ -1,0 +1,76 @@
+-- K-115 续订/续费日报：当日与 7 日，默认口径（自动扣费）+ 财务口径（四类合计）
+-- status: pending_review; owner: 数据组; created: 2026-12-01
+-- table: T-003 续费表 ads_pollo_transaction_renewal_cohort_daily_dip（五个维度全取 ALL）
+-- parameters: ${start_date}, ${end_date} 为日期 yyyymmdd 闭区间；${as_of_date} 为取数日 yyyymmdd
+-- 口径（DS 2026-12-01）：
+--   默认口径只看自动扣费：当日续费金额/用户/订单、当日自动续订率、当日金额续费率；7日续费金额、7日续订率、7日金额续费率。
+--   财务口径（用户明确要求时才给）：四类合计（自动扣费、升级、降级、周期重置），当期与 7 日都输出。
+--   分母：到期用户数、到期应续金额。
+--   当日字段现按到期批次计（只算当天到期订阅在 [到期−1, 到期] 内续上的那一笔），已记数仓待办 DW-08，交付时注明。
+--   7 日指标只用观察窗已满 7 天的日期，未满的输出 NULL；期间合计的 7 日指标只汇总已满 7 天的日期。
+--   跨日人数相加为“用户·天”，不是期间去重人数。
+-- metrics: 默认 M-PAY-028/029/030/020/032、M-PAY-018/017/033；财务 M-PAY-022/024/034、M-PAY-023/021/035；分母 M-PAY-016/031
+-- evidence: L5_evals/evidence/section15_cohort_renewal_k115_result.json（2026-12-01 生产实跑 20261030~31）
+
+WITH daily AS (
+    SELECT p_date                              AS stat_date,
+           MAX(is_7d_closed)                   AS is_7d_closed,
+           SUM(expire_user_cnt)                AS expire_users,
+           SUM(expire_amount_usd)              AS expire_amount_usd,
+           -- 当日：自动扣费
+           SUM(renew_same_day_auto_amount_usd) AS sd_auto_amount_usd,
+           SUM(renew_same_day_auto_user_cnt)   AS sd_auto_users,
+           SUM(renew_same_day_auto_sub_cnt)    AS sd_auto_orders,
+           -- 当期：四类合计（财务口径）
+           SUM(renew_same_day_amount_usd)      AS sd_all4_amount_usd,
+           SUM(renew_same_day_user_cnt)        AS sd_all4_users,
+           -- 7 日：自动扣费
+           SUM(renew_7d_auto_amount_usd)       AS r7_auto_amount_usd,
+           SUM(renew_7d_auto_user_cnt)         AS r7_auto_users,
+           -- 7 日：四类合计（财务口径）
+           SUM(renew_7d_amount_usd)            AS r7_all4_amount_usd,
+           SUM(renew_7d_user_cnt)              AS r7_all4_users
+    FROM mc_prd.ads_pollo_transaction_renewal_cohort_daily_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND TO_CHAR(stat_date,'yyyymmdd') = p_date
+      AND p_date <= TO_CHAR(DATEADD(TO_DATE('${as_of_date}','yyyymmdd'),-1,'dd'),'yyyymmdd')
+      AND platform_type = 'ALL' AND plan_cycle = 'ALL' AND plan_tier = 'ALL'
+      AND renew_stage = 'ALL' AND borderline_tag = 'ALL'
+    GROUP BY p_date
+)
+SELECT 'daily' AS row_type, stat_date AS period_start, stat_date AS period_end,
+       expire_users, expire_amount_usd,
+       -- 默认口径：当日
+       sd_auto_amount_usd, sd_auto_users, sd_auto_orders,
+       sd_auto_users / NULLIF(expire_users, 0)               AS sd_auto_renewal_rate,
+       sd_auto_amount_usd / NULLIF(expire_amount_usd, 0)     AS sd_auto_amount_renewal_rate,
+       -- 默认口径：7 日
+       IF(is_7d_closed = 1, r7_auto_amount_usd, NULL)                         AS r7_auto_amount_usd,
+       IF(is_7d_closed = 1, r7_auto_users / NULLIF(expire_users, 0), NULL)     AS r7_auto_renewal_rate,
+       IF(is_7d_closed = 1, r7_auto_amount_usd / NULLIF(expire_amount_usd, 0), NULL) AS r7_auto_amount_renewal_rate,
+       -- 财务口径：当期
+       sd_all4_amount_usd,
+       sd_all4_users / NULLIF(expire_users, 0)               AS sd_fin_renewal_rate,
+       sd_all4_amount_usd / NULLIF(expire_amount_usd, 0)     AS sd_fin_amount_renewal_rate,
+       -- 财务口径：7 日
+       IF(is_7d_closed = 1, r7_all4_amount_usd, NULL)                         AS r7_all4_amount_usd,
+       IF(is_7d_closed = 1, r7_all4_users / NULLIF(expire_users, 0), NULL)     AS r7_fin_renewal_rate,
+       IF(is_7d_closed = 1, r7_all4_amount_usd / NULLIF(expire_amount_usd, 0), NULL) AS r7_fin_amount_renewal_rate
+FROM daily
+UNION ALL
+SELECT 'period_total', MIN(stat_date), MAX(stat_date),
+       SUM(expire_users), SUM(expire_amount_usd),
+       SUM(sd_auto_amount_usd), SUM(sd_auto_users), SUM(sd_auto_orders),
+       SUM(sd_auto_users) / NULLIF(SUM(expire_users), 0),
+       SUM(sd_auto_amount_usd) / NULLIF(SUM(expire_amount_usd), 0),
+       SUM(IF(is_7d_closed = 1, r7_auto_amount_usd, NULL)),
+       SUM(IF(is_7d_closed = 1, r7_auto_users, NULL)) / NULLIF(SUM(IF(is_7d_closed = 1, expire_users, NULL)), 0),
+       SUM(IF(is_7d_closed = 1, r7_auto_amount_usd, NULL)) / NULLIF(SUM(IF(is_7d_closed = 1, expire_amount_usd, NULL)), 0),
+       SUM(sd_all4_amount_usd),
+       SUM(sd_all4_users) / NULLIF(SUM(expire_users), 0),
+       SUM(sd_all4_amount_usd) / NULLIF(SUM(expire_amount_usd), 0),
+       SUM(IF(is_7d_closed = 1, r7_all4_amount_usd, NULL)),
+       SUM(IF(is_7d_closed = 1, r7_all4_users, NULL)) / NULLIF(SUM(IF(is_7d_closed = 1, expire_users, NULL)), 0),
+       SUM(IF(is_7d_closed = 1, r7_all4_amount_usd, NULL)) / NULLIF(SUM(IF(is_7d_closed = 1, expire_amount_usd, NULL)), 0)
+FROM daily
+ORDER BY row_type, period_start;

@@ -3,12 +3,13 @@ table: mc_prd.ads_pollo_transaction_renewal_cohort_daily_dip
 domain: PAY
 purpose: 到期 cohort 续费日表。按到期日聚合到期订阅数、当日/7 日/当月续费数及金额。到期用户数、续订用户数和续订率都直接取这张表（R0 P5）。
 grain: 一行 = stat_date（到期日）× platform_type × plan_cycle × plan_tier × renew_stage × borderline_tag。每个维度都带一行 ALL 汇总（CUBE）
+primary_key: [stat_date, platform_type, plan_cycle, plan_tier, renew_stage, borderline_tag]
 partition:
   field: p_date
   suffix: _dip
   read_rule: p_date = TO_CHAR(stat_date,'yyyymmdd')，每个分区只有一个 stat_date
 default_filters:
-  - is_7d_closed = 1        # 只要算 7 日续费率就必须加，否则把还没成熟的 cohort 也算进分母（P-13）
+  - is_7d_closed = 1        # 所有 7 日口径（7 日续订率、7 日续费金额、7 日自动续订/续费）都必须加，否则混入未成熟 cohort（P-13）
   - 5 个维度都要明确指定：要么取 'ALL'，要么取某个具体值（P-20）
 rollup_dims: [platform_type, plan_cycle, plan_tier, renew_stage, borderline_tag]
 time_axis: stat_date = 订阅到期日（UTC+8）
@@ -31,6 +32,9 @@ key_fields:
   renew_same_day_*: 到期当日续费
   renew_month_*: 当月续费
   is_7d_closed: 7 日观察窗是否已经关闭
+  expire_amount_usd: 到期应续金额（USD）：普通续费取本周期扣款实收；升级/降级/周期重置等变更单取 SKU 标价×汇率；缺价时用同订阅相邻周期实收兜底（11-04 新增）。金额续费率的分母
+  price_fallback_sub_cnt: 应续金额用了兜底价格的订阅数
+  renew_7d_auto_amount_usd / renew_same_day_auto_amount_usd: 7 日 / 到期当日的自动扣费（RENEW）金额。按到期日归属、只算续上那一笔：到期日 D 的当日自动扣费 = 付款日 D 且到期日 D 的 RENEW + 付款日 D−1 提前续上到期日 D 的 RENEW（生产 SQL 注释，逐日对平）。不等于“当天发生的全部自动扣费”：到期后 1~7 天才续上的只进 7 日列，8 天以上、提前 2 天以上续上、周期内额外扣款都不计。2026-10 当日自动扣费 $769,745，同期按付款日的全部自动扣费 $934,315（少 18%）
   "*_name": 各维度对应的中文名
 traps: [P-13, P-20, P-21, P-23]
 producer: CNB bigdata_etl main@29f97589bc61d7537844958bb646ea4e9fd4b052 bigdata_dw/04_ADS/支付链路/Sq_ads_pollo_transaction_renewal_cohort_daily_dip.sql；renew_7d_sub_cnt按subscription_id去重，renew_7d_user_cnt按user_id去重；7日窗口沿用DS已确认的[到期−1,到期+7]
@@ -44,3 +48,7 @@ evidence:
   - "2026-11-25 核查（2026-10，5 个维度均为 ALL，is_7d_closed=1）：expire_sub_cnt 58,431；renew_7d_sub_cnt 31,019 = auto 30,534 + upgrade 191 + reset 251 + downgrade 43；expire_user_cnt 58,120"
   - "R1 C3（DS 确认）：7 日窗口为 [到期−1, 到期+7]，严格说是 9 天；提前一天是因为业务会提前扣费"
   - "2026-11-24 核查：近期分区 is_7d_closed 均为 0，符合预期"
+not_for:
+  - 用订阅数比例当续订率：续订率按用户（续订用户/到期用户），订阅数只作历史对照（P-21）
+  - 跨天相加 expire_user_cnt 当去重到期人数：跨天相加是用户·天（P-23）
+  - 当期发生的全部扣款：本表按到期日 cohort 归属，不是扣费日

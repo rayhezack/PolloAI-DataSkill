@@ -1,8 +1,9 @@
 id: T-005
 table: mc_prd.ads_pollo_user_active_daily_dip
 domain: USR
-purpose: 用户活跃日汇总表（已聚合）。在订用户数取这张表的 vpu 字段（R1 Q2），还包含 DAU、登录活跃、注册访问、创作用户、新注册、留存（点位和窗口）等字段。各字段的口径放到用户域 R1 评审。
+purpose: 用户活跃日汇总表（已聚合）。在订用户数取这张表的 vpu 字段（R1 Q2），还包含访客 DAU（dau，访客口径，不是登录 DAU）、登录活跃、创作用户、新注册、留存（点位和窗口）等字段。用户域已在 Section 06~08 评审进入 pilot；registered_visit_user_cnt 已废弃，注册访问 UV 用 T-007（M-USR-008）。
 grain: 一行 = stat_date × client_type × country × borderline_tag。三个维度都带一行汇总，取值为 '汇总'（CUBE）
+primary_key: [stat_date, client_type, country, borderline_tag]
 partition:
   field: p_date
   suffix: _dip
@@ -43,3 +44,7 @@ evidence:
   - "Section 06，2026-11-26 DS：同意将 login_visitor_cnt / dau 独立命名为访客登录占比，公式与访客注册转化率分别维护"
   - "Section 07，2026-11-26 DS：滚动30日访客活跃数与访客D1/D3/D7点位留存均纳入一期；生产样本见 L5_evals/evidence/section07_user_retention_sample_result.json"
   - "Section 08 DS：用户域整体同意进入 pilot（限制见 Section 08）"
+not_for:
+  - 把 dau 当登录用户活跃：dau 是访客口径；登录用户活跃用 M-USR-008（埋点 uid 去重）
+  - 创作链路指标：creation_user_cnt / creation_retain_* 只作快速参考，创作以 T-006 为准（P-32）
+  - 按端求和时混入合并行或子端行（APP 与 IOS/ANDROID、WEB 与 WEB-PC/WEB-H5，P-40）

@@ -19,8 +19,8 @@ metrics:
 
   - id: M-USR-002
     name: 访客UV
-    synonyms: [访问UV, 访客数, 匿名访客, 全量DAU, 访问用户]
-    definition: 当日访客数，含未登录用户。默认取数仓已加工好的 T-005 dau 字段（R1 用户域 Q1）。只有分析以访客为目标人群、需要自定义事件过滤时，才用埋点表 T-007 对 anon_id 去重。
+    synonyms: [访问UV, 访客数, 匿名访客, 全量DAU, 访问用户, DAU, 日活, 活跃用户, 活跃人数, 访客DAU]
+    definition: 当日访客数，含未登录用户，按anon_id去重（APP按uid）。DS 2026-12-01：DAU/日活/活跃用户默认指本指标；明确要登录用户时用M-USR-008。默认取数仓已加工好的 T-005 dau 字段（R1 用户域 Q1）。只有分析以访客为目标人群、需要自定义事件过滤时，才用埋点表 T-007 对 anon_id 去重。
     table: T-005
     type: atomic
     expr: SUM(dau)
@@ -31,7 +31,7 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-26
+    reviewed_at: "2026-12-01"
     evidence: ["20261031：143,308；埋点 anon_id 自算为 144,168（差 0.6%）", "R1 用户域 Q1 DS"]
 
   - id: M-USR-003
@@ -56,7 +56,7 @@ metrics:
   - id: M-USR-004
     name: 期间新客登录DAU
     synonyms: [新客DAU, 新用户DAU, 当日新客DAU]
-    definition: 登录 DAU 按 D-004 当日新老或 D-005 期间新老拆分，必须写明是哪一种（R0 B-06）。
+    definition: 登录用户活跃按当日新老或期间新老拆分，必须写明是哪一种（R0 B-06）。按新老拆分时用付费墙日表的登录活跃（自带端别）；它与埋点 uid 去重的登录活跃（M-USR-008）是同一口径（DS 2026-12-01）。
     table: T-002
     type: derived
     expr: COUNT(DISTINCT user_id) WHERE 新老标签 = '当日新' / '期间新'
@@ -108,8 +108,8 @@ metrics:
 
   - id: M-USR-007
     name: 访客Dn点位留存率
-    synonyms: [次日留存, 留存率, D1留存, D3留存, D7留存, 访客留存, 点位留存]
-    definition: 统计日当天访客（dau 群）中，恰好第 N 天回访的比例，N 一期收 D1/D3/D7；分母为同一行 dau。不是新注册留存、登录账号留存或 N 日内至少回访一次的窗口留存。Section 07 已确认纳入一期。
+    synonyms: [访客留存, 访客访问留存, 访客点位留存, 访客次日留存, 访客D1留存, 访客D3留存, 访客D7留存]   # 泛称“留存率”须先确认访问/创作，见L3_glossary
+    definition: 访问留存的访客口径（DS 2026-12-01：未登录也算，纯看访客，按anon_id）。统计日当天访客（dau 群）中，恰好第 N 天回访的比例，N 一期收 D1/D3/D7；分母为同一行 dau。不是新注册留存、登录账号留存或 N 日内至少回访一次的窗口留存。Section 07 已确认纳入一期。
     table: T-005
     type: ratio
     expr: SUM(retain_{N}d) / SUM(dau)   -- 同一行；三个维度钉住
@@ -121,13 +121,13 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-26
+    reviewed_at: "2026-12-01"
     evidence: ["CNB bigdata_etl 生产 SQL：retain_Nd = dau 群第 N 日点位回访数", "Section 07 DS：纳入一期，采用访客 D1/D3/D7 点位留存", "2026-11-26 实跑：20261031 D1/D3/D7 为18.7052%/15.4255%/12.6601%；未成熟日 D3/D7 为 NULL"]
 
   - id: M-USR-008
     name: 注册访问UV
-    synonyms: [注册访问 UV, 埋点登录账号访问UV, 创作渗透分母]
-    definition: 当天产生有效埋点的去重登录账号数，所有有效事件都算访问。与付费墙日表的登录 DAU（M-PAY-012）分开。跨天相加为人日，不能作为期间去重用户数。
+    synonyms: [注册访问 UV, 埋点登录账号访问UV, 创作渗透分母, 登录活跃UV, 登录用户活跃UV, 登录用户访问UV, 登录DAU]
+    definition: 当天产生有效埋点的去重登录账号数，所有有效事件都算访问。DS 2026-12-01：用户明确要看“登录用户的访问/活跃”时用本指标（uid去重）；付费墙日表M-PAY-012的is_active上游同为埋点，口径相同，仅作付费墙漏斗分母，两者小幅差异属加工差异。与付费墙日表的登录 DAU（M-PAY-012）分开。跨天相加为人日，不能作为期间去重用户数。
     table: T-007
     type: atomic
     expr: COUNT(DISTINCT CAST(uid AS STRING))   -- 必须按业务日分组
@@ -139,7 +139,7 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-26
+    reviewed_at: "2026-12-01"
     evidence: ["Section 02，2026-11-26 DS 已确认分母主表、按 uid 去重及事件过滤；待 K-102 远程核验"]
 
   - id: M-USR-009
@@ -161,3 +161,21 @@ metrics:
     reviewed_by: DS
     reviewed_at: 2026-11-26
     evidence: ["Section 06 DS：保留 login_visitor_cnt / dau，单独命名为访客登录占比；与 M-USR-003 分开", "2026-11-26 实跑：20261031 登录访客86699 / 访客143308 = 60.4984%，20261124 为57.8300%；三个全站日样本见 L5_evals/evidence/section06_user_ratios_result.json；模板K-105"]
+
+  - id: M-USR-010
+    name: 登录用户Dn点位访问留存率
+    synonyms: [登录访问留存, 登录用户访问留存, 登录用户留存, 登录次日留存, 登录D1留存, 登录D3留存, 登录D7留存]
+    definition: 访问留存的登录口径（DS 2026-12-01 新增）。统计日当天有有效埋点的登录账号（uid，同M-USR-008人群）中，恰好在第N个自然日再次产生有效埋点的比例；N收D1/D3/D7，点位口径，与访客口径M-USR-007并列。
+    table: T-007
+    type: ratio
+    expr: COUNT(DISTINCT 第N日也有有效埋点的基期uid) / NULLIF(COUNT(DISTINCT 基期uid), 0)   -- 基期日 d 与 d+N 两日按 CAST(uid AS STRING) 自关联
+    denominator: M-USR-008
+    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "p_date 与 TO_CHAR(event_time,'yyyymmdd') 同窗约束", "基期日 + N ≤ 昨日，未成熟返回NULL不填0", "全站不拆端；分端时基期与第N日同端（G-14）"]
+    dedup_key: uid × CAST(event_time AS DATE)
+    time_axis: event_time（UTC+8）
+    unit: "%"
+    aggregation: rate
+    disclaimer: DS已确认需要该口径，但尚无SQL模板和生产样本；是否有数仓预计算字段（如留存表其他user_group）待核查。未核验前不出生产数值。
+    status: draft
+    owner: 数据组
+    evidence: ["DS 2026-12-01 聊天：访问留存分访客（未登录）与登录两种口径；登录口径看用户的访问留存"]

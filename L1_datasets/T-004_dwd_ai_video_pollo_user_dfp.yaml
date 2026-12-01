@@ -9,7 +9,7 @@ partition:
   suffix: _dfp
   read_rule: 取昨日分区 p_date = TO_CHAR(DATEADD(GETDATE(),-1,'dd'),'yyyymmdd')；做回溯时显式指定快照日。禁止使用 MAX(p_date)（B-04）
 default_filters:
-  - email IS NOT NULL      # 有 email 才算注册用户（R0 U2）
+  - email IS NOT NULL      # 仅用于与 T-009 对账；注册用户数和注册日以 T-009 为准（R1 用户域第 2 版），本表不排除内部用户
 time_axis: date_created（账号创建时间，UTC+8 待核实）
 key_fields:
   id: 账号 id，等于其它表的 user_id
@@ -28,6 +28,7 @@ evidence:
   - "2026-11-25 核查：20261122 分区 email 为空、20261124 分区 email 非空的同一 id 为 0 个（同期每天约 3.3 万新注册），游客不会在原账号上绑定 email"
   - "分区只保留最近 3 天（20261122~20261124），回溯不能依赖历史快照"
   - "内部用户标记不在本表，用 T-009 画像表的 is_internal_user_da（R1 用户域 Q3）"
+  - "Section 08 DS：用户域整体同意进入 pilot（限制见 Section 08）"
 not_for:
   - user_group 和 account_type 不用于任何口径（R1 C6）
-  - "Section 08 DS：用户域整体同意进入 pilot（限制见 Section 08）"
+  - 注册用户数、注册日、新老判定：用 T-009（M-USR-001、shared_cte.signup）

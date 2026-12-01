@@ -1,7 +1,7 @@
 id: T-001
 table: mc_prd.dwd_pollo_transaction_order_detail_view
 domain: PAY
-purpose: 订单明细宽表视图，是支付GMV、实收GMV、退款、订单数、支付用户数、交易类型的唯一来源。字段覆盖 dwd_pollo_transaction_order_dip 的全部字段，另加退款、subscribe_id 和支付失败字段。
+purpose: 订单明细宽表视图，是支付GMV、订单数、支付用户数、交易类型、自然日续费，以及按支付日追踪退款的来源；当日退款金额来自退款流水表 T-013（DS 2026-12-01）。字段覆盖 dwd_pollo_transaction_order_dip 的全部字段，另加退款、subscribe_id 和支付失败字段。
 grain: 一行 = 一笔支付订单
 primary_key: [payment_id]
 partition:
@@ -18,11 +18,11 @@ key_fields:
   pay_platform: 支付端（WEB/IOS/ANDROID），见 D-001
   reg_platform: 注册端；跨端人群用它，不用支付端（P-12）
   amount_received_usd: 实付金额（USD），包含税款和服务费，不扣退款，即支付GMV（Section13 DS确认）
-  refund_usd_amount: 该订单累计退款（USD）
-  revenue_usd_amount: 等于amount_received_usd减refund_usd_amount，即实收GMV；仅扣退款，不额外扣税款或服务费，不是净利润
+  refund_usd_amount: 该订单累计退款（USD）；只用于按支付日追踪订单退款（M-PAY-025），日常当日退款用退款流水表 T-013
+  revenue_usd_amount: 等于amount_received_usd减refund_usd_amount，即按支付日实收GMV（M-PAY-027，分析用）；日常报表的当天实收GMV见M-PAY-002；仅扣退款，不额外扣税款或服务费，不是净利润
   is_refunded: 是否发生过退款
   is_full_refund: 是否全额退款
-  last_refund_date: 最近一次退款的日期；退款金额按支付日归属，不按退款日（P-22）
+  last_refund_date: 最近一次退款的日期；多次部分退款时不能据此按日统计退款，按退款日统计用退款流水表 T-013（P-22）
   is_valid_order: 有效订单标记，已排除内部账号和测试账号
   is_paid_amount: 是否有实付金额；2026-10 的有效单中有 4 笔为 0 元
   is_internal_account: 内部账号
@@ -45,3 +45,7 @@ evidence:
   - "2026-11-24 核查：各 pay_type 下 amount_received_usd − refund_usd_amount − revenue_usd_amount 的差值均为 0"
   - "2026-11-25 核查（2026-10，含 API）：90,719 单，$4,108,793.73；其中 API 179 单、$29,700.00"
   - "2026-11-24 核查：is_valid_order=0 的 7 单（$341）全部是内部账号或内部用户"
+not_for:
+  - 对付费墙漏斗：付费墙链路只含主动付费，订单表含自动续费，两者对不齐（P-19）
+  - 跨端人群圈选：用 reg_platform，不用 pay_platform（P-12）
+  - 单独拆 iPad：本表无设备字段，端别按客户端划分（OQ-05）

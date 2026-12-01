@@ -2,6 +2,7 @@
 """Check R2 cases and stored reference values; this does not evaluate an Agent."""
 import argparse
 import json
+import re
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -49,13 +50,31 @@ def validate_golden(root=ROOT):
         for tid in expected["tables"]:
             if tid not in tables:
                 errors.append(f"{cid}: unknown table {tid}")
-        if expected.get("query"):
-            local_file("L4_verified_queries/" + expected["query"] + ".sql", cid)
-        for source in case.get("decision_sources", []):
-            local_file(source, cid)
         references = case.get("reference", [])
         if isinstance(references, dict):
             references = [references]
+        if expected.get("query"):
+            sql_path = local_file("L4_verified_queries/" + expected["query"] + ".sql", cid)
+            if sql_path is not None:
+                sql = sql_path.read_text()
+                header = re.search(r"status:\s*(\w+)", sql)
+                if header and header.group(1) in ("deprecated", "rejected"):
+                    errors.append(f"{cid}: query {expected['query']} is {header.group(1)}")
+                if references:
+                    # 固定值题必须钉住模板参数，否则金标对应的日期范围不可复现
+                    needed = set(re.findall(r"\$\{(\w+)\}", sql))
+                    missing = needed - set(expected.get("parameters", {}))
+                    if missing:
+                        errors.append(f"{cid}: reference case missing query parameters {sorted(missing)}")
+        for source in case.get("decision_sources", []):
+            local_file(source, cid)
+        if references:
+            # 只有已评审（pilot/verified）指标可以给固定数值金标
+            for mid in expected["metrics"]:
+                if mid in metrics and metrics[mid]["status"] not in ("pilot", "verified"):
+                    errors.append(f"{cid}: reference value uses unreviewed metric {mid} ({metrics[mid]['status']})")
+            if case["domain"] == "AGT":
+                errors.append(f"{cid}: Agent cases must not carry production reference values")
         for ref in references:
             path = local_file(ref["file"], cid)
             if path is None:

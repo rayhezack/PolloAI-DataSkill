@@ -1,5 +1,5 @@
 schema_version: 1
-coverage: 当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section14 Agent指标、Section12续费金额与用户续订率、Section13支付金额组成；其他术语继续查指标卡 synonyms，未命中按 README R7 回问。
+coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section14 Agent指标、Section12续费金额与用户续订率、Section13支付金额组成；其他术语继续查指标卡 synonyms，未命中按 README R7 回问。
 usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
 terms:
   - term: Agent访问用户数
@@ -27,6 +27,21 @@ terms:
     aliases: [访客登录比例, 已登录访客占比, 登录访客占比]
     meaning: login_visitor_cnt ÷ dau，含老用户，按访客口径
     reviewed_source: review/Section06_用户域_访问注册率命名.md
+  - term: 访客UV
+    metric: M-USR-002
+    aliases: [DAU, 日活, 活跃用户, 活跃人数, 日活跃用户, 访客DAU]
+    meaning: DS 2026-12-01：DAU/日活/活跃用户默认指访客UV（含未登录，按anon_id去重，T-005 dau字段）；用户明确要登录用户的访问或活跃时用登录活跃UV M-USR-008。
+    reviewed_source: governance/changelog.md
+  - term: 登录活跃UV
+    metric: M-USR-008
+    aliases: [登录用户活跃UV, 登录用户访问UV, 登录活跃, 登录日活, 登录用户DAU, 登录DAU, 登录用户活跃]
+    meaning: DS 2026-12-01：用户明确要看登录用户的访问/活跃时，按埋点uid去重计数（同注册访问UV）。付费墙日表登录DAU M-PAY-012上游同为埋点、口径相同，仅用于付费墙漏斗分母。DAU默认访客UV、访问留存默认两种口径都给，均经DS 2026-12-01确认。
+    reviewed_source: governance/changelog.md
+  - term: 创作留存
+    metric: M-CRE-014
+    aliases: [创作留存率, 再创作率]
+    meaning: DS 2026-12-01：创作留存只看登录用户（按user_id）。
+    reviewed_source: governance/changelog.md
   - term: 注册访问UV
     metric: M-USR-008
     aliases: [注册访问 UV, 埋点登录账号访问UV, 创作渗透分母]
@@ -53,44 +68,65 @@ terms:
     meaning: 该Web广告渠道当天/同期的广告成本/该渠道注册人数，不用整个Web注册作分母；同组渠道合计也须成本与注册范围对应。
     reviewed_source: review/Section11_广告域_Web试用范围.md
   - term: 当日续费金额
-    metric: M-PAY-022
-    aliases: [当日续费, 当天续费金额, 当日财务续费金额]
-    meaning: renew_same_day_amount_usd直接求和，单位USD；不是人数比率。
+    metric: M-PAY-028
+    aliases: [当日续费, 当天续费金额]
+    meaning: DS 2026-12-01：当日续费为自动扣费金额，统一取续费表 renew_same_day_auto_amount_usd；人数用M-PAY-029、订单量用M-PAY-030。该字段现按到期批次计，已记数仓待办DW-08，交付时注明。四类合计只在财务口径下给（M-PAY-022）。
     reviewed_source: review/Section12_支付域_财务续费率统计单位.md
   - term: 7日续费金额
-    metric: M-PAY-023
-    aliases: [7日续费, 7日财务续费金额, 续费金额, 续费GMV]
-    meaning: renew_7d_amount_usd直接求和，单位USD，观察窗成熟；不是金额比率。
+    metric: M-PAY-018
+    aliases: [7日续费, 7日自动续费金额]
+    meaning: DS 2026-12-01 默认口径：一批到期用户7日内自动扣费的金额（USD）；明确要财务口径时用四类合计的M-PAY-023，并同时给当期续费金额M-PAY-022。
     reviewed_source: review/Section12_支付域_财务续费率统计单位.md
   - term: 当日续订率
-    metric: M-PAY-024
-    aliases: [当天续订率, 当日财务续订率]
-    meaning: renew_same_day_user_cnt/expire_user_cnt；用户比例，含全续订类型。
-    reviewed_source: review/Section12_支付域_财务续费率统计单位.md
+    metric: M-PAY-020
+    aliases: [当天续订率, 当日自动续订率]
+    meaning: DS 2026-12-01 默认口径：当日自动扣费续订用户 / 当天到期用户，统一用续费表（字段现按到期批次，见DW-08）。财务口径另见“财务续订率”。
+    reviewed_source: governance/changelog.md
   - term: 7日续订率
-    metric: M-PAY-021
-    aliases: [财务续订率, 全类型7日续订率]
-    meaning: renew_7d_user_cnt/expire_user_cnt；用户比例，不是订阅数比例。
-    reviewed_source: review/Section12_支付域_财务续费率统计单位.md
+    metric: M-PAY-017
+    aliases: [7日自动续订率]
+    meaning: DS 2026-12-01 默认口径：到期cohort中 [到期−1,到期+7] 内自动扣费的用户 / 到期用户。财务口径另见“财务续订率”。
+    reviewed_source: governance/changelog.md
   - term: 支付GMV
     metric: M-PAY-001
-    aliases: [GMV, 支付金额, 支付流水]
-    meaning: 有效订单实付金额，包含税款和服务费，不扣退款，含API；不是扣税费或服务费后的收入。
+    aliases: [GMV, 支付金额, 支付流水, 收入, 营收, revenue]
+    meaning: 有效订单实付金额，包含税款和服务费，不扣退款，含API。DS 2026-12-01：“收入/营收/revenue”默认查本指标；只有用户明确说扣除退款后的收入或净收入时才用实收GMV M-PAY-002。
     reviewed_source: review/Section13_支付域_GMV含税说明.md
+  - term: 付费用户
+    metric: M-PAY-006
+    aliases: [付费用户数, 付费人数, 支付用户, 支付人数]
+    meaning: DS 2026-12-01：付费用户=统计日（或期间）内有有效支付的去重用户，与是否处在订阅期无关；只有问“在订/有效订阅”时才用在订用户数 M-PAY-019。
+    reviewed_source: governance/changelog.md
   - term: 实收GMV
     metric: M-PAY-002
-    aliases: [扣退款收入, 实收]
-    meaning: 支付GMV减退款，仅扣退款，不额外扣税款或服务费，不等于净利润。
+    aliases: [扣退款收入, 实收, 净收入, net revenue, 净营收, 扣退款后的收入, 当天实收GMV]
+    meaning: DS 2026-12-01：日常报表用当天口径，当天实收GMV = 当日支付GMV − 当日退款金额（退款按退款完成日）；“净收入/net revenue”指本指标，暂不扣税费等其他费用，不等于净利润。分析某批订单退款时用按支付日实收GMV M-PAY-027。
     reviewed_source: review/Section13_支付域_GMV含税说明.md
 ambiguous_terms:
   - term: 续费率
-    candidate_metrics: [M-PAY-022, M-PAY-023]
+    aliases: [业务续费率, 金额续费率, 续费金额率, 金额续订率]
+    candidate_metrics: [M-PAY-032, M-PAY-033]
+    action: answer_both_or_follow_context
+    prompt: DS 2026-12-01：续费率按金额算，默认只看自动扣费，当日（M-PAY-032）与7日（M-PAY-033）都给，统一用续费表；用户明确要财务口径时改用“财务续费率”。
+  - term: 财务续费率
+    aliases: [财务口径续费率, 当期续费率, 财务金额续费率]
+    candidate_metrics: [M-PAY-034, M-PAY-035]
+    action: answer_both
+    prompt: DS 2026-12-01：财务口径只按到期cohort的四类合计，当期续费率=当期续费金额/当期到期应付金额（M-PAY-034），7日续费率=到期用户7日续费金额/当期到期应付金额（M-PAY-035），两个都输出。
+  - term: 续费
+    aliases: [续费金额, 续费GMV]
+    candidate_metrics: [M-PAY-028, M-PAY-018]
     action: follow_reviewed_amount_meaning
-    prompt: Section12 DS用此词指定续费金额；默认分别返回当日/7日续费金额，单位USD，不标成百分比。若明确要求金额比率，现有回复未给分母，不能擅自除以到期应续金额。
+    prompt: 续费指金额（USD），不是订单数或用户数。当日续费（M-PAY-028）与7日续费（M-PAY-018）默认都只看自动扣费，统一用续费表；明确要财务口径时给当期与7日四类合计（M-PAY-022、M-PAY-023）。要比率时见“续费率”。
   - term: 续订率
-    candidate_metrics: [M-PAY-024, M-PAY-021, M-PAY-020, M-PAY-017]
-    action: resolve_from_context
-    prompt: 默认按全续订类型用户数/到期用户数分别给当日和7日；明确问自动续订/业务口径时用M-PAY-020/017。不能按订阅数计算。
+    candidate_metrics: [M-PAY-020, M-PAY-017]
+    action: answer_both_or_follow_context
+    prompt: DS 2026-12-01：默认只看自动扣费，当日（M-PAY-020）与7日（M-PAY-017）都给，统一用续费表；用户明确要财务口径时改用“财务续订率”。不能按订阅数计算。
+  - term: 财务续订率
+    aliases: [财务口径续订率, 当期续订率, 全类型续订率]
+    candidate_metrics: [M-PAY-024, M-PAY-021]
+    action: answer_both
+    prompt: DS 2026-12-01：财务口径四类合计只按到期cohort，当期续订率（M-PAY-024）和7日续订率（M-PAY-021）都输出。
   - term: CAC
     candidate_metrics: [M-AD-007, M-AD-014]
     action: resolve_from_context
@@ -99,6 +135,18 @@ ambiguous_terms:
     candidate_metrics: [M-USR-003, M-USR-009]
     action: clarify
     prompt: 你指当日新注册用户数占访客的比率，还是发生过登录行为的访客占比？
+  - term: 留存率
+    aliases: [留存, 次日留存, D1留存, D3留存, D7留存]
+    candidate_metrics: [M-USR-007, M-USR-010, M-CRE-014]
+    action: clarify
+    prompt: 你要看访问留存还是创作留存？访问留存分访客口径（未登录也算，按anon_id，M-USR-007）和登录口径（按uid，M-USR-010）；创作留存只看登录用户（M-CRE-014）。
+    reviewed_source: governance/changelog.md
+  - term: 访问留存
+    aliases: [访问留存率, 活跃留存]
+    candidate_metrics: [M-USR-007, M-USR-010]
+    action: answer_both_or_follow_context
+    prompt: 用户明确说访客/未登录口径用M-USR-007，明确说登录用户用M-USR-010；未说明时同时给出两种口径并分别标注。M-USR-010尚为draft，无可执行SQL时如实说明。
+    reviewed_source: governance/changelog.md
 table_routes:
   - intent: 默认广告消耗、投放日注册/GMV
     table: T-010

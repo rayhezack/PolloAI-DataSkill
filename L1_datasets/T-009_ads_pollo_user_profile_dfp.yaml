@@ -9,7 +9,8 @@ partition:
   suffix: _dfp
   read_rule: 取昨日分区 p_date = TO_CHAR(DATEADD(GETDATE(),-1,'dd'),'yyyymmdd')，禁止 MAX(p_date)。表名不要写成 mc_prd.default.xxx，三段式名称会报错
 default_filters:
-  - 按用途选择，无统一默认过滤
+  - 统计注册用户/注册日时：is_registered = 1 且 COALESCE(is_internal_user_da, 0) <> 1（M-USR-001）
+  - 其他用途按指标卡过滤，无统一默认
 time_axis: register_date / register_time（注册时间，与 account_create_time 一致）
 key_fields:
   user_id: 账号 id，等于 T-004 的 id
@@ -18,7 +19,7 @@ key_fields:
   register_date / register_time: 注册日期和时间
   is_internal_user_da: 内部用户标记，DS 指定用它排除注册中的内部账号（R1 用户域 Q3）
   is_internal_account: 另一个内部账号标记，范围比 is_internal_user_da 宽（2026-10 注册中 33 个对 18 个），一期不用
-  reg_platform: 注册端 WEB/IOS/ANDROID/UNKNOWN；本轮CAC明确用WEB筛选注册，其他端不纳入
+  reg_platform: 注册端 WEB/IOS/ANDROID/UNKNOWN。不用于 CAC 分母：Web 大盘/渠道 CAC 均用 T-008 付费渠道注册（M-AD-007/014），不用本表全 Web 注册
   reg_country_code / acquisition_channel: 注册国家、获客渠道（维度候选，未评审）
 not_for:
   - 首付、首创作、生命周期、积分余额等画像字段尚未评审，不用于任何口径

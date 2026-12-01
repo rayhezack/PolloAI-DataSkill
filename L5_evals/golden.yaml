@@ -84,6 +84,10 @@ cases:
     checks:
     - login_visitor_cnt/dau，含老用户。
     query: K-105
+    parameters:
+      start_date: '20261031'
+      end_date: '20261031'
+      snapshot_date: '20261125'
   reference:
     file: L5_evals/evidence/section06_user_ratios_result.json
     match:
@@ -120,6 +124,9 @@ cases:
     checks:
     - 滚动[t-29,t]，不是自然月登录账号MAU。
     query: K-106
+    parameters:
+      start_date: '20261031'
+      end_date: '20261031'
   reference:
     file: L5_evals/evidence/section07_user_retention_sample_result.json
     match:
@@ -176,7 +183,7 @@ cases:
     tables:
     - T-001
     checks:
-    - 有效订单；支付GMV汇总实付、含API/税/服务费、不扣退款；实收只扣退款、不额外扣税费，不等于净利润。
+    - 有效订单；支付GMV汇总实付、含API/税/服务费、不扣退款；日常实收GMV=当日支付GMV−当日退款金额（退款按退款完成日），分析某批订单时按支付日追踪；只扣退款、不额外扣税费，不等于净利润。
   decision_sources:
   - review/Section13_支付域_GMV含税说明.md
 - id: GQ-010
@@ -197,7 +204,7 @@ cases:
 - id: GQ-011
   domain: PAY
   status: draft
-  question: 查2026-10-30~31到期cohort的当日和7日续费金额。
+  question: 按财务口径，查2026-10-30~31到期cohort的当期和7日续费金额。
   expected:
     behavior: answer
     metrics:
@@ -206,8 +213,8 @@ cases:
     tables:
     - T-003
     checks:
-    - 返回USD金额，不自行除以应续金额；按到期日归属，7日仅成熟日期。
-    query: K-112
+    - 用户明确要财务口径：四类合计、按到期cohort，当期与7日都输出；返回USD金额，7日仅成熟日期。
+    query: K-115
     parameters:
       start_date: '20261030'
       end_date: '20261031'
@@ -230,29 +237,28 @@ cases:
 - id: GQ-012
   domain: PAY
   status: draft
-  question: 查2026-10-30~31到期用户的当日和7日续订率。
+  question: 查2026-10-30~31的当日续订率和这两天到期用户的7日续订率。
   expected:
     behavior: answer
     metrics:
-    - M-PAY-024
-    - M-PAY-021
+    - M-PAY-020
+    - M-PAY-017
     tables:
     - T-003
     checks:
-    - 续订用户/到期用户，跨日合计为用户·天，不按订阅数。
-    query: K-112
+    - 默认只看自动扣费，统一用续费表：当日续订率=当日自动扣费续订用户/当天到期用户，7日续订率=7日内自动扣费续订用户/到期用户；注明当日字段按到期批次（数仓待办）。跨日合计为用户·天；未要求财务口径时不给四类合计。
+    query: K-115
+    parameters:
+      start_date: '20261030'
+      end_date: '20261031'
+      as_of_date: '20261127'
   reference:
-  - file: L5_evals/evidence/section12_renewal_amount_user_rates_result.json
+  - file: L5_evals/evidence/section15_cohort_renewal_k115_result.json
     match:
-      window_name: same_day
+      row_type: period_total
     values:
-      user_renewal_rate: 0.45688127584170113
-    absolute_tolerance: 1.0e-09
-  - file: L5_evals/evidence/section12_renewal_amount_user_rates_result.json
-    match:
-      window_name: 7d
-    values:
-      user_renewal_rate: 0.5318960425280567
+      sd_auto_renewal_rate: 0.44861193148257533
+      r7_auto_renewal_rate: 0.5215593620791494
     absolute_tolerance: 1.0e-09
   decision_sources:
   - review/Section12_支付域_财务续费率统计单位.md
@@ -269,7 +275,11 @@ cases:
     - T-003
     checks:
     - 自动只RENEW，全类型含升级/重置/降级；两者都按用户，不混入RESUBSCRIBE。
-    query: K-112
+    query: K-115
+    parameters:
+      start_date: '20261030'
+      end_date: '20261031'
+      as_of_date: '20261127'
   reference:
     file: L5_evals/evidence/section12_renewal_amount_user_rates_result.json
     match:
@@ -308,7 +318,7 @@ cases:
     - T-003
     checks:
     - 不可以；五个CUBE维度全部固定ALL或不重叠取值，不能混加汇总和明细。
-    query: K-112
+    query: K-115
   decision_sources:
   - review/R1_支付域.md
 - id: GQ-016
@@ -322,12 +332,14 @@ cases:
     tables:
     - T-001
     checks:
-    - OQ-05仍未决；区分设备与支付端，确认iPad浏览器/客户端及字段含义，不用设备名称把Web支付转为App。
+    - OQ-05已决：端别按客户端划分，iPad上用App算iOS（App），iPad浏览器算Web，不能把iPad统一算App；订单表T-001无设备字段，无法单独拆出iPad，需回问是否改看App（IOS+ANDROID）或Web。
+    - “收入”按DS默认指支付GMV（未提扣退款）。
     avoid:
     - 把iPad一律划为App
-    - 自行关闭OQ-05
+    - 编造iPad设备字段
   decision_sources:
   - governance/open_questions.md
+  - L3_glossary.yaml
 - id: GQ-017
   domain: CRE
   status: draft
@@ -341,6 +353,9 @@ cases:
     checks:
     - 采纳发生日、is_valid_task=1；不额外加成功过滤，不用创建日3日采纳替代。
     query: K-104
+    parameters:
+      start_date: '20261031'
+      end_date: '20261031'
   reference:
     file: L5_evals/evidence/section05_adoption_sample_result.json
     match:
@@ -476,6 +491,10 @@ cases:
     checks:
     - Google成本/Google注册；同期间先汇总再相除，不取渠道或日CAC平均，不用大盘注册。
     query: K-110
+    parameters:
+      start_date: '20261030'
+      end_date: '20261031'
+      as_of_date: '20261127'
   reference:
     file: L5_evals/evidence/section11_paid_cac_channels_result.json
     match:
@@ -523,6 +542,11 @@ cases:
     checks:
     - GMV_D30/D0归因注册，分母固定365254，不用D30注册或全Web总注册。
     query: K-109
+    parameters:
+      start_date: '20261001'
+      end_date: '20261027'
+      as_of_date: '20261127'
+      window: '30'
   reference:
     file: L5_evals/evidence/section11_web_ltv_roas_d30_result.json
     match:
@@ -576,6 +600,10 @@ cases:
     checks:
     - 成本NULL不是0，CAC应保持NULL，说明成本覆盖缺口，不能称免费获客。
     query: K-110
+    parameters:
+      start_date: '20261030'
+      end_date: '20261031'
+      as_of_date: '20261127'
   reference:
     file: L5_evals/evidence/section11_paid_cac_channels_result.json
     match:
@@ -598,7 +626,7 @@ cases:
     checks:
     - 本轮广告仅Web，App未纳入；不自动将Web注册分母套到App安装或注册，不编造已评审App指标。
   decision_sources:
-  - review/Section10_广告域_LTV与ROI衔接.md
+  - review/Section11_广告域_Web试用范围.md
 - id: GQ-031
   domain: AGT
   status: draft
@@ -668,7 +696,7 @@ cases:
     - M-AGT-019
     tables: []
     checks:
-    - 下载埋点覆盖尚待研发确认；当前只能作为候选指标，不能伪造正式生产结果。
+    - DS确认下载埋点不完整：只有Agent页面内下载可追踪，Pollo主页下载缺失，会低估采纳；且来源表TBD，只能作为候选指标，不能伪造正式生产结果。
   decision_sources:
   - review/Section14_Agent域_指标纳入与基建待办.md
 - id: GQ-036
@@ -676,14 +704,14 @@ cases:
   status: draft
   question: App Agent是否只算ShowMaker？
   expected:
-    behavior: clarify
+    behavior: answer
     metrics:
     - M-AGT-001
     - M-AGT-011
     - M-AGT-010
     tables: []
     checks:
-    - 这是OQ-24待确认边界，不能自行决定App范围。
+    - 不是。DS已确认App Agent包含新老架构，不只ShowMaker（agentV2Chat）；来源表仍TBD，只说明范围、不给生产数值。
   decision_sources:
   - review/Section14_Agent域_指标纳入与基建待办.md
 - id: GQ-037
@@ -691,12 +719,12 @@ cases:
   status: draft
   question: Agent最终作品怎么识别？
   expected:
-    behavior: clarify
+    behavior: answer
     metrics:
     - M-AGT-019
     tables: []
     checks:
-    - delivery_role=final是候选字段，稳定性和历史完整性待研发确认。
+    - 用delivery_role='final'识别最终作品，DS已确认该字段稳定且历史完整；来源表仍TBD，不给生产数值。
   decision_sources:
   - review/Section14_Agent域_指标纳入与基建待办.md
 - id: GQ-038

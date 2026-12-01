@@ -3,6 +3,7 @@ table: mc_prd.dwd_pollo_behavior_base_content_dip
 domain: CRE
 purpose: 内容行为事件明细，用于采纳识别和明细对账。日常问当天采纳任务数默认读 T-012 用户采纳日汇总表（Section 05），不在每次问数时重复实现本表到作品/任务的关联。
 grain: 一行 = 一条内容行为事件
+primary_key: [record_id]   # 唯一性未单独核验
 partition:
   field: p_date
   suffix: _dip

@@ -3,7 +3,7 @@
 metrics:
   - id: M-PAY-001
     name: 支付GMV
-    synonyms: [GMV, 收入, 流水, 销售额, 支付金额]
+    synonyms: [GMV, 流水, 销售额, 支付金额, 收入, 营收, revenue]   # DS 2026-12-01：收入默认指支付GMV
     definition: 有效订单的实付金额（USD），包含税款和服务费，不扣退款，含API。只有做支付转化漏斗分析（主动付费、自动续订）时才剔除 API（R1 创作域 Q1 DS）。
     table: T-001
     type: atomic
@@ -18,73 +18,71 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
+    reviewed_at: "2026-12-01"
     evidence: ["Section13 DS明确：实付金额含税款和服务费；仅补充金额组成，既有GMV/扣退款公式未变", "2026-10 含 API：$4,108,793.73，其中 API $29,700.00（2026-11-25 核查）", "R0 B-08/P2；R1 Q3；R1 创作域 Q1 DS 修订为含 API"]
 
   - id: M-PAY-002
-    name: 实收GMV
-    synonyms: [净收入, 扣退款收入, 实收, net revenue]
-    definition: 支付GMV扣除退款后的金额，退款按订单支付日归属；基数包含税款和服务费，不额外扣除税款或服务费。
+    name: 当天实收GMV
+    synonyms: [实收GMV, 实收, 扣退款收入, 净收入, net revenue, 扣退款后的收入, 当日实收GMV]   # DS 2026-12-01：净收入指本指标，暂不扣其他费用
+    definition: 日常报表口径（DS 2026-12-01）。统计日（或期间）的支付GMV减去同一天（或期间）实际发生的退款金额：当天实收GMV = 当日支付GMV − 当日退款金额。退款按退款完成日计，不回写到原支付日，所以数值不会随后续退款回落。仅扣退款，不扣税款、服务费等其他费用，不等于净利润。要分析某批订单的退款情况，用“按支付日实收GMV”（M-PAY-027）。
     table: T-001
-    type: atomic
-    expr: SUM(CAST(revenue_usd_amount AS DOUBLE))
-    filters: ["is_valid_order = 1", "p_date 与 pay_date 双约束"]
-    time_axis: pay_date（退款也归到支付日）
-    unit: USD
-    aggregation: total
-    dimensions: [D-001, D-002, D-004, D-005]
-    traps: [P-22]
-    disclaimer: 本指标仅扣退款，不能解释为剔除税款/服务费后的净收入或利润；近期数值会随后续退款下降，须注明「退款数据截至 yyyy-mm-dd」。
-    status: pilot
-    owner: 数据组
-    reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["Section13 DS明确：实付金额含税款和服务费；仅补充金额组成，既有GMV/扣退款公式未变", "2026-10 含 API：$3,995,232.08 = $4,108,793.73 − 退款 $113,561.65（2026-11-25 核查）", "退款会回写：非 API 退款 11-24 为 $108,212.89，11-25 为 $108,318.69（P-22）", "R0 P6；R1 C4"]
-
-  - id: M-PAY-003
-    name: 退款金额
-    synonyms: [退款, refund]
-    table: T-001
-    type: atomic
-    expr: SUM(CAST(refund_usd_amount AS DOUBLE))
-    filters: ["is_valid_order = 1", "p_date 与 pay_date 双约束"]
-    time_axis: pay_date（按支付日，不按退款日）
+    type: derived
+    expr: M-PAY-001 − M-PAY-003   -- 两者取同一统计日/期间，先各自汇总再相减
+    filters: ["支付GMV部分：同 M-PAY-001（有效订单，p_date 与 pay_date 双约束）", "退款部分：同 M-PAY-003（退款流水表，按退款完成日 event_date）", "两部分统计期必须相同"]
+    time_axis: 支付GMV按 pay_date、退款按 event_date，都落在同一统计日/期间（UTC+8）
     unit: USD
     aggregation: total
     dimensions: [D-001, D-002]
-    traps: [P-22]
+    disclaimer: 退款部分分端时用 K-116：退款流水 related_transaction_id 关联订单表 transaction_id 取原订单支付端（2026-10 匹配 2,189/2,190 次，未匹配的单列“未匹配”）。和经营日报的“当日实收”口径一致。
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-25
-    evidence: ["2026-10 含 API：$113,561.65，其中 API $5,242.96（2026-11-25 核查）"]
-
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当天实收GMV = 当日支付GMV − 当日退款金额，日常报表用当天口径", "2026-12-01 生产样本：20261031 支付GMV $142,348.41 − 当日退款 $615.34 = $141,733.07（section15_natural_day_renewal_sample_result.json、section15_refund_event_sample_result.json）"]
+  - id: M-PAY-003
+    name: 当日退款金额
+    synonyms: [退款金额, 退款, refund, 当天退款金额, 每日退款]
+    definition: 统计日（或期间）内实际完成的退款金额合计，按退款完成日计，不管原订单是哪天支付的（DS 2026-12-01）。部分退款按每次的实际发生额累加。要追踪某天支付的订单后来退了多少，用“按支付日追踪的退款金额”（M-PAY-025）。
+    table: T-013
+    type: atomic
+    expr: SUM(amount_delta_usd)
+    filters: ["TO_CHAR(event_date,'yyyymmdd') 在统计期内", "p_date 与 event_date 同窗约束（10 月实测捕获日=完成日）", "status = 'succeeded'", "amount_delta_original <> 0", "COALESCE(amount_refunded_cum_original,0) <= COALESCE(amount_total_original,0)", "NULLIF(TRIM(related_transaction_id),'') IS NOT NULL", "COALESCE(is_internal_account,0) = 0"]
+    time_axis: event_date（退款完成日，UTC+8）
+    unit: USD
+    aggregation: total
+    disclaimer: 退款表本身没有端别。分端时用 K-116：退款流水 related_transaction_id 关联订单表 transaction_id 取原订单支付端（2026-10 匹配 2,189/2,190 次，未匹配的单列“未匹配”）。分析某批订单的退款按支付日追踪时，直接用订单表退款字段（M-PAY-025），不用本指标。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：退款金额不跟随 pay_date，看当天口径", "2026-12-01 生产样本：20261030 $2,405.40、20261031 $615.34（section15_refund_event_sample_result.json）；过滤对齐经营日报"]
   - id: M-PAY-004
-    name: 退款率（金额）
-    synonyms: [退款率]
+    name: 当日退款率（金额）
+    synonyms: [退款率, 当天退款率, 当日退款率]
+    definition: 当日退款金额 ÷ 当日支付GMV，两者取同一统计日（或期间）；分子是当天实际退出去的钱，不要求是当天支付的订单（DS 2026-12-01）。要看某天支付的订单最终退了多少比例，用“按支付日的订单退款率”（M-PAY-026）。
     table: T-001
     type: ratio
-    expr: M-PAY-003 / M-PAY-001
+    expr: M-PAY-003 / NULLIF(M-PAY-001, 0)
     numerator: M-PAY-003
     denominator: M-PAY-001
-    filters: ["同 M-PAY-001"]
+    filters: ["分子同 M-PAY-003，分母同 M-PAY-001，统计期相同"]
+    time_axis: 分子按退款完成日、分母按支付日，同一统计期
     unit: "%"
     aggregation: rate
-    dimensions: [D-001, D-002]
-    traps: [P-22]
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-25
-    evidence: ["2026-10 含 API：2.76%"]
-
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当日退款率 = 当日退款金额 / 当日支付GMV", "20261031 样本：$615.34 / $142,348.41 = 0.432%"]
   - id: M-PAY-005
     name: 支付订单数
     synonyms: [订单数, 单量, 支付订单量]
+    definition: 统计期内有效订单的笔数，按订单号 payment_id 去重；含 API 订单和 0 元有效单。
     table: T-001
     type: atomic
     expr: COUNT(DISTINCT payment_id)
     filters: ["is_valid_order = 1", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
     dedup_key: payment_id
     unit: 单
     aggregation: total
@@ -99,11 +97,12 @@ metrics:
   - id: M-PAY-006
     name: 支付用户数
     synonyms: [付费用户数, 付费用户, 付费人数, 购买人数, 支付人数, 支付UV]
-    definition: 期间内至少有一笔有效支付的去重用户。不是存量在订用户，存量用 M-PAY-019。
+    definition: 统计日（或期间）内至少有一笔有效支付的去重用户。DS 2026-12-01：“付费用户”默认指本指标，与是否在订阅期无关；某天仍持有有效订阅的人用在订用户数 M-PAY-019。
     table: T-001
     type: atomic
     expr: COUNT(DISTINCT NULLIF(TRIM(CAST(user_id AS STRING)),''))
     filters: ["is_valid_order = 1", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
     dedup_key: user_id
     unit: 人
     aggregation: total
@@ -112,7 +111,7 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-25
+    reviewed_at: "2026-12-01"
     evidence: ["R0 B-03/P4", "2026-10 含 API：52,170 人（不含 API 为 52,104）"]
 
   - id: M-PAY-007
@@ -125,6 +124,7 @@ metrics:
     numerator: M-PAY-001
     denominator: M-PAY-005
     filters: ["同 M-PAY-001"]
+    time_axis: pay_date（支付日，UTC+8）
     unit: USD/单
     aggregation: rate
     dimensions: [D-001, D-002]
@@ -144,6 +144,7 @@ metrics:
     numerator: M-PAY-001
     denominator: M-PAY-006
     filters: ["同 M-PAY-001"]
+    time_axis: pay_date（支付日，UTC+8）
     unit: USD/人
     aggregation: rate
     dimensions: [D-001, D-002]
@@ -156,12 +157,14 @@ metrics:
   - id: M-PAY-009
     name: 日均支付GMV
     synonyms: [日均GMV, 日均收入]
+    definition: 统计期内支付GMV总额 ÷ 统计期自然日天数，表示平均每天的支付GMV。
     table: T-001
     type: derived
     expr: M-PAY-001 / (DATEDIFF(<期间止>, <期间起>, 'dd') + 1)
     numerator: M-PAY-001
     denominator: 自然日数
     filters: ["同 M-PAY-001"]
+    time_axis: pay_date（支付日，UTC+8）
     unit: USD/天
     aggregation: per_day
     traps: [P-01, P-06]
@@ -174,10 +177,12 @@ metrics:
   - id: M-PAY-010
     name: 首订用户数
     synonyms: [新订阅用户, 首订人数, 新订人数]
+    definition: 统计期内有首次订阅订单（pay_type=NEW_SUB）的去重用户数；重新订阅（RESUBSCRIBE）不算首订，一个用户多笔首订只算 1 人。
     table: T-001
     type: atomic
     expr: COUNT(DISTINCT user_id)
     filters: ["is_valid_order = 1", "UPPER(pay_type) = 'NEW_SUB'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
     dedup_key: user_id
     unit: 人
     aggregation: total
@@ -192,10 +197,12 @@ metrics:
   - id: M-PAY-011
     name: 首订GMV
     synonyms: [新订收入]
+    definition: 统计期内首次订阅订单（pay_type=NEW_SUB）的实付金额合计，含税款和服务费，不扣退款。
     table: T-001
     type: atomic
     expr: SUM(CAST(amount_received_usd AS DOUBLE))
     filters: ["is_valid_order = 1", "UPPER(pay_type) = 'NEW_SUB'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
     unit: USD
     aggregation: total
     dimensions: [D-001, D-004, D-005]
@@ -206,9 +213,9 @@ metrics:
     evidence: ["R0 P3；R1 Q4"]
 
   - id: M-PAY-012
-    name: 登录DAU
-    synonyms: [DAU, 日活, 活跃用户, 活跃人数, 登录活跃, 登录用户访客数]
-    definition: 当天有有效行为的登录用户。全站按同人同日去重，分端按各端分别去重。
+    name: 付费墙登录DAU
+    synonyms: [付费墙活跃用户, 付费墙登录用户]   # DS 2026-12-01：DAU/日活默认访客UV M-USR-002，明确登录用户用M-USR-008；本指标只作付费墙漏斗分母
+    definition: 付费墙日表中当天有有效行为的登录用户（原名“登录DAU”）。仅作付费墙曝光率等漏斗分母；用户问“登录用户活跃/登录DAU”时按DS 2026-12-01 用埋点uid去重的M-USR-008。DS确认：本表is_active上游同为埋点，与M-USR-008是同一指标口径；10/31两者为96,695对96,779（差0.09%），属加工差异，不是两个业务指标。全站按同人同日去重，分端按各端分别去重。
     table: T-002
     type: atomic
     expr: COUNT(DISTINCT user_id)   -- 按 stat_date 分组；跨天只报人日或日均
@@ -221,17 +228,19 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-25
+    reviewed_at: "2026-12-01"
     evidence: ["R0 B-05/B-10", "20261031 全站 96,695，与 T-005 login_active_user_cnt（全汇总）完全一致", "Section 02 后注册访问 UV 独立为 M-USR-008；本指标继续表示付费墙表登录 DAU"]
 
   - id: M-PAY-013
     name: 付费墙曝光率
     synonyms: [曝光率, paywall 曝光率]
+    definition: 当天活跃用户中，看到过付费墙、定价页或账单页的比例；按用户×日×端计，分端时按人日累加。
     table: T-002
     type: ratio
     expr: SUM(is_paywall_expose) / SUM(is_active)   -- 分端按人日累加
     denominator: 活跃人日
     filters: ["is_active = 1", "p_date = TO_CHAR(stat_date,'yyyymmdd')"]
+    time_axis: stat_date（活跃日，UTC+8）
     unit: "%"
     aggregation: rate
     dimensions: [D-003, D-004, D-005]
@@ -245,11 +254,13 @@ metrics:
   - id: M-PAY-014
     name: 付费墙提交率
     synonyms: [提交率]
+    definition: 当天看到过付费墙的用户中，在付费墙点击过提交的比例；按用户×日×端计。
     table: T-002
     type: ratio
     expr: SUM(is_paywall_submit) / SUM(is_paywall_expose)
     denominator: 曝光人日
     filters: ["p_date = TO_CHAR(stat_date,'yyyymmdd')"]
+    time_axis: stat_date（活跃日，UTC+8）
     unit: "%"
     aggregation: rate
     dimensions: [D-003, D-004, D-005]
@@ -267,6 +278,7 @@ metrics:
     expr: SUM(is_pay) / SUM(is_paywall_submit)
     denominator: 提交人日
     filters: ["p_date = TO_CHAR(stat_date,'yyyymmdd')"]
+    time_axis: stat_date（活跃日，UTC+8）
     unit: "%"
     aggregation: rate
     dimensions: [D-003, D-004, D-005]
@@ -285,7 +297,8 @@ metrics:
     table: T-003
     type: atomic
     expr: SUM(expire_user_cnt)
-    filters: ["5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    filters: ["p_date 与 stat_date（到期日）双约束", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date 为订阅到期日（到期 cohort），不是扣费日
     unit: 人（跨天相加为人·天）
     aggregation: total
     dimensions: [D-006]
@@ -298,32 +311,34 @@ metrics:
 
   - id: M-PAY-017
     name: 7日自动续订率
-    synonyms: [7日自动续订率, 自动续订率, 业务续订率, 业务续费率]
+    synonyms: [7日续订率, 7日自动续订率, 自动续订率]   # DS 2026-12-01：续费=金额（M-PAY-022/023），续订=全类型用户续订率（M-PAY-024/021）
     definition: 业务口径。到期 cohort 中在 [到期−1, 到期+7]（共 9 天）内自动续费（RENEW）的用户占比。窗口提前 1 天是因为业务会在到期前一天提前扣费。
     table: T-003
     type: ratio
     expr: SUM(renew_7d_auto_user_cnt) / SUM(expire_user_cnt)
     denominator: 到期用户数（7 日已成熟）
-    filters: ["is_7d_closed = 1", "5 个 rollup 维度全部钉住"]
+    filters: ["p_date 与 stat_date（到期日）双约束", "is_7d_closed = 1", "5 个 rollup 维度全部钉住"]
+    time_axis: stat_date 为订阅到期日（到期 cohort），不是扣费日；看到期后 [到期−1, 到期+7] 内的续订/续费
     unit: "%"
     aggregation: rate
     dimensions: [D-006]
     traps: [P-13, P-20, P-21]
-    disclaimer: Section12命名修订：本指标仅自动续订用户率。裸词“续订率”默认全续订类型的M-PAY-024/021；按DS回复问“续费率/续费”时先返回M-PAY-022/023金额，不把金额展示为百分比。
+    disclaimer: 默认口径（DS 2026-12-01）：续订/续费比率默认只看自动扣费；四类合计只在用户明确要财务口径时给，且只按到期cohort。本指标是7日的默认续订率；财务口径用7日续订率（财务口径）M-PAY-021，并同时给当期续订率（财务口径）M-PAY-024。
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
+    reviewed_at: "2026-12-01"
     evidence: ["2026-10 全 ALL：30,460 / 58,120 = 52.41%", "R1 Q1/C3"]
 
   - id: M-PAY-018
     name: 7日自动续费金额
-    synonyms: [自动续费金额, 自动续费GMV, 7日自动扣费金额]
-    definition: 仅RENEW自动扣费金额；不代替Section12指定的全续订类型7日续费金额M-PAY-023。
+    synonyms: [7日续费金额, 7日续费, 自动续费金额, 自动续费GMV, 7日自动扣费金额]
+    definition: 默认口径（DS 2026-12-01）：“7日续费金额”默认指本指标，即一批到期用户在 [到期−1, 到期+7] 内自动扣费（RENEW）的金额。四类合计只在明确要财务口径时用“7日续费金额（财务口径）”M-PAY-023。
     table: T-003
     type: atomic
     expr: SUM(renew_7d_auto_amount_usd)
-    filters: ["is_7d_closed = 1", "5 个 rollup 维度全部钉住"]
+    filters: ["p_date 与 stat_date（到期日）双约束", "is_7d_closed = 1", "5 个 rollup 维度全部钉住"]
+    time_axis: stat_date 为订阅到期日（到期 cohort），不是扣费日；看到期后 [到期−1, 到期+7] 内的续订/续费
     unit: USD
     aggregation: total
     dimensions: [D-006]
@@ -331,7 +346,7 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
+    reviewed_at: "2026-12-01"
     evidence: ["2026-10 全 ALL：$865,127.09"]
 
   - id: M-PAY-019
@@ -354,27 +369,29 @@ metrics:
 
   - id: M-PAY-020
     name: 当日自动续订率
-    synonyms: [到期当日自动续订率, 当天自动续订率, 当日业务续订率]
-    definition: 业务口径。到期 cohort 中在到期当日自动续费的用户占比（沿用已确认的提前1天扣费，即[到期−1,到期]）。
+    synonyms: [当日续订率, 当天续订率, 当天自动续订率, 当日业务续订率]
+    definition: 默认口径（DS 2026-12-01）：当日自动扣费续订用户数 ÷ 当天到期用户数，统一用续费表。四类合计的财务口径另见当期续订率（财务口径）。
     table: T-003
     type: ratio
-    expr: SUM(renew_same_day_auto_user_cnt) / SUM(expire_user_cnt)
-    denominator: 到期用户数
-    filters: ["stat_date <= 昨日", "5 个 rollup 维度全部钉住"]
+    expr: SUM(renew_same_day_auto_user_cnt) / NULLIF(SUM(expire_user_cnt), 0)
+    numerator: M-PAY-029
+    denominator: M-PAY-016
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
     unit: "%"
     aggregation: rate
     dimensions: [D-006]
-    traps: [P-20]
+    traps: [P-20, P-21]
+    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["2026-10 全 ALL：27,835 / 58,120 = 47.89%", "R1 Q1：续费要同时看当日和 7 日"]
-
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 44.82%、20261031 44.92%，两日 1,519 / 3,386 = 44.86%（section15_cohort_renewal_k115_result.json）"]
   - id: M-PAY-021
-    name: 7日续订率
-    synonyms: [7日续订率, 财务续订率, 全类型7日续订率]
-    definition: Section12 DS确认：续订用户数/到期用户数，按用户而非订阅。全续订类型包括自动扣费、升级、重置、降级，不含RESUBSCRIBE。按到期日cohort统计，7日窗沿用[到期-1,到期+7]。
+    name: 7日续订率（财务口径）
+    synonyms: [7日财务续订率, 财务7日续订率, 全类型7日续订率]
+    definition: 财务口径（DS 2026-12-01）：四类合计（自动扣费、升级、降级、周期重置）只按到期cohort看，仅在用户明确要“财务口径”时使用，且当期与7日两个都输出。Section12 DS确认：续订用户数/到期用户数，按用户而非订阅。全续订类型包括自动扣费、升级、重置、降级，不含RESUBSCRIBE。按到期日cohort统计，7日窗沿用[到期-1,到期+7]。
     table: T-003
     type: ratio
     expr: SUM(renew_7d_user_cnt) / NULLIF(SUM(expire_user_cnt),0)
@@ -389,13 +406,13 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
+    reviewed_at: "2026-12-01"
     evidence: ["Section12 DS：续订率=续订用户数/到期用户数", "K-111原对照样本20261030~31全类型续订用户日1801/到期用户日3386=53.1896%；最新金额及用户率核验见K-112及section12_renewal_amount_user_rates_result.json"]
 
   - id: M-PAY-022
-    name: 当日续费金额
-    synonyms: [当日续费, 当天续费金额, 当日财务续费金额]
-    definition: 到期cohort在[到期-1,到期]内续上下一周期的实收金额，含自动、升级、重置、降级；金额直接汇总，单位USD。Section12明确字段renew_same_day_amount_usd，不自行增加金额比率分母。
+    name: 到期当日续费金额（财务口径）
+    synonyms: [到期当日续费, 到期cohort当日续费金额, 当期续费金额, 当日财务续费金额, 当期财务续费金额]   # “当日续费金额”现指自然日口径 M-PAY-028（DS 2026-12-01）
+    definition: 到期cohort口径，仅在明确问“某批到期用户当天续了多少”时使用；日常“当日续费金额”按自然日看 M-PAY-028（DS 2026-12-01）。到期cohort在[到期-1,到期]内续上下一周期的实收金额，含自动、升级、重置、降级；金额直接汇总，单位USD。Section12明确字段renew_same_day_amount_usd，不自行增加金额比率分母。
     table: T-003
     type: atomic
     expr: SUM(renew_same_day_amount_usd)
@@ -408,13 +425,13 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
+    reviewed_at: "2026-12-01"
     evidence: ["Section12 DS明确指定renew_same_day_amount_usd与renew_7d_amount_usd，分别看当日和7d", "CNB main@29f9758生产SQL；K-112实跑20261030~31当日金额$46011.4119；结果见section12_renewal_amount_user_rates_result.json"]
 
   - id: M-PAY-023
-    name: 7日续费金额
-    synonyms: [7日续费, 7日财务续费金额, 续费GMV, 续费金额]
-    definition: 到期cohort在[到期-1,到期+7]内续上下一周期的实收金额，含自动、升级、重置、降级；只汇总已成熟到期日期。不是续订人数比率，不自行除以应续金额。
+    name: 7日续费金额（财务口径）
+    synonyms: [7日财务续费金额, 财务7日续费金额, 全类型7日续费金额]
+    definition: 财务口径（DS 2026-12-01）：只在用户明确要财务口径时使用，并与当期续费金额（到期当日续费金额）一起输出；默认的7日续费金额看自动扣费 M-PAY-018。到期cohort在[到期-1,到期+7]内续上下一周期的实收金额，含自动、升级、重置、降级；只汇总已成熟到期日期。不是续订人数比率，不自行除以应续金额。
     table: T-003
     type: atomic
     expr: SUM(renew_7d_amount_usd)
@@ -427,19 +444,19 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
+    reviewed_at: "2026-12-01"
     evidence: ["Section12 DS指定renew_7d_amount_usd；原M-PAY-018仅自动续费金额，另行保留并明确命名", "K-112实跑20261030~31已成熟cohort的7日金额$57048.9884；section12_renewal_amount_user_rates_result.json"]
 
   - id: M-PAY-024
-    name: 当日续订率
-    synonyms: [当日续订率, 当天续订率, 当日财务续订率]
-    definition: 到期用户中，在[到期-1,到期]内续上下一周期的用户占比；含自动、升级、重置、降级，不含RESUBSCRIBE。自动续订专项用M-PAY-020。
+    name: 当期续订率（财务口径）
+    synonyms: [当期财务续订率, 财务当期续订率, 到期当日续订率, 当日财务续订率]
+    definition: 财务口径（DS 2026-12-01）：四类合计（自动扣费、升级、降级、周期重置）只按到期cohort看，仅在用户明确要“财务口径”时使用，且当期与7日两个都输出。到期用户中，在 [到期−1, 到期] 内以四类任一方式续上的用户占比：当期续订用户 ÷ 当期到期用户。日常“当日续订率”看自动扣费的 M-PAY-020。
     table: T-003
     type: ratio
     expr: SUM(renew_same_day_user_cnt) / NULLIF(SUM(expire_user_cnt),0)
     denominator: 同批到期用户数（跨日相加为用户·天）
-    filters: ["p_date与stat_date双约束且到期日<=昨日", "五个rollup维度全部钉住，默认ALL", "分子分母同批到期日期，零分母NULL"]
-    time_axis: stat_date为到期日cohort。
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "五个 rollup 维度全部钉住，默认 ALL", "分子分母同批到期日期，零分母 NULL"]
+    time_axis: stat_date 为到期日 cohort
     unit: "%"
     aggregation: rate
     dimensions: [D-006]
@@ -447,5 +464,317 @@ metrics:
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["Section12 DS：续订率看用户数，续订用户/到期用户；当日与7日窗口分开记录", "K-112实跑20261030~31当日续订用户日1547/到期用户日3386=45.6881%；section12_renewal_amount_user_rates_result.json"]
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：四类合计只看到期cohort，仅财务口径使用", "K-112 实跑 20261030~31：1,547 / 3,386 = 45.69%（section12_renewal_amount_user_rates_result.json）"]
+  - id: M-PAY-025
+    name: 按支付日追踪的退款金额
+    synonyms: [订单退款追踪, 按支付日退款, 支付日退款金额, 订单cohort退款]
+    definition: 分析用（DS 2026-12-01）。某天（或期间）支付的有效订单，到取数当天为止累计被退了多少钱，退款回写到原订单的支付日。用于分析“某天/某批订单的退款问题是否严重”，不用于日常报表。
+    table: T-001
+    type: atomic
+    expr: SUM(CAST(refund_usd_amount AS DOUBLE))
+    filters: ["is_valid_order = 1", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（原订单支付日；退款归到支付日）
+    unit: USD
+    aggregation: total
+    dimensions: [D-001, D-002]
+    traps: [P-22]
+    disclaimer: 最近几天的数值会随后续退款继续上升，交付时注明“退款数据截至 yyyy-mm-dd”。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["原“退款金额”的按支付日算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：$113,561.65，其中 API $5,242.96（2026-11-25 核查）"]
+
+  - id: M-PAY-026
+    name: 按支付日的订单退款率
+    synonyms: [订单退款率, 支付日退款率, 订单cohort退款率]
+    definition: 分析用（DS 2026-12-01）。某天（或期间）支付的订单中，累计被退款的金额占这批订单支付GMV的比例。
+    table: T-001
+    type: ratio
+    expr: M-PAY-025 / NULLIF(M-PAY-001, 0)
+    numerator: M-PAY-025
+    denominator: M-PAY-001
+    filters: ["分子分母同一批支付日的有效订单"]
+    time_axis: pay_date
+    unit: "%"
+    aggregation: rate
+    traps: [P-22]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["原“退款率”的按支付日算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：2.76%"]
+
+  - id: M-PAY-027
+    name: 按支付日实收GMV
+    synonyms: [订单实收GMV, 支付日实收GMV, 订单cohort实收]
+    definition: 分析用（DS 2026-12-01）。某天（或期间）支付的有效订单，扣掉这些订单到取数当天为止的累计退款后剩下的金额；不扣税款、服务费。数值会随后续退款回落。
+    table: T-001
+    type: atomic
+    expr: SUM(CAST(revenue_usd_amount AS DOUBLE))
+    filters: ["is_valid_order = 1", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（退款归到支付日）
+    unit: USD
+    aggregation: total
+    dimensions: [D-001, D-002, D-004, D-005]
+    traps: [P-22]
+    disclaimer: 近期数值会随后续退款下降，须注明“退款数据截至 yyyy-mm-dd”；日常报表用当天实收GMV。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["原“实收GMV”算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：$3,995,232.08 = $4,108,793.73 − 退款 $113,561.65（2026-11-25 核查）"]
+
+  - id: M-PAY-028
+    name: 当日续费金额
+    synonyms: [当日续费, 当天续费金额, 当日自动续费金额, 当日自动扣费金额]
+    definition: 默认口径（DS 2026-12-01）：当期（当天）发生的自动扣费（RENEW）金额，USD。统一取续费表现成字段。
+    table: T-003
+    type: atomic
+    expr: SUM(renew_same_day_auto_amount_usd)
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    unit: USD
+    aggregation: total
+    dimensions: [D-006]
+    traps: [P-20, P-21]
+    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 $25,237.66、20261031 $17,767.38（section15_cohort_renewal_k115_result.json）"]
+  - id: M-PAY-029
+    name: 当日续订用户数
+    synonyms: [当日续订人数, 当天续订用户数, 当日自动续订用户数, 当日自动扣费用户数]
+    definition: 默认口径（DS 2026-12-01）：当期（当天）自动扣费续订的去重用户数；跨日相加为用户·天。
+    table: T-003
+    type: atomic
+    expr: SUM(renew_same_day_auto_user_cnt)
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    unit: 人
+    aggregation: total
+    dimensions: [D-006]
+    traps: [P-20, P-21]
+    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 896 人、20261031 623 人（section15_cohort_renewal_k115_result.json）"]
+  - id: M-PAY-030
+    name: 当日续订订单量
+    synonyms: [当日续订订单数, 当天续订订单量, 当日自动续订订单量, 当日自动扣费订单量]
+    definition: 默认口径（DS 2026-12-01）：当期（当天）自动扣费续订的笔数。续费表以订阅数计，每个续上的订阅对应续上那一笔订单。
+    table: T-003
+    type: atomic
+    expr: SUM(renew_same_day_auto_sub_cnt)
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    unit: 单
+    aggregation: total
+    dimensions: [D-006]
+    traps: [P-20, P-21]
+    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 898 单、20261031 625 单（section15_cohort_renewal_k115_result.json）"]
+  - id: M-PAY-031
+    name: 到期应续金额
+    synonyms: [应续金额, 到期金额, 到期应续费金额]
+    definition: 统计日（或期间）当天订阅到期的用户，按本周期价格应续的金额合计（USD）。普通续费取本周期实际扣款；升级/降级/周期重置等变更单取套餐标价；缺价时用相邻周期实收兜底。是金额续费率的分母。
+    table: T-003
+    type: atomic
+    expr: SUM(expire_amount_usd)
+    filters: ["p_date 与 stat_date（到期日）双约束", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date 为订阅到期日
+    unit: USD
+    aggregation: total
+    dimensions: [D-006]
+    traps: [P-20]
+    disclaimer: 部分订阅用了兜底价格（price_fallback_sub_cnt），20261030/31 分别为 32/14 个。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：要求增加金额续费维度", "生产 SQL：Sq_dwd_pollo_transaction_subscription_period_dip.sql 的 expire_amount_usd 说明", "2026-12-01 样本：20261030 $67,634.05、20261031 $50,040.96（section15_renewal_daily_vs_7d_sample_result.json）"]
+
+  - id: M-PAY-032
+    name: 当日金额续费率
+    synonyms: [当天金额续费率, 当日续费金额率, 当日金额续订率]
+    definition: 默认口径（DS 2026-12-01）：当日自动扣费金额 ÷ 当天到期应续金额，统一用续费表。四类合计的财务口径另见当期续费率（财务口径）。
+    table: T-003
+    type: ratio
+    expr: SUM(renew_same_day_auto_amount_usd) / NULLIF(SUM(expire_amount_usd), 0)
+    numerator: M-PAY-028
+    denominator: M-PAY-031
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date（续费表当前按到期日；DW-08 修正后应为扣费发生日）
+    unit: "%"
+    aggregation: rate
+    dimensions: [D-006]
+    traps: [P-20, P-21]
+    disclaimer: 当前续费表字段按到期批次计（当天到期订阅在 [到期−1, 到期] 内续上的那一笔），未含逾期续上、提前 2 天以上续上和周期内额外扣款；DS 要求改为当期发生的全部自动扣费，已记数仓待办 DW-08，修正前交付须注明。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 37.32%、20261031 35.51%，两日 $43,005.05 / $117,675.01 = 36.55%（section15_cohort_renewal_k115_result.json）"]
+  - id: M-PAY-033
+    name: 7日金额续费率
+    synonyms: [7日续费金额率, 7日金额续订率, 7日自动扣费金额续费率]
+    definition: 默认口径（DS 2026-12-01）：续订/续费比率默认只看自动扣费；四类合计只在用户明确要财务口径时给，且只按到期cohort。到期用户在 [到期−1, 到期+7] 内自动扣费（RENEW）的金额 ÷ 这批到期用户的应续金额；只用 7 日观察窗已结束的到期日。
+    table: T-003
+    type: ratio
+    expr: SUM(renew_7d_auto_amount_usd) / NULLIF(SUM(expire_amount_usd), 0)
+    numerator: M-PAY-018
+    denominator: M-PAY-031
+    filters: ["p_date 与 stat_date（到期日）双约束", "is_7d_closed = 1", "5 个 rollup 维度全部钉住", "零分母返回 NULL"]
+    time_axis: stat_date 为订阅到期日（到期 cohort）
+    unit: "%"
+    aggregation: rate
+    dimensions: [D-006]
+    traps: [P-13, P-20, P-21]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：主看自动扣费；7日限定到期", "2026-12-01 样本：20261030 47.94%、20261031 42.67%，两日 45.70%（section15_renewal_daily_vs_7d_sample_result.json）"]
+
+  - id: M-PAY-034
+    name: 当期金额续费率（财务口径）
+    synonyms: [当期续费率, 财务当期续费率, 当期财务续费率]
+    definition: 财务口径（DS 2026-12-01）：四类合计（自动扣费、升级、降级、周期重置）只按到期cohort看，仅在用户明确要“财务口径”时使用，且当期与7日两个都输出。当期续费率 = 当期续费金额 ÷ 当期到期应付金额：到期用户在 [到期−1, 到期] 内以四类任一方式续上的金额 ÷ 这批到期用户的应续金额。
+    table: T-003
+    type: ratio
+    expr: SUM(renew_same_day_amount_usd) / NULLIF(SUM(expire_amount_usd), 0)
+    numerator: M-PAY-022
+    denominator: M-PAY-031
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住", "零分母返回 NULL"]
+    time_axis: stat_date 为订阅到期日（到期 cohort）
+    unit: "%"
+    aggregation: rate
+    dimensions: [D-006]
+    traps: [P-20, P-21]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：当期续费率 = 当期续费金额 / 当期到期应付金额", "2026-12-01 样本：20261030 38.37%、20261031 40.09%，两日 $46,011.41 / $117,675.01 = 39.10%（section15_renewal_daily_vs_7d_sample_result.json）"]
+
+  - id: M-PAY-035
+    name: 7日金额续费率（财务口径）
+    synonyms: [7日财务续费率, 财务7日续费率]
+    definition: 财务口径（DS 2026-12-01）：四类合计（自动扣费、升级、降级、周期重置）只按到期cohort看，仅在用户明确要“财务口径”时使用，且当期与7日两个都输出。7日续费率 = 到期用户的 7 日续费金额 ÷ 当期到期应付金额：到期用户在 [到期−1, 到期+7] 内以四类任一方式续上的金额 ÷ 这批到期用户的应续金额；只用 7 日观察窗已结束的到期日。
+    table: T-003
+    type: ratio
+    expr: SUM(renew_7d_amount_usd) / NULLIF(SUM(expire_amount_usd), 0)
+    numerator: M-PAY-023
+    denominator: M-PAY-031
+    filters: ["p_date 与 stat_date（到期日）双约束", "is_7d_closed = 1", "5 个 rollup 维度全部钉住", "零分母返回 NULL"]
+    time_axis: stat_date 为订阅到期日（到期 cohort）
+    unit: "%"
+    aggregation: rate
+    dimensions: [D-006]
+    traps: [P-13, P-20, P-21]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：7d续费率 = 到期用户的7d续费金额 / 当期到期应付金额", "2026-12-01 样本：20261030 49.25%、20261031 47.44%，两日 48.48%（section15_renewal_daily_vs_7d_sample_result.json）"]
+
+  - id: M-PAY-036
+    name: 首订订单量
+    synonyms: [首订订单数, 首订单量, 新订订单量]
+    definition: 统计期内首次订阅订单（pay_type=NEW_SUB）的笔数，按订单号去重；重新订阅不算。交易类型维度可拆任意类型；本卡为常问类型单列（DS 2026-12-01）。
+    table: T-001
+    type: atomic
+    expr: COUNT(DISTINCT payment_id)
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'NEW_SUB'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
+    unit: 单
+    aggregation: total
+    dimensions: [D-001, D-004, D-005]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：21,273 单（2026-12-01 生产按类型汇总）"]
+
+  - id: M-PAY-037
+    name: 积分包GMV
+    synonyms: [积分包收入, 积分包金额, 加量包GMV, addon GMV]
+    definition: 统计期内积分包订单（pay_type=ADDON）的实付金额合计，含税款和服务费，不扣退款。交易类型维度可拆任意类型；本卡为常问类型单列（DS 2026-12-01）。
+    table: T-001
+    type: atomic
+    expr: SUM(CAST(amount_received_usd AS DOUBLE))
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'ADDON'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
+    unit: USD
+    aggregation: total
+    dimensions: [D-001, D-004, D-005]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：$1,247,287.12（2026-12-01 生产按类型汇总）"]
+
+  - id: M-PAY-038
+    name: 积分包支付订单量
+    synonyms: [积分包订单量, 积分包订单数, 加量包订单量]
+    definition: 统计期内积分包订单（pay_type=ADDON）的笔数，按订单号去重。交易类型维度可拆任意类型；本卡为常问类型单列（DS 2026-12-01）。
+    table: T-001
+    type: atomic
+    expr: COUNT(DISTINCT payment_id)
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'ADDON'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
+    unit: 单
+    aggregation: total
+    dimensions: [D-001, D-004, D-005]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：19,575 单（2026-12-01 生产按类型汇总）"]
+
+  - id: M-PAY-039
+    name: 套餐升级GMV
+    synonyms: [升级GMV, 套餐升级金额, 升级收入]
+    definition: 统计期内套餐升级订单（pay_type=UPGRADE）的实付金额合计（升级补差价），含税款和服务费，不扣退款。交易类型维度可拆任意类型；本卡为常问类型单列（DS 2026-12-01）。
+    table: T-001
+    type: atomic
+    expr: SUM(CAST(amount_received_usd AS DOUBLE))
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'UPGRADE'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
+    unit: USD
+    aggregation: total
+    dimensions: [D-001, D-004, D-005]
+    disclaimer: 含少量被数仓误判为升级的 iOS 首次订阅（子类型 FIRST_SUB，2026-10 共 59 单、$2,295），已记数仓待办 DW-09；修正前按 pay_type 计入并在交付时注明。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：$581,647.15（其中子类型为 FIRST_SUB 的 59 单 $2,295.16）（2026-12-01 生产按类型汇总）"]
+
+  - id: M-PAY-040
+    name: 套餐升级支付订单量
+    synonyms: [套餐升级订单量, 升级订单量, 套餐升级订单数, 升级订单数, 升级支付订单量]
+    definition: 统计期内套餐升级订单（pay_type=UPGRADE）的笔数，按订单号去重。交易类型维度可拆任意类型；本卡为常问类型单列（DS 2026-12-01）。
+    table: T-001
+    type: atomic
+    expr: COUNT(DISTINCT payment_id)
+    filters: ["is_valid_order = 1", "UPPER(pay_type) = 'UPGRADE'", "p_date 与 pay_date 双约束"]
+    time_axis: pay_date（支付日，UTC+8）
+    unit: 单
+    aggregation: total
+    dimensions: [D-001, D-004, D-005]
+    disclaimer: 含少量被数仓误判为升级的 iOS 首次订阅（子类型 FIRST_SUB，2026-10 共 59 单、$2,295），已记数仓待办 DW-09；修正前按 pay_type 计入并在交付时注明。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：7,392 单（其中子类型为 FIRST_SUB 的 59 单）（2026-12-01 生产按类型汇总）"]

@@ -1,0 +1,73 @@
+{
+  "checked_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "instance_id": "20261201060902865ggf1jaktdjm2",
+  "metric_ids": [
+    "M-PAY-028",
+    "M-PAY-029",
+    "M-PAY-030",
+    "M-PAY-001"
+  ],
+  "scope": "全站；支付日 20261031；有效订单；按 pay_type 拆分",
+  "data": [
+    {
+      "pay_type": "ADDON",
+      "orders": 770,
+      "users": 522,
+      "gmv_usd": 52690.2494
+    },
+    {
+      "pay_type": "RENEW",
+      "orders": 826,
+      "users": 822,
+      "gmv_usd": 26982.9145
+    },
+    {
+      "pay_type": "NEW_SUB",
+      "orders": 690,
+      "users": 689,
+      "gmv_usd": 25498.8437
+    },
+    {
+      "pay_type": "UPGRADE",
+      "orders": 236,
+      "users": 212,
+      "gmv_usd": 17604.647
+    },
+    {
+      "pay_type": "CYCLE_RESET",
+      "orders": 151,
+      "users": 129,
+      "gmv_usd": 13737.9311
+    },
+    {
+      "pay_type": "RESUBSCRIBE",
+      "orders": 123,
+      "users": 122,
+      "gmv_usd": 4838.655
+    },
+    {
+      "pay_type": "API",
+      "orders": 7,
+      "users": 7,
+      "gmv_usd": 900.0
+    },
+    {
+      "pay_type": "DOWNGRADE",
+      "orders": 5,
+      "users": 5,
+      "gmv_usd": 95.1726
+    }
+  ],
+  "derived": {
+    "pay_gmv_total_usd": 142348.4133,
+    "renewal_all_types_gmv_usd": 58420.6652,
+    "renewal_all_types_orders": 1218,
+    "note": "全续订类型用户数跨类型不可直接相加，需单独去重"
+  },
+  "limitations": [
+    "仅 20261031 一天样本"
+  ],
+  "definition_status": "historical_superseded_20261201",
+  "superseded_note": "DS 2026-12-01：当日续费统一用续费表（自动扣费），订单表自然日口径只作历史对照；当前证据见 section15_cohort_renewal_k115_result.json"
+}

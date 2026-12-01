@@ -18,13 +18,12 @@ dimensions:
     expr: "CASE WHEN UPPER(pay_platform)='WEB' THEN 'Web' WHEN UPPER(pay_platform) IN ('IOS','ANDROID') THEN 'App' ELSE 'UNKNOWN' END"
     values: {Web: "pay_platform='WEB'", App: "pay_platform IN ('IOS','ANDROID')", UNKNOWN: 单列展示，不并入 App}
     applies_to: [T-001]
-    notes: B-01 已裁决，App 不再沿用「非 Web」的写法。细分到 iOS/Android 时直接用 UPPER(pay_platform)。跨端人群用 reg_platform（P-12）。
-    open_question: OQ-05
+    notes: B-01 已裁决，App 不再沿用「非 Web」的写法。细分到 iOS/Android 时直接用 UPPER(pay_platform)。跨端人群用 reg_platform（P-12）。OQ-05 已决：端别按客户端划分，不按设备型号——iPad 上用 App 归 iOS（App），iPad 浏览器归 Web；Web-H5 是 Web 的子端。T-001 无设备字段，不能单独拆 iPad。
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-25
-    evidence: ["R0 B-01 DS 采纳"]
+    reviewed_at: "2026-12-01"
+    evidence: ["R0 B-01 DS 采纳", "OQ-05 DS 2026-12-01：按客户端划分端别"]
 
   - id: D-002
     name: 交易类型
@@ -65,9 +64,8 @@ dimensions:
     synonyms: [当日新客, 当天注册, 新用户（当日）]
     expr: "CASE WHEN s.min_signup_date IS NULL OR s.min_signup_date > <行为日> THEN '注册日未知' WHEN s.min_signup_date = <行为日> THEN '当日新' ELSE '老' END"
     values: {当日新: 注册日 = 行为日, 老: 注册日 < 行为日, 注册日未知: 单列展示，不并入新老}
-    applies_to: [T-001, T-002, T-004]
-    notes: JOIN shared_cte.signup ON user_id。用户直接说「新用户」这类裸词时，要回问指的是当日新还是期间新（B-06）。
-    traps: [P-25]
+    applies_to: [T-001, T-002]
+    notes: 注册日取用户画像表 ads_pollo_user_profile_dfp（shared_cte.signup）。JOIN shared_cte.signup ON user_id。用户直接说「新用户」这类裸词时，要回问指的是当日新还是期间新（B-06）。
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -79,9 +77,8 @@ dimensions:
     synonyms: [当月新客, 当季新客, 当周新客, 期间新客]
     expr: "CASE WHEN s.min_signup_date IS NULL THEN '注册日未知' WHEN s.min_signup_date BETWEEN <期间起> AND <期间止> THEN '期间新' WHEN s.min_signup_date < <期间起> THEN '期间老' ELSE '注册日未知' END"
     values: {期间新: 注册日落在当周/月/季内, 期间老: 注册日早于期间起始日, 注册日未知: 单列展示}
-    applies_to: [T-001, T-002, T-004]
-    notes: 例如 Q3 的期间是 2026-07-01 至 2026-09-30。周度按业务周，从周日开始到周六结束（R1 C5）。
-    traps: [P-25]
+    applies_to: [T-001, T-002]
+    notes: 注册日取用户画像表 ads_pollo_user_profile_dfp（shared_cte.signup）。例如 Q3 的期间是 2026-07-01 至 2026-09-30。周度按业务周，从周日开始到周六结束（R1 C5）。
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -189,7 +186,7 @@ dimensions:
     expr: "device_type"
     values: {电脑: 电脑, 手机: 手机, 平板: 平板, 未知: 未知, 不适用: APP 投放的固定取值}
     applies_to: [T-010]
-    notes: 消耗和注册可能落在不同设备行（P-38），按设备拆 ROI、CAC 会失真。
+    notes: 消耗和注册可能落在不同设备行（P-38），按设备拆 CAC、ROAS 会失真。ROI 已删除。
     traps: [P-38]
     status: pending_review
     owner: 数据组

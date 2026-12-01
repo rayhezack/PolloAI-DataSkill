@@ -9,8 +9,8 @@
     "AGT": 8
   },
   "expected_behaviors": {
-    "answer": 16,
-    "clarify": 6,
+    "answer": 18,
+    "clarify": 4,
     "plan": 10,
     "explain_unavailable": 3,
     "explain_removed": 2,

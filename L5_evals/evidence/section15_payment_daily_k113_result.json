@@ -1,0 +1,56 @@
+{
+  "query": "K-113",
+  "parameters": {
+    "start_date": "20261030",
+    "end_date": "20261031"
+  },
+  "checked_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "instance_id": "20261201072547769gk2xavt9ikk2",
+  "columns": [
+    "row_type",
+    "period_start",
+    "period_end",
+    "pay_gmv_usd",
+    "pay_orders",
+    "pay_users",
+    "refund_usd",
+    "refund_rate",
+    "net_gmv_usd"
+  ],
+  "data": [
+    {
+      "row_type": "daily",
+      "period_start": "20261030",
+      "period_end": "20261030",
+      "pay_gmv_usd": 140304.90543860727,
+      "pay_orders": 2902,
+      "pay_users": 2567,
+      "refund_usd": "2405.4044",
+      "refund_rate": "0.017144121885692186",
+      "net_gmv_usd": "137899.501"
+    },
+    {
+      "row_type": "daily",
+      "period_start": "20261031",
+      "period_end": "20261031",
+      "pay_gmv_usd": 142348.41329116916,
+      "pay_orders": 2808,
+      "pay_users": 2380,
+      "refund_usd": "615.3389",
+      "refund_rate": "0.004322766132568992",
+      "net_gmv_usd": "141733.0744"
+    },
+    {
+      "row_type": "period_total",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "pay_gmv_usd": 282653.3187297764,
+      "pay_orders": 5710,
+      "pay_users": 4732,
+      "refund_usd": "3020.7433",
+      "refund_rate": "0.010687096524793077",
+      "net_gmv_usd": "279632.5754"
+    }
+  ]
+}

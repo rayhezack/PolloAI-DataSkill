@@ -2,7 +2,7 @@
 
 交接日期：2026-12-01（Asia/Shanghai）
 仓库：[rayhezack/PolloAI-DataSkill](https://github.com/rayhezack/PolloAI-DataSkill)
-本地工作目录：`/Users/ray/Desktop/Codex Projects/Pollo Projects/数据基建/semantic`
+本地工作目录：`/Users/ray/Desktop/Pollo Claude Projects/数据基建/26Q4/A:B实验平台/semantic`（2026-12-01 由 Codex 目录迁入；原目录不再编辑）
 当前远端分支：`origin/main`
 交接基线提交：`e40702d Add linked step-by-step knowledge base review navigation`
 
@@ -25,7 +25,7 @@
 在仓库根目录执行：
 
 ```bash
-cd "/Users/ray/Desktop/Codex Projects/Pollo Projects/数据基建/semantic"
+cd "/Users/ray/Desktop/Pollo Claude Projects/数据基建/26Q4/A:B实验平台/semantic"
 
 git status --short
 git log --oneline -8
@@ -425,9 +425,9 @@ SQL 不能只看文件名；必须核对参数、端、时间窗口、过滤、�
 
 当前报告：
 
-- 16 道预期直接回答；
+- 18 道预期直接回答（2026-12-01 GQ-036/037 由回问改为回答）；
 - 10 道预期先规划；
-- 6 道预期先回问；
+- 4 道预期先回问；
 - 3 道预期解释不可用；
 - 2 道预期解释已删除；
 - 1 道预期解释超出范围；

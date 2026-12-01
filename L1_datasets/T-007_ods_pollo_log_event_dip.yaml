@@ -28,3 +28,6 @@ evidence:
   - "2026-11-25 核查（20261031，event_id 非空）：anon_id UV 144,168；uid UV 96,779；未登录 anon UV 113,914"
   - "Section 02，2026-11-26 DS：确认本表用于注册访问 UV，按非空 uid 去重，所有有效事件都算访问"
   - "Section 08 DS：用户域整体同意进入 pilot（限制见 Section 08）"
+not_for:
+  - 访客 UV 的默认来源：默认用 T-005 dau（M-USR-002），本表 anon_id 去重只在需要自定义事件过滤时使用
+  - 创作任务、成功、采纳等创作指标：取 T-006 / T-012

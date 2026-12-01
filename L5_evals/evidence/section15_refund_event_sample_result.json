@@ -1,0 +1,45 @@
+{
+  "checked_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "instance_id": "20261201060902865ggf1jaktdjm2",
+  "instance_note": "MCQA 会话模式下同一会话多条查询返回同一 instance_id，不代表只执行了一条 SQL",
+  "metric_ids": [
+    "M-PAY-003",
+    "M-PAY-004",
+    "M-PAY-002"
+  ],
+  "scope": "全站；退款完成日 20261030~31；status=succeeded；排除内部账号",
+  "data": [
+    {
+      "d": "20261030",
+      "n": 58,
+      "usd_all": 2405.4044,
+      "usd_ext": 2405.4044,
+      "null_usd": 0
+    },
+    {
+      "d": "20261031",
+      "n": 36,
+      "usd_all": 615.3389,
+      "usd_ext": 615.3389,
+      "null_usd": 0
+    }
+  ],
+  "cross_check_order_table": [
+    {
+      "d": "20261030",
+      "orders": 54,
+      "refund_usd": 2089.0582
+    },
+    {
+      "d": "20261031",
+      "orders": 36,
+      "refund_usd": 616.5244
+    }
+  ],
+  "limitations": [
+    "仅两个样本日",
+    "订单表对照只扫 2026 年支付的订单且按最近退款日近似，差异来自多次部分退款和更早支付的订单",
+    "两日内部账号退款均为 0"
+  ]
+}
