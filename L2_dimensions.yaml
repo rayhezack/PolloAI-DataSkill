@@ -143,7 +143,7 @@ dimensions:
   - id: D-010
     name: 广告匹配层级
     synonyms: [match_level, 匹配层级, 归因层级]
-    notes: 仅 T-008；Section09 已确认注册日 cohort 表适用范围。总量不筛层级，不能套到 T-010。
+    notes: 仅 T-008。DS 2026-12-01：广告域暂只用投放日表，本维度暂不使用；Section09 已确认注册日 cohort 表适用范围。总量不筛层级，不能套到 T-010。
     expr: "match_level"
     values: {"1": "消耗与归因用户都匹配到（生产 SQL 说明）", "3": "有归因用户/GMV，无消耗（生产 SQL 说明）", "4": "有消耗，无归因用户（生产 SQL 说明）", "5": "只有安装（生产 SQL 说明）"}
     applies_to: [T-008]
@@ -158,8 +158,10 @@ dimensions:
     expr: "source_end"
     values: {WEB: Web 投放, APP: App 投放}
     applies_to: [T-008, T-010]
-    status: pending_review
+    status: pilot
     owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     evidence: ["2026-11-25 核查 T-010：仅 WEB/APP"]
 
   - id: D-012
@@ -182,8 +184,10 @@ dimensions:
     values: {SEM: 搜索广告（WEB）, 信息流: 信息流广告（WEB）, 汇总: APP 投放不拆渠道时的固定取值，不是汇总行}
     applies_to: [T-010]
     traps: [P-37]
-    status: pending_review
+    status: pilot
     owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     evidence: ["2026-11-25 核查 T-010：20261031 WEB 为 SEM/信息流，APP 全部为 '汇总'"]
 
   - id: D-014
@@ -192,8 +196,10 @@ dimensions:
     expr: "device_type"
     values: {电脑: 电脑, 手机: 手机, 平板: 平板, 未知: 未知, 不适用: APP 投放的固定取值}
     applies_to: [T-010]
-    notes: 消耗和注册可能落在不同设备行（P-38），按设备拆 CAC、ROAS 会失真。ROI 已删除。
+    notes: 消耗和注册可能落在不同设备行（P-38），按设备拆 CAC、ROAS 会失真，先按端或平台汇总再相除。ROI 已删除。
     traps: [P-38]
-    status: pending_review
+    status: pilot
     owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     evidence: ["2026-11-25 核查 T-010：20261031 取值"]

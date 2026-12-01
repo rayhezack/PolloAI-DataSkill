@@ -1,0 +1,164 @@
+{
+  "query": "K-109",
+  "parameters": {
+    "start_date": "20261001",
+    "end_date": "20261027",
+    "as_of_date": "20261201",
+    "window": "30"
+  },
+  "checked_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "instance_id": "20261201090306359g0bb30ajikk2",
+  "columns": [
+    "source_end",
+    "ad_platform",
+    "window_name",
+    "cost_usd",
+    "reg_d0",
+    "gmv_usd_n",
+    "ltv_usd",
+    "roas"
+  ],
+  "data": [
+    {
+      "source_end": "APP",
+      "ad_platform": "asa",
+      "window_name": "30",
+      "cost_usd": "28146.9065",
+      "reg_d0": 17500,
+      "gmv_usd_n": "51928.550744",
+      "ltv_usd": "2.9673457568",
+      "roas": "1.844911473450910138"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "google",
+      "window_name": "30",
+      "cost_usd": "27710.0036",
+      "reg_d0": 6645,
+      "gmv_usd_n": "16600.131134",
+      "ltv_usd": "2.498138620617005267",
+      "roas": "0.599066365115881833"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "kwai",
+      "window_name": "30",
+      "cost_usd": "0",
+      "reg_d0": 0,
+      "gmv_usd_n": "0",
+      "ltv_usd": null,
+      "roas": null
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "meta",
+      "window_name": "30",
+      "cost_usd": "171953.9206",
+      "reg_d0": 89104,
+      "gmv_usd_n": "168136.491867",
+      "ltv_usd": "1.886969068358322859",
+      "roas": "0.977799699363179277"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "tiktok",
+      "window_name": "30",
+      "cost_usd": "12771.19",
+      "reg_d0": 8436,
+      "gmv_usd_n": "14908.131707",
+      "ltv_usd": "1.767203853366524419",
+      "roas": "1.167325183244474477"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "端合计",
+      "window_name": "30",
+      "cost_usd": "240582.0207",
+      "reg_d0": 121685,
+      "gmv_usd_n": "251573.305452",
+      "ltv_usd": "2.067414270057936475",
+      "roas": "1.04568622675967074"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "bing",
+      "window_name": "30",
+      "cost_usd": "43144.46",
+      "reg_d0": 29235,
+      "gmv_usd_n": "30670.607923",
+      "ltv_usd": "1.049105795211219429",
+      "roas": "0.710881719761934672"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "google",
+      "window_name": "30",
+      "cost_usd": "353941.3019",
+      "reg_d0": 365254,
+      "gmv_usd_n": "263810.752744",
+      "ltv_usd": "0.722266567221714204",
+      "roas": "0.745351704725703841"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "meta",
+      "window_name": "30",
+      "cost_usd": "39.71",
+      "reg_d0": 49,
+      "gmv_usd_n": "0",
+      "ltv_usd": "0",
+      "roas": "0"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "naver",
+      "window_name": "30",
+      "cost_usd": "3660.1998",
+      "reg_d0": 1708,
+      "gmv_usd_n": "6857.52889",
+      "ltv_usd": "4.014946656908665105",
+      "roas": "1.873539496395797847"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "reddit",
+      "window_name": "30",
+      "cost_usd": null,
+      "reg_d0": 1,
+      "gmv_usd_n": "0",
+      "ltv_usd": "0",
+      "roas": null
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "yahoo",
+      "window_name": "30",
+      "cost_usd": "6729.2092",
+      "reg_d0": 3725,
+      "gmv_usd_n": "20518.629579",
+      "ltv_usd": "5.508356933959731544",
+      "roas": "3.049188837672040275"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "端合计",
+      "window_name": "30",
+      "cost_usd": "407514.8809",
+      "reg_d0": 399972,
+      "gmv_usd_n": "321857.519136",
+      "ltv_usd": "0.804700126848879422",
+      "roas": "0.789805561026814518"
+    },
+    {
+      "source_end": "总体",
+      "ad_platform": "总体",
+      "window_name": "30",
+      "cost_usd": "648096.9016",
+      "reg_d0": 521657,
+      "gmv_usd_n": "573430.824588",
+      "ltv_usd": "1.099248787206919489",
+      "roas": "0.884791800689577622"
+    }
+  ]
+}

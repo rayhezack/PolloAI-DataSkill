@@ -1,7 +1,7 @@
 id: T-008
 table: mc_prd.ads_pollo_ad_attribution_daily_dip
 domain: AD
-purpose: 注册日 cohort 广告归因表（Section09 已确认纳入）：注册 cohort、注册日起算 D3/D7、支持范围内的 campaign/adgroup 下钻使用本表；默认投放日问题使用 T-010。用户/GMV 按注册日，消耗按花费日、安装按安装日，不能将日粒度成本比值解释为同批获客表现。
+purpose: 【DS 2026-12-01：广告域暂只用投放日表 T-010，本表暂不使用，问数不要选它】注册日 cohort 广告归因表（Section09 曾确认纳入）：注册 cohort、注册日起算 D3/D7、支持范围内的 campaign/adgroup 下钻使用本表；默认投放日问题使用 T-010。用户/GMV 按注册日，消耗按花费日、安装按安装日，不能将日粒度成本比值解释为同批获客表现。
 grain: 一行 = stat_date × source_end × ad_platform × campaign_id × adgroup_id × country × match_level × is_first_purchase × product_type
 primary_key: [stat_date, source_end, ad_platform, campaign_id, adgroup_id, country, match_level, is_first_purchase, product_type]
 partition:
@@ -11,7 +11,7 @@ partition:
 default_filters:
   - source_end = 'WEB'（本轮仅Web，App不纳入）
   - is_first_purchase = '汇总' AND product_type = 'ALL'   # 主行：带消耗、安装、归因用户、GMV；其它行是首购 GMV 拆分行（P-33）
-time_axis: stat_date 对 cohort_user_cnt 和 GMV 为注册日，对 cost_usd 为花费日，对 install_cnt 为安装日；金额/人数北京时间，消耗沿账户时区；大盘CAC（M-AD-007）与渠道CAC（M-AD-014）按DS确认采用同日/同期付费渠道成本与付费渠道注册比率；生产旧说明建议周/月用于减小日期错位，不能把该建议当成DS未批准的日指标禁用规则。
+time_axis: stat_date 对 cohort_user_cnt 和 GMV 为注册日，对 cost_usd 为花费日，对 install_cnt 为安装日；金额/人数北京时间，消耗沿账户时区；CAC 已于 2026-12-01 改用投放日表；生产旧说明建议周/月用于减小日期错位，不能把该建议当成DS未批准的日指标禁用规则。
 key_fields:
   source_end: 投放端 WEB / APP
   ad_platform: google / meta / bing / tiktok / asa / naver / yandex / kwai 等
@@ -35,6 +35,6 @@ reviewed_by: DS
 reviewed_at: "2026-11-27"
 not_for:
   - 投放日 D3/D7；本表的 D3/D7 从注册日起算，不得静默替换。
-  - 把本表付费渠道注册人数当作全部Web注册人数；本表不含自然注册。当前大盘及渠道CAC使用本表的Web付费渠道成本和注册日人数。
+  - 计算 CAC：DS 2026-12-01 起 CAC 改用投放日表 T-010（花费 ÷ 当天广告归因注册）；本表付费渠道注册也不等于全部 Web 注册
   - 把同日渠道CAC解释为同一批广告点击的转化成本；花费日和注册日不同，不承诺逐点击归因。
   - 未校准的campaign级成本比值；Web Google PMax/DG等须额外核验归因键。

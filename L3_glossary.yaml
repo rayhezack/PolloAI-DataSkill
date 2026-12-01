@@ -69,24 +69,24 @@ terms:
     reviewed_source: review/Section02_创作域_注册访问UV.md
   - term: 获客成本 CAC
     metric: M-AD-007
-    aliases: [CAC, 获客成本, 大盘总CAC, Web CAC, Web注册获客成本]
-    meaning: 仅Web：全部付费渠道成本合计/全部付费渠道注册合计，排除自然注册；与渠道CAC使用同一批付费渠道来源，仅汇总层级不同。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
+    aliases: [CAC, 获客成本, 大盘总CAC, Web CAC, 大盘CAC, App CAC]
+    meaning: DS 2026-12-01：投放日表花费 ÷ 当天广告归因注册（reg_user_cnt_d0），Web、App、总体分别给；不含自然注册。指明某个渠道时用渠道CAC M-AD-014。
+    reviewed_source: governance/changelog.md
   - term: 广告ROAS
     metric: M-AD-013
     aliases: [ROAS, 广告回收率, 广告回本率]
-    meaning: 本轮仅Web；同批成熟投放日期的广告归因GMV_N/广告成本，毛额回收，不表示利润。
-    reviewed_source: review/Section10_广告域_LTV与ROI衔接.md
-  - term: Web广告LTV
+    meaning: DS 2026-12-01：GMV_N ÷ 广告花费，投放日表，按 Web、App、总体给，全部平台；不说明窗口时给 D0、D14、D30。毛额回收，不表示利润。
+    reviewed_source: governance/changelog.md
+  - term: 广告LTV
     metric: M-AD-006
-    aliases: [LTV, 广告LTV, Web LTV]
-    meaning: 本库定义为Web投放日起算的GMV_N/D0广告归因注册数；分母不随N变化，不用大盘CAC分母，不计算ROI。
-    reviewed_source: review/Section10_广告域_LTV与ROI衔接.md
-  - term: Web广告渠道CAC
+    aliases: [LTV, Web LTV, App LTV, Web广告LTV]
+    meaning: DS 2026-12-01：GMV_N ÷ D0 广告归因注册，投放日表，按 Web、App、总体给；分母不随 N 变化；不说明窗口时给 D0、D14、D30；不算 ROI。
+    reviewed_source: governance/changelog.md
+  - term: 渠道CAC
     metric: M-AD-014
-    aliases: [渠道CAC, 广告渠道CAC, Google渠道CAC]
-    meaning: 该Web广告渠道当天/同期的广告成本/该渠道注册人数，不用整个Web注册作分母；同组渠道合计也须成本与注册范围对应。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
+    aliases: [广告渠道CAC, Google渠道CAC, Web广告渠道CAC]
+    meaning: DS 2026-12-01：该平台花费 ÷ 该平台当天广告归因注册，投放日表，按端 × 平台给。
+    reviewed_source: governance/changelog.md
   - term: 当日续费金额
     metric: M-PAY-028
     aliases: [当日续费, 当天续费金额]
@@ -150,7 +150,7 @@ ambiguous_terms:
   - term: CAC
     candidate_metrics: [M-AD-007, M-AD-014]
     action: resolve_from_context
-    prompt: 大盘总CAC用M-AD-007，汇总全部Web付费渠道；某广告渠道CAC用M-AD-014。两者分母均排除自然注册，不再把大盘CAC解释为全Web注册分母。
+    prompt: 没指明渠道给大盘CAC（M-AD-007，Web/App/总体）；指明渠道给渠道CAC（M-AD-014）。都用投放日表花费÷当天广告归因注册，不含自然注册（DS 2026-12-01）。
   - term: 访问注册率
     candidate_metrics: [M-USR-003, M-USR-009]
     action: clarify
@@ -168,29 +168,26 @@ ambiguous_terms:
     prompt: 用户明确说访客/未登录口径用M-USR-007，明确说登录用户用M-USR-010；未说明时同时给出两种口径并分别标注。M-USR-010尚为draft，无可执行SQL时如实说明。
     reviewed_source: governance/changelog.md
 table_routes:
-  - intent: 默认广告消耗、投放日注册/GMV
+  - intent: 广告域全部指标（DS 2026-12-01 唯一主表）
     table: T-010
     window_origin: 投放日
     available_windows: [D0, D14, D30, D60, D90, D180, D360, all]
     reviewed_source: review/Section09_广告域_表分工与CAC.md
-  - intent: 明确的注册cohort、注册日起算D3/D7、支持的campaign/adgroup下钻
+  - intent: 注册日起算的 D3/D7、注册 cohort、campaign/adgroup 下钻
     table: T-008
-    window_origin: 注册日（用户/GMV）；消耗与安装分别按花费日/安装日
-    available_windows: [D0, D3, D7, D14, D30, D60, D90, D180]
-    guard: 明确问投放日D3/D7时先说明主表不支持，不能静默改注册日起算；成本比率及campaign归因另核验。
-    reviewed_source: review/Section09_广告域_表分工与CAC.md
-  - intent: Web大盘总CAC、Web注册获客成本
-    table: T-008
-    denominator_table: T-008
-    metrics: [M-AD-007]
-    guard: 成本与注册均取全部Web付费渠道，按同日/同期合计；不含自然注册，不使用T-009全Web注册。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
-  - intent: 某Web广告渠道当天/同期注册CAC
-    table: T-008
-    metrics: [M-AD-014]
-    guard: 使用注册日cohort_user_cnt与同渠道花费日成本，不能用T-009全Web注册替代；不把注册日人数当成投放日D0注册。SQL核验状态见K-110。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
+    guard: DS 2026-12-01：广告域暂只用投放日表，注册日表暂不使用；遇到这类问题说明当前不支持，回问是否改看投放日表已有窗口（D0/D14/D30…）。
+    reviewed_source: governance/changelog.md
+  - intent: 大盘或渠道获客成本 CAC
+    table: T-010
+    metrics: [M-AD-007, M-AD-014]
+    guard: DS 2026-12-01 起用投放日表花费 ÷ 当天广告归因注册（reg_user_cnt_d0）；不再用注册日表，不关联全Web注册。
+    reviewed_source: governance/changelog.md
 unsupported_terms:
+  - term: CPM
+    aliases: [千次展示成本, 千次曝光成本]
+    action: explain_unavailable
+    meaning: DS 2026-12-01 暂停观测千次展示成本，当前不提供；指标卡 M-AD-017 保留为历史、不出数。
+    reviewed_source: governance/changelog.md
   - term: ROI
     aliases: [广告ROI, D0 ROI, D14 ROI, D30 ROI]
     action: explain_removed

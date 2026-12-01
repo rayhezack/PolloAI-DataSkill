@@ -9,14 +9,13 @@
     "AGT": 8
   },
   "expected_behaviors": {
-    "answer": 18,
+    "answer": 19,
     "clarify": 4,
     "plan": 10,
     "explain_unavailable": 3,
-    "explain_removed": 2,
-    "explain_out_of_scope": 1
+    "explain_removed": 2
   },
-  "stored_value_checks": 26,
+  "stored_value_checks": 23,
   "agent_evaluation_run": false,
   "note": "Only structure, references and stored values checked; no Agent accuracy or R3 result.",
   "errors": [],

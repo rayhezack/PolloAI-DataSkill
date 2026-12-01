@@ -1,0 +1,112 @@
+{
+  "query": "K-110",
+  "parameters": {
+    "start_date": "20261030",
+    "end_date": "20261031",
+    "as_of_date": "20261201"
+  },
+  "checked_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "instance_id": "20261201090306359g0bb30ajikk2",
+  "columns": [
+    "source_end",
+    "ad_platform",
+    "period_start",
+    "period_end",
+    "cost_usd",
+    "reg_users",
+    "channel_cac_usd"
+  ],
+  "data": [
+    {
+      "source_end": "APP",
+      "ad_platform": "meta",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "14654.5858",
+      "reg_users": 7020,
+      "channel_cac_usd": "2.087547834757834758"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "asa",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "1594.2449",
+      "reg_users": 1214,
+      "channel_cac_usd": "1.313216556836902801"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "google",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "1432.301",
+      "reg_users": 386,
+      "channel_cac_usd": "3.710624352331606218"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "tiktok",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "907.7",
+      "reg_users": 647,
+      "channel_cac_usd": "1.402936630602782071"
+    },
+    {
+      "source_end": "APP",
+      "ad_platform": "kwai",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "0",
+      "reg_users": 0,
+      "channel_cac_usd": null
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "google",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "33654.8729",
+      "reg_users": 34667,
+      "channel_cac_usd": "0.970804306689358756"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "bing",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "2597.41",
+      "reg_users": 1538,
+      "channel_cac_usd": "1.688823146944083225"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "yahoo",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "513.7297",
+      "reg_users": 256,
+      "channel_cac_usd": "2.006756640625"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "naver",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "257.512",
+      "reg_users": 87,
+      "channel_cac_usd": "2.959908045977011494"
+    },
+    {
+      "source_end": "WEB",
+      "ad_platform": "meta",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "cost_usd": "8.71",
+      "reg_users": 7,
+      "channel_cac_usd": "1.244285714285714286"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
--- status: pending_review
+-- status: deprecated
+-- DS 2026-12-01：广告域暂只用投放日表，注册日表模板暂停使用。
 -- K-108 注册日 cohort GMV 核验；T-008；USD。
 -- 本模板只输出 D3/D7，不能冒充投放日起算的 D3/D7；不计算LTV；内部ROI已删除。
 -- 参数均为北京时间 yyyymmdd。输出注册cohort人数作参考，不输出成本、不计算比率；所有行用同一批已满 D7 的注册日期。

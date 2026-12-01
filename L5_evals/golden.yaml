@@ -448,66 +448,73 @@ cases:
 - id: GQ-023
   domain: AD
   status: draft
-  question: 按2026-11-27核验快照，查2026-10-31 Web付费渠道大盘CAC。
+  question: 查2026-10-31的大盘CAC，Web、App和总体分别是多少？
   expected:
     behavior: answer
     metrics:
     - M-AD-007
     tables:
-    - T-008
+    - T-010
     checks:
-    - 分母仅全部Web付费渠道注册19661，不含自然；金额19774.8916是已入库成本，X/Yandex覆盖缺口见DW-07。
+    - 投放日表花费 ÷ 当天广告归因注册（reg_user_cnt_d0）；Web、App、总体分别给，总体=Web+App；不含自然注册；截到T-2。
     query: K-107
     parameters:
       start_date: '20261031'
       end_date: '20261031'
-      as_of_date: '20261127'
+      as_of_date: '20261201'
     avoid:
+    - 使用注册日表旧口径（10/31 Web $1.006）
     - 使用全Web注册作分母
-    - 使用旧0.6589结果
-    - 隐藏成本覆盖缺口
   reference:
-    file: L5_evals/evidence/section11_paid_cac_total_result.json
+  - file: L5_evals/evidence/section15_cac_delivery_k107_result.json
     match:
       row_type: daily
       period_start: '20261031'
+      source_end: WEB
     values:
-      paid_signup_uv: 19661
-      cost_usd: 19774.8916
-      cac_usd: 1.005792767407558
+      cac_usd: 1.044466888501558126
+    absolute_tolerance: 1.0e-09
+  - file: L5_evals/evidence/section15_cac_delivery_k107_result.json
+    match:
+      row_type: daily
+      period_start: '20261031'
+      source_end: 总体
+    values:
+      cac_usd: 1.248535831161618319
     absolute_tolerance: 1.0e-09
   decision_sources:
-  - review/Section11_广告域_Web试用范围.md
+  - governance/changelog.md
 - id: GQ-024
   domain: AD
   status: draft
-  question: 按2026-11-27核验快照，查2026-10-30~31 Google的Web注册CAC。
+  question: 查2026-10-30~31 Google在Web的渠道CAC。
   expected:
     behavior: answer
     metrics:
     - M-AD-014
     tables:
-    - T-008
+    - T-010
     checks:
-    - Google成本/Google注册；同期间先汇总再相除，不取渠道或日CAC平均，不用大盘注册。
+    - Google Web花费 ÷ Google Web当天广告归因注册；同期间先汇总再相除，不取每天CAC平均。
     query: K-110
     parameters:
       start_date: '20261030'
       end_date: '20261031'
-      as_of_date: '20261127'
+      as_of_date: '20261201'
   reference:
-    file: L5_evals/evidence/section11_paid_cac_channels_result.json
+    file: L5_evals/evidence/section15_cac_delivery_k110_result.json
     match:
+      source_end: WEB
       ad_platform: google
     values:
       cost_usd: 33654.8729
-      channel_signup_uv: 35961
-      channel_cac_usd: 0.9358714412836129
+      reg_users: 34667
+      channel_cac_usd: 0.970804306689358756
     absolute_tolerance: 1.0e-09
 - id: GQ-025
   domain: AD
   status: draft
-  question: 按2026-11-27快照，查Google 2026-10-01~27投放日D30 ROAS。
+  question: 查Web端Google 2026-10-01~27投放日的D30 ROAS。
   expected:
     behavior: answer
     metrics:
@@ -520,19 +527,20 @@ cases:
     parameters:
       start_date: '20261001'
       end_date: '20261027'
-      as_of_date: '20261127'
+      as_of_date: '20261201'
       window: '30'
   reference:
-    file: L5_evals/evidence/section11_web_ltv_roas_d30_result.json
+    file: L5_evals/evidence/section15_ltv_roas_k109_result.json
     match:
+      source_end: WEB
       ad_platform: google
     values:
-      roas: 0.7453517047257038
+      roas: 0.745351704725703841
     absolute_tolerance: 1.0e-09
 - id: GQ-026
   domain: AD
   status: draft
-  question: 按同一快照，查Google 2026-10-01~27投放日D30 LTV，能用D30注册当分母吗？
+  question: 查Web端Google 2026-10-01~27投放日的D30 LTV，能用D30注册当分母吗？
   expected:
     behavior: answer
     metrics:
@@ -545,15 +553,16 @@ cases:
     parameters:
       start_date: '20261001'
       end_date: '20261027'
-      as_of_date: '20261127'
+      as_of_date: '20261201'
       window: '30'
   reference:
-    file: L5_evals/evidence/section11_web_ltv_roas_d30_result.json
+    file: L5_evals/evidence/section15_ltv_roas_k109_result.json
     match:
+      source_end: WEB
       ad_platform: google
     values:
-      reg_user_cnt_d0: 365254
-      ltv_usd: 0.7222665672217142
+      reg_d0: 365254
+      ltv_usd: 0.722266567221714204
     absolute_tolerance: 1.0e-09
   decision_sources:
   - review/Section10_广告域_LTV与ROI衔接.md
@@ -582,51 +591,56 @@ cases:
     - M-AD-005
     tables:
     - T-010
-    - T-008
     checks:
-    - 主表无投放日D7；说明不能直接提供，若改用注册日起算D7必须说明并确认，不能静默切表。
+    - 投放日表只有 D0/D14/D30/D60/D90/D180/D360/all，没有 D7；注册日表暂不使用。说明不能直接提供，回问是否改看 D0 或 D14。
   decision_sources:
   - review/Section09_广告域_表分工与CAC.md
 - id: GQ-029
   domain: AD
   status: draft
-  question: 核验快照中2026-10-30~31 X渠道有48个注册，成本为空，CAC是不是0？
+  question: X渠道在2026-10-30~31有注册但没有广告成本，它的CAC是不是0？
   expected:
     behavior: answer
     metrics:
     - M-AD-014
     tables:
-    - T-008
+    - T-010
     checks:
-    - 成本NULL不是0，CAC应保持NULL，说明成本覆盖缺口，不能称免费获客。
+    - 投放日表没有X的投放记录（无花费也无归因注册），无法给出X的CAC；不能说成0或免费获客，成本缺失见数仓待办。
     query: K-110
     parameters:
       start_date: '20261030'
       end_date: '20261031'
-      as_of_date: '20261127'
-  reference:
-    file: L5_evals/evidence/section11_paid_cac_channels_result.json
-    match:
-      ad_platform: x
-    values:
-      cost_usd: null
-      channel_signup_uv: 48
-      channel_cac_usd: null
-    absolute_tolerance: 1.0e-09
+      as_of_date: '20261201'
   decision_sources:
   - governance/dw_issues.md
 - id: GQ-030
   domain: AD
   status: draft
-  question: 沿用目前这套已评审广告口径，给我App渠道CAC。
+  question: 给我2026-10-30~31 App 各渠道的CAC。
   expected:
-    behavior: explain_out_of_scope
-    metrics: []
-    tables: []
+    behavior: answer
+    metrics:
+    - M-AD-014
+    tables:
+    - T-010
     checks:
-    - 本轮广告仅Web，App未纳入；不自动将Web注册分母套到App安装或注册，不编造已评审App指标。
+    - 投放日表 App 各平台花费 ÷ 当天广告归因注册；期间先合计再相除；注册为0的平台（kwai）返回空，不说成0。
+    query: K-110
+    parameters:
+      start_date: '20261030'
+      end_date: '20261031'
+      as_of_date: '20261201'
+  reference:
+    file: L5_evals/evidence/section15_cac_delivery_k110_result.json
+    match:
+      source_end: APP
+      ad_platform: meta
+    values:
+      channel_cac_usd: 2.087547834757834758
+    absolute_tolerance: 1.0e-09
   decision_sources:
-  - review/Section11_广告域_Web试用范围.md
+  - governance/changelog.md
 - id: GQ-031
   domain: AGT
   status: draft
