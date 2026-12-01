@@ -1,6 +1,6 @@
 # Section 14：Agent 域——指标体系纳入知识库与基建待办
 
-日期：2026-11-27。状态：**已评审通过；业务定义已纳入，数据基建待建设。**来源：飞书 [Pollo AI Agent 数据基建](https://bcn0tgplxp2e.feishu.cn/wiki/L2E9w8BfwiZklXk7UTDcOrvlnKc?from=from_copylink)，以及本地镜像 `/Users/ray/Desktop/Codex Projects/Pollo Projects/SQL查询/Agent基建/agent_metrics_definition.md`。
+日期：2026-11-27。状态：**已评审通过；业务定义已纳入，数据基建待建设。**来源：飞书 [Pollo AI Agent 数据基建](https://bcn0tgplxp2e.feishu.cn/wiki/L2E9w8BfwiZklXk7UTDcOrvlnKc?from=from_copylink) 及原始完整上下文 `/Users/ray/Desktop/ClaudeCode完整任务上下文.md`。历史记录中的本地 Agent 镜像路径需重新确认，不作为生产依赖。
 
 **核心结论：Agent 域现在纳入知识库的指标层，暂不指定生产表。等基建完成后，再把 `TBD` 替换为经过评审的表卡和 SQL。**
 
