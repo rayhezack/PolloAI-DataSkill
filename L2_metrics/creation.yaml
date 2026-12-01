@@ -4,6 +4,7 @@ metrics:
   - id: M-CRE-001
     name: 创作任务数
     synonyms: [任务数, 生成任务数, 有效任务数, 生成次数]
+    definition: 统计期内用户发起的创作任务数，按任务创建日、任务 ID 去重。只要发起就算，含被风控/审核拦截、扣费失败、生成失败的任务；只排除内部账号和内部 IP（DS 2026-12-01）。
     table: T-006
     type: atomic
     expr: COUNT(DISTINCT record_id)
@@ -12,9 +13,11 @@ metrics:
     unit: 个
     aggregation: total
     dimensions: [D-007, D-008, D-009, D-004, D-005]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["R0 B-11 DS SQL：task_cnt", "2026-10：7,896,614"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 B-11 DS SQL：task_cnt", "2026-10：7,896,614"]
 
   - id: M-CRE-002
     name: 请求任务数
@@ -33,7 +36,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用；生产字段核验待补", "R0 B-11 DS SQL：submit_task_cnt", "2026-10：7,351,742（占任务 93.1%）"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 请求任务 234,363（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：submit_task_cnt", "2026-10：7,351,742（占任务 93.1%）"]
 
   - id: M-CRE-003
     name: 成功任务数
@@ -51,7 +54,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用；生产字段核验待补", "R0 B-11 DS SQL：success_task_cnt", "2026-10：6,946,038（占任务 88.0%）"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 成功任务 224,041（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：success_task_cnt", "2026-10：6,946,038（占任务 88.0%）"]
 
   - id: M-CRE-004
     name: 采纳任务数
@@ -71,11 +74,12 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用；生产字段核验待补", "R0 B-11 DS SQL：adopted_task_cnt", "2026-10：2,745,317"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 3日采纳任务 89,201（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：adopted_task_cnt", "2026-10：2,745,317"]
 
   - id: M-CRE-005
     name: 成功作品数
-    synonyms: [成功输出作品数, 产物数, 作品数]
+    synonyms: [作品数, 成功作品, 成功输出作品数, 产物数]
+    definition: 成功任务产出的作品数。“作品数”默认指本指标：只有大模型任务成功才有作品（DS 2026-12-01）。
     table: T-006
     type: atomic
     expr: SUM(success_output_cnt)
@@ -83,9 +87,11 @@ metrics:
     unit: 件
     aggregation: total
     dimensions: [D-007, D-008, D-009]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["R0 B-11 DS SQL：success_output_cnt", "2026-10：9,201,758"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 B-11 DS SQL：success_output_cnt", "2026-10：9,201,758"]
 
   - id: M-CRE-006
     name: 3日采纳作品数
@@ -104,7 +110,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用；生产字段核验待补", "R0 B-11（注释笔误已在 R0 I-2 更正）", "2026-10：3,078,159"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 3日采纳作品 99,352（section15_creation_metric_cards_20261031_result.json）", "R0 B-11（注释笔误已在 R0 I-2 更正）", "2026-10：3,078,159"]
 
   - id: M-CRE-007
     name: 积分消耗
@@ -123,12 +129,12 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用；生产字段核验待补", "R0 B-11 DS SQL：credit_consume", "R1 创作域第 2 版 DS：修正前只算成功任务", "2026-10 临时口径：118,480,427（全部有效任务直接求和为 151,954,808，没扣掉已返还的积分）"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 成功任务积分 3,869,181.5（临时口径）（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：credit_consume", "R1 创作域第 2 版 DS：修正前只算成功任务", "2026-10 临时口径：118,480,427（全部有效任务直接求和为 151,954,808，没扣掉已返还的积分）"]
 
   - id: M-CRE-008
     name: 创作用户数
     synonyms: [创作者数, 创作UV, 创作人数, 创作者]
-    definition: 当期有 ≥1 个有效创作任务的去重用户；全站按同人去重（R0 C3）。
+    definition: 统计期内至少发起过 1 个创作任务的去重用户；只发起了被拦截或失败的任务也算（DS 2026-12-01）。全站按同人去重（R0 C3）。
     table: T-006
     type: atomic
     expr: COUNT(DISTINCT user_id)
@@ -138,13 +144,15 @@ metrics:
     aggregation: total
     dimensions: [D-007, D-008, D-004, D-005]
     traps: [P-17, P-32]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["R0 C3", "20261031：28,827（用户×端 29,065）"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 C3", "20261031：28,827（用户×端 29,065）"]
 
   - id: M-CRE-009
     name: 创作渗透率
-    synonyms: [创作率, 活跃创作率]
+    synonyms: [渗透率, 创作率, 活跃创作率, 大盘创作渗透率]
     definition: 大盘报表口径：当日创作用户数 ÷ 当日注册访问 UV（M-USR-008，埋点表按 uid 去重）。大盘不要求创作用户出现在埋点访问人群中；全站直接按用户去重，分端分别计算。
     table: T-006
     type: ratio
@@ -155,9 +163,11 @@ metrics:
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-004]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["Section 03 DS 回复：大盘直接用当日创作 UV / 当日登录访问 UV；创作主表继续用 T-006", "原 28,827 / 96,695 = 29.8% 使用旧分母，已不作为新口径证据"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "Section 03 DS 回复：大盘直接用当日创作 UV / 当日登录访问 UV；创作主表继续用 T-006", "原 28,827 / 96,695 = 29.8% 使用旧分母，已不作为新口径证据"]
 
   - id: M-CRE-020
     name: 创作访问匹配用户数
@@ -171,9 +181,11 @@ metrics:
     unit: 人
     aggregation: total
     dimensions: [D-007, D-004]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["Section 03 DS 回复：分析创作链路需要以埋点登录访问 UV 为主表关联创作", "K-102 同时输出独立创作 UV 与匹配创作 UV，尚未远程执行"]
+    evidence: ["DS 2026-12-01：升为可试用；2026-12-01 生产首次跑通 20261031", "Section 03 DS 回复：分析创作链路需要以埋点登录访问 UV 为主表关联创作", "K-102 同时输出独立创作 UV 与匹配创作 UV，尚未远程执行"]
 
   - id: M-CRE-021
     name: 创作链路匹配渗透率
@@ -188,13 +200,16 @@ metrics:
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-004]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["Section 03 DS 回复：分析口径需关联登录访问 UV 与创作", "K-102 同时输出两种渗透率，尚未远程执行"]
+    evidence: ["DS 2026-12-01：升为可试用；2026-12-01 生产首次跑通 20261031", "Section 03 DS 回复：分析口径需关联登录访问 UV 与创作", "K-102 同时输出两种渗透率，尚未远程执行"]
 
   - id: M-CRE-010
     name: 人均创作任务数
     synonyms: [人均任务, 人均生成次数]
+    definition: 同一统计期的创作任务数 ÷ 创作用户数。
     table: T-006
     type: ratio
     expr: M-CRE-001 / M-CRE-008
@@ -204,13 +219,16 @@ metrics:
     unit: 个/人
     aggregation: rate
     dimensions: [D-007, D-008]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["2026-10 月度：7,896,614 / 422,584 = 18.7"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10 月度：7,896,614 / 422,584 = 18.7"]
 
   - id: M-CRE-011
     name: 任务成功率
     synonyms: [生成成功率, 成功率]
+    definition: 成功任务数 ÷ 创作任务数；分母含被拦截、失败的任务。“成功率”默认指本指标（DS 2026-12-01）。
     table: T-006
     type: ratio
     expr: M-CRE-003 / M-CRE-001
@@ -221,13 +239,16 @@ metrics:
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-009]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["2026-10：6,946,038 / 7,896,614 = 88.0%", "R1 创作域 Q2 DS：成功任务 ÷ 创作任务"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：6,946,038 / 7,896,614 = 88.0%", "R1 创作域 Q2 DS：成功任务 ÷ 创作任务"]
 
   - id: M-CRE-012
     name: 任务采纳率
     synonyms: [采纳率]
+    definition: 3 日采纳任务数 ÷ 成功任务数。“采纳率”默认指本指标；问作品采纳率或当天采纳时另用对应指标（DS 2026-12-01）。
     table: T-006
     type: ratio
     expr: M-CRE-004 / M-CRE-003
@@ -238,13 +259,16 @@ metrics:
     aggregation: rate
     dimensions: [D-007, D-008]
     traps: [P-27]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["2026-10：2,745,317 / 6,946,038 = 39.5%", "R1 创作域 Q2 DS：采纳任务 ÷ 成功任务"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：2,745,317 / 6,946,038 = 39.5%", "R1 创作域 Q2 DS：采纳任务 ÷ 成功任务"]
 
   - id: M-CRE-013
     name: 作品采纳率
     synonyms: [产物采纳率]
+    definition: 3 日采纳作品数 ÷ 成功作品数。
     table: T-006
     type: ratio
     expr: M-CRE-006 / M-CRE-005
@@ -255,9 +279,11 @@ metrics:
     aggregation: rate
     dimensions: [D-007, D-008]
     traps: [P-27]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["2026-10：3,078,159 / 9,201,758 = 33.5%", "R1 创作域 Q2 DS：采纳作品 ÷ 成功作品"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：3,078,159 / 9,201,758 = 33.5%", "R1 创作域 Q2 DS：采纳作品 ÷ 成功作品"]
 
   - id: M-CRE-014
     name: Dn再创作率（点位）
@@ -272,9 +298,11 @@ metrics:
     dimensions: [D-007]
     traps: [P-32]
     # 分端：基期与第 n 日都限定同一 platform_type
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["R0 C6", "基期 20261030：7,631 / 28,852 = 26.4%（T-005 预计算为 7,639 / 28,924）"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 C6", "基期 20261030：7,631 / 28,852 = 26.4%（T-005 预计算为 7,639 / 28,924）"]
 
   - id: M-CRE-015
     name: 生成成本
@@ -289,13 +317,16 @@ metrics:
     dimensions: [D-007, D-009]
     traps: [P-29]
     disclaimer: 成功任务的成本覆盖率 99.8%；缺口主要是 seedream-5-0-flash 图片任务，交付时注明覆盖率。
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["2026-10：$1,823,329.67", "成本为空 948,525 个：未提交厂商 543,224、提交后失败 392,878、成功但无成本 12,423（占成功任务 0.18%）", "R1 创作域第 2 版 DS 说明"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：$1,823,329.67", "成本为空 948,525 个：未提交厂商 543,224、提交后失败 392,878、成功但无成本 12,423（占成功任务 0.18%）", "R1 创作域第 2 版 DS 说明"]
 
   - id: M-CRE-016
     name: 人均积分消耗
     synonyms: [人均消耗]
+    definition: 同一统计期的积分消耗（临时口径：只算成功任务）÷ 创作用户数。
     table: T-006
     type: ratio
     expr: M-CRE-007 / M-CRE-008
@@ -306,14 +337,16 @@ metrics:
     unit: 积分/人
     aggregation: rate
     dimensions: [D-007, D-009]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["2026-10 月度（临时口径）：118,480,427 / 422,584 = 280.4"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10 月度（临时口径）：118,480,427 / 422,584 = 280.4"]
 
   - id: M-CRE-017
     name: 产出作品数
-    synonyms: [作品总数, 产出数, 输出作品数]
-    definition: 任务产出的全部作品，含失败作品。
+    synonyms: [产出数, 输出作品数, 全部产出数]
+    definition: 任务的全部产出数，含失败的产出；只作为作品成功率的分母，不作为“作品数”的默认含义。
     table: T-006
     type: atomic
     expr: SUM(output_cnt)
@@ -321,13 +354,16 @@ metrics:
     unit: 件
     aggregation: total
     dimensions: [D-007, D-008, D-009]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["R1 创作域 Q2 DS 新增（作品成功率的分母）", "2026-10：10,641,670"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R1 创作域 Q2 DS 新增（作品成功率的分母）", "2026-10：10,641,670"]
 
   - id: M-CRE-018
     name: 作品成功率
     synonyms: [产物成功率, 输出成功率]
+    definition: 成功作品数 ÷ 产出作品数。
     table: T-006
     type: ratio
     expr: M-CRE-005 / M-CRE-017
@@ -337,9 +373,11 @@ metrics:
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-008]
-    status: pending_review
+    status: pilot
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["R1 创作域 Q2 DS：成功产出作品数 ÷ 产出作品数", "2026-10：9,201,758 / 10,641,670 = 86.5%"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R1 创作域 Q2 DS：成功产出作品数 ÷ 产出作品数", "2026-10：9,201,758 / 10,641,670 = 86.5%"]
 
   - id: M-CRE-019
     name: 当天采纳任务数
@@ -358,3 +396,41 @@ metrics:
     reviewed_by: DS
     reviewed_at: 2026-11-26
     evidence: ["Section 04 DS：当天采纳纳入一期；Section 05 DS：默认来源 A，默认必须限定有效任务", "main@29f9758 的用户采纳日汇总实现；默认 SQL 为 K-104，明细对账草稿为 K-103", "2026-11-26 实跑生产三分区：20261031/20261124/20261125 有效采纳任务为 100856/96365/89998，完整粒度重复额外行均为 0；结果见 L5_evals/evidence/section05_adoption_sample_result.json；全链路对账未完成，不是 verified"]
+
+  - id: M-CRE-022
+    name: 当天采纳作品数
+    synonyms: [当日采纳作品数, 当天被采纳作品数]
+    definition: 某一天被下载、分享或复用的作品数，不管作品所属任务是哪天创建的；同一作品当天多次采纳只算 1 个（DS 2026-12-01）。
+    table: T-012
+    type: atomic
+    expr: SUM(adopt_date_output_cnt)   -- 按 stat_date（采纳日）分组；表内已按作品 video_id 去重
+    filters: ["is_valid_task = 1", "p_date 与 TO_CHAR(stat_date,'yyyymmdd') 同窗约束"]
+    time_axis: 采纳发生日 stat_date（UTC+8）
+    unit: 个
+    aggregation: total
+    disclaimer: 汇总表每天重写最近 3 天，近 3 天的数还会变；跨日相加是“作品·天”。和 3日采纳作品数（按任务创建日）是两个指标。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：补当日采纳作品数，用用户采纳日汇总表 adopt_date_output_cnt，并给出 SQL", "生产 SQL Sq_dws_pollo_creation_user_adopt_daily_dip.sql：adopt_date_output_cnt 为采纳日当天至少一次采纳的作品数（去重 video_id），11-26 新增", "2026-12-01 生产实跑：20261030 111,976、20261031 112,181（section15_creation_metric_cards_20261031_result.json）"]
+
+  - id: M-CRE-023
+    name: 当日作品采纳率
+    synonyms: [当天作品采纳率, 当日产物采纳率]
+    definition: 当天采纳作品数 ÷ 当天成功作品数（DS 2026-12-01 增加当日口径）。分子按采纳发生日、分母按任务创建日，同一天相除，不要求是同一批作品。“作品采纳率”不说明时仍指 3日口径。
+    table: T-012
+    type: ratio
+    expr: M-CRE-022 / NULLIF(M-CRE-005, 0)   -- 同一统计日
+    numerator: M-CRE-022
+    denominator: M-CRE-005
+    filters: ["分子同当天采纳作品数（采纳日汇总表，有效任务）", "分母同成功作品数（创作任务表，有效任务，按任务创建日）", "零分母返回 NULL"]
+    time_axis: 统计日（分子按采纳日、分母按任务创建日）
+    unit: "%"
+    aggregation: rate
+    disclaimer: 分子分母不是同一批作品，比率可能超过 100%；近 3 天分子还会变。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
+    evidence: ["DS 2026-12-01：作品采纳率除 3日口径外增加当日口径，当日采纳作品数参考采纳日汇总表", "2026-12-01 生产实跑：20261030 111,976 / 281,214 = 39.82%，20261031 112,181 / 296,623 = 37.82%"]

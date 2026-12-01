@@ -42,6 +42,26 @@ terms:
     aliases: [创作留存率, 再创作率]
     meaning: DS 2026-12-01：创作留存只看登录用户（按user_id）。
     reviewed_source: governance/changelog.md
+  - term: 采纳率
+    metric: M-CRE-012
+    aliases: [任务采纳率]
+    meaning: DS 2026-12-01 默认：3日采纳任务数 ÷ 成功任务数。问“作品采纳率”用 M-CRE-013，问“当天采纳”用 M-CRE-019。
+    reviewed_source: governance/changelog.md
+  - term: 成功率
+    metric: M-CRE-011
+    aliases: [任务成功率, 生成成功率]
+    meaning: DS 2026-12-01 默认：成功任务数 ÷ 创作任务数（分母含被拦截、失败的任务）。问“作品成功率”用 M-CRE-018。
+    reviewed_source: governance/changelog.md
+  - term: 作品数
+    metric: M-CRE-005
+    aliases: [产物数, 成功作品数]
+    meaning: DS 2026-12-01：作品数默认指成功输出的作品，只有大模型任务成功才有作品；全部产出（含失败）另为产出作品数 M-CRE-017，只作作品成功率分母。
+    reviewed_source: governance/changelog.md
+  - term: 创作渗透率
+    metric: M-CRE-009
+    aliases: [渗透率, 大盘创作渗透率]
+    meaning: DS 2026-12-01 默认大盘口径：当日创作用户数 ÷ 当日注册访问UV（埋点登录账号 uid 去重）。明确要分析链路时用匹配渗透率 M-CRE-021。
+    reviewed_source: review/Section03_创作域_分子匹配口径.md
   - term: 注册访问UV
     metric: M-USR-008
     aliases: [注册访问 UV, 埋点登录账号访问UV, 创作渗透分母]

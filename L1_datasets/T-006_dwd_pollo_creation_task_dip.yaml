@@ -9,7 +9,7 @@ partition:
   suffix: _dip
   read_rule: p_date = TO_CHAR(created_time,'yyyymmdd')（10/31 实测 100% 对齐）；同时限定 p_date 和 CAST(created_time AS DATE)
 default_filters:
-  - is_valid_task = 1        # 只排除风控和内部账号（R1 Q6）；擦边任务仍算有效（P-30）。大盘含 API 任务（R1 第 2 版）
+  - is_valid_task = 1        # 只排除内部账号（两套规则）和内部 IP（生产 SQL）；被风控/审核拦截、失败的任务都算有效，只要发起就是一次创作（DS 2026-12-01）；擦边任务也算（P-30）。大盘含 API 任务（R1 第 2 版）
 time_axis: created_time（任务创建时间，UTC+8）
 key_fields:
   record_id: 任务唯一键（2026-10 全月 8,081,462 行，无重复）

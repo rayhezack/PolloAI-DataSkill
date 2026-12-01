@@ -106,8 +106,10 @@ dimensions:
     applies_to: [T-006]
     notes: 全站创作用户按同人去重；各端创作用户占比不可相加（P-17）。
     traps: [P-17]
-    status: pending_review
+    status: pilot
     owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     evidence: ["2026-11-25 核查：20261031 仅 WEB/IOS/ANDROID 三值"]
 
   - id: D-008
@@ -118,8 +120,10 @@ dimensions:
     applies_to: [T-006, T-003, T-005]
     notes: 擦边 ≠ 风控，擦边任务仍属有效任务（P-30）。任务级标记与用户级标记口径不同。
     traps: [P-30]
-    status: pending_review
+    status: pilot
     owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     evidence: ["2026-11-25 核查：20261031 有效任务 248,185 中擦边 144,788（58%）"]
 
   - id: D-009
@@ -130,8 +134,10 @@ dimensions:
     applies_to: [T-006]
     traps: [P-31]
     notes: 创作大盘包含 API 任务，专项分析时再剔除（R1 创作域第 2 版，与支付一致）。
-    status: pending_review
+    status: pilot
     owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-01"
     evidence: ["2026-11-25 核查：20261031 取值 usage/reward/addon/api 及少量空值"]
 
   - id: D-010
