@@ -65,6 +65,7 @@ L5_evals/evidence/        已执行的样本查询及聚合结果（不等于黄
 scripts/lint.py           结构与引用校验
 scripts/check_golden.py   黄金题结构与固定值校验（不等于 Agent 实测）
 scripts/lookup.py         术语/指标精确检索
+scripts/build_catalog.py  生成全库指标卡总览 review/Section15_全库指标卡总览.md（口径改动后重跑）
 HANDOFF_TO_CLAUDE_CODE.md 系统交接文档
 ```
 

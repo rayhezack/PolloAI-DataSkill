@@ -1,0 +1,8304 @@
+{
+ "run_at": "2026-12-02",
+ "note": "支付域补 SQL：K-118/120 跑 2026-10 整月，K-119/121 跑 10/30~31",
+ "K-118": {
+  "params": {
+   "start_date": "20261001",
+   "end_date": "20261031"
+  },
+  "data": [
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 21820.475287920377,
+    "orders": 484,
+    "users": 349
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 22505.65323905,
+    "orders": 193,
+    "users": 130
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 44326.128526970344,
+    "orders": 677,
+    "users": 478
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1080.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1080.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 414.7146411772,
+    "orders": 13,
+    "users": 13
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 15715.404299899994,
+    "orders": 178,
+    "users": 145
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 16130.1189410772,
+    "orders": 191,
+    "users": 158
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 80.3591442833,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 15.12488529,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 95.4840295733,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8779.020655967393,
+    "orders": 484,
+    "users": 484
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 15690.554090181886,
+    "orders": 307,
+    "users": 307
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 24469.574746149345,
+    "orders": 791,
+    "users": 791
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 6071.30752057968,
+    "orders": 550,
+    "users": 550
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 29586.541856444186,
+    "orders": 745,
+    "users": 743
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 35657.849377024,
+    "orders": 1295,
+    "users": 1292
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 936.2953490291999,
+    "orders": 34,
+    "users": 33
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6903.1822276166995,
+    "orders": 118,
+    "users": 117
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7839.477576645899,
+    "orders": 152,
+    "users": 150
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 786.7057782672,
+    "orders": 26,
+    "users": 26
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 26143.211151189786,
+    "orders": 237,
+    "users": 210
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 26929.916929456984,
+    "orders": 263,
+    "users": 236
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 20947.07692988789,
+    "orders": 457,
+    "users": 338
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 22968.44230774438,
+    "orders": 228,
+    "users": 131
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 43915.51923763233,
+    "orders": 685,
+    "users": 468
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 380.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 380.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 143.93973057440002,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14437.876891560996,
+    "orders": 176,
+    "users": 155
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14581.816622135397,
+    "orders": 181,
+    "users": 160
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 65.43032916,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 65.43032916,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8114.4163358213955,
+    "orders": 509,
+    "users": 509
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 18251.56427010499,
+    "orders": 291,
+    "users": 291
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 26365.980605926365,
+    "orders": 800,
+    "users": 800
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4959.84044483879,
+    "orders": 503,
+    "users": 503
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 25020.12264855919,
+    "orders": 668,
+    "users": 666
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 29979.963093397957,
+    "orders": 1171,
+    "users": 1169
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 871.8547552361998,
+    "orders": 36,
+    "users": 36
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7975.2433081399995,
+    "orders": 129,
+    "users": 127
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8847.098063376197,
+    "orders": 165,
+    "users": 163
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 979.0266042520001,
+    "orders": 23,
+    "users": 23
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17402.950404117,
+    "orders": 221,
+    "users": 194
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18381.977008369,
+    "orders": 244,
+    "users": 217
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 19839.79353768102,
+    "orders": 403,
+    "users": 313
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 17212.593031383192,
+    "orders": 163,
+    "users": 120
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 37052.386569064314,
+    "orders": 566,
+    "users": 431
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 220.0,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 220.0,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 351.4930533382,
+    "orders": 11,
+    "users": 11
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14266.612898829999,
+    "orders": 156,
+    "users": 128
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14618.105952168195,
+    "orders": 167,
+    "users": 139
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 140.30603595000002,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 140.30603595000002,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 9221.730237769587,
+    "orders": 480,
+    "users": 480
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12409.7487422114,
+    "orders": 272,
+    "users": 272
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 21631.478979980995,
+    "orders": 752,
+    "users": 752
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4845.326578908393,
+    "orders": 468,
+    "users": 468
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 28070.878964144806,
+    "orders": 624,
+    "users": 622
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 32916.20554305318,
+    "orders": 1092,
+    "users": 1090
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 701.6537615785,
+    "orders": 32,
+    "users": 32
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6759.0308716827985,
+    "orders": 117,
+    "users": 114
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7460.684633261298,
+    "orders": 149,
+    "users": 146
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1949.2859680193,
+    "orders": 30,
+    "users": 29
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 15808.711268973204,
+    "orders": 218,
+    "users": 194
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17757.997236992505,
+    "orders": 248,
+    "users": 223
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 20394.02407151513,
+    "orders": 435,
+    "users": 309
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 22356.32255749996,
+    "orders": 211,
+    "users": 158
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 42750.34662901516,
+    "orders": 646,
+    "users": 464
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 930.0,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 930.0,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 83.27554031769998,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12653.686343804999,
+    "orders": 173,
+    "users": 140
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12736.961884122698,
+    "orders": 178,
+    "users": 145
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 45.8559,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 45.8559,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7850.6889688865995,
+    "orders": 439,
+    "users": 439
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 17488.316886221808,
+    "orders": 301,
+    "users": 301
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 25339.005855108382,
+    "orders": 740,
+    "users": 740
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5228.565009142396,
+    "orders": 468,
+    "users": 467
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 24991.41717898129,
+    "orders": 639,
+    "users": 638
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 30219.982188123657,
+    "orders": 1107,
+    "users": 1105
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 939.8657387399999,
+    "orders": 40,
+    "users": 40
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5193.498537746001,
+    "orders": 117,
+    "users": 114
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6133.364276485999,
+    "orders": 157,
+    "users": 154
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 668.5030766602,
+    "orders": 25,
+    "users": 25
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18307.38210591801,
+    "orders": 225,
+    "users": 193
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18975.885182578204,
+    "orders": 250,
+    "users": 218
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 19315.90120165857,
+    "orders": 428,
+    "users": 299
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 20938.036930209986,
+    "orders": 199,
+    "users": 124
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 40253.93813186869,
+    "orders": 627,
+    "users": 422
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 400.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 400.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 116.0345327208,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12303.454988927495,
+    "orders": 159,
+    "users": 129
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12419.489521648291,
+    "orders": 163,
+    "users": 133
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 35.63684645,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 35.63684645,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8800.0712076819,
+    "orders": 429,
+    "users": 429
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 13034.133553039193,
+    "orders": 262,
+    "users": 262
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 21834.204760721095,
+    "orders": 691,
+    "users": 691
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4931.605994132791,
+    "orders": 454,
+    "users": 454
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 24644.361939053404,
+    "orders": 600,
+    "users": 597
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 29575.967933186188,
+    "orders": 1054,
+    "users": 1051
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 491.94020795730006,
+    "orders": 24,
+    "users": 23
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6530.2307553532,
+    "orders": 104,
+    "users": 102
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7022.1709633105,
+    "orders": 128,
+    "users": 125
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1290.3563601244,
+    "orders": 30,
+    "users": 29
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 12420.548102574796,
+    "orders": 206,
+    "users": 191
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 13710.904462699198,
+    "orders": 236,
+    "users": 220
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 17620.53981955578,
+    "orders": 385,
+    "users": 284
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 22491.436314316805,
+    "orders": 190,
+    "users": 132
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 40111.9761338726,
+    "orders": 575,
+    "users": 416
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1220.0,
+    "orders": 9,
+    "users": 9
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1220.0,
+    "orders": 9,
+    "users": 9
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 286.3150652767,
+    "orders": 9,
+    "users": 9
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 13526.015797750002,
+    "orders": 186,
+    "users": 134
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 13812.3308630267,
+    "orders": 195,
+    "users": 143
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 34.6191906464,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 30.0,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 64.6191906464,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7832.833101424202,
+    "orders": 424,
+    "users": 424
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 15054.265291038402,
+    "orders": 243,
+    "users": 243
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 22887.098392462598,
+    "orders": 667,
+    "users": 667
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5448.037922397485,
+    "orders": 479,
+    "users": 479
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 22320.2698779726,
+    "orders": 582,
+    "users": 578
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 27768.307800370065,
+    "orders": 1061,
+    "users": 1056
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 982.0211366612001,
+    "orders": 31,
+    "users": 31
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6764.715424603201,
+    "orders": 113,
+    "users": 112
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7746.736561264403,
+    "orders": 144,
+    "users": 143
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1078.7411899638998,
+    "orders": 25,
+    "users": 24
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 16921.000751021187,
+    "orders": 204,
+    "users": 182
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17999.74194098509,
+    "orders": 229,
+    "users": 206
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 17520.6241405087,
+    "orders": 426,
+    "users": 294
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 16453.939324450006,
+    "orders": 167,
+    "users": 114
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 33974.56346495884,
+    "orders": 593,
+    "users": 407
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1440.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1440.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 167.31341604430003,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12940.866077430006,
+    "orders": 137,
+    "users": 115
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 13108.179493474305,
+    "orders": 141,
+    "users": 119
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 63.2465433,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 29.0,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 92.2465433,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 6834.961263252803,
+    "orders": 367,
+    "users": 367
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 10974.115160732,
+    "orders": 237,
+    "users": 237
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 17809.076423984843,
+    "orders": 604,
+    "users": 604
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5173.47911177159,
+    "orders": 485,
+    "users": 485
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 28414.4764598975,
+    "orders": 619,
+    "users": 616
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 33587.95557166911,
+    "orders": 1104,
+    "users": 1100
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 632.5493726678,
+    "orders": 26,
+    "users": 26
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 4789.835291789698,
+    "orders": 95,
+    "users": 93
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5422.3846644575,
+    "orders": 121,
+    "users": 119
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 601.2092226978,
+    "orders": 16,
+    "users": 16
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 19904.6864829588,
+    "orders": 192,
+    "users": 182
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 20505.895705656614,
+    "orders": 208,
+    "users": 198
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 16987.66948095448,
+    "orders": 399,
+    "users": 275
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 20042.78515562002,
+    "orders": 202,
+    "users": 118
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 37030.4546365745,
+    "orders": 601,
+    "users": 393
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 240.0,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 240.0,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 252.59379733639997,
+    "orders": 12,
+    "users": 12
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 11938.645668669997,
+    "orders": 146,
+    "users": 126
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12191.239466006391,
+    "orders": 158,
+    "users": 138
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 118.472643975,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 91.76005749,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 210.23270146499996,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7407.813818607901,
+    "orders": 390,
+    "users": 390
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11866.746345185486,
+    "orders": 237,
+    "users": 237
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 19274.560163793372,
+    "orders": 627,
+    "users": 627
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5341.191453937179,
+    "orders": 485,
+    "users": 485
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 21860.08500658658,
+    "orders": 564,
+    "users": 562
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 27201.27646052384,
+    "orders": 1049,
+    "users": 1047
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 938.2985257055001,
+    "orders": 32,
+    "users": 32
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6698.616257449998,
+    "orders": 93,
+    "users": 93
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7636.914783155498,
+    "orders": 125,
+    "users": 125
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 743.0012547874,
+    "orders": 18,
+    "users": 18
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 15868.540716130497,
+    "orders": 195,
+    "users": 178
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 16611.541970917897,
+    "orders": 213,
+    "users": 196
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 16298.714213566467,
+    "orders": 388,
+    "users": 286
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 21893.942351412014,
+    "orders": 192,
+    "users": 126
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 38192.65656497861,
+    "orders": 580,
+    "users": 411
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1600.0,
+    "orders": 8,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1600.0,
+    "orders": 8,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 294.396929663,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14402.040331839999,
+    "orders": 170,
+    "users": 147
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14696.437261502997,
+    "orders": 177,
+    "users": 154
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 82.5337344333,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 82.5337344333,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7943.252389700703,
+    "orders": 426,
+    "users": 426
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12190.483422881993,
+    "orders": 271,
+    "users": 271
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 20133.735812582734,
+    "orders": 697,
+    "users": 697
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5854.740223577879,
+    "orders": 550,
+    "users": 550
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 23250.522243602503,
+    "orders": 619,
+    "users": 619
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 29105.26246718042,
+    "orders": 1169,
+    "users": 1169
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 1044.0706462485998,
+    "orders": 45,
+    "users": 40
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 10047.881279847998,
+    "orders": 110,
+    "users": 108
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 11091.9519260966,
+    "orders": 155,
+    "users": 148
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 984.4857636172002,
+    "orders": 29,
+    "users": 29
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17544.47756692699,
+    "orders": 209,
+    "users": 189
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18528.9633305442,
+    "orders": 238,
+    "users": 218
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 21436.779020979888,
+    "orders": 431,
+    "users": 311
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 19899.570262184006,
+    "orders": 205,
+    "users": 130
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 41336.34928316391,
+    "orders": 636,
+    "users": 439
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 280.0,
+    "orders": 4,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 280.0,
+    "orders": 4,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 72.65032854789999,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14094.923478452502,
+    "orders": 191,
+    "users": 148
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14167.573807000397,
+    "orders": 194,
+    "users": 151
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 70.5558816092,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 122.31126072,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 192.86714232920002,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7640.465396624894,
+    "orders": 446,
+    "users": 446
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 15542.191751373002,
+    "orders": 300,
+    "users": 300
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 23182.65714799792,
+    "orders": 746,
+    "users": 746
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5158.614067184985,
+    "orders": 478,
+    "users": 478
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 28889.79266955603,
+    "orders": 677,
+    "users": 674
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 34048.40673674104,
+    "orders": 1155,
+    "users": 1151
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 1016.3558612583996,
+    "orders": 42,
+    "users": 31
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8520.951240055994,
+    "orders": 125,
+    "users": 121
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 9537.307101314404,
+    "orders": 167,
+    "users": 152
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1096.6703115996002,
+    "orders": 26,
+    "users": 25
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17500.161592329987,
+    "orders": 209,
+    "users": 193
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18596.831903929597,
+    "orders": 235,
+    "users": 218
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 17496.213465001096,
+    "orders": 373,
+    "users": 274
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 16609.560714119994,
+    "orders": 181,
+    "users": 130
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 34105.774179121276,
+    "orders": 554,
+    "users": 403
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 460.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 460.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 218.64315586479998,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12721.998105029996,
+    "orders": 166,
+    "users": 132
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12940.641260894794,
+    "orders": 174,
+    "users": 140
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 34.84798045,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 34.84798045,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7216.291933314096,
+    "orders": 416,
+    "users": 416
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11333.175110247004,
+    "orders": 260,
+    "users": 260
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 18549.46704356112,
+    "orders": 676,
+    "users": 676
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5474.261820293093,
+    "orders": 493,
+    "users": 493
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 32334.770562942012,
+    "orders": 589,
+    "users": 587
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 37809.03238323512,
+    "orders": 1082,
+    "users": 1080
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 529.7349125213,
+    "orders": 27,
+    "users": 27
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5975.472291816999,
+    "orders": 107,
+    "users": 105
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6505.207204338297,
+    "orders": 134,
+    "users": 132
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 798.8325067153999,
+    "orders": 15,
+    "users": 15
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17928.90087925739,
+    "orders": 206,
+    "users": 185
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18727.73338597277,
+    "orders": 221,
+    "users": 200
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 20510.930095181353,
+    "orders": 446,
+    "users": 315
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 23029.063977800015,
+    "orders": 252,
+    "users": 159
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 43539.9940729815,
+    "orders": 698,
+    "users": 474
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 770.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 770.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 119.44555513579999,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14848.10875116,
+    "orders": 170,
+    "users": 138
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14967.554306295797,
+    "orders": 176,
+    "users": 144
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 110.02452855199999,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 14.0,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 124.02452855199999,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8143.748735834786,
+    "orders": 447,
+    "users": 447
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 15570.208836625572,
+    "orders": 256,
+    "users": 256
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 23713.957572460415,
+    "orders": 703,
+    "users": 703
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5143.80974793218,
+    "orders": 465,
+    "users": 465
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 19316.142861681597,
+    "orders": 561,
+    "users": 560
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 24459.95260961377,
+    "orders": 1026,
+    "users": 1025
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 545.1130327609999,
+    "orders": 38,
+    "users": 38
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8535.452641541999,
+    "orders": 109,
+    "users": 107
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 9080.565674303,
+    "orders": 147,
+    "users": 144
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 808.4963194782999,
+    "orders": 31,
+    "users": 31
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 11691.727588247399,
+    "orders": 203,
+    "users": 180
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 12500.223907725702,
+    "orders": 234,
+    "users": 211
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 17876.537890709104,
+    "orders": 369,
+    "users": 279
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 22545.041459451197,
+    "orders": 249,
+    "users": 156
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 40421.57935016029,
+    "orders": 618,
+    "users": 433
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 620.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 620.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 263.6762653146,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14410.123750679992,
+    "orders": 185,
+    "users": 141
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14673.800015994593,
+    "orders": 193,
+    "users": 149
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 235.18466304999998,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 28.36901214,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 263.55367519,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8000.668654707591,
+    "orders": 459,
+    "users": 459
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 15847.147729343998,
+    "orders": 296,
+    "users": 296
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 23847.81638405165,
+    "orders": 755,
+    "users": 755
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4439.954454413581,
+    "orders": 432,
+    "users": 432
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 21805.54503423259,
+    "orders": 574,
+    "users": 573
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 26245.499488646252,
+    "orders": 1006,
+    "users": 1005
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 952.1557428245999,
+    "orders": 38,
+    "users": 38
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7362.479307109501,
+    "orders": 120,
+    "users": 117
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8314.635049934097,
+    "orders": 158,
+    "users": 155
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1877.5334215830999,
+    "orders": 21,
+    "users": 21
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 22103.449558382094,
+    "orders": 232,
+    "users": 210
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 23980.98297996519,
+    "orders": 253,
+    "users": 231
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 16972.37492488817,
+    "orders": 384,
+    "users": 264
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 21747.078529470018,
+    "orders": 205,
+    "users": 147
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 38719.45345435835,
+    "orders": 589,
+    "users": 411
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 300.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 300.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 307.6689414245,
+    "orders": 11,
+    "users": 11
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14673.423174169995,
+    "orders": 162,
+    "users": 136
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14981.092115594489,
+    "orders": 173,
+    "users": 147
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 47.05855249,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 47.7096845,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 94.76823699,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7810.630014294298,
+    "orders": 439,
+    "users": 439
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11286.935631547994,
+    "orders": 272,
+    "users": 272
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 19097.565645842307,
+    "orders": 711,
+    "users": 711
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4950.054238058082,
+    "orders": 453,
+    "users": 453
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 23463.88345165737,
+    "orders": 575,
+    "users": 572
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 28413.93768971557,
+    "orders": 1028,
+    "users": 1025
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 705.1900184971,
+    "orders": 30,
+    "users": 30
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8141.214756832001,
+    "orders": 102,
+    "users": 101
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8846.4047753291,
+    "orders": 132,
+    "users": 131
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1133.6583879175,
+    "orders": 20,
+    "users": 20
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 13138.058177159797,
+    "orders": 204,
+    "users": 178
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 14271.716565077297,
+    "orders": 224,
+    "users": 198
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 18306.46849127018,
+    "orders": 417,
+    "users": 298
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 15111.451745725999,
+    "orders": 184,
+    "users": 114
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 33417.92023699639,
+    "orders": 601,
+    "users": 412
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1500.0,
+    "orders": 7,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1500.0,
+    "orders": 7,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 153.357981404,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 10076.353445809998,
+    "orders": 131,
+    "users": 117
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 10229.711427214002,
+    "orders": 137,
+    "users": 123
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 36.8148,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 36.8148,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8373.745723343098,
+    "orders": 453,
+    "users": 453
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12727.58000861301,
+    "orders": 292,
+    "users": 292
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 21101.325731956138,
+    "orders": 745,
+    "users": 745
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5495.881680532992,
+    "orders": 496,
+    "users": 496
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 33878.843702206,
+    "orders": 584,
+    "users": 580
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 39374.725382739096,
+    "orders": 1080,
+    "users": 1074
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 541.8533128107999,
+    "orders": 32,
+    "users": 32
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5356.427215235002,
+    "orders": 98,
+    "users": 97
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5898.280528045798,
+    "orders": 130,
+    "users": 129
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 597.7704852727999,
+    "orders": 17,
+    "users": 17
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 19344.840485994402,
+    "orders": 240,
+    "users": 223
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 19942.610971267197,
+    "orders": 257,
+    "users": 240
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 21665.843245700136,
+    "orders": 464,
+    "users": 320
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 19205.476649190008,
+    "orders": 202,
+    "users": 139
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 40871.31989489021,
+    "orders": 666,
+    "users": 458
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1660.0,
+    "orders": 4,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1660.0,
+    "orders": 4,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 271.011886687,
+    "orders": 9,
+    "users": 9
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14291.410038741498,
+    "orders": 163,
+    "users": 141
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14562.421925428496,
+    "orders": 172,
+    "users": 150
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 137.77299007000002,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 58.34068989,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 196.11367996,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8341.003970357591,
+    "orders": 511,
+    "users": 511
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11611.378972933997,
+    "orders": 312,
+    "users": 312
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 19952.382943291588,
+    "orders": 823,
+    "users": 823
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5495.722614020783,
+    "orders": 503,
+    "users": 503
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 25083.961707135506,
+    "orders": 603,
+    "users": 599
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 30579.684321156252,
+    "orders": 1106,
+    "users": 1102
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 769.3053525125999,
+    "orders": 37,
+    "users": 37
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5646.725094452001,
+    "orders": 105,
+    "users": 103
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6416.030446964603,
+    "orders": 142,
+    "users": 140
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 974.0671250647,
+    "orders": 33,
+    "users": 33
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17748.782163398508,
+    "orders": 230,
+    "users": 205
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18722.849288463218,
+    "orders": 263,
+    "users": 238
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 19561.4199585564,
+    "orders": 382,
+    "users": 284
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 22184.15622891202,
+    "orders": 235,
+    "users": 156
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 41745.57618746837,
+    "orders": 617,
+    "users": 440
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 660.0,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 660.0,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 223.4803767854,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 11688.581310300007,
+    "orders": 157,
+    "users": 117
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 11912.061687085394,
+    "orders": 164,
+    "users": 124
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 87.99143240000001,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 87.99143240000001,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8392.3978715777,
+    "orders": 398,
+    "users": 398
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 14691.352616960508,
+    "orders": 320,
+    "users": 320
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 23083.7504885382,
+    "orders": 718,
+    "users": 718
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4984.393618373995,
+    "orders": 447,
+    "users": 447
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 23740.379772153487,
+    "orders": 618,
+    "users": 617
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 28724.77339052747,
+    "orders": 1065,
+    "users": 1064
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 475.69757590719996,
+    "orders": 21,
+    "users": 21
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6623.098170152502,
+    "orders": 113,
+    "users": 113
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7098.795746059699,
+    "orders": 134,
+    "users": 134
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 2242.1022229609,
+    "orders": 31,
+    "users": 31
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 20057.365847632518,
+    "orders": 227,
+    "users": 204
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 22299.468070593408,
+    "orders": 258,
+    "users": 235
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 14157.76820374879,
+    "orders": 275,
+    "users": 179
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 20115.95026577002,
+    "orders": 238,
+    "users": 152
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 34273.71846951883,
+    "orders": 513,
+    "users": 331
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 420.0,
+    "orders": 5,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 420.0,
+    "orders": 5,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 169.07024740000003,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12575.704310479998,
+    "orders": 165,
+    "users": 134
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12744.774557879991,
+    "orders": 170,
+    "users": 139
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 122.84070658990001,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 108.36173818,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 231.2024447699,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 4778.361240913803,
+    "orders": 190,
+    "users": 190
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 13131.962662321504,
+    "orders": 315,
+    "users": 315
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 17910.323903235312,
+    "orders": 505,
+    "users": 505
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4525.524826996194,
+    "orders": 367,
+    "users": 367
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 27667.626350200993,
+    "orders": 547,
+    "users": 544
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 32193.151177197273,
+    "orders": 914,
+    "users": 911
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 374.8990603784,
+    "orders": 15,
+    "users": 15
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5442.581801392501,
+    "orders": 92,
+    "users": 92
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5817.480861770899,
+    "orders": 107,
+    "users": 107
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 2189.4771397619,
+    "orders": 25,
+    "users": 25
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 21285.8960227378,
+    "orders": 223,
+    "users": 200
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 23475.373162499734,
+    "orders": 248,
+    "users": 225
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 19042.871247791198,
+    "orders": 392,
+    "users": 255
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 18816.00826080999,
+    "orders": 198,
+    "users": 138
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 37858.87950860121,
+    "orders": 590,
+    "users": 392
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 960.0,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 960.0,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 282.4044105677,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 16928.384048646298,
+    "orders": 191,
+    "users": 148
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 17210.788459213996,
+    "orders": 198,
+    "users": 155
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 83.7225665833,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 30.0,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 113.7225665833,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 5464.354740680001,
+    "orders": 236,
+    "users": 236
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 10978.803953706103,
+    "orders": 300,
+    "users": 300
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 16443.158694386104,
+    "orders": 536,
+    "users": 536
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4939.7430039650935,
+    "orders": 421,
+    "users": 421
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 24344.754992513303,
+    "orders": 552,
+    "users": 550
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 29284.497996478472,
+    "orders": 973,
+    "users": 971
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 461.7194576473,
+    "orders": 20,
+    "users": 20
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7074.236901317595,
+    "orders": 101,
+    "users": 101
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7535.956358964901,
+    "orders": 121,
+    "users": 121
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 619.2379883549,
+    "orders": 15,
+    "users": 14
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 22025.017681420595,
+    "orders": 250,
+    "users": 218
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 22644.255669775503,
+    "orders": 265,
+    "users": 232
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 20681.528286175882,
+    "orders": 450,
+    "users": 326
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 20672.800271590004,
+    "orders": 217,
+    "users": 136
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 41354.328557766035,
+    "orders": 667,
+    "users": 460
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 620.0,
+    "orders": 8,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 620.0,
+    "orders": 8,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 418.6756386757,
+    "orders": 14,
+    "users": 14
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 14874.691935736999,
+    "orders": 171,
+    "users": 129
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 15293.367574412701,
+    "orders": 185,
+    "users": 143
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 137.56664644,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 29.64016617,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 167.20681261,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 8119.857718356689,
+    "orders": 432,
+    "users": 432
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 15065.128305994,
+    "orders": 295,
+    "users": 295
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 23184.986024350696,
+    "orders": 727,
+    "users": 727
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5377.359510207994,
+    "orders": 534,
+    "users": 534
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 23818.438323447976,
+    "orders": 555,
+    "users": 553
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 29195.797833655968,
+    "orders": 1089,
+    "users": 1087
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 640.7630847646,
+    "orders": 32,
+    "users": 31
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5301.600981413,
+    "orders": 105,
+    "users": 104
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5942.3640661776,
+    "orders": 137,
+    "users": 134
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 658.0136459528,
+    "orders": 18,
+    "users": 18
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18120.51244451001,
+    "orders": 206,
+    "users": 187
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18778.5260904628,
+    "orders": 224,
+    "users": 205
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 17184.41845369967,
+    "orders": 432,
+    "users": 305
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 19896.82072932,
+    "orders": 198,
+    "users": 123
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 37081.23918301983,
+    "orders": 630,
+    "users": 426
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 6230.0,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 6230.0,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 165.60679286349998,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 10343.220847399998,
+    "orders": 150,
+    "users": 116
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 10508.8276402635,
+    "orders": 154,
+    "users": 120
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 111.32449595,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 111.32449595,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7423.407738528802,
+    "orders": 439,
+    "users": 439
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12422.01361618439,
+    "orders": 282,
+    "users": 282
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 19845.421354713188,
+    "orders": 721,
+    "users": 721
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4913.979106291188,
+    "orders": 463,
+    "users": 463
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 29367.644323706998,
+    "orders": 573,
+    "users": 572
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 34281.62342999819,
+    "orders": 1036,
+    "users": 1035
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 871.9095756797,
+    "orders": 32,
+    "users": 29
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 4993.5944287168,
+    "orders": 97,
+    "users": 96
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5865.504004396505,
+    "orders": 129,
+    "users": 125
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 2027.582562833,
+    "orders": 22,
+    "users": 21
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 16543.794369435112,
+    "orders": 237,
+    "users": 215
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18571.37693226811,
+    "orders": 259,
+    "users": 236
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 18962.81193425012,
+    "orders": 391,
+    "users": 270
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 16035.01773848001,
+    "orders": 206,
+    "users": 123
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 34997.829672730135,
+    "orders": 597,
+    "users": 389
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 380.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 380.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 251.771161791,
+    "orders": 8,
+    "users": 8
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 16611.51254861999,
+    "orders": 160,
+    "users": 129
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 16863.283710411,
+    "orders": 168,
+    "users": 137
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 75.5691335333,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 30.0,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 105.5691335333,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7763.449985742196,
+    "orders": 410,
+    "users": 410
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12864.843032339571,
+    "orders": 278,
+    "users": 278
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 20628.293018081808,
+    "orders": 688,
+    "users": 688
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5377.777692746179,
+    "orders": 495,
+    "users": 495
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 26161.66749562717,
+    "orders": 576,
+    "users": 572
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 31539.44518837339,
+    "orders": 1071,
+    "users": 1067
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 815.2618873966002,
+    "orders": 26,
+    "users": 26
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5121.0385720979975,
+    "orders": 109,
+    "users": 108
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5936.3004594946015,
+    "orders": 135,
+    "users": 134
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1144.0765131399,
+    "orders": 26,
+    "users": 24
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 13654.422895756195,
+    "orders": 213,
+    "users": 186
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 14798.49940889609,
+    "orders": 239,
+    "users": 210
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 22271.380730132656,
+    "orders": 481,
+    "users": 315
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 21243.10212783996,
+    "orders": 248,
+    "users": 146
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 43514.48285797251,
+    "orders": 729,
+    "users": 461
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 860.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 860.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 165.58980277239996,
+    "orders": 9,
+    "users": 9
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 17714.37439187,
+    "orders": 179,
+    "users": 144
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 17879.964194642405,
+    "orders": 188,
+    "users": 153
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 46.49226578,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 46.49226578,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 6620.236190743598,
+    "orders": 375,
+    "users": 375
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12860.42913822281,
+    "orders": 269,
+    "users": 269
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 19480.66532896642,
+    "orders": 644,
+    "users": 644
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5470.097135815082,
+    "orders": 534,
+    "users": 534
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 21239.694382517362,
+    "orders": 520,
+    "users": 518
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 26709.79151833245,
+    "orders": 1054,
+    "users": 1051
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 851.2155896383001,
+    "orders": 38,
+    "users": 38
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8048.445092478,
+    "orders": 104,
+    "users": 104
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8899.660682116299,
+    "orders": 142,
+    "users": 142
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1963.3412568100996,
+    "orders": 37,
+    "users": 36
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 23697.222141004,
+    "orders": 236,
+    "users": 219
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 25660.563397814112,
+    "orders": 273,
+    "users": 255
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 18966.288855979095,
+    "orders": 401,
+    "users": 271
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 20911.129910750788,
+    "orders": 242,
+    "users": 151
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 39877.41876672991,
+    "orders": 643,
+    "users": 421
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 720.0,
+    "orders": 8,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 720.0,
+    "orders": 8,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 197.3842504465,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 13729.809918829997,
+    "orders": 167,
+    "users": 143
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 13927.194169276503,
+    "orders": 174,
+    "users": 150
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 66.85962980000001,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 66.85962980000001,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 6611.218586056001,
+    "orders": 381,
+    "users": 381
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12315.1825945464,
+    "orders": 285,
+    "users": 285
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 18926.401180602425,
+    "orders": 666,
+    "users": 666
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5232.751762487092,
+    "orders": 469,
+    "users": 469
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 21712.57077481365,
+    "orders": 546,
+    "users": 542
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 26945.32253730072,
+    "orders": 1015,
+    "users": 1011
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 935.2535457025002,
+    "orders": 31,
+    "users": 31
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6399.505059974597,
+    "orders": 103,
+    "users": 100
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7334.758605677098,
+    "orders": 134,
+    "users": 131
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1865.9310825022,
+    "orders": 31,
+    "users": 29
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17368.478333027197,
+    "orders": 224,
+    "users": 195
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 19234.409415529404,
+    "orders": 255,
+    "users": 224
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 21893.52013287754,
+    "orders": 433,
+    "users": 296
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 21283.05502993999,
+    "orders": 244,
+    "users": 155
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 43176.575162817564,
+    "orders": 677,
+    "users": 451
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 600.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 600.0,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 83.0180436025,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 15310.732009959997,
+    "orders": 174,
+    "users": 139
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 15393.750053562499,
+    "orders": 179,
+    "users": 144
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 15.943875,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 59.0,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 74.943875,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 6116.841519471896,
+    "orders": 379,
+    "users": 379
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 13983.682407316604,
+    "orders": 293,
+    "users": 293
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 20100.523926788504,
+    "orders": 672,
+    "users": 672
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4701.105346839593,
+    "orders": 408,
+    "users": 408
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 22479.479260651104,
+    "orders": 520,
+    "users": 518
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 27180.584607490702,
+    "orders": 928,
+    "users": 926
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 797.7104087427002,
+    "orders": 33,
+    "users": 33
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 5321.0987796586,
+    "orders": 93,
+    "users": 92
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6118.809188401302,
+    "orders": 126,
+    "users": 125
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1046.1548438442003,
+    "orders": 29,
+    "users": 29
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18705.274500416595,
+    "orders": 209,
+    "users": 193
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 19751.429344260803,
+    "orders": 238,
+    "users": 222
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 16656.865700613853,
+    "orders": 384,
+    "users": 269
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 20669.434820630006,
+    "orders": 244,
+    "users": 146
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 37326.300521243975,
+    "orders": 628,
+    "users": 414
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 360.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 360.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 91.84974852299999,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 16268.525272072482,
+    "orders": 167,
+    "users": 140
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 16360.375020595491,
+    "orders": 173,
+    "users": 146
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 47.60019217,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 47.60019217,
+    "orders": 2,
+    "users": 2
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 6608.766928960993,
+    "orders": 342,
+    "users": 342
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 12012.474244716195,
+    "orders": 269,
+    "users": 269
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 18621.241173677165,
+    "orders": 611,
+    "users": 611
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5084.033584749697,
+    "orders": 442,
+    "users": 442
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 22883.243196078158,
+    "orders": 533,
+    "users": 530
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 27967.276780827884,
+    "orders": 975,
+    "users": 972
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 749.5194079979999,
+    "orders": 35,
+    "users": 35
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7792.427779646004,
+    "orders": 95,
+    "users": 93
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8541.947187643998,
+    "orders": 130,
+    "users": 128
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1522.4501580352999,
+    "orders": 24,
+    "users": 24
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 18787.111782640102,
+    "orders": 205,
+    "users": 185
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 20309.561940675405,
+    "orders": 229,
+    "users": 209
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 20016.454801799988,
+    "orders": 422,
+    "users": 296
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 23515.823048304406,
+    "orders": 282,
+    "users": 149
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 43532.27785010448,
+    "orders": 704,
+    "users": 445
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1410.0,
+    "orders": 10,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1410.0,
+    "orders": 10,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 200.8157210453,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 15427.98002180329,
+    "orders": 163,
+    "users": 133
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 15628.795742848593,
+    "orders": 170,
+    "users": 140
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 184.32648415999998,
+    "orders": 9,
+    "users": 9
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 184.32648416,
+    "orders": 9,
+    "users": 9
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7073.90507335568,
+    "orders": 407,
+    "users": 407
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11832.312271709987,
+    "orders": 265,
+    "users": 265
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 18906.217345065666,
+    "orders": 672,
+    "users": 672
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4541.9941482721815,
+    "orders": 420,
+    "users": 420
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 22451.74081331078,
+    "orders": 535,
+    "users": 532
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 26993.73496158297,
+    "orders": 955,
+    "users": 952
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 505.31804549570006,
+    "orders": 25,
+    "users": 25
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6621.831611150999,
+    "orders": 105,
+    "users": 104
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7127.1496566466985,
+    "orders": 130,
+    "users": 129
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 979.1698623095999,
+    "orders": 23,
+    "users": 23
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 16180.816534063699,
+    "orders": 217,
+    "users": 202
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17159.98639637329,
+    "orders": 240,
+    "users": 225
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 15279.294554300537,
+    "orders": 354,
+    "users": 262
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 26656.017024589983,
+    "orders": 261,
+    "users": 168
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 41935.31157889069,
+    "orders": 615,
+    "users": 429
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 1560.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 1560.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 403.35329017069995,
+    "orders": 11,
+    "users": 11
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 10208.703968120002,
+    "orders": 136,
+    "users": 108
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 10612.057258290699,
+    "orders": 147,
+    "users": 119
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 160.42961006,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 160.42961006,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7944.4066479450985,
+    "orders": 384,
+    "users": 384
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11753.286471193995,
+    "orders": 233,
+    "users": 233
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 19697.69311913905,
+    "orders": 617,
+    "users": 617
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5023.412430325196,
+    "orders": 436,
+    "users": 436
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 22284.97072225799,
+    "orders": 572,
+    "users": 569
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 27308.383152583192,
+    "orders": 1008,
+    "users": 1005
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 753.1624295634,
+    "orders": 24,
+    "users": 24
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6611.782041709999,
+    "orders": 108,
+    "users": 106
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7364.944471273399,
+    "orders": 132,
+    "users": 130
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 907.8225162614,
+    "orders": 19,
+    "users": 19
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 9387.389905946004,
+    "orders": 170,
+    "users": 157
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 10295.212422207402,
+    "orders": 189,
+    "users": 176
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 18322.70369208039,
+    "orders": 382,
+    "users": 248
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 23284.774109310012,
+    "orders": 259,
+    "users": 158
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 41607.47780139046,
+    "orders": 641,
+    "users": 405
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 540.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 540.0,
+    "orders": 6,
+    "users": 6
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 113.0006648115,
+    "orders": 3,
+    "users": 3
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12200.825081154,
+    "orders": 155,
+    "users": 125
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12313.825745965503,
+    "orders": 158,
+    "users": 128
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 84.9988733433,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 84.9988733433,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7004.463720704397,
+    "orders": 400,
+    "users": 400
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11963.18266786901,
+    "orders": 214,
+    "users": 214
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 18967.646388573397,
+    "orders": 614,
+    "users": 614
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 5170.925104553978,
+    "orders": 469,
+    "users": 469
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 24915.64162084999,
+    "orders": 533,
+    "users": 533
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 30086.566725403994,
+    "orders": 1002,
+    "users": 1002
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 679.4713706111,
+    "orders": 36,
+    "users": 36
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6253.541711289998,
+    "orders": 104,
+    "users": 103
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 6933.0130819011,
+    "orders": 140,
+    "users": 139
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 1200.2842307499002,
+    "orders": 24,
+    "users": 24
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 13712.306554740097,
+    "orders": 202,
+    "users": 184
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 14912.590785490003,
+    "orders": 226,
+    "users": 208
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 21576.195012799064,
+    "orders": 393,
+    "users": 273
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 24718.89440353171,
+    "orders": 249,
+    "users": 162
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 46295.089416330695,
+    "orders": 642,
+    "users": 434
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 380.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 380.0,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 287.4778932201,
+    "orders": 11,
+    "users": 11
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12681.973208643001,
+    "orders": 141,
+    "users": 126
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 12969.4511018631,
+    "orders": 152,
+    "users": 137
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 157.44418078,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 157.44418078,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7989.828778521604,
+    "orders": 425,
+    "users": 425
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 11959.256238586091,
+    "orders": 239,
+    "users": 239
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 19949.085017107744,
+    "orders": 664,
+    "users": 664
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 6757.564031448594,
+    "orders": 565,
+    "users": 564
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 25220.00128588804,
+    "orders": 538,
+    "users": 536
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 31977.565317336626,
+    "orders": 1103,
+    "users": 1100
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 741.5031407832,
+    "orders": 30,
+    "users": 30
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 7829.292026994394,
+    "orders": 106,
+    "users": 106
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 8570.795167777596,
+    "orders": 136,
+    "users": 136
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 913.0365571545999,
+    "orders": 21,
+    "users": 21
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 19092.438680256986,
+    "orders": 176,
+    "users": 165
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 20005.475237411596,
+    "orders": 197,
+    "users": 186
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 25101.169866247925,
+    "orders": 479,
+    "users": 339
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 27589.07948861001,
+    "orders": 291,
+    "users": 184
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 52690.24935485788,
+    "orders": 770,
+    "users": 522
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 900.0,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 900.0,
+    "orders": 7,
+    "users": 7
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 159.554554197,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 13578.376569810007,
+    "orders": 146,
+    "users": 124
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 13737.931124007007,
+    "orders": 151,
+    "users": 129
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 67.242436939,
+    "orders": 4,
+    "users": 4
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 27.93015225,
+    "orders": 1,
+    "users": 1
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 95.172589189,
+    "orders": 5,
+    "users": 5
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 7726.660940669696,
+    "orders": 412,
+    "users": 412
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 17772.182768926825,
+    "orders": 278,
+    "users": 277
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 25498.84370959652,
+    "orders": 690,
+    "users": 689
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 4317.672710357993,
+    "orders": 434,
+    "users": 434
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 22665.24182470931,
+    "orders": 392,
+    "users": 388
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 26982.914535067302,
+    "orders": 826,
+    "users": 822
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 862.1222451471,
+    "orders": 36,
+    "users": 36
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 3976.5327811268994,
+    "orders": 87,
+    "users": 86
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 4838.655026273998,
+    "orders": 123,
+    "users": 122
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 838.4406824671001,
+    "orders": 22,
+    "users": 22
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 16766.2062697104,
+    "orders": 214,
+    "users": 190
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 17604.646952177492,
+    "orders": 236,
+    "users": 212
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "ADDON",
+    "gmv_usd": 594684.6572480304,
+    "orders": 12740,
+    "users": 4041
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "ADDON",
+    "gmv_usd": 652602.4580080169,
+    "orders": 6835,
+    "users": 1133
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "ADDON",
+    "gmv_usd": 1247287.1152560432,
+    "orders": 19575,
+    "users": 5098
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "API",
+    "gmv_usd": 29700.0,
+    "orders": 179,
+    "users": 98
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "API",
+    "gmv_usd": 29700.0,
+    "orders": 179,
+    "users": 98
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 6729.5834176996,
+    "orders": 230,
+    "users": 184
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 427444.33948620385,
+    "orders": 5071,
+    "users": 1534
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "CYCLE_RESET",
+    "gmv_usd": 434173.9229039032,
+    "orders": 5301,
+    "users": 1718
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 2789.0722939479997,
+    "orders": 120,
+    "users": 120
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 721.54764663,
+    "orders": 18,
+    "users": 16
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "DOWNGRADE",
+    "gmv_usd": 3510.6199405780017,
+    "orders": 138,
+    "users": 136
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 233949.5000898173,
+    "orders": 12729,
+    "users": 12729
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 416484.6387928758,
+    "orders": 8544,
+    "users": 8543
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "NEW_SUB",
+    "gmv_usd": 650434.1388826938,
+    "orders": 21273,
+    "users": 21272
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "RENEW",
+    "gmv_usd": 160430.72689515172,
+    "orders": 14666,
+    "users": 7124
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "RENEW",
+    "gmv_usd": 773884.7113033797,
+    "orders": 17933,
+    "users": 17277
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "RENEW",
+    "gmv_usd": 934315.4381985344,
+    "orders": 32599,
+    "users": 24355
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 23113.784552465888,
+    "orders": 978,
+    "users": 893
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 204611.56424039305,
+    "orders": 3284,
+    "users": 3158
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "RESUBSCRIBE",
+    "gmv_usd": 227725.3487928588,
+    "orders": 4262,
+    "users": 4036
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 36485.46503915859,
+    "orders": 752,
+    "users": 701
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 545161.6829578774,
+    "orders": 6640,
+    "users": 4456
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_type": "UPGRADE",
+    "gmv_usd": 581647.1479970359,
+    "orders": 7392,
+    "users": 5155
+   }
+  ]
+ },
+ "K-119": {
+  "params": {
+   "start_date": "20261030",
+   "end_date": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261030",
+    "end_type": "App",
+    "paywall_active_uv": 25274,
+    "active_expose_uv": 15993,
+    "expose_uv": 15993,
+    "submit_uv": 1670,
+    "pay_uv": 691,
+    "paywall_expose_rate": 0.6327846799082061,
+    "paywall_submit_rate": 0.10442068404927156,
+    "submit_pay_rate": 0.41377245508982036
+   },
+   {
+    "stat_date": "20261030",
+    "end_type": "Web",
+    "paywall_active_uv": 76041,
+    "active_expose_uv": 33979,
+    "expose_uv": 33979,
+    "submit_uv": 3435,
+    "pay_uv": 750,
+    "paywall_expose_rate": 0.4468510408858379,
+    "paywall_submit_rate": 0.10109185084905382,
+    "submit_pay_rate": 0.2183406113537118
+   },
+   {
+    "stat_date": "20261030",
+    "end_type": "总体",
+    "paywall_active_uv": 96671,
+    "active_expose_uv": 49066,
+    "expose_uv": 49066,
+    "submit_uv": 5055,
+    "pay_uv": 1438,
+    "paywall_expose_rate": 0.5075565578094775,
+    "paywall_submit_rate": 0.10302449761545673,
+    "submit_pay_rate": 0.2844708209693373
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "paywall_active_uv": 24958,
+    "active_expose_uv": 15815,
+    "expose_uv": 15815,
+    "submit_uv": 1706,
+    "pay_uv": 743,
+    "paywall_expose_rate": 0.6336645564548441,
+    "paywall_submit_rate": 0.10787227315839393,
+    "submit_pay_rate": 0.43552168815943726
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "paywall_active_uv": 76377,
+    "active_expose_uv": 36962,
+    "expose_uv": 36962,
+    "submit_uv": 3486,
+    "pay_uv": 785,
+    "paywall_expose_rate": 0.4839415007135656,
+    "paywall_submit_rate": 0.09431307829662897,
+    "submit_pay_rate": 0.22518646012621915
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "paywall_active_uv": 96695,
+    "active_expose_uv": 51676,
+    "expose_uv": 51676,
+    "submit_uv": 5130,
+    "pay_uv": 1520,
+    "paywall_expose_rate": 0.5344226692176431,
+    "paywall_submit_rate": 0.09927238950383156,
+    "submit_pay_rate": 0.2962962962962963
+   }
+  ]
+ },
+ "K-120": {
+  "params": {
+   "start_date": "20261001",
+   "end_date": "20261031"
+  },
+  "data": [
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "App",
+    "pay_gmv_usd": 38888.8783772245,
+    "paydate_refund_usd": 1358.7370338191997,
+    "paydate_refund_rate": 0.03493896174220731,
+    "paydate_net_gmv_usd": 37530.14134340533
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "Web",
+    "pay_gmv_usd": 117639.67174967242,
+    "paydate_refund_usd": 1264.5631157196,
+    "paydate_refund_rate": 0.010749461443674264,
+    "paydate_net_gmv_usd": 116375.10863395278
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261001",
+    "period_end": "20261001",
+    "end_type": "总体",
+    "pay_gmv_usd": 156528.5501268969,
+    "paydate_refund_usd": 2623.3001495388007,
+    "paydate_refund_rate": 0.016759243904144672,
+    "paydate_net_gmv_usd": 153905.24997735812
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "App",
+    "pay_gmv_usd": 36081.58512977094,
+    "paydate_refund_usd": 1227.9447358334,
+    "paydate_refund_rate": 0.03403244983325918,
+    "paydate_net_gmv_usd": 34853.640393937545
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "Web",
+    "pay_gmv_usd": 106436.19983022695,
+    "paydate_refund_usd": 2256.1169653239995,
+    "paydate_refund_rate": 0.021196895125179787,
+    "paydate_net_gmv_usd": 104180.08286490291
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261002",
+    "period_end": "20261002",
+    "end_type": "总体",
+    "pay_gmv_usd": 142517.78495999775,
+    "paydate_refund_usd": 3484.061701157399,
+    "paydate_refund_rate": 0.02444650470911623,
+    "paydate_net_gmv_usd": 139033.7232588404
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "App",
+    "pay_gmv_usd": 37049.58917324515,
+    "paydate_refund_usd": 1485.0259747914001,
+    "paydate_refund_rate": 0.040082117182119556,
+    "paydate_net_gmv_usd": 35564.56319845379
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "Web",
+    "pay_gmv_usd": 94747.57577722563,
+    "paydate_refund_usd": 2505.152586919,
+    "paydate_refund_rate": 0.026440281625877343,
+    "paydate_net_gmv_usd": 92242.42319030658
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261003",
+    "period_end": "20261003",
+    "end_type": "总体",
+    "pay_gmv_usd": 131797.1649504714,
+    "paydate_refund_usd": 3990.1785617103997,
+    "paydate_refund_rate": 0.03027514714151769,
+    "paydate_net_gmv_usd": 127806.986388761
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "App",
+    "pay_gmv_usd": 35210.77830526225,
+    "paydate_refund_usd": 1099.7580447593,
+    "paydate_refund_rate": 0.031233562496826184,
+    "paydate_net_gmv_usd": 34111.02026050294
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "Web",
+    "pay_gmv_usd": 101920.6236101724,
+    "paydate_refund_usd": 6755.261848221201,
+    "paydate_refund_rate": 0.06627963614173744,
+    "paydate_net_gmv_usd": 95165.36176195121
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261004",
+    "period_end": "20261004",
+    "end_type": "总体",
+    "pay_gmv_usd": 137131.4019154348,
+    "paydate_refund_usd": 7855.019892980504,
+    "paydate_refund_rate": 0.05728097126743064,
+    "paydate_net_gmv_usd": 129276.3820224546
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "App",
+    "pay_gmv_usd": 34981.54635072591,
+    "paydate_refund_usd": 1204.152921639,
+    "paydate_refund_rate": 0.03442251836342884,
+    "paydate_net_gmv_usd": 33777.39342908697
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "Web",
+    "pay_gmv_usd": 90270.76626915799,
+    "paydate_refund_usd": 2263.4651818522,
+    "paydate_refund_rate": 0.02507417711624697,
+    "paydate_net_gmv_usd": 88007.30108730576
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261005",
+    "period_end": "20261005",
+    "end_type": "总体",
+    "pay_gmv_usd": 125252.31261988508,
+    "paydate_refund_usd": 3467.6181034911997,
+    "paydate_refund_rate": 0.027685062502715657,
+    "paydate_net_gmv_usd": 121784.69451639376
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "App",
+    "pay_gmv_usd": 33283.10742592578,
+    "paydate_refund_usd": 1020.7908681480999,
+    "paydate_refund_rate": 0.030669938809648457,
+    "paydate_net_gmv_usd": 32262.316557777678
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "Web",
+    "pay_gmv_usd": 98327.70345670213,
+    "paydate_refund_usd": 2923.7659835052004,
+    "paydate_refund_rate": 0.029734915804198143,
+    "paydate_net_gmv_usd": 95403.93747319697
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261006",
+    "period_end": "20261006",
+    "end_type": "总体",
+    "pay_gmv_usd": 131610.81088262895,
+    "paydate_refund_usd": 3944.5568516532985,
+    "paydate_refund_rate": 0.02997137412344545,
+    "paydate_net_gmv_usd": 127666.25403097576
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "App",
+    "pay_gmv_usd": 30993.383070243173,
+    "paydate_refund_usd": 919.4949198408001,
+    "paydate_refund_rate": 0.029667458946216477,
+    "paydate_net_gmv_usd": 30073.88815040236
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "Web",
+    "pay_gmv_usd": 94946.91879725795,
+    "paydate_refund_usd": 2170.9934520335996,
+    "paydate_refund_rate": 0.0228653386495813,
+    "paydate_net_gmv_usd": 92775.9253452243
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261007",
+    "period_end": "20261007",
+    "end_type": "总体",
+    "pay_gmv_usd": 125940.30186750174,
+    "paydate_refund_usd": 3090.488371874399,
+    "paydate_refund_rate": 0.024539312087133277,
+    "paydate_net_gmv_usd": 122849.81349562726
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "App",
+    "pay_gmv_usd": 31789.0409753042,
+    "paydate_refund_usd": 1399.1174833518,
+    "paydate_refund_rate": 0.04401257290016159,
+    "paydate_net_gmv_usd": 30389.923491952388
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "Web",
+    "pay_gmv_usd": 88607.179207133,
+    "paydate_refund_usd": 2525.8971156793996,
+    "paydate_refund_rate": 0.02850668691048977,
+    "paydate_net_gmv_usd": 86081.28209145357
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261008",
+    "period_end": "20261008",
+    "end_type": "总体",
+    "pay_gmv_usd": 120396.22018243826,
+    "paydate_refund_usd": 3925.0145990311985,
+    "paydate_refund_rate": 0.032600812492979955,
+    "paydate_net_gmv_usd": 116471.20558340699
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "App",
+    "pay_gmv_usd": 32502.193900807575,
+    "paydate_refund_usd": 1697.6495290492999,
+    "paydate_refund_rate": 0.0522318442327402,
+    "paydate_net_gmv_usd": 30804.544371758253
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "Web",
+    "pay_gmv_usd": 100929.34719651165,
+    "paydate_refund_usd": 3702.6474079113004,
+    "paydate_refund_rate": 0.03668553805963062,
+    "paydate_net_gmv_usd": 97226.69978860032
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261009",
+    "period_end": "20261009",
+    "end_type": "总体",
+    "pay_gmv_usd": 133431.54109731934,
+    "paydate_refund_usd": 5400.296936960599,
+    "paydate_refund_rate": 0.04047241673557416,
+    "paydate_net_gmv_usd": 128031.2441603587
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "App",
+    "pay_gmv_usd": 36492.09086780508,
+    "paydate_refund_usd": 1463.6203665164994,
+    "paydate_refund_rate": 0.04010787904202468,
+    "paydate_net_gmv_usd": 35028.47050128861
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "Web",
+    "pay_gmv_usd": 104849.90225467156,
+    "paydate_refund_usd": 3569.483021912201,
+    "paydate_refund_rate": 0.03404374200790601,
+    "paydate_net_gmv_usd": 101280.41923275933
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261010",
+    "period_end": "20261010",
+    "end_type": "总体",
+    "pay_gmv_usd": 141341.99312247662,
+    "paydate_refund_usd": 5033.1033884287,
+    "paydate_refund_rate": 0.03560939871611533,
+    "paydate_net_gmv_usd": 136308.88973404834
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "App",
+    "pay_gmv_usd": 31768.825774160126,
+    "paydate_refund_usd": 1473.0680673020001,
+    "paydate_refund_rate": 0.046368351092792116,
+    "paydate_net_gmv_usd": 30295.757706858105
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "Web",
+    "pay_gmv_usd": 97363.87766341351,
+    "paydate_refund_usd": 2173.5151865804996,
+    "paydate_refund_rate": 0.02232363006426605,
+    "paydate_net_gmv_usd": 95190.36247683302
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261011",
+    "period_end": "20261011",
+    "end_type": "总体",
+    "pay_gmv_usd": 129132.70343757402,
+    "paydate_refund_usd": 3646.5832538824966,
+    "paydate_refund_rate": 0.028239037492507436,
+    "paydate_net_gmv_usd": 125486.12018369151
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "App",
+    "pay_gmv_usd": 35381.56801487566,
+    "paydate_refund_usd": 1475.6652914841,
+    "paydate_refund_rate": 0.04170717620156569,
+    "paydate_net_gmv_usd": 33905.902723391664
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "Web",
+    "pay_gmv_usd": 93774.7046570565,
+    "paydate_refund_usd": 2563.5076704384,
+    "paydate_refund_rate": 0.027336878103891713,
+    "paydate_net_gmv_usd": 91211.19698661812
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261012",
+    "period_end": "20261012",
+    "end_type": "总体",
+    "pay_gmv_usd": 129156.27267193355,
+    "paydate_refund_usd": 4039.172961922498,
+    "paydate_refund_rate": 0.03127353304924101,
+    "paydate_net_gmv_usd": 125117.09971001107
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "App",
+    "pay_gmv_usd": 33645.71109260288,
+    "paydate_refund_usd": 617.2404142325001,
+    "paydate_refund_rate": 0.018345292585247287,
+    "paydate_net_gmv_usd": 33028.47067837038
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "Web",
+    "pay_gmv_usd": 104722.15585133966,
+    "paydate_refund_usd": 2776.1248120232,
+    "paydate_refund_rate": 0.026509431451775124,
+    "paydate_net_gmv_usd": 101946.0310393164
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261013",
+    "period_end": "20261013",
+    "end_type": "总体",
+    "pay_gmv_usd": 138367.86694394305,
+    "paydate_refund_usd": 3393.365226255698,
+    "paydate_refund_rate": 0.0245242287909985,
+    "paydate_net_gmv_usd": 134974.50171768738
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "App",
+    "pay_gmv_usd": 31926.635077569965,
+    "paydate_refund_usd": 1838.5087432805003,
+    "paydate_refund_rate": 0.05758542166481376,
+    "paydate_net_gmv_usd": 30088.126334289434
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "Web",
+    "pay_gmv_usd": 92798.30340533747,
+    "paydate_refund_usd": 3108.3587138772,
+    "paydate_refund_rate": 0.03349585714191426,
+    "paydate_net_gmv_usd": 89689.94469146026
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261014",
+    "period_end": "20261014",
+    "end_type": "总体",
+    "pay_gmv_usd": 124724.93848290858,
+    "paydate_refund_usd": 4946.8674571576985,
+    "paydate_refund_rate": 0.03966221605180893,
+    "paydate_net_gmv_usd": 119778.0710257508
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "App",
+    "pay_gmv_usd": 33505.89247463424,
+    "paydate_refund_usd": 1462.4011486498996,
+    "paydate_refund_rate": 0.043646088512849374,
+    "paydate_net_gmv_usd": 32043.491325984374
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "Web",
+    "pay_gmv_usd": 97995.49660358451,
+    "paydate_refund_usd": 2363.6968586558,
+    "paydate_refund_rate": 0.0241204641088511,
+    "paydate_net_gmv_usd": 95631.7997449287
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261015",
+    "period_end": "20261015",
+    "end_type": "总体",
+    "pay_gmv_usd": 131501.38907821954,
+    "paydate_refund_usd": 3826.0980073057003,
+    "paydate_refund_rate": 0.029095494991538563,
+    "paydate_net_gmv_usd": 127675.29107091374
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "App",
+    "pay_gmv_usd": 37654.727184412906,
+    "paydate_refund_usd": 1463.1062994216998,
+    "paydate_refund_rate": 0.038855846498533374,
+    "paydate_net_gmv_usd": 36191.62088499131
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "Web",
+    "pay_gmv_usd": 95306.07531574169,
+    "paydate_refund_usd": 1497.4096542794,
+    "paydate_refund_rate": 0.01571158658373663,
+    "paydate_net_gmv_usd": 93808.6656614623
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261016",
+    "period_end": "20261016",
+    "end_type": "总体",
+    "pay_gmv_usd": 132960.80250015575,
+    "paydate_refund_usd": 2960.515953701099,
+    "paydate_refund_rate": 0.02226608066462017,
+    "paydate_net_gmv_usd": 130000.2865464547
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "App",
+    "pay_gmv_usd": 35967.48305656181,
+    "paydate_refund_usd": 1429.5039619363,
+    "paydate_refund_rate": 0.039744342401949226,
+    "paydate_net_gmv_usd": 34537.97909462552
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "Web",
+    "pay_gmv_usd": 99644.93394611131,
+    "paydate_refund_usd": 2062.4134984509,
+    "paydate_refund_rate": 0.020697625225646374,
+    "paydate_net_gmv_usd": 97582.52044766038
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261017",
+    "period_end": "20261017",
+    "end_type": "总体",
+    "pay_gmv_usd": 135612.41700267378,
+    "paydate_refund_usd": 3491.9174603871993,
+    "paydate_refund_rate": 0.02574924581071622,
+    "paydate_net_gmv_usd": 132120.4995422867
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "App",
+    "pay_gmv_usd": 26317.941425789122,
+    "paydate_refund_usd": 808.6990255827002,
+    "paydate_refund_rate": 0.030728050211034013,
+    "paydate_net_gmv_usd": 25509.242400206414
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "Web",
+    "pay_gmv_usd": 100748.08315108294,
+    "paydate_refund_usd": 415.87093558140003,
+    "paydate_refund_rate": 0.004127829756897264,
+    "paydate_net_gmv_usd": 100332.21221550155
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261018",
+    "period_end": "20261018",
+    "end_type": "总体",
+    "pay_gmv_usd": 127066.02457687263,
+    "paydate_refund_usd": 1224.5699611641,
+    "paydate_refund_rate": 0.009637272947209091,
+    "paydate_net_gmv_usd": 125841.45461570854
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "App",
+    "pay_gmv_usd": 30894.053415589697,
+    "paydate_refund_usd": 939.5787089185999,
+    "paydate_refund_rate": 0.03041293080837594,
+    "paydate_net_gmv_usd": 29954.47470667108
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "Web",
+    "pay_gmv_usd": 101157.20583841378,
+    "paydate_refund_usd": 3685.5843939601996,
+    "paydate_refund_rate": 0.03643422496117052,
+    "paydate_net_gmv_usd": 97471.62144445359
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261019",
+    "period_end": "20261019",
+    "end_type": "总体",
+    "pay_gmv_usd": 132051.25925400446,
+    "paydate_refund_usd": 4625.163102878799,
+    "paydate_refund_rate": 0.03502551303946418,
+    "paydate_net_gmv_usd": 127426.09615112562
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "App",
+    "pay_gmv_usd": 36033.7645305739,
+    "paydate_refund_usd": 1027.4716546983,
+    "paydate_refund_rate": 0.028514135785799224,
+    "paydate_net_gmv_usd": 35006.292875875646
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "Web",
+    "pay_gmv_usd": 98502.81242886199,
+    "paydate_refund_usd": 2813.365122522,
+    "paydate_refund_rate": 0.028561266964370096,
+    "paydate_net_gmv_usd": 95689.44730633996
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261020",
+    "period_end": "20261020",
+    "end_type": "总体",
+    "pay_gmv_usd": 134536.57695943632,
+    "paydate_refund_usd": 3840.836777220299,
+    "paydate_refund_rate": 0.028548643528951513,
+    "paydate_net_gmv_usd": 130695.74018221613
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "App",
+    "pay_gmv_usd": 32698.22872584614,
+    "paydate_refund_usd": 1354.2633525726005,
+    "paydate_refund_rate": 0.04141702487701208,
+    "paydate_net_gmv_usd": 31343.965373273513
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "Web",
+    "pay_gmv_usd": 99797.08831476296,
+    "paydate_refund_usd": 5779.1408134998,
+    "paydate_refund_rate": 0.05790891208441091,
+    "paydate_net_gmv_usd": 94017.94750126322
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261021",
+    "period_end": "20261021",
+    "end_type": "总体",
+    "pay_gmv_usd": 132495.3170406101,
+    "paydate_refund_usd": 7133.404166072401,
+    "paydate_refund_rate": 0.05383891540774982,
+    "paydate_net_gmv_usd": 125361.91287453745
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "App",
+    "pay_gmv_usd": 34390.71830859957,
+    "paydate_refund_usd": 1409.7646091661,
+    "paydate_refund_rate": 0.04099258981786319,
+    "paydate_net_gmv_usd": 32980.9536994335
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "Web",
+    "pay_gmv_usd": 90858.50228292122,
+    "paydate_refund_usd": 2208.5793284669994,
+    "paydate_refund_rate": 0.024307899348701333,
+    "paydate_net_gmv_usd": 88649.92295445423
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261022",
+    "period_end": "20261022",
+    "end_type": "总体",
+    "pay_gmv_usd": 125249.2205915216,
+    "paydate_refund_usd": 3618.3439376331,
+    "paydate_refund_rate": 0.028889153326021044,
+    "paydate_net_gmv_usd": 121630.87665388845
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "App",
+    "pay_gmv_usd": 37388.35297169216,
+    "paydate_refund_usd": 770.1586923853998,
+    "paydate_refund_rate": 0.02059889326947646,
+    "paydate_net_gmv_usd": 36618.19427930678
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "Web",
+    "pay_gmv_usd": 105663.26727393216,
+    "paydate_refund_usd": 1490.2966693914002,
+    "paydate_refund_rate": 0.014104207714188926,
+    "paydate_net_gmv_usd": 104172.97060454072
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261023",
+    "period_end": "20261023",
+    "end_type": "总体",
+    "pay_gmv_usd": 143051.6202456248,
+    "paydate_refund_usd": 2260.4553617768,
+    "paydate_refund_rate": 0.01580167605159254,
+    "paydate_net_gmv_usd": 140791.16488384808
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "App",
+    "pay_gmv_usd": 33875.687712973566,
+    "paydate_refund_usd": 1624.1403083300002,
+    "paydate_refund_rate": 0.047944128015679925,
+    "paydate_net_gmv_usd": 32251.547404643592
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "Web",
+    "pay_gmv_usd": 93156.67659194255,
+    "paydate_refund_usd": 700.2403372024,
+    "paydate_refund_rate": 0.007516802475357588,
+    "paydate_net_gmv_usd": 92456.43625474017
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261024",
+    "period_end": "20261024",
+    "end_type": "总体",
+    "pay_gmv_usd": 127032.36430491679,
+    "paydate_refund_usd": 2324.3806455323993,
+    "paydate_refund_rate": 0.018297546914526206,
+    "paydate_net_gmv_usd": 124707.98365938436
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "App",
+    "pay_gmv_usd": 34654.294170378605,
+    "paydate_refund_usd": 690.4006771724,
+    "paydate_refund_rate": 0.01992251447332991,
+    "paydate_net_gmv_usd": 33963.89349320624
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "Web",
+    "pay_gmv_usd": 97742.3219879429,
+    "paydate_refund_usd": 2938.1235778163996,
+    "paydate_refund_rate": 0.030059891335289076,
+    "paydate_net_gmv_usd": 94804.19841012653
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261025",
+    "period_end": "20261025",
+    "end_type": "总体",
+    "pay_gmv_usd": 132396.61615832217,
+    "paydate_refund_usd": 3628.524254988799,
+    "paydate_refund_rate": 0.027406472765510462,
+    "paydate_net_gmv_usd": 128768.09190333339
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "App",
+    "pay_gmv_usd": 30761.08572105115,
+    "paydate_refund_usd": 1026.5907344147,
+    "paydate_refund_rate": 0.033373033179780104,
+    "paydate_net_gmv_usd": 29734.494986636444
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "Web",
+    "pay_gmv_usd": 98773.2170957833,
+    "paydate_refund_usd": 2362.9908831266002,
+    "paydate_refund_rate": 0.02392339697546895,
+    "paydate_net_gmv_usd": 96410.22621265663
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261026",
+    "period_end": "20261026",
+    "end_type": "总体",
+    "pay_gmv_usd": 129534.3028168355,
+    "paydate_refund_usd": 3389.5816175413,
+    "paydate_refund_rate": 0.026167444019320866,
+    "paydate_net_gmv_usd": 126144.72119929406
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "App",
+    "pay_gmv_usd": 33501.98413643868,
+    "paydate_refund_usd": 967.6299991660999,
+    "paydate_refund_rate": 0.028882766919874753,
+    "paydate_net_gmv_usd": 32534.354137272618
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "Web",
+    "pay_gmv_usd": 97440.50430034361,
+    "paydate_refund_usd": 1363.6376753792001,
+    "paydate_refund_rate": 0.013994567096820653,
+    "paydate_net_gmv_usd": 96076.86662496442
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261027",
+    "period_end": "20261027",
+    "end_type": "总体",
+    "pay_gmv_usd": 130942.48843678355,
+    "paydate_refund_usd": 2331.2676745453,
+    "paydate_refund_rate": 0.01780375264267862,
+    "paydate_net_gmv_usd": 128611.22076223821
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "App",
+    "pay_gmv_usd": 30471.881478626587,
+    "paydate_refund_usd": 666.9172410460001,
+    "paydate_refund_rate": 0.021886316455837666,
+    "paydate_net_gmv_usd": 29804.964237580574
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "Web",
+    "pay_gmv_usd": 88462.15013381765,
+    "paydate_refund_usd": 1453.7417677279998,
+    "paydate_refund_rate": 0.016433488961424846,
+    "paydate_net_gmv_usd": 87008.40836608966
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261028",
+    "period_end": "20261028",
+    "end_type": "总体",
+    "pay_gmv_usd": 118934.03161244447,
+    "paydate_refund_usd": 2120.6590087739996,
+    "paydate_refund_rate": 0.017830548414303548,
+    "paydate_net_gmv_usd": 116813.37260367046
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "App",
+    "pay_gmv_usd": 32575.84765685495,
+    "paydate_refund_usd": 971.2474603524001,
+    "paydate_refund_rate": 0.029814955871087522,
+    "paydate_net_gmv_usd": 31604.600196502524
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "Web",
+    "pay_gmv_usd": 92870.27174521296,
+    "paydate_refund_usd": 1501.27610486,
+    "paydate_refund_rate": 0.016165303241264438,
+    "paydate_net_gmv_usd": 91368.99564035294
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261029",
+    "period_end": "20261029",
+    "end_type": "总体",
+    "pay_gmv_usd": 125446.11940206817,
+    "paydate_refund_usd": 2472.5235652124,
+    "paydate_refund_rate": 0.019709844967684482,
+    "paydate_net_gmv_usd": 122973.59583685573
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "App",
+    "pay_gmv_usd": 38423.04959470721,
+    "paydate_refund_usd": 1025.7796723318,
+    "paydate_refund_rate": 0.02669698743727779,
+    "paydate_net_gmv_usd": 37397.26992237546
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "Web",
+    "pay_gmv_usd": 101881.85584390072,
+    "paydate_refund_usd": 3504.7035957892995,
+    "paydate_refund_rate": 0.0343996835035972,
+    "paydate_net_gmv_usd": 98377.15224811145
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261030",
+    "period_end": "20261030",
+    "end_type": "总体",
+    "pay_gmv_usd": 140304.90543860826,
+    "paydate_refund_usd": 4530.483268121102,
+    "paydate_refund_rate": 0.03229026992291056,
+    "paydate_net_gmv_usd": 135774.42217048764
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_gmv_usd": 39072.86343602588,
+    "paydate_refund_usd": 1056.2726930146002,
+    "paydate_refund_rate": 0.02703340887068691,
+    "paydate_net_gmv_usd": 38016.5907430113
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_gmv_usd": 103275.54985514391,
+    "paydate_refund_usd": 1829.71247725,
+    "paydate_refund_rate": 0.017716802087390352,
+    "paydate_net_gmv_usd": 101445.83737789391
+   },
+   {
+    "row_type": "daily",
+    "period_start": "20261031",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_gmv_usd": 142348.41329117015,
+    "paydate_refund_usd": 2885.9851702645988,
+    "paydate_refund_rate": 0.02027409441060216,
+    "paydate_net_gmv_usd": 139462.42812090562
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "App",
+    "pay_gmv_usd": 1058182.7895361776,
+    "paydate_refund_usd": 36974.70063320755,
+    "paydate_refund_rate": 0.03494169532790671,
+    "paydate_net_gmv_usd": 1021208.0889029809
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "Web",
+    "pay_gmv_usd": 3050610.9424354467,
+    "paydate_refund_usd": 78529.63675595683,
+    "paydate_refund_rate": 0.025742265479865786,
+    "paydate_net_gmv_usd": 2972081.3056794913
+   },
+   {
+    "row_type": "period_total",
+    "period_start": "20261001",
+    "period_end": "20261031",
+    "end_type": "总体",
+    "pay_gmv_usd": 4108793.7319729566,
+    "paydate_refund_usd": 115504.33738916488,
+    "paydate_refund_rate": 0.02811149571475376,
+    "paydate_net_gmv_usd": 3993289.3945837603
+   }
+  ]
+ },
+ "K-121": {
+  "params": {
+   "start_date": "20261030",
+   "end_date": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261030",
+    "end_type": "App",
+    "subscribed_users": 13983,
+    "subscribed_active_users": 3311
+   },
+   {
+    "stat_date": "20261030",
+    "end_type": "Web",
+    "subscribed_users": 62219,
+    "subscribed_active_users": 9219
+   },
+   {
+    "stat_date": "20261030",
+    "end_type": "总体",
+    "subscribed_users": 76202,
+    "subscribed_active_users": 11442
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "subscribed_users": 14061,
+    "subscribed_active_users": 3354
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "subscribed_users": 62337,
+    "subscribed_active_users": 8973
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "subscribed_users": 76398,
+    "subscribed_active_users": 11244
+   }
+  ]
+ }
+}

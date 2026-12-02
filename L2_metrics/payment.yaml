@@ -19,7 +19,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["Section13 DS明确：实付金额含税款和服务费；仅补充金额组成，既有GMV/扣退款公式未变", "2026-10 含 API：$4,108,793.73，其中 API $29,700.00（2026-11-25 核查）", "R0 B-08/P2；R1 Q3；R1 创作域 Q1 DS 修订为含 API"]
+    evidence: ["Section13 DS明确：实付金额含税款和服务费；仅补充金额组成，既有GMV/扣退款公式未变", "2026-10 含 API：$4,108,793.73，其中 API $29,700.00（2026-11-25 核查）", "R0 B-08/P2；R1 Q3；R1 创作域 Q1 DS 修订为含 API", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：$ Web 103,275.55；App 39,072.86；总体 142,348.41"]
 
   - id: M-PAY-002
     name: 当天实收GMV
@@ -38,7 +38,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当天实收GMV = 当日支付GMV − 当日退款金额，日常报表用当天口径", "2026-12-01 生产样本：20261031 支付GMV $142,348.41 − 当日退款 $615.34 = $141,733.07（section15_natural_day_renewal_sample_result.json、section15_refund_event_sample_result.json）"]
+    evidence: ["DS 2026-12-01：当天实收GMV = 当日支付GMV − 当日退款金额，日常报表用当天口径", "2026-12-01 生产样本：20261031 支付GMV $142,348.41 − 当日退款 $615.34 = $141,733.07（section15_natural_day_renewal_sample_result.json、section15_refund_event_sample_result.json）", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：$ Web 103,275.55；App 38,457.52；总体 141,733.07"]
   - id: M-PAY-003
     name: 当日退款金额
     synonyms: [退款金额, 退款, refund, 当天退款金额, 每日退款]
@@ -55,7 +55,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：退款金额不跟随 pay_date，看当天口径", "2026-12-01 生产样本：20261030 $2,405.40、20261031 $615.34（section15_refund_event_sample_result.json）；过滤对齐经营日报"]
+    evidence: ["DS 2026-12-01：退款金额不跟随 pay_date，看当天口径", "2026-12-01 生产样本：20261030 $2,405.40、20261031 $615.34（section15_refund_event_sample_result.json）；过滤对齐经营日报", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：$ Web 0.00；App 615.34；总体 615.34"]
   - id: M-PAY-004
     name: 当日退款率（金额）
     synonyms: [退款率, 当天退款率, 当日退款率]
@@ -73,7 +73,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当日退款率 = 当日退款金额 / 当日支付GMV", "20261031 样本：$615.34 / $142,348.41 = 0.432%"]
+    evidence: ["DS 2026-12-01：当日退款率 = 当日退款金额 / 当日支付GMV", "20261031 样本：$615.34 / $142,348.41 = 0.432%", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：Web 0.00%；App 1.57%；总体 0.43%"]
   - id: M-PAY-005
     name: 支付订单数
     synonyms: [订单数, 单量, 支付订单量]
@@ -92,7 +92,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["2026-10 含 API：90,719 单，其中 API 179 单（含 4 笔 0 元有效单；R1 Q4 定为不额外排除）"]
+    evidence: ["2026-10 含 API：90,719 单，其中 API 179 单（含 4 笔 0 元有效单；R1 Q4 定为不额外排除）", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：Web 1,416；App 1,392；总体 2,808 单"]
 
   - id: M-PAY-006
     name: 支付用户数
@@ -112,7 +112,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["R0 B-03/P4", "2026-10 含 API：52,170 人（不含 API 为 52,104）"]
+    evidence: ["R0 B-03/P4", "2026-10 含 API：52,170 人（不含 API 为 52,104）", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：Web 1,206；App 1,183；总体 2,380 人"]
 
   - id: M-PAY-007
     name: 单均价
@@ -132,7 +132,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["R1 Q5 DS：单均价的分母为支付订单量", "2026-10 含 API：$45.29/单"]
+    evidence: ["R1 Q5 DS：单均价的分母为支付订单量", "2026-10 含 API：$45.29/单", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：$ Web 72.93；App 28.07；总体 50.69"]
 
   - id: M-PAY-008
     name: 客单价
@@ -152,7 +152,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["R1 Q5 DS：客单价的分母为支付UV", "2026-10 含 API：$78.76/人"]
+    evidence: ["R1 Q5 DS：客单价的分母为支付UV", "2026-10 含 API：$78.76/人", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/31：$ Web 85.63；App 33.03；总体 59.81"]
 
   - id: M-PAY-009
     name: 日均支付GMV
@@ -172,7 +172,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["R0 B-02"]
+    evidence: ["R0 B-02", "2026-12-02 分端实跑（模板 K-113，DS G-20）：10/30~31 两天：$ Web 102,578.70；App 38,747.96；总体 141,326.66"]
 
   - id: M-PAY-010
     name: 首订用户数
@@ -192,7 +192,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["R0 P3：首订只看 NEW_SUB", "R1 Q4：只看有效订单，不再加 is_paid_amount"]
+    evidence: ["R0 P3：首订只看 NEW_SUB", "R1 Q4：只看有效订单，不再加 is_paid_amount", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：Web 8,543；App 12,729；总体 21,272 人"]
 
   - id: M-PAY-011
     name: 首订GMV
@@ -210,7 +210,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["R0 P3；R1 Q4"]
+    evidence: ["R0 P3；R1 Q4", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：$ Web 416,484.64；App 233,949.50；总体 650,434.14"]
 
   - id: M-PAY-012
     name: 付费墙登录DAU
@@ -229,7 +229,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["R0 B-05/B-10", "20261031 全站 96,695，与 T-005 login_active_user_cnt（全汇总）完全一致", "Section 02 后注册访问 UV 独立为 M-USR-008；本指标继续表示付费墙表登录 DAU"]
+    evidence: ["R0 B-05/B-10", "20261031 全站 96,695，与 T-005 login_active_user_cnt（全汇总）完全一致", "Section 02 后注册访问 UV 独立为 M-USR-008；本指标继续表示付费墙表登录 DAU", "2026-12-02 分端实跑（模板 K-119，section15_payment_gap_templates_result.json，DS G-20）：10/31：Web 76,377；App 24,958；总体 96,695"]
 
   - id: M-PAY-013
     name: 付费墙曝光率
@@ -249,7 +249,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["v1 K-014；R1 Q6"]
+    evidence: ["v1 K-014；R1 Q6", "2026-12-02 分端实跑（模板 K-119，section15_payment_gap_templates_result.json，DS G-20）：10/31：Web 48.39%；App 63.37%；总体 53.44%"]
 
   - id: M-PAY-014
     name: 付费墙提交率
@@ -268,10 +268,11 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["v1 K-014；R1 Q6"]
+    evidence: ["v1 K-014；R1 Q6", "2026-12-02 分端实跑（模板 K-119，section15_payment_gap_templates_result.json，DS G-20）：10/31：Web 9.43%；App 10.79%；总体 9.93%"]
 
   - id: M-PAY-015
     name: 提交支付率
+    definition: 付费墙提交后的支付转化：当天在付费墙点过提交的用户中，当天有主动支付的比例；按用户 × 日 × 端计，只含主动付费（DS 2026-12-01 命名为提交支付率，转化须写明环节）。
     synonyms: [提交→支付率, 提交后支付率, 支付成功率, 提交转化率]   # DS 2026-12-01：“支付转化率”不指定环节时须回问，见 L3_glossary
     table: T-002
     type: ratio
@@ -288,7 +289,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["R0 P1；R1 Q6/C1", "DS 2026-12-01：转化率须写明环节，提交后的支付转化叫提交支付率（原名“提交→支付率”保留为同义词）"]
+    evidence: ["R0 P1；R1 Q6/C1", "DS 2026-12-01：转化率须写明环节，提交后的支付转化叫提交支付率（原名“提交→支付率”保留为同义词）", "2026-12-02 分端实跑（模板 K-119，section15_payment_gap_templates_result.json，DS G-20）：10/31：Web 22.52%；App 43.55%；总体 29.63%"]
 
   - id: M-PAY-016
     name: 到期用户数
@@ -307,7 +308,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["2026-10，5 个维度均为 ALL，is_7d_closed=1：58,120（订阅数 58,431）"]
+    evidence: ["2026-10，5 个维度均为 ALL，is_7d_closed=1：58,120（订阅数 58,431）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 583；App 804；总体 1,387 人"]
 
   - id: M-PAY-017
     name: 7日自动续订率
@@ -328,7 +329,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["2026-10 全 ALL：30,460 / 58,120 = 52.41%", "R1 Q1/C3"]
+    evidence: ["2026-10 全 ALL：30,460 / 58,120 = 52.41%", "R1 Q1/C3", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 54.20%；App 52.49%；总体 53.21%"]
 
   - id: M-PAY-018
     name: 7日自动续费金额
@@ -347,7 +348,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["2026-10 全 ALL：$865,127.09"]
+    evidence: ["2026-10 全 ALL：$865,127.09", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：$ Web 17,102.51；App 4,252.39；总体 21,354.90"]
 
   - id: M-PAY-019
     name: 在订用户数
@@ -365,7 +366,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["20261031 全汇总：76,398；WEB 62,337 + APP 14,061 = 76,398", "R1 Q2 DS 指定"]
+    evidence: ["20261031 全汇总：76,398；WEB 62,337 + APP 14,061 = 76,398", "R1 Q2 DS 指定", "2026-12-02 分端实跑（模板 K-121，section15_payment_gap_templates_result.json，DS G-20）：10/31：Web 62,337；App 14,061；总体 76,398"]
 
   - id: M-PAY-020
     name: 当日自动续订率
@@ -387,7 +388,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 44.82%、20261031 44.92%，两日 1,519 / 3,386 = 44.86%（section15_cohort_renewal_k115_result.json）"]
+    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 44.82%、20261031 44.92%，两日 1,519 / 3,386 = 44.86%（section15_cohort_renewal_k115_result.json）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 40.14%；App 48.38%；总体 44.92%"]
   - id: M-PAY-021
     name: 7日续订率（财务口径）
     synonyms: [7日财务续订率, 财务7日续订率, 全类型7日续订率]
@@ -407,7 +408,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["Section12 DS：续订率=续订用户数/到期用户数", "K-111原对照样本20261030~31全类型续订用户日1801/到期用户日3386=53.1896%；最新金额及用户率核验见K-112及section12_renewal_amount_user_rates_result.json"]
+    evidence: ["Section12 DS：续订率=续订用户数/到期用户数", "K-111原对照样本20261030~31全类型续订用户日1801/到期用户日3386=53.1896%；最新金额及用户率核验见K-112及section12_renewal_amount_user_rates_result.json", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 55.75%；App 52.86%；总体 54.07%"]
 
   - id: M-PAY-022
     name: 到期当日续费金额（财务口径）
@@ -426,7 +427,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["Section12 DS明确指定renew_same_day_amount_usd与renew_7d_amount_usd，分别看当日和7d", "CNB main@29f9758生产SQL；K-112实跑20261030~31当日金额$46011.4119；结果见section12_renewal_amount_user_rates_result.json"]
+    evidence: ["Section12 DS明确指定renew_same_day_amount_usd与renew_7d_amount_usd，分别看当日和7d", "CNB main@29f9758生产SQL；K-112实跑20261030~31当日金额$46011.4119；结果见section12_renewal_amount_user_rates_result.json", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：$ Web 16,078.80；App 3,981.07；总体 20,059.87"]
 
   - id: M-PAY-023
     name: 7日续费金额（财务口径）
@@ -445,7 +446,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["Section12 DS指定renew_7d_amount_usd；原M-PAY-018仅自动续费金额，另行保留并明确命名", "K-112实跑20261030~31已成熟cohort的7日金额$57048.9884；section12_renewal_amount_user_rates_result.json"]
+    evidence: ["Section12 DS指定renew_7d_amount_usd；原M-PAY-018仅自动续费金额，另行保留并明确命名", "K-112实跑20261030~31已成熟cohort的7日金额$57048.9884；section12_renewal_amount_user_rates_result.json", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：$ Web 19,325.60；App 4,413.03；总体 23,738.63"]
 
   - id: M-PAY-024
     name: 当期续订率（财务口径）
@@ -465,7 +466,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：四类合计只看到期cohort，仅财务口径使用", "K-112 实跑 20261030~31：1,547 / 3,386 = 45.69%（section12_renewal_amount_user_rates_result.json）"]
+    evidence: ["DS 2026-12-01：四类合计只看到期cohort，仅财务口径使用", "K-112 实跑 20261030~31：1,547 / 3,386 = 45.69%（section12_renewal_amount_user_rates_result.json）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 41.68%；App 48.51%；总体 45.64%"]
   - id: M-PAY-025
     name: 按支付日追踪的退款金额
     synonyms: [订单退款追踪, 按支付日退款, 支付日退款金额, 订单cohort退款]
@@ -484,7 +485,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["原“退款金额”的按支付日算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：$113,561.65，其中 API $5,242.96（2026-11-25 核查）"]
+    evidence: ["原“退款金额”的按支付日算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：$113,561.65，其中 API $5,242.96（2026-11-25 核查）", "2026-12-02 分端实跑（模板 K-120，section15_payment_gap_templates_result.json，DS G-20）：2026-10（取数日 12-02）：$ Web 78,529.64；App 36,974.70；总体 115,504.34"]
 
   - id: M-PAY-026
     name: 按支付日的订单退款率
@@ -504,7 +505,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["原“退款率”的按支付日算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：2.76%"]
+    evidence: ["原“退款率”的按支付日算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：2.76%", "2026-12-02 分端实跑（模板 K-120，section15_payment_gap_templates_result.json，DS G-20）：2026-10（取数日 12-02）：Web 2.57%；App 3.49%；总体 2.81%"]
 
   - id: M-PAY-027
     name: 按支付日实收GMV
@@ -524,7 +525,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["原“实收GMV”算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：$3,995,232.08 = $4,108,793.73 − 退款 $113,561.65（2026-11-25 核查）"]
+    evidence: ["原“实收GMV”算法，DS 2026-12-01 保留为分析口径", "2026-10 含 API：$3,995,232.08 = $4,108,793.73 − 退款 $113,561.65（2026-11-25 核查）", "2026-12-02 分端实跑（模板 K-120，section15_payment_gap_templates_result.json，DS G-20）：2026-10（取数日 12-02）：$ Web 2,972,081.31；App 1,021,208.09；总体 3,993,289.39"]
 
   - id: M-PAY-028
     name: 当日续费金额
@@ -543,7 +544,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）"]
+    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：$ Web 773,884.71；App 160,430.73；总体 934,315.44"]
   - id: M-PAY-029
     name: 当日续订用户数
     synonyms: [当日续订人数, 当天续订用户数, 当日自动续订用户数, 当日自动扣费用户数]
@@ -561,7 +562,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）"]
+    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：Web 17,277；App 7,124；总体 24,355 人"]
   - id: M-PAY-030
     name: 当日续订订单量
     synonyms: [当日续订订单数, 当天续订订单量, 当日自动续订订单量, 当日自动扣费订单量]
@@ -579,7 +580,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）"]
+    evidence: ["DS 2026-12-01 转数仓回复（DW-08）：续费表当日字段保持到期批次口径（为当日续订率分子），当日续费金额/订单/用户按付款日从订单表取", "2026-10 实跑：金额 $934,315.44、订单 32,599、用户 24,355（与数仓复现一致；0 元单 0 笔，加不加 is_paid_amount 结果相同）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：Web 17,933；App 14,666；总体 32,599 单"]
   - id: M-PAY-031
     name: 到期应续金额
     synonyms: [应续金额, 到期金额, 到期应续费金额]
@@ -598,7 +599,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：要求增加金额续费维度", "生产 SQL：Sq_dwd_pollo_transaction_subscription_period_dip.sql 的 expire_amount_usd 说明", "2026-12-01 样本：20261030 $67,634.05、20261031 $50,040.96（section15_renewal_daily_vs_7d_sample_result.json）"]
+    evidence: ["DS 2026-12-01：要求增加金额续费维度", "生产 SQL：Sq_dwd_pollo_transaction_subscription_period_dip.sql 的 expire_amount_usd 说明", "2026-12-01 样本：20261030 $67,634.05、20261031 $50,040.96（section15_renewal_daily_vs_7d_sample_result.json）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：$ Web 39,206.40；App 10,834.56；总体 50,040.96"]
 
   - id: M-PAY-032
     name: 当日金额续费率
@@ -620,7 +621,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 37.32%、20261031 35.51%，两日 $43,005.05 / $117,675.01 = 36.55%（section15_cohort_renewal_k115_result.json）"]
+    evidence: ["DS 2026-12-01：当日续费口径为自动扣费，统一用续费表；字段口径问题记数仓待办 DW-08", "2026-12-01 实跑：20261030 37.32%、20261031 35.51%，两日 $43,005.05 / $117,675.01 = 36.55%（section15_cohort_renewal_k115_result.json）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 35.42%；App 35.83%；总体 35.51%"]
   - id: M-PAY-033
     name: 7日金额续费率
     synonyms: [7日续费金额率, 7日金额续订率, 7日自动扣费金额续费率]
@@ -640,7 +641,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：主看自动扣费；7日限定到期", "2026-12-01 样本：20261030 47.94%、20261031 42.67%，两日 45.70%（section15_renewal_daily_vs_7d_sample_result.json）"]
+    evidence: ["DS 2026-12-01：主看自动扣费；7日限定到期", "2026-12-01 样本：20261030 47.94%、20261031 42.67%，两日 45.70%（section15_renewal_daily_vs_7d_sample_result.json）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 43.62%；App 39.25%；总体 42.67%"]
 
   - id: M-PAY-034
     name: 当期金额续费率（财务口径）
@@ -661,7 +662,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：当期续费率 = 当期续费金额 / 当期到期应付金额", "2026-12-01 样本：20261030 38.37%、20261031 40.09%，两日 $46,011.41 / $117,675.01 = 39.10%（section15_renewal_daily_vs_7d_sample_result.json）"]
+    evidence: ["DS 2026-12-01：当期续费率 = 当期续费金额 / 当期到期应付金额", "2026-12-01 样本：20261030 38.37%、20261031 40.09%，两日 $46,011.41 / $117,675.01 = 39.10%（section15_renewal_daily_vs_7d_sample_result.json）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 41.01%；App 36.74%；总体 40.09%"]
 
   - id: M-PAY-035
     name: 7日金额续费率（财务口径）
@@ -682,7 +683,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：7d续费率 = 到期用户的7d续费金额 / 当期到期应付金额", "2026-12-01 样本：20261030 49.25%、20261031 47.44%，两日 48.48%（section15_renewal_daily_vs_7d_sample_result.json）"]
+    evidence: ["DS 2026-12-01：7d续费率 = 到期用户的7d续费金额 / 当期到期应付金额", "2026-12-01 样本：20261030 49.25%、20261031 47.44%，两日 48.48%（section15_renewal_daily_vs_7d_sample_result.json）", "2026-12-02 分端实跑（模板 K-115，DS G-20）：10/31 到期批次：Web 49.29%；App 40.73%；总体 47.44%"]
 
   - id: M-PAY-036
     name: 首订订单量
@@ -700,7 +701,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：21,273 单（2026-12-01 生产按类型汇总）"]
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：21,273 单（2026-12-01 生产按类型汇总）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：Web 8,544；App 12,729；总体 21,273 单"]
 
   - id: M-PAY-037
     name: 积分包GMV
@@ -718,7 +719,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：$1,247,287.12（2026-12-01 生产按类型汇总）"]
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：$1,247,287.12（2026-12-01 生产按类型汇总）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：$ Web 652,602.46；App 594,684.66；总体 1,247,287.12"]
 
   - id: M-PAY-038
     name: 积分包支付订单量
@@ -736,7 +737,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：19,575 单（2026-12-01 生产按类型汇总）"]
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：19,575 单（2026-12-01 生产按类型汇总）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：Web 6,835；App 12,740；总体 19,575 单"]
 
   - id: M-PAY-039
     name: 套餐升级GMV
@@ -755,7 +756,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：$581,647.15（其中子类型为 FIRST_SUB 的 59 单 $2,295.16）（2026-12-01 生产按类型汇总）"]
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：$581,647.15（其中子类型为 FIRST_SUB 的 59 单 $2,295.16）（2026-12-01 生产按类型汇总）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：$ Web 545,161.68；App 36,485.47；总体 581,647.15"]
 
   - id: M-PAY-040
     name: 套餐升级支付订单量
@@ -774,4 +775,4 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：7,392 单（其中子类型为 FIRST_SUB 的 59 单）（2026-12-01 生产按类型汇总）"]
+    evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：7,392 单（其中子类型为 FIRST_SUB 的 59 单）（2026-12-01 生产按类型汇总）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：Web 6,640；App 752；总体 7,392 单"]
