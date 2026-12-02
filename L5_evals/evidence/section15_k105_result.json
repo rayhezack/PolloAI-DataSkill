@@ -1,0 +1,21 @@
+{
+ "run_at": "2026-12-02",
+ "query": "L4_verified_queries/K-105.sql",
+ "params": {
+  "start_date": "20261031",
+  "end_date": "20261031",
+  "snapshot_date": "20261130"
+ },
+ "note": "访客UV 已剔 MCP 程序调用与机器访客（R33/R34）",
+ "data": [
+  {
+   "stat_date": "20261031",
+   "signup_uv": 36769,
+   "visitor_uv": 143116,
+   "visitor_signup_rate": 0.256917465552419,
+   "login_visitor_uv": 86699,
+   "dau": 143308,
+   "visitor_login_share": 0.604983671532643
+  }
+ ]
+}

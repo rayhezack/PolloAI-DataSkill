@@ -54,37 +54,109 @@
   ]
  },
  "M-USR-003": {
-  "params": {
-   "start_date": "20261031",
-   "end_date": "20261031",
-   "snapshot_date": "20261130",
-   "as_of_date": "20261201",
-   "period_start": "20261001",
-   "period_end": "20261031"
-  },
-  "data": [
+  "note": "DS 2026-12-02：分母改为埋点表当日访客UV，剔除 MCP 程序调用和机器访客（数仓 R33/R34）",
+  "runs": [
    {
-    "stat_date": "20261031",
-    "end_type": "App",
-    "signup_uv": 6755,
-    "visitor_uv": 28338,
-    "visitor_signup_rate": 0.23837250335238902
+    "params": {
+     "start_date": "20261031",
+     "end_date": "20261031",
+     "snapshot_date": "20261130"
+    },
+    "data": [
+     {
+      "stat_date": "20261031",
+      "end_type": "App",
+      "signup_uv": 6755,
+      "visitor_uv": 28142,
+      "visitor_signup_rate": 0.2400326913510056
+     },
+     {
+      "stat_date": "20261031",
+      "end_type": "Web",
+      "signup_uv": 30014,
+      "visitor_uv": 118621,
+      "visitor_signup_rate": 0.2530243380177203
+     },
+     {
+      "stat_date": "20261031",
+      "end_type": "总体",
+      "signup_uv": 36769,
+      "visitor_uv": 143116,
+      "visitor_signup_rate": 0.256917465552419
+     }
+    ]
    },
    {
-    "stat_date": "20261031",
-    "end_type": "Web",
-    "signup_uv": 30014,
-    "visitor_uv": 118629,
-    "visitor_signup_rate": 0.25300727478104007
-   },
-   {
-    "stat_date": "20261031",
-    "end_type": "总体",
-    "signup_uv": 36769,
-    "visitor_uv": 143308,
-    "visitor_signup_rate": 0.2565732548078265
+    "params": {
+     "start_date": "20261130",
+     "end_date": "20261130",
+     "snapshot_date": "20261201"
+    },
+    "data": [
+     {
+      "stat_date": "20261130",
+      "end_type": "App",
+      "signup_uv": 7823,
+      "visitor_uv": 28386,
+      "visitor_signup_rate": 0.27559360248009585
+     },
+     {
+      "stat_date": "20261130",
+      "end_type": "Web",
+      "signup_uv": 19250,
+      "visitor_uv": 108524,
+      "visitor_signup_rate": 0.17738011868342488
+     },
+     {
+      "stat_date": "20261130",
+      "end_type": "总体",
+      "signup_uv": 27073,
+      "visitor_uv": 131447,
+      "visitor_signup_rate": 0.20596133802977626
+     }
+    ]
    }
-  ]
+  ],
+  "chk_vs_ads_dau": {
+   "20261031": {
+    "埋点 Web/App/总体": [
+     119480,
+     28142,
+     143975
+    ],
+    "用户活跃日表 WEB/APP/汇总": [
+     118629,
+     28338,
+     143308
+    ]
+   },
+   "20261130": {
+    "埋点 Web/App/总体": [
+     110791,
+     28386,
+     133714
+    ],
+    "用户活跃日表 WEB/APP/汇总": [
+     108532,
+     28535,
+     131583
+    ]
+   },
+   "埋点 platform_type 未知的访客": 0,
+   "说明": "剔机器访客后 Web 与日表差 8 人（日表按接收日分区计活跃）"
+  },
+  "chk_both_ends_20261130": {
+   "同一访客 ID 同日 Web、App 都有事件": 5463,
+   "占 Web 访客": "4.9%"
+  },
+  "unfiltered_runs_for_reference": {
+   "20261031 总体": 143975,
+   "20261130 总体": 133714,
+   "机器访客 Web 20261031/20261130": [
+    859,
+    2267
+   ]
+  }
  },
  "M-USR-004": {
   "params": {
@@ -664,5 +736,292 @@
  "_meta": {
   "run_at": "2026-12-01",
   "note": "M-USR-008/010 按事件日 = 分区日；M-USR-004 第二轮改埋点人群；CHK 为对照"
+ },
+ "DIM-WEB-CLIENT": {
+  "note": "DS 2026-12-02：两个子端都用过的人两边各算，Web/总体去重一次；SQL = L2_dimensions.shared_cte.web_client + 按子端计数（vis/q_wc.sql 同文）",
+  "runs": [
+   {
+    "params": {
+     "start_date": "20261130",
+     "end_date": "20261130"
+    },
+    "note": "剔机器访客与 MCP 程序调用（12-02 定稿）",
+    "data": [
+     {
+      "stat_date": "20261130",
+      "web_client_type": "H5",
+      "visitor_uv": 64447,
+      "login_uv": 38705
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "MCP",
+      "visitor_uv": 0,
+      "login_uv": 713
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "PC",
+      "visitor_uv": 45203,
+      "login_uv": 29420
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "Web合计",
+      "visitor_uv": 108524,
+      "login_uv": 67270
+     }
+    ]
+   },
+   {
+    "params": {
+     "start_date": "20261130",
+     "end_date": "20261130"
+    },
+    "data": [
+     {
+      "stat_date": "20261130",
+      "web_client_type": "H5",
+      "visitor_uv": 64460,
+      "login_uv": 38705
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "MCP",
+      "visitor_uv": 0,
+      "login_uv": 713
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "PC",
+      "visitor_uv": 47457,
+      "login_uv": 29420
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "Web合计",
+      "visitor_uv": 110791,
+      "login_uv": 67270
+     }
+    ]
+   },
+   {
+    "params": {
+     "start_date": "20261101",
+     "end_date": "20261101"
+    },
+    "data": [
+     {
+      "stat_date": "20261101",
+      "web_client_type": "H5",
+      "visitor_uv": 77899,
+      "login_uv": 47865
+     },
+     {
+      "stat_date": "20261101",
+      "web_client_type": "PC",
+      "visitor_uv": 44242,
+      "login_uv": 30360
+     },
+     {
+      "stat_date": "20261101",
+      "web_client_type": "UNKNOWN",
+      "visitor_uv": 1077,
+      "login_uv": 0
+     },
+     {
+      "stat_date": "20261101",
+      "web_client_type": "Web合计",
+      "visitor_uv": 122303,
+      "login_uv": 77101
+     }
+    ],
+    "说明": "11-05 前 client_type 为空，按机型、系统近似"
+   }
+  ],
+  "vs_warehouse_single_assign_20261130": {
+   "数仓 web_client_type 登录活跃 PC/H5": [
+    28838,
+    38066
+   ],
+   "本口径 登录 PC/H5": [
+    29420,
+    38705
+   ],
+   "同日两种都用过的登录用户": 1181
+  },
+  "app_webview_20261130": {
+   "Agent 两端都访问": 2040,
+   "其中 Web 与 App 访客ID相同": 1902,
+   "全站同一访客ID同日 Web、App 都有事件": 5463
+  }
+ },
+ "CHK-MCP-login": {
+  "20261130 登录 uid 全部": 87047,
+  "剔 mcp_tool_call": 86320,
+  "说明": "mcp_tool_call 11-18 起出现，10/31 证据不受影响"
+ },
+ "CHK-SUBEND-ATTR": {
+  "date": "20261130",
+  "creation_tasks_web": [
+   {
+    "web_client_type": "H5",
+    "task_cnt": 113345
+   },
+   {
+    "web_client_type": "PC",
+    "task_cnt": 108517
+   },
+   {
+    "web_client_type": "UNKNOWN",
+    "task_cnt": 24361
+   }
+  ],
+  "creators_by_n_subend": [
+   {
+    "n": 1,
+    "user_cnt": 19595
+   },
+   {
+    "n": 2,
+    "user_cnt": 296
+   }
+  ],
+  "web_orders_user_day_vs_last_submit": [
+   {
+    "user_client": "无访问",
+    "submit_client": "无提交",
+    "used_both": 0,
+    "order_cnt": 577,
+    "gmv_usd": "20714.99528351679998"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "PC",
+    "used_both": 0,
+    "order_cnt": 498,
+    "gmv_usd": "40270.32746417439982"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "H5",
+    "used_both": 0,
+    "order_cnt": 491,
+    "gmv_usd": "28987.77879879059988"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "无提交",
+    "used_both": 0,
+    "order_cnt": 94,
+    "gmv_usd": "8169.0684753724"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "无提交",
+    "used_both": 0,
+    "order_cnt": 53,
+    "gmv_usd": "3258.10937365999999"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "PC",
+    "used_both": 1,
+    "order_cnt": 49,
+    "gmv_usd": "2913.55339298999997"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "H5",
+    "used_both": 1,
+    "order_cnt": 42,
+    "gmv_usd": "2180.07518564000002"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "H5",
+    "used_both": 1,
+    "order_cnt": 37,
+    "gmv_usd": "3353.91035471239999"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "PC",
+    "used_both": 1,
+    "order_cnt": 34,
+    "gmv_usd": "1956.94740179"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "无提交",
+    "used_both": 1,
+    "order_cnt": 6,
+    "gmv_usd": "926.67712283"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "无提交",
+    "used_both": 1,
+    "order_cnt": 4,
+    "gmv_usd": "330.044413074"
+   }
+  ],
+  "summary": {
+   "Web 有效订单": [
+    1885,
+    113061
+   ],
+   "当天无访问": [
+    577,
+    20715
+   ],
+   "两种子端都用过的人的订单": [
+    172,
+    11661
+   ],
+   "按人子端与最后一次提交子端不一致": [
+    71,
+    5311
+   ]
+  }
+ },
+ "CHK-APP-WEBVIEW-SRC": {
+  "note": "Flink 接入 SLS→ODS 原样透传 platform_type、client_type；“h5 含 App 内网页/App WebView”出现在 ODS client_type 字段说明、dim_pollo_common_enum_nfn、dim_pollo_common_enum_map_nfn 三处",
+  "files": [
+   "flink_code/aliyun_ods_access/flink_sql_sls_to_hologres_ods_pollo_log_event.sql",
+   "flink_code/aliyun_ods_access/hologres_ddl_ods_pollo_log_event_dip.sql:96",
+   "bigdata_dw/01_DIM/Sq_dim_pollo_common_enum_nfn.sql:262",
+   "bigdata_dw/01_DIM/Sq_dim_pollo_common_enum_map_nfn.sql:37"
+  ],
+  "20261130": {
+   "同一访客ID同日 Web、App 都有事件": 5463,
+   "Agent 两端都访问": 2040,
+   "其中两边同一访客ID": 1902
+  }
+ },
+ "DIM-WEB-CLIENT-ORDER": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "note": "DS 2026-12-02 选 A：订单按支付前当天最后一次 Web 付费墙提交的子端",
+  "data": [
+   {
+    "web_client_type": "H5",
+    "order_cnt": 623,
+    "gmv_usd": "37779.87371280299988"
+   },
+   {
+    "web_client_type": "PC",
+    "order_cnt": 675,
+    "gmv_usd": "53309.89673432679979"
+   },
+   {
+    "web_client_type": "UNKNOWN",
+    "order_cnt": 587,
+    "gmv_usd": "21971.71681942079998"
+   }
+  ],
+  "check": "1,885 笔、$113,061.49 = Web 有效订单总额"
  }
 }

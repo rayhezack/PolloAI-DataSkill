@@ -36,18 +36,29 @@ GROUP BY p_date, client_type
 ORDER BY stat_date, end_type;
 
 -- ===== M-USR-003 =====
--- 1. 当日访客 UV（用户活跃日表汇总行）
-WITH visitor AS (
-    SELECT p_date AS stat_date,
-           CASE client_type WHEN '汇总' THEN '总体' WHEN 'WEB' THEN 'Web' ELSE 'App' END AS end_type,
-           SUM(dau) AS visitor_uv
-    FROM mc_prd.ads_pollo_user_active_daily_dip
-    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-      AND TO_CHAR(stat_date,'yyyymmdd') = p_date
-      AND client_type IN ('汇总', 'WEB', 'APP')            -- 不重叠的一组端；总体取汇总行
-      AND country = '汇总'
-      AND borderline_tag = '汇总'
-    GROUP BY p_date, client_type
+-- DS 2026-12-02：分母改为埋点表当日访客UV，剔 MCP 程序调用和机器访客
+WITH
+-- 1. 当日访客（埋点表，anon_id 去重；事件日 = 分区日；剔除 MCP 程序调用和机器访客）
+visitor AS (
+    SELECT DISTINCT TO_CHAR(e.event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN LOWER(e.platform_type) = 'web' THEN 'Web' ELSE 'App' END AS end_type,
+           CAST(e.anon_id AS STRING) AS anon_id
+    FROM mc_prd.ods_pollo_log_event_dip e
+    LEFT ANTI JOIN mc_prd.dwd_pollo_behavior_bot_visitor_dip b
+      ON b.p_date = e.p_date
+     AND b.anon_id = TRIM(e.anon_id)
+     AND b.platform_type = UPPER(TRIM(e.platform_type))
+    WHERE e.p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND TO_CHAR(e.event_time,'yyyymmdd') = e.p_date
+      AND e.event_id IS NOT NULL
+      AND e.event_id <> 'mcp_tool_call'
+      AND e.anon_id IS NOT NULL
+      AND e.anon_id <> ''
+),
+visitor_cnt AS (
+    SELECT stat_date, end_type, COUNT(DISTINCT anon_id) AS visitor_uv FROM visitor GROUP BY stat_date, end_type
+    UNION ALL
+    SELECT stat_date, '总体' AS end_type, COUNT(DISTINCT anon_id) AS visitor_uv FROM visitor GROUP BY stat_date
 ),
 -- 2. 当日注册用户（画像快照，排除内部用户）
 signup AS (
@@ -63,12 +74,12 @@ signup AS (
 signup_cnt AS (
     SELECT stat_date, end_type, COUNT(DISTINCT user_id) AS signup_uv FROM signup GROUP BY stat_date, end_type
     UNION ALL
-    SELECT stat_date, '总体', COUNT(DISTINCT user_id) FROM signup GROUP BY stat_date
+    SELECT stat_date, '总体' AS end_type, COUNT(DISTINCT user_id) AS signup_uv FROM signup GROUP BY stat_date
 )
 -- 3. 同日同端相除
 SELECT v.stat_date, v.end_type, s.signup_uv, v.visitor_uv,
        s.signup_uv / NULLIF(v.visitor_uv, 0) AS visitor_signup_rate
-FROM visitor v
+FROM visitor_cnt v
 LEFT JOIN signup_cnt s ON s.stat_date = v.stat_date AND s.end_type = v.end_type
 ORDER BY v.stat_date, v.end_type;
 
@@ -291,3 +302,212 @@ LEFT JOIN mc_prd.ads_pollo_user_profile_dfp p ON p.user_id = w.user_id AND p.p_d
 WHERE w.p_date = '${end_date}' AND w.is_active = 1
 GROUP BY w.creation_cnt_30d_label, p.creation_tier_30d_dashboard
 ORDER BY n DESC;
+
+-- ===== DIM-WEB-CLIENT =====
+-- DS 2026-12-02：Web 子端两边各算（shared_cte.web_client）
+WITH
+-- Web 子端（D-024，DS 2026-12-02）：逐事件判 PC / H5，一人当天用过哪种就记哪种，两种都用过两边各算一次；Web、总体按人去重只算一次
+-- client_type：web 记 PC，h5 记 H5，mcp（小组件）不算子端；2026-11-05 中午前为空，按映射表用机型、系统近似（移动系统和 iPad 记 H5，桌面系统记 PC）
+web_client AS (
+  SELECT DISTINCT TO_CHAR(e.event_time,'yyyymmdd') AS stat_date,
+         e.uid, e.anon_id,
+         COALESCE(mc.code, mm.code, mo.code, 'UNKNOWN') AS web_client_type
+  FROM mc_prd.ods_pollo_log_event_dip e
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mc
+    ON mc.source_system = 'TRACKING_CLIENT_TYPE' AND mc.source_value = NULLIF(LOWER(TRIM(e.client_type)),'')
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mm
+    ON NULLIF(LOWER(TRIM(e.client_type)),'') IS NULL AND mm.source_system = 'TRACKING_MODEL' AND mm.source_value = NULLIF(LOWER(TRIM(e.model)),'')
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mo
+    ON NULLIF(LOWER(TRIM(e.client_type)),'') IS NULL AND mo.source_system = 'TRACKING_OS' AND mo.source_value = NULLIF(LOWER(TRIM(e.os)),'')
+  WHERE e.p_date BETWEEN '${start_date}' AND '${end_date}'
+    AND TO_CHAR(e.event_time,'yyyymmdd') = e.p_date
+    AND UPPER(TRIM(e.platform_type)) = 'WEB'
+    AND e.event_id IS NOT NULL
+    AND e.event_id <> 'mcp_tool_call'
+),
+-- 按子端统计：两种都用过的人两边各算；Web 合计按人去重
+by_type AS (
+    SELECT stat_date, web_client_type,
+           COUNT(DISTINCT anon_id) AS visitor_uv,
+           COUNT(DISTINCT NULLIF(TRIM(uid),'')) AS login_uv
+    FROM web_client
+    GROUP BY stat_date, web_client_type
+    UNION ALL
+    SELECT stat_date, 'Web合计' AS web_client_type,
+           COUNT(DISTINCT anon_id) AS visitor_uv,
+           COUNT(DISTINCT NULLIF(TRIM(uid),'')) AS login_uv
+    FROM web_client
+    GROUP BY stat_date
+)
+SELECT * FROM by_type ORDER BY stat_date, web_client_type
+;
+
+-- ===== DIM-WEB-CLIENT（12-02 定稿：剔机器访客与 MCP 程序调用）=====
+WITH
+-- Web 子端（D-024，DS 2026-12-02）：逐事件判 PC / H5，一人当天用过哪种就记哪种，两种都用过两边各算一次；Web、总体按人去重只算一次
+-- client_type：web 记 PC，h5 记 H5，mcp（小组件）不算子端；2026-11-05 中午前为空，按映射表用机型、系统近似（移动系统和 iPad 记 H5，桌面系统记 PC）
+web_client AS (
+  SELECT DISTINCT TO_CHAR(e.event_time,'yyyymmdd') AS stat_date,
+         e.uid, e.anon_id,
+         COALESCE(mc.code, mm.code, mo.code, 'UNKNOWN') AS web_client_type
+  FROM mc_prd.ods_pollo_log_event_dip e
+  LEFT ANTI JOIN mc_prd.dwd_pollo_behavior_bot_visitor_dip b   -- 剔机器访客（数仓 R34）
+    ON b.p_date = e.p_date AND b.anon_id = TRIM(e.anon_id) AND b.platform_type = 'WEB'
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mc
+    ON mc.enum_type = 'WEB_CLIENT_TYPE' AND mc.source_system = 'TRACKING_CLIENT_TYPE' AND mc.source_value = NULLIF(LOWER(TRIM(e.client_type)),'')
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mm
+    ON NULLIF(LOWER(TRIM(e.client_type)),'') IS NULL AND mm.enum_type = 'WEB_CLIENT_TYPE' AND mm.source_system = 'TRACKING_MODEL' AND mm.source_value = NULLIF(LOWER(TRIM(e.model)),'')
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mo
+    ON NULLIF(LOWER(TRIM(e.client_type)),'') IS NULL AND mo.enum_type = 'WEB_CLIENT_TYPE' AND mo.source_system = 'TRACKING_OS' AND mo.source_value = NULLIF(LOWER(TRIM(e.os)),'')
+  WHERE e.p_date BETWEEN '${start_date}' AND '${end_date}'
+    AND TO_CHAR(e.event_time,'yyyymmdd') = e.p_date
+    AND UPPER(TRIM(e.platform_type)) = 'WEB'
+    AND e.event_id IS NOT NULL
+    AND e.event_id <> 'mcp_tool_call'
+),
+-- 按子端统计：两种都用过的人两边各算；Web 合计按人去重
+by_type AS (
+    SELECT stat_date, web_client_type,
+           COUNT(DISTINCT anon_id) AS visitor_uv,
+           COUNT(DISTINCT NULLIF(TRIM(uid),'')) AS login_uv
+    FROM web_client
+    GROUP BY stat_date, web_client_type
+    UNION ALL
+    SELECT stat_date, 'Web合计' AS web_client_type,
+           COUNT(DISTINCT anon_id) AS visitor_uv,
+           COUNT(DISTINCT NULLIF(TRIM(uid),'')) AS login_uv
+    FROM web_client
+    GROUP BY stat_date
+)
+SELECT * FROM by_type ORDER BY stat_date, web_client_type
+;
+
+-- ===== CHK-SUBEND-ATTR 创作任务子端 =====
+SELECT web_client_type, COUNT(DISTINCT task_id) AS task_cnt
+FROM mc_prd.dwd_pollo_creation_task_web_client_dip
+WHERE p_date = '20261130' AND platform_type = 'WEB'
+GROUP BY web_client_type
+;
+
+-- ===== CHK-SUBEND-ATTR 创作者子端数 =====
+-- 11/30 Web 创作用户：当天任务分布在几种子端
+WITH t AS (
+    SELECT k.user_id, w.web_client_type
+    FROM mc_prd.dwd_pollo_creation_task_dip k
+    JOIN mc_prd.dwd_pollo_creation_task_web_client_dip w ON w.task_id = k.record_id AND w.p_date = '20261130'
+    WHERE k.p_date = '20261130' AND k.platform_type = 'WEB' AND k.is_valid_task = 1 AND w.web_client_type IN ('PC','H5')
+)
+SELECT n, COUNT(*) AS user_cnt FROM (SELECT user_id, COUNT(DISTINCT web_client_type) AS n FROM t GROUP BY user_id) x GROUP BY n
+;
+
+-- ===== CHK-SUBEND-ATTR 订单子端 =====
+-- 11/30 Web 有效订单：数仓按人当天子端 vs 支付前当天最后一次付费墙提交的子端
+WITH o AS (
+    SELECT payment_id, CAST(user_id AS STRING) AS user_id, pay_time, amount_received_usd
+    FROM mc_prd.dwd_pollo_transaction_order_dip
+    WHERE p_date = '20261130' AND is_valid_order = 1 AND pay_time IS NOT NULL AND UPPER(pay_platform) = 'WEB'
+),
+sub AS (
+    SELECT o.payment_id, MAX_BY(e.web_client_type, e.event_time) AS submit_client
+    FROM o
+    JOIN mc_prd.dwd_pollo_behavior_paywall_event_dip e
+      ON e.uid = o.user_id AND e.p_date = '20261130' AND e.event_date = '20261130'
+     AND e.platform_type = 'WEB' AND e.event_step IN ('SUBMIT','BILLING') AND e.event_time <= o.pay_time
+    GROUP BY o.payment_id
+),
+uday AS (
+    SELECT uid, web_client_type AS user_client
+    FROM mc_prd.dwd_pollo_behavior_user_active_dip
+    WHERE p_date = '20261130' AND platform_type = 'WEB'
+),
+both_users AS (
+    SELECT uid FROM (
+        SELECT TRIM(uid) AS uid, COUNT(DISTINCT LOWER(TRIM(client_type))) AS n
+        FROM mc_prd.ods_pollo_log_event_dip
+        WHERE p_date = '20261130' AND TO_CHAR(event_time,'yyyymmdd') = p_date AND UPPER(TRIM(platform_type)) = 'WEB'
+          AND NULLIF(TRIM(uid),'') IS NOT NULL AND LOWER(TRIM(client_type)) IN ('web','h5')
+        GROUP BY TRIM(uid)
+    ) x WHERE n = 2
+)
+SELECT COALESCE(u.user_client,'无访问') AS user_client,
+       COALESCE(s.submit_client,'无提交') AS submit_client,
+       IF(b.uid IS NULL, 0, 1) AS used_both,
+       COUNT(*) AS order_cnt, SUM(o.amount_received_usd) AS gmv_usd
+FROM o
+LEFT JOIN sub s ON s.payment_id = o.payment_id
+LEFT JOIN uday u ON u.uid = o.user_id
+LEFT JOIN both_users b ON b.uid = o.user_id
+GROUP BY COALESCE(u.user_client,'无访问'), COALESCE(s.submit_client,'无提交'), IF(b.uid IS NULL, 0, 1)
+ORDER BY order_cnt DESC
+;
+
+-- ===== DIM-WEB-CLIENT-ORDER（DS 12-02 选 A）=====
+WITH
+-- Web 子端（D-024，DS 2026-12-02）：逐事件判 PC / H5，一人当天用过哪种就记哪种，两种都用过两边各算一次；Web、总体按人去重只算一次
+-- client_type：web 记 PC，h5 记 H5，mcp（小组件）不算子端；2026-11-05 中午前为空，按映射表用机型、系统近似（移动系统和 iPad 记 H5，桌面系统记 PC）
+web_client AS (
+  SELECT DISTINCT TO_CHAR(e.event_time,'yyyymmdd') AS stat_date,
+         e.uid, e.anon_id,
+         COALESCE(mc.code, mm.code, mo.code, 'UNKNOWN') AS web_client_type
+  FROM mc_prd.ods_pollo_log_event_dip e
+  LEFT ANTI JOIN mc_prd.dwd_pollo_behavior_bot_visitor_dip b   -- 剔机器访客（数仓 R34）
+    ON b.p_date = e.p_date AND b.anon_id = TRIM(e.anon_id) AND b.platform_type = 'WEB'
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mc
+    ON mc.enum_type = 'WEB_CLIENT_TYPE' AND mc.source_system = 'TRACKING_CLIENT_TYPE' AND mc.source_value = NULLIF(LOWER(TRIM(e.client_type)),'')
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mm
+    ON NULLIF(LOWER(TRIM(e.client_type)),'') IS NULL AND mm.enum_type = 'WEB_CLIENT_TYPE' AND mm.source_system = 'TRACKING_MODEL' AND mm.source_value = NULLIF(LOWER(TRIM(e.model)),'')
+  LEFT JOIN mc_prd.dim_pollo_common_enum_map_nfn mo
+    ON NULLIF(LOWER(TRIM(e.client_type)),'') IS NULL AND mo.enum_type = 'WEB_CLIENT_TYPE' AND mo.source_system = 'TRACKING_OS' AND mo.source_value = NULLIF(LOWER(TRIM(e.os)),'')
+  WHERE e.p_date BETWEEN '${start_date}' AND '${end_date}'
+    AND TO_CHAR(e.event_time,'yyyymmdd') = e.p_date
+    AND UPPER(TRIM(e.platform_type)) = 'WEB'
+    AND e.event_id IS NOT NULL
+    AND e.event_id <> 'mcp_tool_call'
+),
+-- 订单 Web 子端（D-024，DS 2026-12-02 选 A）：每笔 Web 订单只落一个子端，PC + H5 + UNKNOWN = Web
+-- 先看支付前、同一天最后一次 Web 付费墙提交（sub_submit / refresh_billing_click）的子端；
+-- 没有提交时，用户当天在 Web 只用过一种子端就取它，否则记 UNKNOWN（当天无访问的自动续订等也记 UNKNOWN）
+-- 依赖 shared_cte.web_client（同一 start_date ~ end_date）
+order_web_client AS (
+  SELECT o.payment_id,
+         COALESCE(s.submit_client, IF(u.n_client = 1, u.only_client, NULL), 'UNKNOWN') AS web_client_type
+  FROM (
+    SELECT payment_id, CAST(user_id AS STRING) AS user_id, pay_time, TO_CHAR(pay_date,'yyyymmdd') AS pay_ymd
+    FROM mc_prd.dwd_pollo_transaction_order_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND is_valid_order = 1
+      AND pay_time IS NOT NULL
+      AND UPPER(pay_platform) = 'WEB'
+  ) o
+  LEFT JOIN (
+    SELECT o2.payment_id, MAX_BY(e.web_client_type, e.event_time) AS submit_client
+    FROM mc_prd.dwd_pollo_transaction_order_dip o2
+    JOIN mc_prd.dwd_pollo_behavior_paywall_event_dip e
+      ON e.uid = CAST(o2.user_id AS STRING)
+     AND e.event_date = TO_CHAR(o2.pay_date,'yyyymmdd')
+     AND e.event_time <= o2.pay_time
+    WHERE o2.p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND o2.is_valid_order = 1 AND UPPER(o2.pay_platform) = 'WEB'
+      AND e.p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND e.platform_type = 'WEB'
+      AND e.event_step IN ('SUBMIT','BILLING')
+      AND e.web_client_type IN ('PC','H5')
+    GROUP BY o2.payment_id
+  ) s ON s.payment_id = o.payment_id
+  LEFT JOIN (
+    SELECT stat_date, uid, COUNT(DISTINCT web_client_type) AS n_client, MAX(web_client_type) AS only_client
+    FROM web_client
+    WHERE web_client_type IN ('PC','H5') AND NULLIF(TRIM(uid),'') IS NOT NULL
+    GROUP BY stat_date, uid
+  ) u ON u.uid = o.user_id AND u.stat_date = o.pay_ymd
+),
+-- 按子端汇总 Web 订单与 GMV
+order_amt AS (
+  SELECT payment_id, amount_received_usd
+  FROM mc_prd.dwd_pollo_transaction_order_dip
+  WHERE p_date BETWEEN '${start_date}' AND '${end_date}' AND is_valid_order = 1 AND pay_time IS NOT NULL AND UPPER(pay_platform) = 'WEB'
+)
+SELECT c.web_client_type, COUNT(DISTINCT c.payment_id) AS order_cnt, SUM(a.amount_received_usd) AS gmv_usd
+FROM order_web_client c
+JOIN order_amt a ON a.payment_id = c.payment_id
+GROUP BY c.web_client_type;

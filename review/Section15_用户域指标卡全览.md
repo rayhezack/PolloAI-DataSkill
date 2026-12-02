@@ -38,7 +38,7 @@
 |---|---|---|
 | 注册用户数 | 可试用 | Web 30,014；App 6,755；总体 36,769 |
 | 访客UV（DAU 默认） | 可试用 | Web 118,629；App 28,338；总体 143,308 |
-| 访客注册转化率 | 可试用 | Web 25.30%；App 23.84%；总体 25.66% |
+| 访客注册转化率 | 可试用 | Web 25.30%；App 24.00%；总体 25.69% |
 | 新客登录DAU（当日新 / 期间新） | 可试用 | 当日新 总体 36,119；10 月期间新 总体 47,472 |
 | 滚动30日访客活跃数 | 可试用 | Web 2,578,872；App 474,786；总体 2,991,757 |
 | 活跃在订用户数 | 可试用 | Web 8,973；App 3,354；总体 11,244 |
@@ -91,7 +91,7 @@ ORDER BY stat_date, end_type
 | 时间 | 统计日 `stat_date` |
 | 单位 | 人 |
 | 状态 | 可试用 |
-| 限制 | 只有在分析访客人群、需要自定义事件过滤时，才用埋点表对 `anon_id` 自算（10/31 自算 144,168，差 0.6%）。 |
+| 限制 | 只问当日访客量时用它。访客注册转化率的分母，以及分析访客人群、需要自定义事件过滤时，用埋点表对 `anon_id` 去重，并剔除机器访客。 |
 | 实跑 | 10/31 Web 118,629；App 28,338；总体 143,308 |
 | 用户这样问也指它 | DAU、日活、活跃用户、活跃人数、访客数、访问UV、全量DAU |
 
@@ -133,6 +133,7 @@ WITH login_day AS (
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
       AND TO_CHAR(event_time,'yyyymmdd') = p_date          -- 事件日 = 分区日，晚到其他分区的事件不计
       AND event_id IS NOT NULL
+      AND event_id <> 'mcp_tool_call'
       AND uid IS NOT NULL AND uid <> ''
 )
 -- 2. 分端，再加跨端去重的总体（同一人当天两端都来只算 1）
@@ -166,6 +167,7 @@ WITH login_day AS (
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
       AND TO_CHAR(event_time,'yyyymmdd') = p_date
       AND event_id IS NOT NULL
+      AND event_id <> 'mcp_tool_call'
       AND uid IS NOT NULL AND uid <> ''
 ),
 -- 2. 注册日（画像快照；已注册 = 有 email）
@@ -261,28 +263,38 @@ ORDER BY stat_date, end_type
 | 项目 | 内容 |
 |---|---|
 | 含义 | 当日注册用户数 ÷ 当日访客UV。 |
-| 算法 | 注册用户数 ÷ 访客UV，同日同端 |
-| 口径 | 分子用画像表（同注册用户数），分母用用户活跃日表（同访客UV）；分端时注册按注册端、访客按活跃端 |
+| 算法 | 注册用户数 ÷ 埋点访客UV，同日同端 |
+| 口径 | 分子用画像表（同注册用户数），按注册端分端；分母用埋点表对 `anon_id` 去重，事件日 = 分区日，剔除 MCP 程序调用和机器访客（同数仓规则），`platform_type` = web 为 Web、其余为 App，总体跨端去重（DS 2026-12-02） |
 | 时间 | 统计日 |
 | 单位 | % |
 | 状态 | 可试用 |
-| 限制 | 是“当日新注册 ÷ 访客总量”的比率，不是逐个访客关联的注册漏斗。历史词“访问注册率”有歧义，要先确认指本指标还是访客登录占比。 |
-| 实跑 | 10/31 Web 25.30%；App 23.84%；总体 25.66%（36,769 ÷ 143,308，与 11-26 证据一致） |
+| 限制 | 是“当日新注册 ÷ 访客总量”的比率，不是逐个访客关联的注册漏斗。剔机器访客后 Web 分母和用户活跃日表只差约 8 人。历史词“访问注册率”有歧义，要先确认指本指标还是访客登录占比。 |
+| 实跑 | 10/31 Web 25.30%（30,014 ÷ 118,621）；App 24.00%（6,755 ÷ 28,142）；总体 25.69%（36,769 ÷ 143,116）。11/30 总体 20.60%（27,073 ÷ 131,447） |
 | 用户这样问也指它 | 注册转化率、访客注册率、新注册转化率 |
 
 ```sql
--- 1. 当日访客UV（用户活跃日表汇总行）
-WITH visitor AS (
-    SELECT p_date AS stat_date,
-           CASE client_type WHEN '汇总' THEN '总体' WHEN 'WEB' THEN 'Web' ELSE 'App' END AS end_type,
-           SUM(dau) AS visitor_uv
-    FROM mc_prd.ads_pollo_user_active_daily_dip
-    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-      AND TO_CHAR(stat_date,'yyyymmdd') = p_date
-      AND client_type IN ('汇总', 'WEB', 'APP')
-      AND country = '汇总'
-      AND borderline_tag = '汇总'
-    GROUP BY p_date, client_type
+WITH
+-- 1. 当日访客（埋点表，anon_id 去重；事件日 = 分区日；剔除 MCP 程序调用和机器访客）
+visitor AS (
+    SELECT DISTINCT TO_CHAR(e.event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN LOWER(e.platform_type) = 'web' THEN 'Web' ELSE 'App' END AS end_type,
+           CAST(e.anon_id AS STRING) AS anon_id
+    FROM mc_prd.ods_pollo_log_event_dip e
+    LEFT ANTI JOIN mc_prd.dwd_pollo_behavior_bot_visitor_dip b
+      ON b.p_date = e.p_date
+     AND b.anon_id = TRIM(e.anon_id)
+     AND b.platform_type = UPPER(TRIM(e.platform_type))
+    WHERE e.p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND TO_CHAR(e.event_time,'yyyymmdd') = e.p_date
+      AND e.event_id IS NOT NULL
+      AND e.event_id <> 'mcp_tool_call'
+      AND e.anon_id IS NOT NULL
+      AND e.anon_id <> ''
+),
+visitor_cnt AS (
+    SELECT stat_date, end_type, COUNT(DISTINCT anon_id) AS visitor_uv FROM visitor GROUP BY stat_date, end_type
+    UNION ALL
+    SELECT stat_date, '总体' AS end_type, COUNT(DISTINCT anon_id) AS visitor_uv FROM visitor GROUP BY stat_date
 ),
 -- 2. 当日注册用户（画像快照，排除内部用户）
 signup AS (
@@ -298,12 +310,12 @@ signup AS (
 signup_cnt AS (
     SELECT stat_date, end_type, COUNT(DISTINCT user_id) AS signup_uv FROM signup GROUP BY stat_date, end_type
     UNION ALL
-    SELECT stat_date, '总体', COUNT(DISTINCT user_id) FROM signup GROUP BY stat_date
+    SELECT stat_date, '总体' AS end_type, COUNT(DISTINCT user_id) AS signup_uv FROM signup GROUP BY stat_date
 )
 -- 3. 同日同端相除
 SELECT v.stat_date, v.end_type, s.signup_uv, v.visitor_uv,
        s.signup_uv / NULLIF(v.visitor_uv, 0) AS visitor_signup_rate
-FROM visitor v
+FROM visitor_cnt v
 LEFT JOIN signup_cnt s ON s.stat_date = v.stat_date AND s.end_type = v.end_type
 ORDER BY v.stat_date, v.end_type
 ```
@@ -398,6 +410,7 @@ WITH login_day AS (
     WHERE p_date BETWEEN '${start_date}' AND TO_CHAR(DATEADD(TO_DATE('${end_date}','yyyymmdd'), 7, 'dd'),'yyyymmdd')
       AND TO_CHAR(event_time,'yyyymmdd') = p_date          -- 与注册访问UV同一规则，基期人数一致
       AND event_id IS NOT NULL
+      AND event_id <> 'mcp_tool_call'
       AND uid IS NOT NULL AND uid <> ''
 ),
 -- 2. 分端行 + 总体行（总体不拆端，只要求同一账号）
@@ -474,6 +487,7 @@ WITH login_user AS (
     WHERE p_date = '${stat_date}'
       AND TO_CHAR(event_time,'yyyymmdd') = p_date
       AND event_id IS NOT NULL
+      AND event_id <> 'mcp_tool_call'
       AND uid IS NOT NULL AND uid <> ''
 ),
 -- 2. 关联行为日当天的画像快照，取擦边和创作分层
@@ -498,9 +512,9 @@ ORDER BY creation_tier, borderline
 | 访客注册转化率与访客登录占比 | 全站逐日 | `L4_verified_queries/K-105.sql` |
 | 滚动30日访客活跃与访客留存 | 全站逐日 | `L4_verified_queries/K-106.sql` |
 
-这两份旧模板只出全站，没有分端；第 5 步按新 SQL 原则复查时一并改成上面的写法。
+两份模板只出全站，没有分端。K-105 已按新分母改写（12-02 生产实跑 10/31 注册转化率 25.69%、登录占比 60.50%）；K-106 第 5 步复查时再改。
 
-## 已确认（DS 2026-12-01）
+## 已确认（DS 2026-12-01、12-02）
 
 | 问题 | 结论 |
 |---|---|
@@ -511,5 +525,60 @@ ORDER BY creation_tier, borderline
 | 注册与新老的表源 | 画像表与用户表逐账号一致，统一用画像表 |
 | 近30日付费分层、是否付费过 | 取行为日前一天的快照 |
 | 另外 5 个用户属性维度 | 注册国家分层、获客一级渠道、生命周期阶段、订阅状态、是否付费过全部纳入，转为可试用 |
+| 访客注册转化率分母（12-02） | 埋点表当日访客UV（`anon_id` 去重，剔机器访客）；只问当日访客量时用用户活跃日表 |
+| 流量指标剔机器流量（12-02） | 访客口径剔机器访客（数仓 R34）；访客、登录口径都剔 MCP 程序调用（数仓 R33） |
+| Web 子端一人多子端（12-02） | 两种都用过的人 PC、H5 各算一次，Web 和总体去重一次 |
+
+## Web 子端（PC / H5）
+
+**口径（DS 2026-12-02）**：只拆 Web。逐个事件看埋点字段 `client_type`：web 是桌面浏览器，记 PC；h5 是手机或平板浏览器，记 H5。一个人当天两种都用过，活跃类指标 PC、H5 各算一次，Web 合计和总体按人去重只算一次。取数片段在维度文件的 `shared_cte.web_client`（维度卡“Web 子端”，D-024），已剔除机器访客和 MCP 程序调用。
+
+| 11/30 | PC | H5 | Web 合计 |
+|---|---|---|---|
+| 访客（`anon_id`） | 45,203 | 64,447 | 108,524 |
+| 登录用户（uid） | 29,420 | 38,705 | 67,270 |
+
+Web 登录合计里还有 713 人当天只有 MCP 小组件事件，不算 PC / H5。
+
+- **数仓现成字段不能直接用于活跃。** 用户活跃日表、付费墙日表里的 `web_client_type` 是一个人一天只归一种（取当天最后一个事件），和“两边各算”不同，11/30 有 1,181 个登录用户两种都用过，已记数仓待办（DW-16）。
+- **11-05 之前没有 `client_type`。** 更早的日期按设备系统近似：手机系统和 iPad 记 H5，桌面系统记 PC。
+
+## App 内嵌网页（DS 2026-12-02：属于 App）
+
+App 里嵌的网页（例如安卓 App 的 Agent 对话页）属于 App，不算 Web，也不算 H5。现在的问题出在数据上：
+
+- 这些页面的埋点由网页代码发出，上报 `platform_type` = web、`client_type` = h5。数仓接入埋点时原样透传，没有改写。
+- 但“h5 包含 App 内网页”这句是数仓自己写的：埋点表 `client_type` 字段说明、公共枚举表、枚举映射表三处都这样写，等于把 App 内嵌网页定义成了 Web-H5。
+- 11/30 全站有 5,463 个访客 ID 同一天在 Web 和 App 都有事件（占 Web 访客 4.9%）；两端都访问 Agent 的 2,040 人里，1,902 人两边是同一个访客 ID。
+
+已记数仓待办（DW-17）：请数仓和前端确认 App 内嵌网页的识别方式（上报 App 端或加内嵌标记），并改掉三处说明。修好之前，知识库不自行改判，现有 Web 数里含这部分 App 流量，涉及分端的结论注明。
+
+## 创作、付费的子端归属（DS 2026-12-02 选 A）
+
+活跃“用过就算”，创作和付费按行为发生的子端：每个任务、每笔订单只落一个子端，PC + H5 + UNKNOWN 加起来等于 Web。
+
+| 场景 | 归属 | 取数 |
+|---|---|---|
+| 创作 | 任务所属表单提交的子端（数仓现成，同表单多次提交取最早一次）；没走表单的 API、Agent 任务记 UNKNOWN | 任务子端桥接表 `dwd_pollo_creation_task_web_client_dip`，按 `task_id` 关联 |
+| 付费 | 支付前当天最后一次 Web 付费墙提交的子端；没有提交时，用户当天只用过一种子端就取它，否则记 UNKNOWN | 维度文件 `shared_cte.order_web_client` |
+
+11/30 实跑：
+
+| 11/30 | PC | H5 | UNKNOWN | Web 合计 |
+|---|---|---|---|---|
+| 生成任务数（全部任务，含无效） | 108,517 | 113,345 | 24,361 | 246,223 |
+| 有效订单数 | 675 | 623 | 587 | 1,885 |
+| 订单金额（USD） | 53,309.90 | 37,779.87 | 21,971.72 | 113,061.49 |
+
+付费 UNKNOWN 主要是当天没访问的自动续订。付费墙日表里的子端是按人当天归一种，和这里不同，按子端看付费时用上面的写法（DW-16）。
+
+## 已确认（DS 2026-12-02，Web 子端）
+
+| 问题 | 结论 |
+|---|---|
+| 子端怎么判 | 埋点 `client_type`：web 记 PC，h5 记 H5；11-05 前按系统近似 |
+| 一人两种子端 | 活跃两边各算，Web 和总体去重一次；创作、付费按行为发生的子端 |
+| App 内嵌网页 | 属于 App，不算 H5；数据问题交数仓（DW-17），知识库不自行改判 |
+| 流量指标 | 默认剔机器访客和 MCP 程序调用，跟数仓规则 |
 
 本页已无待确认事项。

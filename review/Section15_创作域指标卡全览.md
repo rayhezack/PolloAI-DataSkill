@@ -533,7 +533,7 @@ LEFT JOIN day_n d ON b.user_id = d.user_id
 | 含义 | 当天创作的人占当天登录访问人数的比例。“渗透率”默认指它。分子分母各自去重，不要求创作用户出现在访问人群里。 |
 | 算法 | 当日创作用户数 ÷ 当日注册访问UV（埋点 `uid` 去重） |
 | 用表 | 创作任务表 `dwd_pollo_creation_task_dip`、埋点事件表 `ods_pollo_log_event_dip` |
-| 过滤 | 创作：有效任务；访问：`event_id` 非空、`uid` 非空且非空串；两表分区与业务日同时限定 |
+| 过滤 | 创作：有效任务；访问：`event_id` 非空且不是 MCP 程序调用、`uid` 非空且非空串；两表分区与业务日同时限定 |
 | 时间 | 业务日（UTC+8） |
 | 单位 | % |
 | 状态 | 可试用 |
@@ -548,7 +548,7 @@ visit AS (
     FROM mc_prd.ods_pollo_log_event_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
       AND TO_CHAR(event_time,'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
-      AND event_id IS NOT NULL AND uid IS NOT NULL AND uid <> ''
+      AND event_id IS NOT NULL AND event_id <> 'mcp_tool_call' AND uid IS NOT NULL AND uid <> ''
     GROUP BY TO_CHAR(event_time,'yyyymmdd'), CAST(uid AS STRING)
 ),
 -- 当日创作用户
@@ -596,7 +596,7 @@ visit AS (
     FROM mc_prd.ods_pollo_log_event_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
       AND TO_CHAR(event_time,'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
-      AND event_id IS NOT NULL AND uid IS NOT NULL AND uid <> ''
+      AND event_id IS NOT NULL AND event_id <> 'mcp_tool_call' AND uid IS NOT NULL AND uid <> ''
     GROUP BY TO_CHAR(event_time,'yyyymmdd'), CAST(uid AS STRING)
 ),
 -- 当日创作用户
@@ -636,7 +636,7 @@ visit AS (
     FROM mc_prd.ods_pollo_log_event_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
       AND TO_CHAR(event_time,'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
-      AND event_id IS NOT NULL AND uid IS NOT NULL AND uid <> ''
+      AND event_id IS NOT NULL AND event_id <> 'mcp_tool_call' AND uid IS NOT NULL AND uid <> ''
     GROUP BY TO_CHAR(event_time,'yyyymmdd'), CAST(uid AS STRING)
 ),
 -- 当日创作用户

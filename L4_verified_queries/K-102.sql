@@ -16,6 +16,7 @@ WITH active_user_day AS (
       AND TO_CHAR(event_time, 'yyyymmdd') = p_date   -- 事件日 = 分区日（DS 2026-12-01）
       AND LOWER(platform_type) = 'web'
       AND event_id IS NOT NULL
+      AND event_id <> 'mcp_tool_call'
       AND uid IS NOT NULL
       AND uid <> ''
     GROUP BY CAST(event_time AS DATE), CAST(uid AS STRING)

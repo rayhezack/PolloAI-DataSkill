@@ -28,6 +28,7 @@ metrics:
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web $1,666.51；App $9,006.97；总体 $10,673.48
+  - 2026-12-01 与 DS 参考 SQL（只算 Web）逐日对账 11/01~11/30（section15_agent_gmv_crosscheck_result.json）：归因 GMV 29 天一致；11/15 参考 SQL 多 1 笔自动续订 $29、11/27 多 1 笔实付 $0 升级单，数仓只收主动付费且实付大于 0
 - id: M-AGT-028
   name: Agent 访问率
   synonyms:

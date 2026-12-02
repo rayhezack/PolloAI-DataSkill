@@ -20,7 +20,7 @@ metrics:
   - id: M-USR-002
     name: 访客UV
     synonyms: [访问UV, 访客数, 匿名访客, 全量DAU, 访问用户, DAU, 日活, 活跃用户, 活跃人数, 访客DAU]
-    definition: 当日访客数，含未登录用户，按anon_id去重（APP按uid）。DS 2026-12-01：DAU/日活/活跃用户默认指本指标；明确要登录用户时用M-USR-008。默认取数仓已加工好的 T-005 dau 字段（R1 用户域 Q1）。只有分析以访客为目标人群、需要自定义事件过滤时，才用埋点表 T-007 对 anon_id 去重。
+    definition: 当日访客数，含未登录用户，按anon_id去重（APP按uid）。DS 2026-12-01：DAU/日活/活跃用户默认指本指标；明确要登录用户时用M-USR-008。默认取数仓已加工好的 T-005 dau 字段（R1 用户域 Q1）。访客注册转化率（M-USR-003）的分母，以及分析以访客为目标人群、需要自定义事件过滤时，用埋点表 T-007 对 anon_id 去重（DS 2026-12-02）。
     table: T-005
     type: atomic
     expr: SUM(dau)
@@ -37,21 +37,22 @@ metrics:
   - id: M-USR-003
     name: 访客注册转化率
     synonyms: [注册转化率, 访客注册率, 新注册转化率]
-    definition: 当日注册用户数（M-USR-001，用户画像表）÷ 当日访客 UV。分母默认用 T-005 dau；用埋点表对 anon_id 去重也可以，DS 认为两者都行（R1 用户域 Q4），交付时注明用的哪个。
+    definition: 当日注册用户数（M-USR-001，用户画像表）÷ 当日访客UV。DS 2026-12-02：分母直接用埋点表 T-007 对 anon_id 去重（事件日 = 分区日，event_id 非空；剔除 MCP 程序调用和机器访客，同数仓 R33、R34），不用用户活跃日表 dau；只问当日访客量时才用 M-USR-002（日表）。
     table: T-009
     type: ratio
-    expr: M-USR-001 / M-USR-002
+    expr: M-USR-001 / 埋点表当日访客UV
     numerator: M-USR-001
-    denominator: M-USR-002
-    filters: ["分子分母同一天、同一端范围"]
-    disclaimer: 当日新注册账号数与访客总量的比率，不是逐访客关联的注册漏斗。“访问注册率”有历史歧义，未明确语义时须确认指本指标还是 M-USR-009。
+    denominator: 埋点表当日访客UV（T-007，COUNT(DISTINCT anon_id)，同日同端）
+    filters: ["分子分母同一天、同一端", "分母：TO_CHAR(event_time,'yyyymmdd') = p_date，event_id IS NOT NULL，event_id <> 'mcp_tool_call'，anon_id 非空，LEFT ANTI JOIN dwd_pollo_behavior_bot_visitor_dip（同 p_date、anon_id、端）", "端：分母 platform_type = web 为 Web、其余为 App（访客没有未知端）；分子按注册端 reg_platform；总体为 anon_id 跨端去重"]
+    disclaimer: 当日新注册账号数与访客总量的比率，不是逐访客关联的注册漏斗。“访问注册率”有历史歧义，未明确语义时须确认指本指标还是 M-USR-009。剔机器访客后 Web 分母与日表 DAU 只差约 8 人；App 与总体差异来自日表按接收日分区计活跃。
     unit: "%"
     aggregation: rate
+    traps: [P-42]
     status: pilot
     owner: 数据组
     reviewed_by: DS
-    reviewed_at: 2026-11-26
-    evidence: ["Q3 口径说明；R1 用户域 Q4 DS", "Section 06 DS：两个比率都保留，原公式及 ID 不变，名称改为访客注册转化率", "2026-11-26 实跑：20261031 注册36769 / 访客143308 = 25.6573%，20261124 为22.5855%；画像快照20261125，SQL和结果见 L5_evals/evidence/section06_user_ratios.sql 及JSON", "2026-12-01 全览实跑：20261031 Web 25.30%、App 23.84%、总体 25.66%（分端时注册按 reg_platform）；section15_user_metric_cards"]
+    reviewed_at: "2026-12-02"
+    evidence: ["Q3 口径说明；R1 用户域 Q4 DS", "Section 06 DS：两个比率都保留，名称改为访客注册转化率", "DS 2026-12-02：分母改为埋点表当日访客UV，给出参考 SQL", "2026-12-02 实跑（section15_user_metric_cards，已剔机器访客）：20261031 Web 25.30%（30,014 ÷ 118,621）、App 24.00%（6,755 ÷ 28,142）、总体 25.69%（36,769 ÷ 143,116）；20261130 Web 17.74%、App 27.56%、总体 20.60%（27,073 ÷ 131,447）", "分母对日表 DAU：剔机器访客前 20261031 Web 119,480、20261130 Web 110,791，剔后 118,621、108,524，日表 118,629、108,532"]
 
   - id: M-USR-004
     name: 期间新客登录DAU
@@ -60,7 +61,7 @@ metrics:
     table: T-007
     type: derived
     expr: COUNT(DISTINCT CAST(uid AS STRING)) WHERE 新老标签 = '新用户'   -- 按业务日分组，总体跨端去重
-    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日）", "LEFT JOIN L2_dimensions.shared_cte.signup ON user_id = CAST(uid AS STRING)"]
+    filters: ["event_id IS NOT NULL", "event_id <> 'mcp_tool_call'（程序调用不算活跃，数仓 R33）", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日）", "LEFT JOIN L2_dimensions.shared_cte.signup ON user_id = CAST(uid AS STRING)"]
     unit: 人
     aggregation: total
     dimensions: [D-004, D-005]
@@ -131,7 +132,7 @@ metrics:
     table: T-007
     type: atomic
     expr: COUNT(DISTINCT CAST(uid AS STRING))   -- 必须按业务日分组
-    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，晚到其他分区的事件不计；DS 2026-12-01）"]
+    filters: ["event_id IS NOT NULL", "event_id <> 'mcp_tool_call'（程序调用不算活跃，数仓 R33）", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，晚到其他分区的事件不计；DS 2026-12-01）"]
     dedup_key: uid × CAST(event_time AS DATE)
     time_axis: event_time（UTC+8）
     unit: 人（跨天相加为人日）
@@ -171,7 +172,7 @@ metrics:
     type: ratio
     expr: COUNT(DISTINCT 第N日也有有效埋点的基期uid) / NULLIF(COUNT(DISTINCT 基期uid), 0)   -- 基期日 d 与 d+N 两日按 CAST(uid AS STRING) 自关联
     denominator: M-USR-008
-    filters: ["event_id IS NOT NULL", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，晚到其他分区的事件不计；DS 2026-12-01）", "基期日 + N ≤ 昨日，未成熟返回NULL不填0", "全站不拆端；分端时基期与第N日同端（G-14）"]
+    filters: ["event_id IS NOT NULL", "event_id <> 'mcp_tool_call'（程序调用不算活跃，数仓 R33）", "uid IS NOT NULL", "uid <> ''", "TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，晚到其他分区的事件不计；DS 2026-12-01）", "基期日 + N ≤ 昨日，未成熟返回NULL不填0", "全站不拆端；分端时基期与第N日同端（G-14）"]
     dedup_key: uid × CAST(event_time AS DATE)
     time_axis: event_time（UTC+8）
     unit: "%"

@@ -10,6 +10,8 @@ partition:
   read_rule: TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，G-02；DS 2026-12-01）。约 0.2% 事件晚到后续分区，不计入；单日去重 UV 即可，跨天不能直接相加
 default_filters:
   - event_id IS NOT NULL     # 有效埋点（R0 U1）
+  - event_id <> 'mcp_tool_call'     # 程序调用（MCP 工具调用，11-18 起）不算活跃（数仓 R33）
+  - 访客口径另剔机器访客：LEFT ANTI JOIN dwd_pollo_behavior_bot_visitor_dip（同 p_date、anon_id、端；数仓 R34）；机器访客从不登录，uid 口径不受影响
 time_axis: event_time（UTC+8，R0 B-09）
 key_fields:
   anon_id: 匿名设备/浏览器 ID → 访客 UV（R0 U1）
