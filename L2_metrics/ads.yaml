@@ -1,228 +1,574 @@
-# Section09：默认 T-010；注册日 cohort/D3/D7/支持的 campaign 下钻用 T-008。
-# 最新DS裁决：仅Web；大盘CAC=全部付费渠道成本/全部付费渠道注册；渠道CAC=该渠道成本/该渠道注册。自然渠道注册不计入任何CAC。
-# ROI 已删除，M-AD-008 编号保留为历史编号、不复用；ROAS 使用 M-AD-013。App不在本轮范围。
+# 广告域指标。DS 2026-12-01：只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip（T-010）作主表，暂不用注册日表；
+# 所有指标按 Web、App、总体给（总体 = Web + App）。LTV/ROAS 不做平台限制，Web、App 都用全部平台（DS 2026-12-01）。CPM 暂停观测。
+# ROI 已删除，M-AD-008 编号保留为历史编号、不复用。
 metrics:
-  - id: M-AD-001
-    name: 广告消耗
-    synonyms: [投放消耗, 花费, spend, cost, 广告花费]
-    table: T-010
-    type: atomic
-    expr: SUM(cost_usd)
-    filters: ["source_end='WEB'（本轮仅Web，App不包含）", "p_date 与 stat_date 双约束", "p_date = TO_CHAR(stat_date,'yyyymmdd')；统计截到 T-2（P-39）"]
-    unit: USD
-    aggregation: total
-    dimensions: [D-011, D-012, D-013, D-014]
-    traps: [P-39]
-    status: pilot
-    owner: 数据组
-    reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["2026-10：$753,408.02（APP $277,681.43、WEB $475,726.59），与旧表各层级消耗合计一致"]
-
-  - id: M-AD-002
-    name: 展示数
-    synonyms: [曝光, impressions, 展示量]
-    table: T-010
-    type: atomic
-    expr: SUM(impressions)
-    filters: ["p_date 与 stat_date 双约束", "p_date = TO_CHAR(stat_date,'yyyymmdd')；统计截到 T-2（P-39）"]
-    unit: 次
-    aggregation: total
-    dimensions: [D-011, D-012, D-013, D-014]
-    status: pending_review
-    owner: 数据组
-    evidence: ["2026-10：61,197,737"]
-
-  - id: M-AD-003
-    name: 点击数
-    synonyms: [clicks, 点击量]
-    table: T-010
-    type: atomic
-    expr: SUM(clicks)
-    filters: ["p_date 与 stat_date 双约束", "p_date = TO_CHAR(stat_date,'yyyymmdd')；统计截到 T-2（P-39）"]
-    unit: 次
-    aggregation: total
-    dimensions: [D-011, D-012, D-013, D-014]
-    status: pending_review
-    owner: 数据组
-    evidence: ["2026-10：2,555,010"]
-
-  - id: M-AD-004
-    name: 广告注册用户数
-    synonyms: [归因注册用户, 广告带来的注册, 投放注册数, 归因用户]
-    definition: 投放注册用户数：注册日 − 投放日 ≤ N 天的人数，N = 0/14/30/60/90/180/360/all（生产 SQL）。只含投放用户，不含自然量，不等于全部新注册；N=all 时字段为 reg_user_cnt_all，不是 reg_user_cnt_dall。
-    table: T-010
-    type: atomic
-    expr: SUM(reg_user_cnt_d{N})
-    filters: ["p_date 与 stat_date 双约束", "统计截到 T-2；有限 N 还须 stat_date + N ≤ 昨日；all 为截至观测日累计，不称成熟终值"]
-    unit: 人
-    aggregation: total
-    dimensions: [D-011, D-012, D-013]
-    traps: [P-35]
-    status: pending_review
-    owner: 数据组
-    evidence: ["2026-10：d0 611,189 / d14 630,736 / d30 635,005 / all 636,316"]
-
-  - id: M-AD-005
-    name: 广告归因GMV（Dn）
-    synonyms: [归因GMV, 广告GMV, D0 GMV, D14 GMV, D30 GMV, 回收金额]
-    definition: 由广告渠道带到端内的用户的累计 GMV（R1 广告域 Q4 DS）。本表窗口从投放日起算：付款日 − 投放日 ∈ [0, N]（生产 SQL）；DS 描述的「自首次注册日起、D3/D7」是注册日 cohort 表 T-008 的口径（Section09 已确认两表分工）。毛额，不扣退款；不将注册日 D3/D7 当成投放日 D3/D7；N=all 时字段为 gmv_usd_all，不是 gmv_usd_dall。
-    table: T-010
-    type: atomic
-    expr: SUM(gmv_usd_d{N})
-    filters: ["source_end='WEB'（本轮仅Web，App不包含）", "p_date 与 stat_date 双约束", "统计截到 T-2；有限 N 还须 stat_date + N ≤ 昨日；all 为截至观测日累计，不称成熟终值"]
-    unit: USD
-    aggregation: total
-    dimensions: [D-011, D-012, D-013]
-    traps: [P-35, P-41]
-    status: pilot
-    owner: 数据组
-    reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["2026-10：d0 $353,883.09 / d14 $574,840.05 / d30 $656,987.32（2026-11-25 样本含未满 D30 日期，不是成熟 D30 总量）/ all $731,318.42"]
-
-  - id: M-AD-006
-    name: Web广告LTV（Dn）
-    synonyms: [LTV, 用户价值, 人均回收]
-    definition: Section10 DS已明确：Web LTV_N = SUM(GMV_N)/SUM(D0注册数)。分母固定为T-010的reg_user_cnt_d0，不随N变化。GMV从投放日起算；该表GMV含晚注册用户，结果按本库已确认的每D0归因注册回收解释。与Web大盘CAC采用不同分母，不计算ROI。
-    table: T-010
-    type: ratio
-    expr: SUM(gmv_usd_d{N}) / NULLIF(SUM(reg_user_cnt_d0),0)
-    numerator: M-AD-005
-    denominator: SUM(reg_user_cnt_d0)（固定D0广告归因注册，不是M-USR-001大盘注册）
-    filters: ["source_end='WEB'；App本轮不纳入", "同 M-AD-005 的日期与成熟窗口；N=all时用gmv_usd_all", "按广告平台先汇总再相除；P-41可比Web平台"]
-    unit: USD/D0广告归因注册用户
-    aggregation: rate
-    dimensions: [D-012]
-    traps: [P-35, P-38, P-41]
-    disclaimer: 本库LTV按投放日GMV_N/D0归因注册定义，不改成注册日起算或改用大盘注册分母。App本轮不实施；试用范围见Section11；D0/D14/D30生产样本已核验；其他窗口与日期按同一公式执行，不把样本当全历史验收。
-    status: pilot
-    owner: 数据组
-    reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["Section10最新原文：LTV的分子和分母是GMV_N和D0注册数；仅Web、删除ROI", "K-109.sql按已确认公式编写；section11_web_ltv_roas_check.json已更新为生产样本通过；D0/D14/D30同批27天，公式重算一致"]
-
-  - id: M-AD-007
-    name: Web付费渠道大盘注册获客成本 CAC
-    synonyms: [CAC, 获客成本, 大盘总CAC, Web CAC, Web注册获客成本, 全部付费渠道CAC, 广告渠道合计CAC]
-    definition: 全部Web付费渠道在统计日/期间的广告成本合计 / 这些付费渠道同日/期间的注册人数合计。明确排除自然渠道注册；不使用全Web总注册人数。与M-AD-014渠道CAC是同一套计算逻辑，只改变汇总层级。期间先合计成本和付费注册再相除，不平均每日或各渠道CAC。App不包含。
-    table: T-008
-    type: ratio
-    expr: SUM(cost_usd) / NULLIF(SUM(cohort_user_cnt),0)
-    denominator: 全部Web付费渠道当日/同期注册人数合计（T-008 cohort_user_cnt，不含自然注册）
-    filters: ["source_end='WEB'，统计全部付费广告平台，不套ROAS的P-41平台白名单", "product_type='ALL' AND is_first_purchase='汇总'，保留全部match_level", "p_date与stat_date双约束且截到T-2；成本按花费日、注册按注册日对齐同一范围", "先合计付费渠道成本与付费注册再相除；不关联T-009全Web注册，不用安装或投放日D0注册替代", "缺失或零分母返回NULL；源表两日样本已与画像核对：无内部账号、无非WEB画像；其他日期逐次核查"]
-    time_axis: 同日/同期Web付费渠道成本与付费渠道注册比率；不是逐广告点击cohort转化成本。
-    unit: USD/Web付费渠道注册用户
-    aggregation: rate
-    traps: [P-33, P-34, P-38]
-    disclaimer: DS已纠正：大盘分母也只能是全部付费渠道注册。原包含自然注册的0.6589等结果仅为错误旧定义的历史结果，不用于本口径。本版K-107两天生产样本已实跑；X/Yandex有注册但无成本，合计金额为已入库成本，缺口登记DW-07。
-    status: pilot
-    owner: 数据组
-    reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["DS最新明确：Web大盘总CAC的分母应为全部付费渠道注册人数", "与M-AD-014/K-110复用已纳入的注册日广告表；生产定义明确cohort_user_cnt不含自然/SEO等非投放注册", "K-107.sql生产结果见section11_paid_cac_total_result.json；渠道加总与大盘一致，旧含自然注册结果失效"]
-
-  - id: M-AD-009
-    name: 广告安装数
-    synonyms: [安装, installs, 激活]
-    definition: 只有 APP 投放有安装数，WEB 为空。
-    table: T-010
-    type: atomic
-    expr: SUM(install_cnt)
-    filters: ["p_date 与 stat_date 双约束", "统计截到 T-2（P-39）", "source_end = 'APP'"]
-    unit: 次
-    aggregation: total
-    dimensions: [D-012]
-    status: pending_review
-    owner: 数据组
-    evidence: ["2026-10 APP：212,809"]
-
-  - id: M-AD-010
-    name: CPI
-    synonyms: [单次安装成本, 安装成本]
-    table: T-010
-    type: ratio
-    expr: M-AD-001 / M-AD-009   -- 仅 APP
-    numerator: M-AD-001
-    denominator: M-AD-009
-    definition: App广告成本/安装数，独立于Web大盘注册CAC；App不在本轮实施范围。
-    filters: ["source_end = 'APP'", "p_date与stat_date双约束、统计截到T-2；分子分母同批日期，先汇总再相除"]
-    unit: USD/次
-    aggregation: rate
-    dimensions: [D-012]
-    status: pending_review
-    owner: 数据组
-    evidence: ["2026-10 APP：$277,681.43 / 212,809 = $1.30"]
-
-  - id: M-AD-011
-    name: 广告首购用户数
-    synonyms: [首购用户, 广告首购人数]
-    definition: 广告归因用户中，N 日内完成首购的用户数。另有 first_sub_*（首订）、first_api_*（API 首购）拆分；N=all 时用 first_purchase_user_cnt_all。
-    table: T-010
-    type: atomic
-    expr: SUM(first_purchase_user_cnt_d{N})
-    filters: ["p_date 与 stat_date 双约束", "统计截到 T-2；有限 N 还须 stat_date + N ≤ 昨日；all 为截至观测日累计，不称成熟终值"]
-    unit: 人
-    aggregation: total
-    dimensions: [D-011, D-012]
-    traps: [P-35]
-    status: pending_review
-    owner: 数据组
-    evidence: ["2026-10：d0 10,692 / all 13,903"]
-
-  - id: M-AD-012
-    name: 广告首购GMV
-    synonyms: [首购GMV, 首购回收]
-    table: T-010
-    type: atomic
-    definition: 仅支持 D0、D14、all；没有 D30 等首购 GMV 列；N=all 时用 first_purchase_gmv_usd_all。
-    expr: SUM(first_purchase_gmv_usd_d{N})
-    filters: ["p_date 与 stat_date 双约束", "统计截到 T-2；有限 N 还须 stat_date + N ≤ 昨日；all 为截至观测日累计，不称成熟终值"]
-    unit: USD
-    aggregation: total
-    dimensions: [D-011, D-012]
-    traps: [P-35]
-    status: pending_review
-    owner: 数据组
-    evidence: ["2026-10：d0 $290,973.70 / all $377,055.03"]
-
-  - id: M-AD-013
-    name: Web广告归因毛额回收率 ROAS（Dn）
-    synonyms: [ROAS, 广告回收率, 广告回本率, D0 ROAS, D14 ROAS, D30 ROAS]
-    definition: Section10 DS确认GMV_N/广告成本；本轮仅Web。分子分母共用相同投放日期、端和广告平台，有限N只用成熟日期。窗口从投放日算；金额不扣退款、拒付、佣金等，100%仅表示毛额覆盖广告花费。与大盘CAC不同，不把P-41限制套到大盘CAC。
-    table: T-010
-    type: ratio
-    expr: M-AD-005 / M-AD-001
-    numerator: M-AD-005
-    denominator: M-AD-001
-    filters: ["source_end='WEB'；App本轮不纳入", "p_date与stat_date双约束且截到T-2；有限N满足stat_date+N<=昨日；all为截至观测日累计", "仅google/bing/yahoo/naver（P-41）；先按平台汇总再相除", "成本和GMV同批日期；跨N曲线用最大N的成熟日期固定样本；零成本返回NULL"]
-    unit: 比值（1=100%）
-    aggregation: rate
-    dimensions: [D-012]
-    traps: [P-35, P-38, P-39, P-41]
-    status: pilot
-    owner: 数据组
-    reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["Section10 DS：ROAS=SUM(GMV_N)/SUM(cost_usd)；最新指令删除ROI，本轮仅Web", "原M-AD-008已删除且编号不复用；K-109本地边界及D0/D14/D30生产样本通过，结果见section11_web_ltv_roas_d*_result.json"]
-
-  - id: M-AD-014
-    name: Web广告渠道注册获客成本 CAC
-    synonyms: [渠道CAC, 广告渠道CAC, Google渠道CAC, 按渠道注册获客成本]
-    definition: 同一Web广告渠道在统计日/期间的广告成本 / 该渠道同日/期间的注册用户数。分子分母必须对应同一渠道或同一组广告渠道，不包含其他渠道与自然注册。单渠道按ad_platform汇总；广告渠道合计先合计对应渠道成本和注册再相除，不平均渠道CAC。M-AD-007是全部付费渠道合计，M-AD-014按单渠道或指定渠道组拆分，两者均不含自然注册。
-    table: T-008
-    type: ratio
-    expr: SUM(cost_usd) / NULLIF(SUM(cohort_user_cnt),0)
-    denominator: 该渠道当天/同期广告归因注册人数（T-008 cohort_user_cnt）
-    filters: ["source_end='WEB'，同一ad_platform/同一组广告平台", "product_type='ALL' AND is_first_purchase='汇总'，保留所有match_level", "p_date与stat_date双约束，统计截到T-2；成本和注册使用同一日期范围", "先按渠道聚合再相除；不与全Web注册明细关联，不用大盘注册作分母"]
-    time_axis: 成本按花费日、注册按注册日；沿用同日/同期比率，不替换成投放日D0注册。
-    unit: USD/渠道注册用户
-    aggregation: rate
-    dimensions: [D-012]
-    traps: [P-33, P-34, P-38]
-    disclaimer: Section11已确认分母必须是该渠道注册。注册日表两天样本已与画像核对，渠道注册和成本汇总与大盘一致。X/Yandex成本为NULL，不解释为免费获客；数据覆盖缺口见DW-07。
-    status: pilot
-    owner: 数据组
-    reviewed_by: DS
-    reviewed_at: "2026-11-27"
-    evidence: ["Section11 DS原文：广告渠道CAC分母应看广告渠道注册用户数，而不是大盘注册", "CNB main@29f9758 注册日表生产说明：cohort_user_cnt按注册日、cost_usd按花费日，平台总量保留全部match_level", "K-110.sql生产结果见section11_paid_cac_channels_result.json；画像对照见section11_paid_signup_source_quality_result.json"]
+- id: M-AD-001
+  name: 广告消耗
+  synonyms:
+  - 投放消耗
+  - 花费
+  - spend
+  - cost
+  - 广告花费
+  definition: 广告投放花费（USD），按投放日（花费日）统计。
+  table: T-010
+  type: atomic
+  expr: SUM(cost_usd)
+  filters: &id001
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  time_axis: 投放日 stat_date（UTC+8；花费沿用广告账户时区）
+  unit: USD
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  - D-014
+  traps:
+  - P-37
+  - P-39
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web $19,774.89；App $9,449.59；总体 $29,224.48
+- id: M-AD-002
+  name: 展示数
+  synonyms:
+  - 曝光
+  - impressions
+  - 展示量
+  definition: 广告展示次数，按投放日统计。
+  table: T-010
+  type: atomic
+  expr: SUM(impressions)
+  filters: *id001
+  time_axis: 投放日 stat_date
+  unit: 次
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  - D-014
+  traps:
+  - P-37
+  - P-39
+  disclaimer: 部分平台没有展示数据（Yahoo 整列为空，google/bing/naver 少量行为空），这些行不贡献展示数。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web 456,005；App 1,875,365；总体 2,331,370
+- id: M-AD-003
+  name: 点击数
+  synonyms:
+  - clicks
+  - 点击量
+  definition: 广告点击次数，按投放日统计。
+  table: T-010
+  type: atomic
+  expr: SUM(clicks)
+  filters: *id001
+  time_axis: 投放日 stat_date
+  unit: 次
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  - D-014
+  traps:
+  - P-37
+  - P-39
+  disclaimer: Yahoo 等平台没有点击数据，这些行不贡献点击数。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web 74,818；App 28,608；总体 103,426
+- id: M-AD-015
+  name: 点击率 CTR
+  synonyms:
+  - CTR
+  - 点击率
+  - 广告点击率
+  definition: 点击数 ÷ 展示数。只用展示有值的行（Yahoo 等无展示数据的平台不参与）。
+  table: T-010
+  type: ratio
+  expr: SUM(IF(impressions IS NOT NULL, clicks, NULL)) / NULLIF(SUM(impressions), 0)
+  numerator: M-AD-003
+  denominator: M-AD-002
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 只用 impressions 非空的行
+  time_axis: 投放日 stat_date
+  unit: '%'
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  - D-014
+  traps:
+  - P-41
+  disclaimer: 先合计再相除，不平均各平台的 CTR。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：定义审过，升为可试用
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web 16.41%；App 1.53%；总体 4.44%
+- id: M-AD-016
+  name: 单次点击成本 CPC
+  synonyms:
+  - CPC
+  - 点击成本
+  - 单次点击成本
+  definition: 花费 ÷ 点击数。花费只取点击有值的行，避免 Yahoo 等没有点击数据的花费进分子。
+  table: T-010
+  type: ratio
+  expr: SUM(IF(clicks IS NOT NULL, cost_usd, NULL)) / NULLIF(SUM(clicks), 0)
+  numerator: M-AD-001
+  denominator: M-AD-003
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 花费只取 clicks 非空的行
+  time_axis: 投放日 stat_date
+  unit: USD/次
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  - D-014
+  traps:
+  - P-41
+  disclaimer: 先合计再相除。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：定义审过，升为可试用
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web $0.260；App $0.330；总体 $0.280
+- id: M-AD-017
+  name: 千次展示成本 CPM
+  synonyms:
+  - CPM
+  - 千次曝光成本
+  - 千次展示成本
+  definition: 【暂停观测】DS 2026-12-01 决定暂不观测千次展示成本；问到时说明当前不提供。原定义：花费 ÷ 展示数 × 1000，花费只取展示有值的行。
+  table: T-010
+  type: ratio
+  expr: SUM(IF(impressions IS NOT NULL, cost_usd, NULL)) * 1000 / NULLIF(SUM(impressions), 0)
+  numerator: M-AD-001
+  denominator: M-AD-002
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 花费只取 impressions 非空的行
+  time_axis: 投放日 stat_date
+  unit: USD/千次
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  - D-014
+  traps:
+  - P-41
+  disclaimer: 先合计再相除。
+  status: deprecated
+  owner: 数据组
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web $42.71；App $5.04；总体 $12.41
+- id: M-AD-009
+  name: 广告安装数
+  synonyms:
+  - 安装
+  - installs
+  - 激活
+  - 安装数
+  definition: App 广告带来的安装数。只有 App 有安装，Web 为空。
+  table: T-010
+  type: atomic
+  expr: SUM(install_cnt)
+  filters: *id001
+  time_axis: 投放日 stat_date
+  unit: 次
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-39
+  disclaimer: Web 没有安装数，输出为空；总体等于 App。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web 空；App 6,634；总体 6,634
+- id: M-AD-010
+  name: 单次安装成本 CPI
+  synonyms:
+  - CPI
+  - 单次安装成本
+  - 安装成本
+  definition: App 广告花费 ÷ 安装数。花费只取安装有值的行。
+  table: T-010
+  type: ratio
+  expr: SUM(IF(install_cnt IS NOT NULL, cost_usd, NULL)) / NULLIF(SUM(install_cnt), 0)
+  numerator: M-AD-001
+  denominator: M-AD-009
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 只有 App 有安装数
+  time_axis: 投放日 stat_date
+  unit: USD/次
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-39
+  disclaimer: Web 输出为空；总体等于 App。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web 空；App $1.424；总体 $1.424
+- id: M-AD-004
+  name: 广告注册用户数（Dn）
+  synonyms:
+  - 归因注册用户
+  - 广告带来的注册
+  - 投放注册数
+  - 归因用户
+  - 广告注册数
+  definition: 投放后 N 天内注册的广告归因用户（注册日 − 投放日 ≤ N），只含广告带来的注册，不含自然注册。N 可取 0/14/30/60/90/180/360/all，不说明时用 D0。
+  table: T-010
+  type: atomic
+  expr: SUM(reg_user_cnt_d{N})   -- N=all 用 reg_user_cnt_all
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 有限 N 还要求投放日 + N ≤ 昨日；all 为截至取数日累计，不称最终值
+  time_axis: 投放日 stat_date
+  unit: 人
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  traps:
+  - P-35
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 D0 Web 18,933；App 4,474；总体 23,407
+- id: M-AD-018
+  name: 点击注册率
+  synonyms:
+  - 点击注册率
+  - 点击转化率
+  - 点击注册转化率
+  definition: D0 广告归因注册数 ÷ 点击数。注册只取点击有值的行。
+  table: T-010
+  type: ratio
+  expr: SUM(IF(clicks IS NOT NULL, reg_user_cnt_d0, NULL)) / NULLIF(SUM(clicks), 0)
+  numerator: M-AD-004
+  denominator: M-AD-003
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 注册只取 clicks 非空的行
+  time_axis: 投放日 stat_date
+  unit: '%'
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  - D-014
+  traps:
+  - P-41
+  disclaimer: 是同一天的注册与点击之比，不是逐个点击追踪的转化率。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：定义审过，升为可试用
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web 25.04%；App 15.64%；总体 22.44%
+- id: M-AD-007
+  name: 大盘获客成本 CAC
+  synonyms:
+  - CAC
+  - 获客成本
+  - 大盘总CAC
+  - Web CAC
+  - 大盘CAC
+  - App CAC
+  - 广告获客成本
+  definition: 当天广告花费 ÷ 当天广告归因注册数（注册日 = 投放日，reg_user_cnt_d0），同一张投放日表计算。只含广告带来的注册，不含自然注册。期间先合计花费和注册再相除。
+  table: T-010
+  type: ratio
+  expr: SUM(cost_usd) / NULLIF(SUM(reg_user_cnt_d0), 0)
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 零分母返回 NULL
+  time_axis: 投放日 stat_date（花费与注册同一天）
+  unit: USD/广告归因注册用户
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-38
+  - P-39
+  disclaimer: 旧口径（注册日表）已于 2026-12-01 作废，旧结果 10/31 Web $1.006 不再使用。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 Web $1.044；App $2.112；总体 $1.249
+- id: M-AD-014
+  name: 渠道获客成本 CAC
+  synonyms:
+  - 渠道CAC
+  - 广告渠道CAC
+  - Google渠道CAC
+  - 按渠道获客成本
+  definition: 某个广告平台的花费 ÷ 该平台当天广告归因注册数，按端 × 平台给。期间先合计再相除。
+  table: T-010
+  type: ratio
+  expr: SUM(cost_usd) / NULLIF(SUM(reg_user_cnt_d0), 0)   -- 按 source_end × LOWER(ad_platform) 分组
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 注册为 0 时返回 NULL，不当成 0 或免费获客
+  time_axis: 投放日 stat_date
+  unit: USD/广告归因注册用户
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-38
+  - P-39
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 实跑 10/30~31：Web google $0.97、bing $1.69；App meta $2.09、asa $1.31（section15_cac_delivery_k110_result.json）
+- id: M-AD-011
+  name: 广告首购用户数（Dn）
+  synonyms:
+  - 首购用户
+  - 广告首购人数
+  definition: 广告归因用户中，投放后 N 天内完成首购的人数；另有首订、API 首购拆分。不说明窗口时用 D0。
+  table: T-010
+  type: atomic
+  expr: SUM(first_purchase_user_cnt_d{N})   -- N=all 用 first_purchase_user_cnt_all
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 有限 N 还要求成熟
+  time_axis: 投放日 stat_date
+  unit: 人
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-35
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 D0 Web 105；App 246；总体 351
+- id: M-AD-012
+  name: 广告首购GMV（Dn）
+  synonyms:
+  - 首购GMV
+  - 首购回收
+  definition: 广告归因用户首购订单的金额（USD）。只有 D0、D14、all 三个窗口，不说明时用 D0。
+  table: T-010
+  type: atomic
+  expr: SUM(first_purchase_gmv_usd_d{N})   -- 只有 d0 / d14 / all
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - 有限 N 还要求成熟
+  time_axis: 投放日 stat_date
+  unit: USD
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-35
+  disclaimer: 没有 D30 等窗口。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：10/31 D0 Web $7,942.90；App $4,590.87；总体 $12,533.78
+- id: M-AD-005
+  name: 广告归因GMV（Dn）
+  synonyms:
+  - 归因GMV
+  - 广告GMV
+  - D0 GMV
+  - D14 GMV
+  - D30 GMV
+  - 回收金额
+  definition: 广告带来的用户在投放后 N 天内（付款日 − 投放日 ∈ [0, N]）产生的 GMV，毛额，不扣退款。N 可取 0/14/30/60/90/180/360/all。
+  table: T-010
+  type: atomic
+  expr: SUM(gmv_usd_d{N})   -- N=all 用 gmv_usd_all
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - Web、App 都用全部广告平台，不做平台限制（DS 2026-12-01）
+  - 有限 N 要求投放日 + N ≤ 昨日；all 为截至取数日累计
+  - 先按端 × 平台汇总再相除
+  time_axis: 投放日 stat_date
+  unit: USD
+  aggregation: total
+  dimensions:
+  - D-011
+  - D-012
+  - D-013
+  traps:
+  - P-35
+  disclaimer: 广告 GMV 剔除了风控单和 0 元单，不能直接和支付GMV对比。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：D30（投放日 10/01~27，全部平台）Web $321,858；App $251,573；总体 $573,431
+- id: M-AD-006
+  name: 广告LTV（Dn）
+  synonyms:
+  - LTV
+  - 广告LTV
+  - Web LTV
+  - App LTV
+  - 用户价值
+  - 人均回收
+  definition: 每个 D0 广告归因注册用户在投放后 N 天内带来的 GMV。分母固定用 D0 注册，不随 N 变化。
+  table: T-010
+  type: ratio
+  expr: SUM(gmv_usd_d{N}) / NULLIF(SUM(reg_user_cnt_d0), 0)
+  numerator: M-AD-005
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - Web、App 都用全部广告平台，不做平台限制（DS 2026-12-01）
+  - 有限 N 要求投放日 + N ≤ 昨日；all 为截至取数日累计
+  - 先按端 × 平台汇总再相除
+  time_axis: 投放日 stat_date
+  unit: USD/D0广告归因注册用户
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-35
+  - P-38
+  disclaimer: 不与 CAC 相除，不算 ROI（ROI 已删除）。不说明窗口时给 D0、D14、D30。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：D30（投放日 10/01~27，全部平台）Web $0.80；App $2.07；总体 $1.10
+- id: M-AD-013
+  name: 广告ROAS（Dn）
+  synonyms:
+  - ROAS
+  - 广告回收率
+  - 广告回本率
+  - D0 ROAS
+  - D14 ROAS
+  - D30 ROAS
+  definition: 投放后 N 天内广告带来的 GMV ÷ 广告花费；毛额回收，不代表利润，1 = 100%。
+  table: T-010
+  type: ratio
+  expr: SUM(gmv_usd_d{N}) / NULLIF(SUM(cost_usd), 0)
+  numerator: M-AD-005
+  denominator: M-AD-001
+  filters:
+  - p_date 与 stat_date 双约束
+  - 统计截到 T-2（P-39）
+  - 按 Web、App、总体三组输出；投放日表没有汇总行，总体 = Web + App（App 的渠道值“汇总”是明细行，不能过滤）
+  - Web、App 都用全部广告平台，不做平台限制（DS 2026-12-01）
+  - 有限 N 要求投放日 + N ≤ 昨日；all 为截至取数日累计
+  - 先按端 × 平台汇总再相除
+  - 零成本返回 NULL
+  time_axis: 投放日 stat_date
+  unit: 比值（1 = 100%）
+  aggregation: rate
+  dimensions:
+  - D-011
+  - D-012
+  traps:
+  - P-35
+  - P-38
+  - P-39
+  disclaimer: 比较不同 N 时用同一批已满最大 N 的投放日。不说明窗口时给 D0、D14、D30。
+  status: pilot
+  owner: 数据组
+  reviewed_by: DS
+  reviewed_at: '2026-12-01'
+  evidence:
+  - DS 2026-12-01：广告域只用投放日表 ads_pollo_ad_attribution_delivery_daily_hip，所有指标按 Web、App、总体给
+  - 2026-12-01 生产实跑（section15_ads_metric_cards_result.json）：D30（投放日 10/01~27，全部平台）Web 0.79；App 1.05；总体 0.88

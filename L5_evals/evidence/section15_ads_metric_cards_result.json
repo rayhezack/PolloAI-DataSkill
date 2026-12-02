@@ -1,0 +1,722 @@
+{
+ "M-AD-001": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "cost_usd": "9449.5866"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "cost_usd": "19774.8916"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "cost_usd": "29224.4782"
+   }
+  ]
+ },
+ "M-AD-002": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "impressions": 1875365
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "impressions": 456005
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "impressions": 2331370
+   }
+  ]
+ },
+ "M-AD-003": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "clicks": 28608
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "clicks": 74818
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "clicks": 103426
+   }
+  ]
+ },
+ "M-AD-015": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "num": 28608,
+    "den": 1875365,
+    "ctr": 0.015254630431942582
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "num": 74818,
+    "den": 456005,
+    "ctr": 0.16407276236006185
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "num": 103426,
+    "den": 2331370,
+    "ctr": 0.04436275666239164
+   }
+  ]
+ },
+ "M-AD-016": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "num": "9449.5866",
+    "den": 28608,
+    "cpc_usd": "0.330312730704697987"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "num": "19475.1778",
+    "den": 74818,
+    "cpc_usd": "0.260300700366222032"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "num": "28924.7644",
+    "den": 103426,
+    "cpc_usd": "0.279666277338386866"
+   }
+  ]
+ },
+ "M-AD-017": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "num": "9449.5866",
+    "den": 1875365,
+    "cpm_usd": "5.038798633865940764"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "num": "19475.1778",
+    "den": 456005,
+    "cpm_usd": "42.708254953344809816"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "num": "28924.7644",
+    "den": 2331370,
+    "cpm_usd": "12.406767008239790338"
+   }
+  ]
+ },
+ "M-AD-018": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "num": 4474,
+    "den": 28608,
+    "click_signup_rate": 0.15638982102908278
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "num": 18731,
+    "den": 74818,
+    "click_signup_rate": 0.2503541928412949
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "num": 23205,
+    "den": 103426,
+    "click_signup_rate": 0.22436331290004446
+   }
+  ]
+ },
+ "M-AD-009": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "installs": 6634
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "installs": null
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "installs": 6634
+   }
+  ]
+ },
+ "M-AD-010": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "num": "9449.5866",
+    "den": 6634,
+    "cpi_usd": "1.424417636418450407"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "num": null,
+    "den": null,
+    "cpi_usd": null
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "num": "9449.5866",
+    "den": 6634,
+    "cpi_usd": "1.424417636418450407"
+   }
+  ]
+ },
+ "M-AD-004": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "reg_users_d0": 4474
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "reg_users_d0": 18933
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "reg_users_d0": 23407
+   }
+  ]
+ },
+ "M-AD-011": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "first_purchase_users_d0": 246
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "first_purchase_users_d0": 105
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "first_purchase_users_d0": 351
+   }
+  ]
+ },
+ "M-AD-012": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "first_purchase_gmv_usd_d0": "4590.872169"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "first_purchase_gmv_usd_d0": "7942.904601"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "first_purchase_gmv_usd_d0": "12533.77677"
+   }
+  ]
+ },
+ "M-AD-007": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "source_end": "APP",
+    "num": "9449.5866",
+    "den": 4474,
+    "cac_usd": "2.112111443898077783"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "WEB",
+    "num": "19774.8916",
+    "den": 18933,
+    "cac_usd": "1.044466888501558126"
+   },
+   {
+    "stat_date": "20261031",
+    "source_end": "总体",
+    "num": "29224.4782",
+    "den": 23407,
+    "cac_usd": "1.248535831161618319"
+   }
+  ]
+ },
+ "M-AD-005": {
+  "params": {
+   "start_date": "20261001",
+   "end_date": "20261027",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "source_end": "APP",
+    "ad_platform": "asa",
+    "gmv_usd_d30": "51928.550744"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "google",
+    "gmv_usd_d30": "16600.131134"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "kwai",
+    "gmv_usd_d30": "0"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "meta",
+    "gmv_usd_d30": "168136.491867"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "tiktok",
+    "gmv_usd_d30": "14908.131707"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "端合计",
+    "gmv_usd_d30": "251573.305452"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "bing",
+    "gmv_usd_d30": "30670.607923"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "google",
+    "gmv_usd_d30": "263810.752744"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "meta",
+    "gmv_usd_d30": "0"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "naver",
+    "gmv_usd_d30": "6857.52889"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "reddit",
+    "gmv_usd_d30": "0"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "yahoo",
+    "gmv_usd_d30": "20518.629579"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "端合计",
+    "gmv_usd_d30": "321857.519136"
+   },
+   {
+    "source_end": "总体",
+    "ad_platform": "总体",
+    "gmv_usd_d30": "573430.824588"
+   }
+  ]
+ },
+ "M-AD-006": {
+  "params": {
+   "start_date": "20261001",
+   "end_date": "20261027",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "source_end": "APP",
+    "ad_platform": "asa",
+    "num": "51928.550744",
+    "den": 17500,
+    "ltv_usd_d30": "2.9673457568"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "google",
+    "num": "16600.131134",
+    "den": 6645,
+    "ltv_usd_d30": "2.498138620617005267"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "kwai",
+    "num": "0",
+    "den": 0,
+    "ltv_usd_d30": null
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "meta",
+    "num": "168136.491867",
+    "den": 89104,
+    "ltv_usd_d30": "1.886969068358322859"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "tiktok",
+    "num": "14908.131707",
+    "den": 8436,
+    "ltv_usd_d30": "1.767203853366524419"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "端合计",
+    "num": "251573.305452",
+    "den": 121685,
+    "ltv_usd_d30": "2.067414270057936475"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "bing",
+    "num": "30670.607923",
+    "den": 29235,
+    "ltv_usd_d30": "1.049105795211219429"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "google",
+    "num": "263810.752744",
+    "den": 365254,
+    "ltv_usd_d30": "0.722266567221714204"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "meta",
+    "num": "0",
+    "den": 49,
+    "ltv_usd_d30": "0"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "naver",
+    "num": "6857.52889",
+    "den": 1708,
+    "ltv_usd_d30": "4.014946656908665105"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "reddit",
+    "num": "0",
+    "den": 1,
+    "ltv_usd_d30": "0"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "yahoo",
+    "num": "20518.629579",
+    "den": 3725,
+    "ltv_usd_d30": "5.508356933959731544"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "端合计",
+    "num": "321857.519136",
+    "den": 399972,
+    "ltv_usd_d30": "0.804700126848879422"
+   },
+   {
+    "source_end": "总体",
+    "ad_platform": "总体",
+    "num": "573430.824588",
+    "den": 521657,
+    "ltv_usd_d30": "1.099248787206919489"
+   }
+  ]
+ },
+ "M-AD-013": {
+  "params": {
+   "start_date": "20261001",
+   "end_date": "20261027",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "source_end": "APP",
+    "ad_platform": "asa",
+    "num": "51928.550744",
+    "den": "28146.9065",
+    "roas_d30": "1.844911473450910138"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "google",
+    "num": "16600.131134",
+    "den": "27710.0036",
+    "roas_d30": "0.599066365115881833"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "kwai",
+    "num": "0",
+    "den": "0",
+    "roas_d30": null
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "meta",
+    "num": "168136.491867",
+    "den": "171953.9206",
+    "roas_d30": "0.977799699363179277"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "tiktok",
+    "num": "14908.131707",
+    "den": "12771.19",
+    "roas_d30": "1.167325183244474477"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "端合计",
+    "num": "251573.305452",
+    "den": "240582.0207",
+    "roas_d30": "1.04568622675967074"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "bing",
+    "num": "30670.607923",
+    "den": "43144.46",
+    "roas_d30": "0.710881719761934672"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "google",
+    "num": "263810.752744",
+    "den": "353941.3019",
+    "roas_d30": "0.745351704725703841"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "meta",
+    "num": "0",
+    "den": "39.71",
+    "roas_d30": "0"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "naver",
+    "num": "6857.52889",
+    "den": "3660.1998",
+    "roas_d30": "1.873539496395797847"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "reddit",
+    "num": "0",
+    "den": null,
+    "roas_d30": null
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "yahoo",
+    "num": "20518.629579",
+    "den": "6729.2092",
+    "roas_d30": "3.049188837672040275"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "端合计",
+    "num": "321857.519136",
+    "den": "407514.8809",
+    "roas_d30": "0.789805561026814518"
+   },
+   {
+    "source_end": "总体",
+    "ad_platform": "总体",
+    "num": "573430.824588",
+    "den": "648096.9016",
+    "roas_d30": "0.884791800689577622"
+   }
+  ]
+ },
+ "M-AD-014": {
+  "params": {
+   "start_date": "20261030",
+   "end_date": "20261031",
+   "as_of_date": "20261201"
+  },
+  "data": [
+   {
+    "source_end": "APP",
+    "ad_platform": "meta",
+    "cost_usd": "14654.5858",
+    "reg_users": 7020,
+    "channel_cac_usd": "2.087547834757834758"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "asa",
+    "cost_usd": "1594.2449",
+    "reg_users": 1214,
+    "channel_cac_usd": "1.313216556836902801"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "google",
+    "cost_usd": "1432.301",
+    "reg_users": 386,
+    "channel_cac_usd": "3.710624352331606218"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "tiktok",
+    "cost_usd": "907.7",
+    "reg_users": 647,
+    "channel_cac_usd": "1.402936630602782071"
+   },
+   {
+    "source_end": "APP",
+    "ad_platform": "kwai",
+    "cost_usd": "0",
+    "reg_users": 0,
+    "channel_cac_usd": null
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "google",
+    "cost_usd": "33654.8729",
+    "reg_users": 34667,
+    "channel_cac_usd": "0.970804306689358756"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "bing",
+    "cost_usd": "2597.41",
+    "reg_users": 1538,
+    "channel_cac_usd": "1.688823146944083225"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "yahoo",
+    "cost_usd": "513.7297",
+    "reg_users": 256,
+    "channel_cac_usd": "2.006756640625"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "naver",
+    "cost_usd": "257.512",
+    "reg_users": 87,
+    "channel_cac_usd": "2.959908045977011494"
+   },
+   {
+    "source_end": "WEB",
+    "ad_platform": "meta",
+    "cost_usd": "8.71",
+    "reg_users": 7,
+    "channel_cac_usd": "1.244285714285714286"
+   }
+  ]
+ }
+}

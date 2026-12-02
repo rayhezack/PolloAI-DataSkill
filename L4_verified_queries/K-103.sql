@@ -1,11 +1,12 @@
 -- K-103 当天采纳：行为明细关联与 DWS 汇总对账草稿
--- status: pending_review
+-- status: deprecated
+-- DS 2026-12-02：停用。只为明细对账写的草稿，日常问采纳用采纳指标模板（K-104）。
 -- owner: 数据组
 -- created: 2026-11-26
 -- scope: 全端；UTC+8 自然日；任务数、作品数、比例（0~1）
 -- parameters: ${start_date}, ${end_date}，采纳发生日 yyyymmdd 闭区间
 -- source: Section 04 DS 提供的采纳识别；CNB main@29f9758 的 DWS 关联实现
--- definitions: M-CRE-019；默认来源和有效/成功过滤待 OQ-21，不由本 SQL 决定。
+-- definitions: M-CRE-019；OQ-21 已决（Section 05）：默认来源 T-012 + is_valid_task=1，日常问数用 K-104；本 SQL 只做明细对账。
 -- execution: 未远程运行；生产表存在性、字段及历史回刷尚未核验，无金标结果。
 -- 注意：作品和任务可能在统计窗之前很早创建，需全历史分区映射，不能按采纳日裁掉它们。
 -- 本草稿可能扫描较大数据量；它用于对账，不是默认日常问数模板。

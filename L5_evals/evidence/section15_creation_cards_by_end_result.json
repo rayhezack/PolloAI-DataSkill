@@ -1,0 +1,427 @@
+{
+ "run_at": "2026-12-02",
+ "params": {
+  "start_date": "20261031",
+  "end_date": "20261031",
+  "base_date": "20261030",
+  "n": "1"
+ },
+ "note": "创作域全览 23 张卡分端版（G-20）生产实跑；总体与 12-01 版逐张一致",
+ "results": {
+  "创作任务数（M-CRE-001）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "task_cnt": 17928
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "task_cnt": 230257
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "task_cnt": 248185
+   }
+  },
+  "请求任务数（M-CRE-002）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "request_task_cnt": 15212
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "request_task_cnt": 219151
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "request_task_cnt": 234363
+   }
+  },
+  "成功任务数（M-CRE-003）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "success_task_cnt": 13588
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "success_task_cnt": 210453
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "success_task_cnt": 224041
+   }
+  },
+  "采纳任务数（3日）（M-CRE-004）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "adopted_task_cnt_3d": 5004
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "adopted_task_cnt_3d": 84197
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "adopted_task_cnt_3d": 89201
+   }
+  },
+  "产出作品数（M-CRE-017）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "output_cnt": 20185
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "output_cnt": 314836
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "output_cnt": 335021
+   }
+  },
+  "成功作品数（M-CRE-005）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "success_output_cnt": 15240
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "success_output_cnt": 281383
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "success_output_cnt": 296623
+   }
+  },
+  "3日采纳作品数（M-CRE-006）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "adopted_output_cnt_3d": 5241
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "adopted_output_cnt_3d": 94111
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "adopted_output_cnt_3d": 99352
+   }
+  },
+  "任务成功率（M-CRE-011）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "task_success_rate": 0.7579205711735832
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "task_success_rate": 0.9139917570367024
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "task_success_rate": 0.902717730725064
+   }
+  },
+  "任务采纳率（M-CRE-012）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "task_adopt_rate": 0.3682661171622019
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "task_adopt_rate": 0.4000750761452676
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "task_adopt_rate": 0.39814587508536387
+   }
+  },
+  "作品成功率（M-CRE-018）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "output_success_rate": 0.7550161010651474
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "output_success_rate": 0.8937446797697849
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "output_success_rate": 0.8853862892176908
+   }
+  },
+  "作品采纳率（3日）（M-CRE-013）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "output_adopt_rate": 0.3438976377952756
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "output_adopt_rate": 0.3344587270730641
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "output_adopt_rate": 0.33494368272183883
+   }
+  },
+  "创作用户数（M-CRE-008）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "creator_cnt": 3399
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "creator_cnt": 25662
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "creator_cnt": 28827
+   }
+  },
+  "人均创作任务数（M-CRE-010）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "tasks_per_creator": 5.274492497793469
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "tasks_per_creator": 8.972683345023771
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "tasks_per_creator": 8.609463350331287
+   }
+  },
+  "积分消耗（M-CRE-007）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "credit_consume": "468567"
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "credit_consume": "3400614.5"
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "credit_consume": "3869181.5"
+   }
+  },
+  "人均积分消耗（M-CRE-016）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "credits_per_creator": "137.854368932038834951"
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "credits_per_creator": "132.515567765567765568"
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "credits_per_creator": "134.22074790994553717"
+   }
+  },
+  "生成成本（M-CRE-015）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "cost_usd": "4188.4784397",
+    "success_cost_coverage": 0.9926405652045923
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "cost_usd": "42392.32435988",
+    "success_cost_coverage": 0.9970539740464617
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "cost_usd": "46580.80279958",
+    "success_cost_coverage": 0.9967863025071304
+   }
+  },
+  "当天采纳任务数（M-CRE-019）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "same_day_adopted_task_cnt": 5420
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "same_day_adopted_task_cnt": 95436
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "same_day_adopted_task_cnt": 100856
+   }
+  },
+  "当天采纳作品数（M-CRE-022）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "same_day_adopted_output_cnt": 5775
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "same_day_adopted_output_cnt": 106406
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "same_day_adopted_output_cnt": 112181
+   }
+  },
+  "当日作品采纳率（M-CRE-023）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "same_day_adopted_output_cnt": 5775,
+    "success_output_cnt": 15240,
+    "same_day_output_adopt_rate": 0.37893700787401574
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "same_day_adopted_output_cnt": 106406,
+    "success_output_cnt": 281383,
+    "same_day_output_adopt_rate": 0.3781536197993482
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "same_day_adopted_output_cnt": 112181,
+    "success_output_cnt": 296623,
+    "same_day_output_adopt_rate": 0.3781938689852102
+   }
+  },
+  "再创作率（第 N 天点位）（M-CRE-014）": {
+   "App": {
+    "end_type": "App",
+    "base_creators": 3412,
+    "returned_creators": 778,
+    "recreation_rate": 0.22801875732708088
+   },
+   "Web": {
+    "end_type": "Web",
+    "base_creators": 25634,
+    "returned_creators": 6827,
+    "recreation_rate": 0.2663259733166888
+   },
+   "总体": {
+    "end_type": "总体",
+    "base_creators": 28852,
+    "returned_creators": 7631,
+    "recreation_rate": 0.2644877304866214
+   }
+  },
+  "创作渗透率（大盘）（M-CRE-009）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "creator_cnt": 3399,
+    "registered_visit_uv": 24962,
+    "creation_penetration": 0.13616697380017626
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "creator_cnt": 25662,
+    "registered_visit_uv": 76382,
+    "creation_penetration": 0.33596920740488595
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "creator_cnt": 28827,
+    "registered_visit_uv": 96704,
+    "creation_penetration": 0.29809521839841163
+   }
+  },
+  "创作访问匹配用户数（M-CRE-020）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "matched_creator_cnt": 3380
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "matched_creator_cnt": 25121
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "matched_creator_cnt": 28328
+   }
+  },
+  "创作链路匹配渗透率（M-CRE-021）": {
+   "App": {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "matched_creator_cnt": 3380,
+    "registered_visit_uv": 24962,
+    "matched_creation_penetration": 0.13540581684159922
+   },
+   "Web": {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "matched_creator_cnt": 25121,
+    "registered_visit_uv": 76382,
+    "matched_creation_penetration": 0.3288863868450682
+   },
+   "总体": {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "matched_creator_cnt": 28328,
+    "registered_visit_uv": 96704,
+    "matched_creation_penetration": 0.2929351422898743
+   }
+  }
+ }
+}

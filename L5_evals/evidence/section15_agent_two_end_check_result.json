@@ -1,0 +1,104 @@
+{
+ "run_at": "2026-12-01",
+ "stat_date": "20261130",
+ "purpose": "Agent 访问两端相加不等于总体：同日两端都有 Agent 访问的用户（端只按 platform_type 划分）",
+ "agent_visit_uv": {
+  "web": 6875,
+  "app": 7216,
+  "total": 12053,
+  "both_ends": 2040
+ },
+ "both_ends_app_page": {
+  "ANDROID agentV2Chat": 1906,
+  "ANDROID aiAgentChat": 40,
+  "IOS agentV2Chat": 88,
+  "IOS aiAgentChat": 50
+ },
+ "web_agent_visit_by_client_type_os": [
+  {
+   "user_group": "仅Web",
+   "client_type": "web",
+   "os": "windows",
+   "uv": 1987
+  },
+  {
+   "user_group": "两端都有",
+   "client_type": "h5",
+   "os": "android",
+   "uv": 1920
+  },
+  {
+   "user_group": "仅Web",
+   "client_type": "h5",
+   "os": "android",
+   "uv": 1533
+  },
+  {
+   "user_group": "仅Web",
+   "client_type": "h5",
+   "os": "ios",
+   "uv": 895
+  },
+  {
+   "user_group": "仅Web",
+   "client_type": "web",
+   "os": "mac os",
+   "uv": 258
+  },
+  {
+   "user_group": "两端都有",
+   "client_type": "h5",
+   "os": "ios",
+   "uv": 104
+  },
+  {
+   "user_group": "仅Web",
+   "client_type": "web",
+   "os": "linux",
+   "uv": 88
+  },
+  {
+   "user_group": "仅Web",
+   "client_type": "h5",
+   "os": "mac os",
+   "uv": 85
+  },
+  {
+   "user_group": "仅Web",
+   "client_type": "web",
+   "os": "chromium os",
+   "uv": 34
+  },
+  {
+   "user_group": "两端都有",
+   "client_type": "web",
+   "os": "windows",
+   "uv": 26
+  },
+  {
+   "user_group": "两端都有",
+   "client_type": "h5",
+   "os": "mac os",
+   "uv": 3
+  },
+  {
+   "user_group": "两端都有",
+   "client_type": "web",
+   "os": "linux",
+   "uv": 2
+  },
+  {
+   "user_group": "两端都有",
+   "client_type": "web",
+   "os": "mac os",
+   "uv": 1
+  }
+ ],
+ "note": "两端都访问的人中 1,902 人 Web、App 是同一访客 ID，基本是安卓 App 内嵌 Agent 网页被上报为 Web（client_type = h5）。DS 2026-12-02：App 内嵌网页属于 App，记数仓待办 DW-17。总体取汇总行，不把两端相加。",
+ "sources": [
+  "mc_prd.dwd_pollo_behavior_agent_visit_dip",
+  "mc_prd.ods_pollo_log_event_dip（page_view，page_name='agent'，platform_type='WEB'）",
+  "mc_prd.dim_pollo_common_enum_map_nfn"
+ ],
+ "same_anon_id_both_ends": 1902
+}

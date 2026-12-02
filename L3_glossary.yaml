@@ -1,32 +1,62 @@
 schema_version: 1
-coverage: 当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section14 Agent指标、Section12续费金额与用户续订率、Section13支付金额组成；其他术语继续查指标卡 synonyms，未命中按 README R7 回问。
-usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
+coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作、新用户须先确认当日新/期间新、转化率须写明环节（提交支付率/曝光支付率等）；不带“Agent”的裸词走大盘指标，带“Agent”走Agent指标；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section12续费金额与用户续订率、Section13支付金额组成、Section14/15 Agent指标、Section15 用户域与用户属性维度（dimension_terms）；其他术语继续查指标卡 synonyms 和维度卡 synonyms，未命中按 README R7 回问。
+usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms、dimension_terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
 terms:
   - term: Agent访问用户数
     metric: M-AGT-001
     aliases: [Agent访问UV, Agent活跃用户]
-    meaning: Agent有效事件下按用户×自然日去重；当前来源表TBD，指标定义先行。
-    reviewed_source: review/Section14_Agent域_指标纳入与基建待办.md
+    meaning: 当日进入 Agent 对话页的去重登录用户（Web agent；App 新旧两版），创作与支付链路共用；Agent 创作漏斗日报 agent_visit_uv。
+    reviewed_source: governance/changelog.md
   - term: Agent成功创作用户数
     metric: M-AGT-004
     aliases: [成功创作用户, Agent生成成功用户]
-    meaning: 当天至少一个生成任务最终成功的去重用户数；Agent创作北极星，来源表TBD。
-    reviewed_source: review/Section14_Agent域_指标纳入与基建待办.md
+    meaning: 创作北极星：当日至少 1 个 Agent 生成任务最终成功的去重用户；Agent 创作漏斗日报 success_uv。
+    reviewed_source: governance/changelog.md
   - term: Agent归因GMV
     metric: M-AGT-010
     aliases: [Agent支付GMV, Agent收入]
-    meaning: 订单级同日支付前最近一次提交回连Agent曝光的有效订单金额；App/Web分开，来源表TBD。
-    reviewed_source: review/Section14_Agent域_指标纳入与基建待办.md
+    meaning: 商业化北极星：支付前同日最近一次提交来自 Agent 曝光的有效订单实收；Agent 支付漏斗日报 agent_gmv_usd。
+    reviewed_source: governance/changelog.md
   - term: 访客注册转化率
     metric: M-USR-003
-    aliases: [注册转化率, 访客注册率, 新注册转化率]
-    meaning: 当日新注册用户数 ÷ 当日访客 UV
+    aliases: [注册转化率, 访客注册率, 新注册转化率, 访问注册率]
+    meaning: 当日新注册用户数 ÷ 当日访客 UV。DS 2026-12-02 删除访客登录占比后，“访问注册率”不再有歧义，按本指标给
     reviewed_source: review/Section06_用户域_访问注册率命名.md
-  - term: 访客登录占比
-    metric: M-USR-009
-    aliases: [访客登录比例, 已登录访客占比, 登录访客占比]
-    meaning: login_visitor_cnt ÷ dau，含老用户，按访客口径
-    reviewed_source: review/Section06_用户域_访问注册率命名.md
+  - term: 访客UV
+    metric: M-USR-002
+    aliases: [DAU, 日活, 活跃用户, 活跃人数, 日活跃用户, 访客DAU]
+    meaning: DS 2026-12-01：DAU/日活/活跃用户默认指访客UV（含未登录，按anon_id去重，T-005 dau字段）；用户明确要登录用户的访问或活跃时用登录活跃UV M-USR-008。
+    reviewed_source: governance/changelog.md
+  - term: 登录活跃UV
+    metric: M-USR-008
+    aliases: [登录用户活跃UV, 登录用户访问UV, 登录活跃, 登录日活, 登录用户DAU, 登录DAU, 登录用户活跃]
+    meaning: DS 2026-12-01：用户明确要看登录用户的访问/活跃时，按埋点uid去重计数（同注册访问UV）。付费墙日表登录DAU M-PAY-012上游同为埋点、口径相同，仅用于付费墙漏斗分母。DAU默认访客UV、访问留存默认两种口径都给，均经DS 2026-12-01确认。
+    reviewed_source: governance/changelog.md
+  - term: 创作留存
+    metric: M-CRE-014
+    aliases: [创作留存率, 再创作率]
+    meaning: DS 2026-12-01：创作留存只看登录用户（按user_id）。
+    reviewed_source: governance/changelog.md
+  - term: 采纳率
+    metric: M-CRE-012
+    aliases: [任务采纳率]
+    meaning: DS 2026-12-01 默认：3日采纳任务数 ÷ 成功任务数。问“作品采纳率”用 M-CRE-013，问“当天采纳”用 M-CRE-019。DS 2026-12-02：问采纳类指标时，采纳日口径（当天采纳任务数、当天采纳作品数）和 3 日口径一并输出（G-21，模板 K-104）。
+    reviewed_source: governance/changelog.md
+  - term: 成功率
+    metric: M-CRE-011
+    aliases: [任务成功率, 生成成功率]
+    meaning: DS 2026-12-01 默认：成功任务数 ÷ 创作任务数（分母含被拦截、失败的任务）。问“作品成功率”用 M-CRE-018。Agent 的是：用户视角 Agent 生成成功率（用户）M-AGT-007，任务视角 Agent 任务成功率 M-AGT-024。
+    reviewed_source: governance/changelog.md
+  - term: 作品数
+    metric: M-CRE-005
+    aliases: [产物数, 成功作品数]
+    meaning: DS 2026-12-01：作品数默认指成功输出的作品，只有大模型任务成功才有作品；全部产出（含失败）另为产出作品数 M-CRE-017，只作作品成功率分母。
+    reviewed_source: governance/changelog.md
+  - term: 创作渗透率
+    metric: M-CRE-009
+    aliases: [渗透率, 大盘创作渗透率]
+    meaning: DS 2026-12-01 默认大盘口径：当日创作用户数 ÷ 当日注册访问UV（埋点登录账号 uid 去重）。明确要分析链路时用匹配渗透率 M-CRE-021。
+    reviewed_source: review/Section03_创作域_分子匹配口径.md
   - term: 注册访问UV
     metric: M-USR-008
     aliases: [注册访问 UV, 埋点登录账号访问UV, 创作渗透分母]
@@ -34,95 +64,212 @@ terms:
     reviewed_source: review/Section02_创作域_注册访问UV.md
   - term: 获客成本 CAC
     metric: M-AD-007
-    aliases: [CAC, 获客成本, 大盘总CAC, Web CAC, Web注册获客成本]
-    meaning: 仅Web：全部付费渠道成本合计/全部付费渠道注册合计，排除自然注册；与渠道CAC使用同一批付费渠道来源，仅汇总层级不同。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
+    aliases: [获客成本, 大盘总CAC, Web CAC, 大盘CAC, App CAC]
+    meaning: DS 2026-12-01：投放日表花费 ÷ 当天广告归因注册（reg_user_cnt_d0），Web、App、总体分别给；不含自然注册。指明某个渠道时用渠道CAC M-AD-014。
+    reviewed_source: governance/changelog.md
   - term: 广告ROAS
     metric: M-AD-013
     aliases: [ROAS, 广告回收率, 广告回本率]
-    meaning: 本轮仅Web；同批成熟投放日期的广告归因GMV_N/广告成本，毛额回收，不表示利润。
-    reviewed_source: review/Section10_广告域_LTV与ROI衔接.md
-  - term: Web广告LTV
+    meaning: DS 2026-12-01：GMV_N ÷ 广告花费，投放日表，按 Web、App、总体给，全部平台；不说明窗口时给 D0、D14、D30。毛额回收，不表示利润。
+    reviewed_source: governance/changelog.md
+  - term: 广告LTV
     metric: M-AD-006
-    aliases: [LTV, 广告LTV, Web LTV]
-    meaning: 本库定义为Web投放日起算的GMV_N/D0广告归因注册数；分母不随N变化，不用大盘CAC分母，不计算ROI。
-    reviewed_source: review/Section10_广告域_LTV与ROI衔接.md
-  - term: Web广告渠道CAC
+    aliases: [LTV, Web LTV, App LTV, Web广告LTV]
+    meaning: DS 2026-12-01：GMV_N ÷ D0 广告归因注册，投放日表，按 Web、App、总体给；分母不随 N 变化；不说明窗口时给 D0、D14、D30；不算 ROI。
+    reviewed_source: governance/changelog.md
+  - term: 渠道CAC
     metric: M-AD-014
-    aliases: [渠道CAC, 广告渠道CAC, Google渠道CAC]
-    meaning: 该Web广告渠道当天/同期的广告成本/该渠道注册人数，不用整个Web注册作分母；同组渠道合计也须成本与注册范围对应。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
+    aliases: [广告渠道CAC, Google渠道CAC, Web广告渠道CAC]
+    meaning: DS 2026-12-01：该平台花费 ÷ 该平台当天广告归因注册，投放日表，按端 × 平台给。
+    reviewed_source: governance/changelog.md
   - term: 当日续费金额
-    metric: M-PAY-022
-    aliases: [当日续费, 当天续费金额, 当日财务续费金额]
-    meaning: renew_same_day_amount_usd直接求和，单位USD；不是人数比率。
-    reviewed_source: review/Section12_支付域_财务续费率统计单位.md
+    metric: M-PAY-028
+    aliases: [当日续费, 当天续费金额, 当日自动扣费金额]
+    meaning: DS 2026-12-01：当天全部自动扣费（RENEW）金额，按付款日从订单表取；订单量 M-PAY-030、用户数 M-PAY-029。和到期批次的当日续订率不是同一批订阅。
+    reviewed_source: governance/changelog.md
   - term: 7日续费金额
-    metric: M-PAY-023
-    aliases: [7日续费, 7日财务续费金额, 续费金额, 续费GMV]
-    meaning: renew_7d_amount_usd直接求和，单位USD，观察窗成熟；不是金额比率。
+    metric: M-PAY-018
+    aliases: [7日续费, 7日自动续费金额]
+    meaning: DS 2026-12-01 默认口径：一批到期用户7日内自动扣费的金额（USD）；明确要财务口径时用四类合计的M-PAY-023，并同时给当期续费金额M-PAY-022。
     reviewed_source: review/Section12_支付域_财务续费率统计单位.md
   - term: 当日续订率
-    metric: M-PAY-024
-    aliases: [当天续订率, 当日财务续订率]
-    meaning: renew_same_day_user_cnt/expire_user_cnt；用户比例，含全续订类型。
-    reviewed_source: review/Section12_支付域_财务续费率统计单位.md
+    metric: M-PAY-020
+    aliases: [当天续订率, 当日自动续订率]
+    meaning: DS 2026-12-01 默认口径：当日自动扣费续订用户 / 当天到期用户，统一用续费表，按到期批次（分子分母同一批订阅）。财务口径另见“财务续订率”。
+    reviewed_source: governance/changelog.md
   - term: 7日续订率
-    metric: M-PAY-021
-    aliases: [财务续订率, 全类型7日续订率]
-    meaning: renew_7d_user_cnt/expire_user_cnt；用户比例，不是订阅数比例。
-    reviewed_source: review/Section12_支付域_财务续费率统计单位.md
+    metric: M-PAY-017
+    aliases: [7日自动续订率]
+    meaning: DS 2026-12-01 默认口径：到期cohort中 [到期−1,到期+7] 内自动扣费的用户 / 到期用户。财务口径另见“财务续订率”。
+    reviewed_source: governance/changelog.md
   - term: 支付GMV
     metric: M-PAY-001
-    aliases: [GMV, 支付金额, 支付流水]
-    meaning: 有效订单实付金额，包含税款和服务费，不扣退款，含API；不是扣税费或服务费后的收入。
+    aliases: [GMV, 支付金额, 支付流水, 收入, 营收, revenue]
+    meaning: 有效订单实付金额，包含税款和服务费，不扣退款，含API。DS 2026-12-01：“收入/营收/revenue”默认查本指标；只有用户明确说扣除退款后的收入或净收入时才用实收GMV M-PAY-002。
     reviewed_source: review/Section13_支付域_GMV含税说明.md
+  - term: 付费用户
+    metric: M-PAY-006
+    aliases: [付费用户数, 付费人数, 支付用户, 支付人数]
+    meaning: DS 2026-12-01：付费用户=统计日（或期间）内有有效支付的去重用户，与是否处在订阅期无关；只有问“在订/有效订阅”时才用在订用户数 M-PAY-019。
+    reviewed_source: governance/changelog.md
   - term: 实收GMV
     metric: M-PAY-002
-    aliases: [扣退款收入, 实收]
-    meaning: 支付GMV减退款，仅扣退款，不额外扣税款或服务费，不等于净利润。
+    aliases: [扣退款收入, 实收, 净收入, net revenue, 净营收, 扣退款后的收入, 当天实收GMV]
+    meaning: DS 2026-12-01：日常报表用当天口径，当天实收GMV = 当日支付GMV − 当日退款金额（退款按退款完成日）；“净收入/net revenue”指本指标，暂不扣税费等其他费用，不等于净利润。分析某批订单退款时用按支付日实收GMV M-PAY-027。
     reviewed_source: review/Section13_支付域_GMV含税说明.md
+  - term: 提交支付率
+    metric: M-PAY-015
+    aliases: [提交后支付率, 提交→支付率]
+    meaning: DS 2026-12-01：付费墙提交后的支付转化 = 支付人日 ÷ 提交人日（付费墙日表）。问 Agent 时用 Agent 提交支付率 M-AGT-016。
+    reviewed_source: governance/changelog.md
+  - term: 客单价
+    metric: M-PAY-008
+    aliases: [ARPPU]
+    meaning: 支付GMV ÷ 支付用户数（R1 修订）。不带“Agent”的 ARPPU 指本指标；Agent 的是 Agent ARPPU M-AGT-017（Agent 归因 GMV ÷ Agent 支付用户数）。
+    reviewed_source: governance/changelog.md
+  - term: 付费墙提交率
+    metric: M-PAY-014
+    aliases: [提交率]
+    meaning: 看到付费墙的用户中点过提交的比例（付费墙日表）。Agent 的是 Agent 付费墙提交率 M-AGT-026。
+    reviewed_source: governance/changelog.md
+  - term: 创作任务数
+    metric: M-CRE-001
+    aliases: [生成任务数, 任务数]
+    meaning: 大盘有效创作任务数（任务表，只排除内部账号和内部 IP）。问 Agent 时用 Agent 生成任务数 M-AGT-008。
+    reviewed_source: governance/changelog.md
+  - term: 成功任务数
+    metric: M-CRE-003
+    aliases: [成功创作任务数, 生成成功数]
+    meaning: 大盘成功任务数（临时口径，见指标卡）。问 Agent 时用 Agent 成功任务数 M-AGT-009。
+    reviewed_source: governance/changelog.md
 ambiguous_terms:
   - term: 续费率
-    candidate_metrics: [M-PAY-022, M-PAY-023]
+    aliases: [业务续费率, 金额续费率, 续费金额率, 金额续订率]
+    candidate_metrics: [M-PAY-032, M-PAY-033]
+    action: answer_both_or_follow_context
+    prompt: DS 2026-12-01：续费率按金额算，默认只看自动扣费，当日（M-PAY-032）与7日（M-PAY-033）都给，统一用续费表；用户明确要财务口径时改用“财务续费率”。
+  - term: 财务续费率
+    aliases: [财务口径续费率, 当期续费率, 财务金额续费率]
+    candidate_metrics: [M-PAY-034, M-PAY-035]
+    action: answer_both
+    prompt: DS 2026-12-01：财务口径只按到期cohort的四类合计，当期续费率=当期续费金额/当期到期应付金额（M-PAY-034），7日续费率=到期用户7日续费金额/当期到期应付金额（M-PAY-035），两个都输出。
+  - term: 续费
+    aliases: [续费金额, 续费GMV]
+    candidate_metrics: [M-PAY-028, M-PAY-018]
     action: follow_reviewed_amount_meaning
-    prompt: Section12 DS用此词指定续费金额；默认分别返回当日/7日续费金额，单位USD，不标成百分比。若明确要求金额比率，现有回复未给分母，不能擅自除以到期应续金额。
+    prompt: 续费指金额（USD），不是订单数或用户数。当日续费（M-PAY-028，订单表按付款日的全部自动扣费）与7日续费（M-PAY-018，续费表到期批次）默认都只看自动扣费；明确要财务口径时给当期与7日四类合计（M-PAY-022、M-PAY-023）。要比率时见“续费率”。
   - term: 续订率
-    candidate_metrics: [M-PAY-024, M-PAY-021, M-PAY-020, M-PAY-017]
-    action: resolve_from_context
-    prompt: 默认按全续订类型用户数/到期用户数分别给当日和7日；明确问自动续订/业务口径时用M-PAY-020/017。不能按订阅数计算。
+    candidate_metrics: [M-PAY-020, M-PAY-017]
+    action: answer_both_or_follow_context
+    prompt: DS 2026-12-01：默认只看自动扣费，当日（M-PAY-020）与7日（M-PAY-017）都给，统一用续费表；用户明确要财务口径时改用“财务续订率”。不能按订阅数计算。
+  - term: 财务续订率
+    aliases: [财务口径续订率, 当期续订率, 全类型续订率]
+    candidate_metrics: [M-PAY-024, M-PAY-021]
+    action: answer_both
+    prompt: DS 2026-12-01：财务口径四类合计只按到期cohort，当期续订率（M-PAY-024）和7日续订率（M-PAY-021）都输出。
   - term: CAC
     candidate_metrics: [M-AD-007, M-AD-014]
     action: resolve_from_context
-    prompt: 大盘总CAC用M-AD-007，汇总全部Web付费渠道；某广告渠道CAC用M-AD-014。两者分母均排除自然注册，不再把大盘CAC解释为全Web注册分母。
-  - term: 访问注册率
-    candidate_metrics: [M-USR-003, M-USR-009]
+    prompt: 没指明渠道给大盘CAC（M-AD-007，Web/App/总体）；指明渠道给渠道CAC（M-AD-014）。都用投放日表花费÷当天广告归因注册，不含自然注册（DS 2026-12-01）。
+  - term: 留存率
+    aliases: [留存, 次日留存, D1留存, D3留存, D7留存]
+    candidate_metrics: [M-USR-007, M-USR-010, M-CRE-014]
     action: clarify
-    prompt: 你指当日新注册用户数占访客的比率，还是发生过登录行为的访客占比？
+    prompt: 你要看访问留存还是创作留存？访问留存分访客口径（未登录也算，按anon_id，M-USR-007）和登录口径（按uid，M-USR-010）；创作留存只看登录用户（M-CRE-014）。
+    reviewed_source: governance/changelog.md
+  - term: 访问留存
+    aliases: [访问留存率, 活跃留存]
+    candidate_metrics: [M-USR-007, M-USR-010]
+    action: answer_both_or_follow_context
+    prompt: 用户明确说访客/未登录口径用M-USR-007，明确说登录用户用M-USR-010；未说明时同时给出两种口径并分别标注。两种都已可试用（M-USR-010 DS 2026-12-01 转试用，按埋点 uid 自算，不用留存表 register 人群）。
+    reviewed_source: governance/changelog.md
+  - term: 支付转化率
+    aliases: [付费转化率, 支付转化, 主动支付转化率, Agent支付转化率, Agent付费转化率]
+    candidate_metrics: [M-PAY-015, M-AGT-016, M-AGT-027]
+    action: clarify
+    prompt: DS 2026-12-01：转化必须写明是哪一步之后的转化，没有笼统的“支付转化率”。付费墙提交后的叫提交支付率（大盘 M-PAY-015，Agent M-AGT-016）；付费墙曝光后的叫曝光支付率（Agent M-AGT-027，大盘暂无此指标卡）。请确认要哪一种。
+    reviewed_source: governance/changelog.md
+  - term: 曝光支付率
+    aliases: [付费墙曝光支付率, 曝光后支付率]
+    candidate_metrics: [M-AGT-027]
+    action: clarify
+    prompt: 付费墙曝光后的支付转化。Agent 有现成指标（Agent 曝光支付率 M-AGT-027）；大盘目前没有这张指标卡，不要自行拼公式，说明当前不提供并确认是否改看提交支付率（M-PAY-015）或 Agent 口径。
+    reviewed_source: governance/changelog.md
+  - term: 转化率
+    aliases: [转化]
+    candidate_metrics: [M-USR-003, M-PAY-015, M-AD-018]
+    action: clarify
+    prompt: 转化必须写明环节。例如访客到注册（访客注册转化率 M-USR-003）、付费墙提交到支付（提交支付率 M-PAY-015）、广告点击到注册（点击注册率 M-AD-018）。请确认是哪一步的转化。
+    reviewed_source: governance/changelog.md
+  - term: 月活
+    aliases: [MAU, 月活跃用户, 月活跃]
+    candidate_metrics: [M-USR-005]
+    action: clarify
+    prompt: 你要看的人群和窗口是？知识库现有的是滚动30日访客活跃数（统计日及前29天的访客去重，M-USR-005），不是自然月，也不是登录账号月活；如需自然月或登录口径，说明当前没有现成指标。
+    reviewed_source: review/Section07_用户域_月活与访客留存.md
+dimension_terms:
+  - term: 新用户
+    aliases: [新客, 老用户, 新老用户, 新老, 新用户占比]
+    dimensions: [D-004, D-005]
+    action: clarify
+    prompt: 你指当日新（当天注册）还是期间新（注册日不早于期间起始日）？DS 2026-12-01 参考口径：截止日前注册为老用户，否则新用户，画像表里没有为未识别用户。注册日取用户画像表；不用付费墙日表区分新老。若问的是“新注册了多少人”，用注册用户数 M-USR-001。
+    reviewed_source: governance/changelog.md
+  - term: 擦边
+    aliases: [borderline, 擦边标记]
+    dimensions: [D-008, D-015]
+    action: resolve_from_context
+    prompt: 按任务拆（擦边任务）用任务表 is_borderline（D-008）；按人拆（擦边用户）用画像表 is_borderline_user（D-015）。擦边只作分析维度，默认不剔除。
+    reviewed_source: governance/changelog.md
+  - term: 擦边用户
+    aliases: [是否擦边, 擦边人群, 非擦边用户]
+    dimensions: [D-015]
+    action: use_dimension
+    prompt: 画像表 is_borderline_user：累计任务 >= 6 且擦边占比 >= 30%；行为日关联当天快照。
+    reviewed_source: governance/changelog.md
+  - term: 分层
+    aliases: [用户分层, 用户分群]
+    dimensions: [D-016, D-017, D-019, D-021]
+    action: clarify
+    prompt: 按哪种分层？近30日创作次数（D-016）、近30日付费金额（D-017）、注册国家 T1/T2/T3（D-019）、生命周期阶段（D-021）。
+    reviewed_source: governance/changelog.md
+  - term: 近30日创作次数分层
+    aliases: [创作分层, 创作次数分层, 30日创作分层, 近30天创作分层]
+    dimensions: [D-016]
+    action: use_dimension
+    prompt: 看板口径 creation_tier_30d_dashboard：行为日之前30天全端任务数，0/1-10/11-30/31-100/101+；关联行为日当天快照。
+    reviewed_source: governance/changelog.md
+  - term: 近30日付费分层
+    aliases: [付费分层, 30日付费分层, 近30天付费分层, GMV分层]
+    dimensions: [D-017]
+    action: use_dimension
+    prompt: pay_gmv_30d_label（左开右闭）；含快照日当天付款，所以关联行为日前一天快照（DS 2026-12-01）。
+    reviewed_source: governance/changelog.md
 table_routes:
-  - intent: 默认广告消耗、投放日注册/GMV
+  - intent: 广告域全部指标（DS 2026-12-01 唯一主表）
     table: T-010
     window_origin: 投放日
     available_windows: [D0, D14, D30, D60, D90, D180, D360, all]
     reviewed_source: review/Section09_广告域_表分工与CAC.md
-  - intent: 明确的注册cohort、注册日起算D3/D7、支持的campaign/adgroup下钻
+  - intent: 注册日起算的 D3/D7、注册 cohort、campaign/adgroup 下钻
     table: T-008
-    window_origin: 注册日（用户/GMV）；消耗与安装分别按花费日/安装日
-    available_windows: [D0, D3, D7, D14, D30, D60, D90, D180]
-    guard: 明确问投放日D3/D7时先说明主表不支持，不能静默改注册日起算；成本比率及campaign归因另核验。
-    reviewed_source: review/Section09_广告域_表分工与CAC.md
-  - intent: Web大盘总CAC、Web注册获客成本
-    table: T-008
-    denominator_table: T-008
-    metrics: [M-AD-007]
-    guard: 成本与注册均取全部Web付费渠道，按同日/同期合计；不含自然注册，不使用T-009全Web注册。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
-  - intent: 某Web广告渠道当天/同期注册CAC
-    table: T-008
-    metrics: [M-AD-014]
-    guard: 使用注册日cohort_user_cnt与同渠道花费日成本，不能用T-009全Web注册替代；不把注册日人数当成投放日D0注册。SQL核验状态见K-110。
-    reviewed_source: review/Section11_广告域_Web试用范围.md
+    guard: DS 2026-12-01：广告域暂只用投放日表，注册日表暂不使用；遇到这类问题说明当前不支持，回问是否改看投放日表已有窗口（D0/D14/D30…）。
+    reviewed_source: governance/changelog.md
+  - intent: 大盘或渠道获客成本 CAC
+    table: T-010
+    metrics: [M-AD-007, M-AD-014]
+    guard: DS 2026-12-01 起用投放日表花费 ÷ 当天广告归因注册（reg_user_cnt_d0）；不再用注册日表，不关联全Web注册。
+    reviewed_source: governance/changelog.md
 unsupported_terms:
+  - term: CPM
+    aliases: [千次展示成本, 千次曝光成本]
+    action: explain_unavailable
+    meaning: DS 2026-12-01 暂停观测千次展示成本，当前不提供；指标卡 M-AD-017 保留为历史、不出数。
+    reviewed_source: governance/changelog.md
+  - term: 访客登录占比
+    aliases: [访客登录比例, 已登录访客占比, 登录访客占比]
+    action: explain_removed
+    meaning: DS 2026-12-02 删除：登录访客 ÷ 访客没有指导意义，不再提供。要看登录用户规模用注册访问UV（M-USR-008），要看注册转化用访客注册转化率（M-USR-003）。
+    reviewed_source: governance/changelog.md
   - term: ROI
     aliases: [广告ROI, D0 ROI, D14 ROI, D30 ROI]
     action: explain_removed

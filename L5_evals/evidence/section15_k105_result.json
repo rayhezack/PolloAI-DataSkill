@@ -1,0 +1,54 @@
+{
+ "run_at": "2026-12-02",
+ "query": "L4_verified_queries/K-105.sql",
+ "params": {
+  "start_date": "20261030",
+  "end_date": "20261031",
+  "snapshot_date": "20261130"
+ },
+ "note": "只算访客注册转化率（访客登录占比 DS 12-02 删除）；分端；访客UV 剔 MCP 程序调用与机器访客",
+ "data": [
+  {
+   "stat_date": "20261030",
+   "end_type": "App",
+   "signup_uv": 6936,
+   "visitor_uv": 28126,
+   "visitor_signup_rate": 0.24660456517101614
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "Web",
+   "signup_uv": 29079,
+   "visitor_uv": 120293,
+   "visitor_signup_rate": 0.24173476428387355
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "总体",
+   "signup_uv": 36015,
+   "visitor_uv": 144827,
+   "visitor_signup_rate": 0.2486760065457408
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "App",
+   "signup_uv": 6755,
+   "visitor_uv": 28142,
+   "visitor_signup_rate": 0.2400326913510056
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "Web",
+   "signup_uv": 30014,
+   "visitor_uv": 118621,
+   "visitor_signup_rate": 0.2530243380177203
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "总体",
+   "signup_uv": 36769,
+   "visitor_uv": 143116,
+   "visitor_signup_rate": 0.256917465552419
+  }
+ ]
+}

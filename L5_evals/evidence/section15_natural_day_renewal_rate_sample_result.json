@@ -1,0 +1,45 @@
+{
+  "checked_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "instance_id": "20261201060902865ggf1jaktdjm2",
+  "metric_ids": [
+    "M-PAY-024",
+    "M-PAY-020",
+    "M-PAY-029",
+    "M-PAY-016"
+  ],
+  "scope": "全站；分子按支付日（订单表四类续订、自动扣费），分母按到期日（续费表五维ALL）",
+  "data": [
+    {
+      "d": "20261030",
+      "renew_users_all_types": 1422,
+      "auto_renew_users": 1100,
+      "expire_users": 1999,
+      "renewal_rate": 0.7113556778389195,
+      "auto_renewal_rate": 0.5502751375687844
+    },
+    {
+      "d": "20261031",
+      "renew_users_all_types": 1162,
+      "auto_renew_users": 822,
+      "expire_users": 1387,
+      "renewal_rate": 0.8377793799567411,
+      "auto_renewal_rate": 0.5926459985580389
+    },
+    {
+      "d": "20261030-20261031",
+      "renew_users_all_types": 2584,
+      "auto_renew_users": 1922,
+      "expire_users": 3386,
+      "renewal_rate": 0.7631423508564678,
+      "auto_renewal_rate": 0.5676314235085647
+    }
+  ],
+  "comparison": "旧到期cohort口径同两天：全类型当日续订率 1547/3386=45.69%；新自然日口径 76.31%，差异来自提前或跨周期续订、升级等不与当天到期绑定的续订",
+  "limitations": [
+    "仅两个样本日；跨日合计为用户·天",
+    "分子分母不是同一批人，比率理论上可能超过100%"
+  ],
+  "definition_status": "historical_superseded_20261201",
+  "superseded_note": "DS 2026-12-01：当日续费统一用续费表（自动扣费），订单表自然日口径只作历史对照；当前证据见 section15_cohort_renewal_k115_result.json"
+}

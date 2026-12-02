@@ -1,0 +1,287 @@
+{
+ "run_at": "2026-12-02",
+ "params": {
+  "start_date": "20261030",
+  "end_date": "20261031"
+ },
+ "K-102": [
+  {
+   "stat_date": "2026-10-30",
+   "registered_visit_uv": 76082,
+   "independent_creation_uv": 25634,
+   "matched_creation_uv": 24316,
+   "creation_uv_without_same_day_visit": 1318,
+   "independent_creation_penetration": 0.3369259483189191,
+   "matched_creation_penetration": 0.31960253410793615
+  },
+  {
+   "stat_date": "2026-10-31",
+   "registered_visit_uv": 76382,
+   "independent_creation_uv": 25662,
+   "matched_creation_uv": 25121,
+   "creation_uv_without_same_day_visit": 541,
+   "independent_creation_penetration": 0.33596920740488595,
+   "matched_creation_penetration": 0.3288863868450682
+  }
+ ],
+ "K-104": [
+  {
+   "stat_date": "2026-10-30",
+   "adopted_task_cnt": 100239
+  },
+  {
+   "stat_date": "2026-10-31",
+   "adopted_task_cnt": 100856
+  }
+ ],
+ "K-106": [
+  {
+   "p_date": "20261030",
+   "stat_date": "2026-10-30",
+   "rolling_30d_visitor_active": 2984900,
+   "visitor_uv": 145030,
+   "retain_1d": 26777,
+   "retain_3d": 22329,
+   "retain_7d": 18748,
+   "visitor_d1_retention": 0.18463076604840378,
+   "visitor_d3_retention": 0.15396124939667655,
+   "visitor_d7_retention": 0.1292698062469834
+  },
+  {
+   "p_date": "20261031",
+   "stat_date": "2026-10-31",
+   "rolling_30d_visitor_active": 2991757,
+   "visitor_uv": 143308,
+   "retain_1d": 26806,
+   "retain_3d": 22106,
+   "retain_7d": 18143,
+   "visitor_d1_retention": 0.1870516649454322,
+   "visitor_d3_retention": 0.1542551706813297,
+   "visitor_d7_retention": 0.1266014458369386
+  }
+ ],
+ "note": "第 5 步模板评审实跑；K-104 10/31 100,856 与 M-CRE-019 一致；K-106 10/31 滚动30日 2,991,757、D1 18.71% 与 M-USR-005/007 一致；K-102 只出 Web（76,382 分母），与 M-CRE-009 全端 29.81% 范围不同，待改写",
+ "K-102_rewritten": [
+  {
+   "stat_date": "20261030",
+   "end_type": "App",
+   "registered_visit_uv": 25299,
+   "creator_cnt": 3412,
+   "matched_creator_cnt": 3394,
+   "creation_penetration": 0.1348669907901498,
+   "matched_creation_penetration": 0.1341555002173999
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "Web",
+   "registered_visit_uv": 76082,
+   "creator_cnt": 25634,
+   "matched_creator_cnt": 24316,
+   "creation_penetration": 0.3369259483189191,
+   "matched_creation_penetration": 0.31960253410793615
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "总体",
+   "registered_visit_uv": 96732,
+   "creator_cnt": 28852,
+   "matched_creator_cnt": 27570,
+   "creation_penetration": 0.29826737791010216,
+   "matched_creation_penetration": 0.285014266220072
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "App",
+   "registered_visit_uv": 24962,
+   "creator_cnt": 3399,
+   "matched_creator_cnt": 3380,
+   "creation_penetration": 0.13616697380017626,
+   "matched_creation_penetration": 0.13540581684159922
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "Web",
+   "registered_visit_uv": 76382,
+   "creator_cnt": 25662,
+   "matched_creator_cnt": 25121,
+   "creation_penetration": 0.33596920740488595,
+   "matched_creation_penetration": 0.3288863868450682
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "总体",
+   "registered_visit_uv": 96704,
+   "creator_cnt": 28827,
+   "matched_creator_cnt": 28328,
+   "creation_penetration": 0.29809521839841163,
+   "matched_creation_penetration": 0.2929351422898743
+  }
+ ],
+ "K-104_rewritten": [
+  {
+   "row_type": "daily",
+   "stat_date": "20261030",
+   "end_type": "App",
+   "adopt_day_task_cnt": 5133,
+   "adopt_day_output_cnt": 5318,
+   "adopt_day_output_rate": 0.3924723247232472,
+   "adopted_task_cnt_3d": 4741,
+   "adopted_output_cnt_3d": 4874,
+   "task_adopt_rate_3d": 0.3729253520018878,
+   "output_adopt_rate_3d": 0.3597047970479705
+  },
+  {
+   "row_type": "daily",
+   "stat_date": "20261030",
+   "end_type": "Web",
+   "adopt_day_task_cnt": 95106,
+   "adopt_day_output_cnt": 106658,
+   "adopt_day_output_rate": 0.39847719528961684,
+   "adopted_task_cnt_3d": 83518,
+   "adopted_output_cnt_3d": 93999,
+   "task_adopt_rate_3d": 0.4085707995988553,
+   "output_adopt_rate_3d": 0.35118282622990016
+  },
+  {
+   "row_type": "daily",
+   "stat_date": "20261030",
+   "end_type": "总体",
+   "adopt_day_task_cnt": 100239,
+   "adopt_day_output_cnt": 111976,
+   "adopt_day_output_rate": 0.39818785693457653,
+   "adopted_task_cnt_3d": 88259,
+   "adopted_output_cnt_3d": 98873,
+   "task_adopt_rate_3d": 0.4064837330975277,
+   "output_adopt_rate_3d": 0.3515934484058404
+  },
+  {
+   "row_type": "daily",
+   "stat_date": "20261031",
+   "end_type": "App",
+   "adopt_day_task_cnt": 5420,
+   "adopt_day_output_cnt": 5775,
+   "adopt_day_output_rate": 0.37893700787401574,
+   "adopted_task_cnt_3d": 5004,
+   "adopted_output_cnt_3d": 5241,
+   "task_adopt_rate_3d": 0.3682661171622019,
+   "output_adopt_rate_3d": 0.3438976377952756
+  },
+  {
+   "row_type": "daily",
+   "stat_date": "20261031",
+   "end_type": "Web",
+   "adopt_day_task_cnt": 95436,
+   "adopt_day_output_cnt": 106406,
+   "adopt_day_output_rate": 0.3781536197993482,
+   "adopted_task_cnt_3d": 84197,
+   "adopted_output_cnt_3d": 94111,
+   "task_adopt_rate_3d": 0.4000750761452676,
+   "output_adopt_rate_3d": 0.3344587270730641
+  },
+  {
+   "row_type": "daily",
+   "stat_date": "20261031",
+   "end_type": "总体",
+   "adopt_day_task_cnt": 100856,
+   "adopt_day_output_cnt": 112181,
+   "adopt_day_output_rate": 0.3781938689852102,
+   "adopted_task_cnt_3d": 89201,
+   "adopted_output_cnt_3d": 99352,
+   "task_adopt_rate_3d": 0.39814587508536387,
+   "output_adopt_rate_3d": 0.33494368272183883
+  },
+  {
+   "row_type": "period_total",
+   "stat_date": "ALL",
+   "end_type": "App",
+   "adopt_day_task_cnt": 10553,
+   "adopt_day_output_cnt": 11093,
+   "adopt_day_output_rate": 0.385307398402223,
+   "adopted_task_cnt_3d": 9745,
+   "adopted_output_cnt_3d": 10115,
+   "task_adopt_rate_3d": 0.37051823124596023,
+   "output_adopt_rate_3d": 0.3513372698853769
+  },
+  {
+   "row_type": "period_total",
+   "stat_date": "ALL",
+   "end_type": "Web",
+   "adopt_day_task_cnt": 190542,
+   "adopt_day_output_cnt": 213064,
+   "adopt_day_output_rate": 0.3880614956460922,
+   "adopted_task_cnt_3d": 167715,
+   "adopted_output_cnt_3d": 188110,
+   "task_adopt_rate_3d": 0.40426111437854934,
+   "output_adopt_rate_3d": 0.342611834688105
+  },
+  {
+   "row_type": "period_total",
+   "stat_date": "ALL",
+   "end_type": "总体",
+   "adopt_day_task_cnt": 201095,
+   "adopt_day_output_cnt": 224157,
+   "adopt_day_output_rate": 0.38792427622322556,
+   "adopted_task_cnt_3d": 177460,
+   "adopted_output_cnt_3d": 198225,
+   "task_adopt_rate_3d": 0.40224947809116235,
+   "output_adopt_rate_3d": 0.34304656849595994
+  }
+ ],
+ "K-106_rewritten": [
+  {
+   "stat_date": "20261030",
+   "end_type": "App",
+   "rolling_30d_visitor_active": 473735,
+   "visitor_uv": 28327,
+   "visitor_d1_retention": 0.2960779468351749,
+   "visitor_d3_retention": 0.2526917781621774,
+   "visitor_d7_retention": 0.210752991845236
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "Web",
+   "rolling_30d_visitor_active": 2572920,
+   "visitor_uv": 120305,
+   "visitor_d1_retention": 0.16065832675283653,
+   "visitor_d3_retention": 0.1331698599393209,
+   "visitor_d7_retention": 0.11243921699015004
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "总体",
+   "rolling_30d_visitor_active": 2984900,
+   "visitor_uv": 145030,
+   "visitor_d1_retention": 0.18463076604840378,
+   "visitor_d3_retention": 0.15396124939667655,
+   "visitor_d7_retention": 0.1292698062469834
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "App",
+   "rolling_30d_visitor_active": 474786,
+   "visitor_uv": 28338,
+   "visitor_d1_retention": 0.2937751429176371,
+   "visitor_d3_retention": 0.25259369045098456,
+   "visitor_d7_retention": 0.2009316112640271
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "Web",
+   "rolling_30d_visitor_active": 2578872,
+   "visitor_uv": 118629,
+   "visitor_d1_retention": 0.16383852177798008,
+   "visitor_d3_retention": 0.13339908454087954,
+   "visitor_d7_retention": 0.11064748080149037
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "总体",
+   "rolling_30d_visitor_active": 2991757,
+   "visitor_uv": 143308,
+   "visitor_d1_retention": 0.1870516649454322,
+   "visitor_d3_retention": 0.1542551706813297,
+   "visitor_d7_retention": 0.1266014458369386
+  }
+ ],
+ "note_rewritten": "2026-12-02 按 DS 结论改写为 Web / App / 总体；10/31 总体与指标卡一致：注册访问UV 96,704、创作用户 28,827、匹配 28,328、渗透率 29.81% / 29.29%；当天采纳任务 100,856、3日采纳任务 89,201；滚动30日 2,991,757、D1 18.71%"
+}

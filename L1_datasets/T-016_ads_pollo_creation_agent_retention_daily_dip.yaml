@@ -1,0 +1,27 @@
+id: T-016
+table: mc_prd.ads_pollo_creation_agent_retention_daily_dip
+domain: AGT
+purpose: Agent 首次使用留存日报：首次在 Agent 发消息的用户在 D1 / D7 / D30、7 日内回访的人数和留存率。
+grain: 一行 = cohort_date（首次使用日）× platform_group；端带“汇总”行
+primary_key: [cohort_date, platform_group]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: 按 cohort_date 取数；观察期未满的回访人数与留存率为空，不填 0
+default_filters:
+  - platform_group 必须钉住：汇总 或 WEB / APP / UNKNOWN
+time_axis: cohort_date 首次使用日（UTC+8）
+key_fields:
+  first_use_uv: 首次使用用户数
+  d1_retained_uv / d7_retained_uv / d30_retained_uv: 第 1 / 7 / 30 天又在 Agent 发消息的人数（点位）
+  within_7d_retained_uv: 7 天内任意一天回访的人数；“1 天内回访”与 D1 相同，不另出
+  d1_retention_rate / d7_retention_rate / d30_retention_rate / within_7d_retention_rate: 对应留存率
+not_for:
+  - 旧版 Agent 用户的留存：本表只按新版（V2）首次发消息定义 cohort，已记数仓待办
+producer: CNB bigdata_etl main bigdata_dw/04_ADS/创作链路/Sq_ads_pollo_creation_agent_retention_daily_dip.sql（2026-12-01 读取）；需求来源《Agent 数据基建：数仓表设计》（11-20），2026-11-30 初版
+status: pilot
+owner: 数据组
+reviewed_by: DS
+reviewed_at: "2026-12-01"
+evidence:
+  - "生产有 2026-11-01~11-30 分区"

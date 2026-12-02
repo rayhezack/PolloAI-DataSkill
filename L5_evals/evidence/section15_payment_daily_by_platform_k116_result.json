@@ -1,0 +1,101 @@
+{
+ "run_at": "2026-12-02",
+ "query": "K-116",
+ "params": {
+  "start_date": "20261030",
+  "end_date": "20261031"
+ },
+ "note": "12-02 去掉按交易号取 MAX 的 CTE、直接关联原订单后重跑，逐项一致",
+ "data": [
+  {
+   "row_type": "daily",
+   "period_start": "20261030",
+   "period_end": "20261030",
+   "pay_platform": "ANDROID",
+   "pay_gmv_usd": 13831.923110318607,
+   "refund_usd": "309.9293",
+   "refund_rate": "0.022406811947124897",
+   "net_gmv_usd": "13521.9938"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261030",
+   "period_end": "20261030",
+   "pay_platform": "IOS",
+   "pay_gmv_usd": 24591.126484388587,
+   "refund_usd": "661.5157",
+   "refund_rate": "0.026900585478260057",
+   "net_gmv_usd": "23929.6108"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261030",
+   "period_end": "20261030",
+   "pay_platform": "WEB",
+   "pay_gmv_usd": 101881.85584390072,
+   "refund_usd": "1433.9594",
+   "refund_rate": "0.014074727910306769",
+   "net_gmv_usd": "100447.8964"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261031",
+   "period_end": "20261031",
+   "pay_platform": "ANDROID",
+   "pay_gmv_usd": 13796.32026966821,
+   "refund_usd": "316.5795",
+   "refund_rate": "0.022946662139760073",
+   "net_gmv_usd": "13479.7408"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261031",
+   "period_end": "20261031",
+   "pay_platform": "IOS",
+   "pay_gmv_usd": 25276.543166357656,
+   "refund_usd": "298.7594",
+   "refund_rate": "0.011819630478492013",
+   "net_gmv_usd": "24977.7838"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261031",
+   "period_end": "20261031",
+   "pay_platform": "WEB",
+   "pay_gmv_usd": 103275.54985514391,
+   "refund_usd": "0",
+   "refund_rate": "0",
+   "net_gmv_usd": "103275.5499"
+  },
+  {
+   "row_type": "period_total",
+   "period_start": "20261030",
+   "period_end": "20261031",
+   "pay_platform": "ANDROID",
+   "pay_gmv_usd": 27628.243379986816,
+   "refund_usd": "626.5088",
+   "refund_rate": "0.02267638919092482",
+   "net_gmv_usd": "27001.7346"
+  },
+  {
+   "row_type": "period_total",
+   "period_start": "20261030",
+   "period_end": "20261031",
+   "pay_platform": "IOS",
+   "pay_gmv_usd": 49867.66965074625,
+   "refund_usd": "960.2751",
+   "refund_rate": "0.019256466279193311",
+   "net_gmv_usd": "48907.3946"
+  },
+  {
+   "row_type": "period_total",
+   "period_start": "20261030",
+   "period_end": "20261031",
+   "pay_platform": "WEB",
+   "pay_gmv_usd": 205157.40569904464,
+   "refund_usd": "1433.9594",
+   "refund_rate": "0.006989557092064554",
+   "net_gmv_usd": "203723.4463"
+  }
+ ]
+}

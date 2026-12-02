@@ -13,6 +13,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/lint.py
+python scripts/check_golden.py
 ```
 
 Windows 环境使用 `.venv\Scripts\activate` 激活虚拟环境。
@@ -20,9 +21,9 @@ Windows 环境使用 `.venv\Scripts\activate` 激活虚拟环境。
 ## 修改与评审
 
 1. 从最新 `main` 创建工作分支，例如 `docs/creation-review`。
-2. 在对应域的 `review/R1_*.md` 中补充业务结论，注明评审人、日期和涉及条目。
+2. 在对应的 `review/Section*.md` 中记录 DS 原话和评审结论，注明评审人、日期和涉及条目（`review/R1_*.md` 为早期评审包，只作历史参考）。
 3. 将已确认的结论同步到表卡、维度、指标和规则；纠错及口径变更同时记录到 `governance/corrections.md`、`governance/changelog.md`。
-4. 运行 `python scripts/lint.py`，通过后提交 Pull Request。说明修改的业务含义、涉及条目、证据和校验结果。
+4. 运行 `python scripts/lint.py`、`python scripts/check_golden.py` 和 `git diff --check`，全部通过后提交 Pull Request。说明修改的业务含义、涉及条目、证据和校验结果。
 5. 经 DS 评审后合并。需要数仓确认的实现差异，在 `governance/open_questions.md` 或 `governance/dw_issues.md` 中跟踪。
 
 AI 新增或修改的条目最多推进到 `pending_review`；进入 `pilot` / `verified` 必须有 DS 评审依据和评审元数据。更完整的状态及变更规则见 [治理规范](governance/conventions.md)。

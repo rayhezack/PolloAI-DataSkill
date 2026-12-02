@@ -1,8 +1,10 @@
 # PolloAI-DataSkill 交接文档：Codex → Claude Code
 
+> **2026-12-01 更新**：本文件是 Codex 交接时的状态，很多内容已过时。最新进度、DS 决定和待办见 [HANDOFF_SESSION_20261201.md](HANDOFF_SESSION_20261201.md)。
+
 交接日期：2026-12-01（Asia/Shanghai）
 仓库：[rayhezack/PolloAI-DataSkill](https://github.com/rayhezack/PolloAI-DataSkill)
-本地工作目录：`/Users/ray/Desktop/Codex Projects/Pollo Projects/数据基建/semantic`
+本地工作目录：`/Users/ray/Desktop/Pollo Claude Projects/数据基建/26Q4/A:B实验平台/semantic`（2026-12-01 由 Codex 目录迁入；原目录不再编辑）
 当前远端分支：`origin/main`
 交接基线提交：`e40702d Add linked step-by-step knowledge base review navigation`
 
@@ -25,7 +27,7 @@
 在仓库根目录执行：
 
 ```bash
-cd "/Users/ray/Desktop/Codex Projects/Pollo Projects/数据基建/semantic"
+cd "/Users/ray/Desktop/Pollo Claude Projects/数据基建/26Q4/A:B实验平台/semantic"
 
 git status --short
 git log --oneline -8
@@ -420,17 +422,16 @@ SQL 不能只看文件名；必须核对参数、端、时间窗口、过滤、�
 | USR | 8 | 注册、访客、歧义词、活跃、未成熟留存 |
 | PAY | 8 | GMV、税费、退款、续费金额、用户续订率、净利润边界 |
 | CRE | 6 | 当天采纳、3 日采纳、渗透率、API、积分限制 |
-| AD | 8 | Web CAC、LTV、ROAS、ROI 删除、NULL 成本、App 越界 |
+| AD | 8 | 投放日表 CAC（Web/App/总体）、LTV、ROAS、ROI 删除、无投放记录渠道、App 渠道 CAC |
 | AGT | 8 | 生产表不可用、北极星、订单归因、免费用户、ShowMaker、最终产物 |
 
 当前报告：
 
-- 16 道预期直接回答；
+- 21 道预期直接回答（2026-12-01 GQ-030/031/035/036/037 由越界、不可用、回问改为回答）；
 - 10 道预期先规划；
-- 6 道预期先回问；
-- 3 道预期解释不可用；
+- 4 道预期先回问；
+- 1 道预期解释不可用；
 - 2 道预期解释已删除；
-- 1 道预期解释超出范围；
 - 26 个固定值检查；
 - 尚未执行问数 Agent；
 - 尚未生成 R3 报告。

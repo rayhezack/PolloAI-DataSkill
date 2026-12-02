@@ -1,7 +1,7 @@
 id: T-002
 table: mc_prd.ads_pollo_transaction_paywall_user_daily_dip
 domain: PAY
-purpose: 用户×日×端的付费漏斗表，记录活跃、付费墙曝光、提交、主动支付。它是登录 DAU 的唯一来源（B-10），也是付费墙漏斗的主表。
+purpose: 用户×日×端的付费漏斗表，记录活跃、付费墙曝光、提交、主动支付。它是付费墙漏斗的主表。登录用户活跃默认用埋点 uid 去重的 M-USR-008；本表 is_active 上游同为埋点、口径相同，只作付费墙漏斗分母（DS 2026-12-01，原 B-10 的“唯一来源”表述作废）。
 grain: 一行 = user_id × stat_date × platform_type
 primary_key: [stat_date, user_id, platform_type]
 partition:
@@ -13,7 +13,7 @@ time_axis: stat_date（UTC+8）
 key_fields:
   platform_type: WEB / IOS / ANDROID
   platform_group: WEB / APP（APP = IOS + ANDROID）
-  is_active: 当天在该端有有效行为；统计登录 DAU 时必须加 is_active=1（P-24）
+  is_active: 当天在该端有有效行为；统计登录 DAU 时必须加 is_active=1（P-24）。上游为埋点表，与 M-USR-008 埋点 uid 去重同口径（DS 2026-12-01）
   is_paywall_expose: 当天看到过付费墙、定价页或账单页
   is_paywall_submit: 当天在付费墙点过提交
   is_pay: 当天在该端有主动支付，不含 RENEW 自动续费（P-19）
@@ -24,7 +24,9 @@ key_fields:
   creation_cnt_30d: 近 30 天创作数
 not_for:
   - 支付GMV、支付用户数：用 T-001（P-19）
-  - 注册日、新老判定：用 T-004 user_dfp（R0 U2）
+  - 注册日、新老判定：用 T-009 用户画像表（L2_dimensions shared_cte.signup；R1 用户域第 2 版，取代 R0 U2 的 T-004）
+  - 新客登录DAU 等按新老拆的活跃人群：用埋点表 T-007（M-USR-004）。本表核心是支付链路，只在付费墙漏斗内部按新老拆（DS 2026-12-01）
+  - 用户属性维度（擦边、创作分层、付费分层）：用 T-009 画像表；本表自带的 creation_cnt_30d_label 与 D-016 同口径，仅限付费墙漏斗内使用
 traps: [P-16, P-19, P-24]
 producer: 未核对（CNB 无权限）
 status: pilot

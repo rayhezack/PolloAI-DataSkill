@@ -1,75 +1,74 @@
--- K-102 创作渗透率：Web 埋点分母与两种创作分子对照
--- status: pending_review
--- owner: 数据组
--- created: 2026-11-26
--- scope: Web；UTC+8 自然日；单位为人、比例（0~1）
--- parameters: ${start_date}, ${end_date}，均为 yyyymmdd，闭区间
--- definitions: M-USR-008、M-CRE-008/009/020/021；Section 03 已决：独立口径用于大盘，匹配口径用于分析。
--- source: Section 02 DS 埋点定义；R0/R1 已选创作任务宽表 T-006
--- execution: 尚未远程运行，无金标结果；不得因所在目录名而视为已核验。
--- 只输出两表至少一侧有用户数据的日期；全部无数据的自然日需另行核查，不能静默当作零。
-WITH active_user_day AS (
-    SELECT CAST(event_time AS DATE) AS stat_date,
+-- K-102 创作渗透率：大盘口径与分析链路匹配口径（Web / App / 总体）
+-- status: pilot（DS 2026-12-02 评审：同意分端改写，生产重跑总体与指标卡一致）; owner: 数据组; created: 2026-11-26; rewritten: 2026-12-02（DS：所有指标分端）
+-- metrics: M-USR-008 注册访问UV、M-CRE-008 创作用户数、M-CRE-009 创作渗透率（大盘）、
+--          M-CRE-020 创作访问匹配用户数、M-CRE-021 创作链路匹配渗透率（分析口径）
+-- tables: T-007 埋点事件表 ods_pollo_log_event_dip（登录访问）、T-006 创作任务表（有效任务）
+-- parameters: ${start_date}, ${end_date}，yyyymmdd 闭区间（UTC+8）
+-- 口径：
+--   大盘渗透率 = 当日创作用户 ÷ 当日注册访问UV，分子分母各自去重，不要求创作用户出现在访问人群里。
+--   匹配渗透率 = 当天既访问又创作的用户 ÷ 当日注册访问UV；分端时访问和创作必须同端，总体只要求同一天同一人。
+--   访问：事件日 = 分区日，event_id 非空且不是 MCP 程序调用，uid 非空（G-19、P-42）。
+--   端（G-20）：埋点 platform_type 与任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知；总体跨端去重。
+--   多天看按天算，不把跨天用户合并去重当分母。
+-- evidence: L5_evals/evidence/section15_template_review_result.json（2026-12-02 生产实跑）
+
+-- 1. 当日注册访问用户（埋点登录账号 uid，按端）
+WITH visit AS (
+    SELECT DISTINCT TO_CHAR(event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
+                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
            CAST(uid AS STRING) AS user_id
     FROM mc_prd.ods_pollo_log_event_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-      AND TO_CHAR(event_time, 'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
-      AND LOWER(platform_type) = 'web'
+      AND TO_CHAR(event_time,'yyyymmdd') = p_date
       AND event_id IS NOT NULL
+      AND event_id <> 'mcp_tool_call'
       AND uid IS NOT NULL
       AND uid <> ''
-    GROUP BY CAST(event_time AS DATE), CAST(uid AS STRING)
 ),
-creation_user_day AS (
-    SELECT CAST(created_time AS DATE) AS stat_date,
+-- 2. 当日创作用户（有效任务，按任务端）
+creator AS (
+    SELECT DISTINCT TO_CHAR(created_time,'yyyymmdd') AS stat_date,
+           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
+                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
            CAST(user_id AS STRING) AS user_id
     FROM mc_prd.dwd_pollo_creation_task_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-      AND TO_CHAR(created_time, 'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
-      AND LOWER(platform_type) = 'web'
+      AND TO_CHAR(created_time,'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
       AND is_valid_task = 1
-    GROUP BY CAST(created_time AS DATE), CAST(user_id AS STRING)
 ),
-observed_dates AS (
-    SELECT stat_date FROM active_user_day
-    UNION
-    SELECT stat_date FROM creation_user_day
+-- 3. 访问、创作人数：各端一行，总体一行（跨端去重）
+visit_cnt AS (
+    SELECT stat_date, COALESCE(end_type, '总体') AS end_type, COUNT(DISTINCT user_id) AS registered_visit_uv
+    FROM visit
+    GROUP BY stat_date, end_type
+    GROUPING SETS ((stat_date, end_type), (stat_date))
 ),
-active_daily AS (
-    SELECT stat_date, COUNT(DISTINCT user_id) AS registered_visit_uv
-    FROM active_user_day
-    GROUP BY stat_date
+creator_cnt AS (
+    SELECT stat_date, COALESCE(end_type, '总体') AS end_type, COUNT(DISTINCT user_id) AS creator_cnt
+    FROM creator
+    GROUP BY stat_date, end_type
+    GROUPING SETS ((stat_date, end_type), (stat_date))
 ),
-creation_daily AS (
-    SELECT stat_date, COUNT(DISTINCT user_id) AS independent_creation_uv
-    FROM creation_user_day
-    GROUP BY stat_date
-),
-matched_daily AS (
-    SELECT a.stat_date, COUNT(DISTINCT a.user_id) AS matched_creation_uv
-    FROM active_user_day a
-    INNER JOIN creation_user_day c
-        ON a.user_id = c.user_id AND a.stat_date = c.stat_date
-    GROUP BY a.stat_date
-),
-daily AS (
-    SELECT d.stat_date,
-           COALESCE(a.registered_visit_uv, 0) AS registered_visit_uv,
-           COALESCE(c.independent_creation_uv, 0) AS independent_creation_uv,
-           COALESCE(m.matched_creation_uv, 0) AS matched_creation_uv
-    FROM observed_dates d
-    LEFT JOIN active_daily a ON d.stat_date = a.stat_date
-    LEFT JOIN creation_daily c ON d.stat_date = c.stat_date
-    LEFT JOIN matched_daily m ON d.stat_date = m.stat_date
+-- 4. 既访问又创作：分端要求同端，总体只要求同一天同一人
+matched_cnt AS (
+    SELECT v.stat_date, v.end_type, COUNT(DISTINCT v.user_id) AS matched_creator_cnt
+    FROM visit v
+    JOIN creator c ON c.stat_date = v.stat_date AND c.end_type = v.end_type AND c.user_id = v.user_id
+    GROUP BY v.stat_date, v.end_type
+    UNION ALL
+    SELECT v.stat_date, '总体' AS end_type, COUNT(DISTINCT v.user_id) AS matched_creator_cnt
+    FROM visit v
+    JOIN creator c ON c.stat_date = v.stat_date AND c.user_id = v.user_id
+    GROUP BY v.stat_date
 )
-SELECT stat_date,
-       registered_visit_uv,
-       independent_creation_uv,
-       matched_creation_uv,
-       independent_creation_uv - matched_creation_uv AS creation_uv_without_same_day_visit,
-       CAST(independent_creation_uv AS DOUBLE) / NULLIF(registered_visit_uv, 0)
-           AS independent_creation_penetration,
-       CAST(matched_creation_uv AS DOUBLE) / NULLIF(registered_visit_uv, 0)
-           AS matched_creation_penetration
-FROM daily
-ORDER BY stat_date;
+SELECT v.stat_date, v.end_type,
+       v.registered_visit_uv, c.creator_cnt, m.matched_creator_cnt,
+       c.creator_cnt / NULLIF(v.registered_visit_uv, 0)         AS creation_penetration,
+       m.matched_creator_cnt / NULLIF(v.registered_visit_uv, 0) AS matched_creation_penetration
+FROM visit_cnt v
+LEFT JOIN creator_cnt c ON c.stat_date = v.stat_date AND c.end_type = v.end_type
+LEFT JOIN matched_cnt m ON m.stat_date = v.stat_date AND m.end_type = v.end_type
+ORDER BY v.stat_date, v.end_type;

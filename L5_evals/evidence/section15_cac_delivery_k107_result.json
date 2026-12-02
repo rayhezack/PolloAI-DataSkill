@@ -1,0 +1,103 @@
+{
+  "query": "K-107",
+  "parameters": {
+    "start_date": "20261030",
+    "end_date": "20261031",
+    "as_of_date": "20261201"
+  },
+  "checked_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "instance_id": "20261201090306359g0bb30ajikk2",
+  "columns": [
+    "row_type",
+    "period_start",
+    "period_end",
+    "source_end",
+    "cost_usd",
+    "reg_users",
+    "cac_usd"
+  ],
+  "data": [
+    {
+      "row_type": "daily",
+      "period_start": "20261030",
+      "period_end": "20261030",
+      "source_end": "APP",
+      "cost_usd": "9139.2451",
+      "reg_users": 4793,
+      "cac_usd": "1.906790131441685792"
+    },
+    {
+      "row_type": "daily",
+      "period_start": "20261030",
+      "period_end": "20261030",
+      "source_end": "WEB",
+      "cost_usd": "17257.343",
+      "reg_users": 17622,
+      "cac_usd": "0.979306718874134604"
+    },
+    {
+      "row_type": "daily",
+      "period_start": "20261030",
+      "period_end": "20261030",
+      "source_end": "总体",
+      "cost_usd": "26396.5881",
+      "reg_users": 22415,
+      "cac_usd": "1.177630519741244702"
+    },
+    {
+      "row_type": "daily",
+      "period_start": "20261031",
+      "period_end": "20261031",
+      "source_end": "APP",
+      "cost_usd": "9449.5866",
+      "reg_users": 4474,
+      "cac_usd": "2.112111443898077783"
+    },
+    {
+      "row_type": "daily",
+      "period_start": "20261031",
+      "period_end": "20261031",
+      "source_end": "WEB",
+      "cost_usd": "19774.8916",
+      "reg_users": 18933,
+      "cac_usd": "1.044466888501558126"
+    },
+    {
+      "row_type": "daily",
+      "period_start": "20261031",
+      "period_end": "20261031",
+      "source_end": "总体",
+      "cost_usd": "29224.4782",
+      "reg_users": 23407,
+      "cac_usd": "1.248535831161618319"
+    },
+    {
+      "row_type": "period_total",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "source_end": "APP",
+      "cost_usd": "18588.8317",
+      "reg_users": 9267,
+      "cac_usd": "2.005916877090752131"
+    },
+    {
+      "row_type": "period_total",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "source_end": "WEB",
+      "cost_usd": "37032.2346",
+      "reg_users": 36555,
+      "cac_usd": "1.013055248256052524"
+    },
+    {
+      "row_type": "period_total",
+      "period_start": "20261030",
+      "period_end": "20261031",
+      "source_end": "总体",
+      "cost_usd": "55621.0663",
+      "reg_users": 45822,
+      "cac_usd": "1.213850689625070927"
+    }
+  ]
+}

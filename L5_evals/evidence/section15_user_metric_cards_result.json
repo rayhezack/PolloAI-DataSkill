@@ -1,0 +1,1468 @@
+{
+ "M-USR-001": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "signup_uv": 6755
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "signup_uv": 30014
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "signup_uv": 36769
+   }
+  ]
+ },
+ "M-USR-002": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "visitor_uv": 28338
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "visitor_uv": 118629
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "visitor_uv": 143308
+   }
+  ]
+ },
+ "M-USR-003": {
+  "note": "DS 2026-12-02：分母改为埋点表当日访客UV，剔除 MCP 程序调用和机器访客（数仓 R33/R34）",
+  "runs": [
+   {
+    "params": {
+     "start_date": "20261031",
+     "end_date": "20261031",
+     "snapshot_date": "20261130"
+    },
+    "data": [
+     {
+      "stat_date": "20261031",
+      "end_type": "App",
+      "signup_uv": 6755,
+      "visitor_uv": 28142,
+      "visitor_signup_rate": 0.2400326913510056
+     },
+     {
+      "stat_date": "20261031",
+      "end_type": "Web",
+      "signup_uv": 30014,
+      "visitor_uv": 118621,
+      "visitor_signup_rate": 0.2530243380177203
+     },
+     {
+      "stat_date": "20261031",
+      "end_type": "总体",
+      "signup_uv": 36769,
+      "visitor_uv": 143116,
+      "visitor_signup_rate": 0.256917465552419
+     }
+    ]
+   },
+   {
+    "params": {
+     "start_date": "20261130",
+     "end_date": "20261130",
+     "snapshot_date": "20261201"
+    },
+    "data": [
+     {
+      "stat_date": "20261130",
+      "end_type": "App",
+      "signup_uv": 7823,
+      "visitor_uv": 28386,
+      "visitor_signup_rate": 0.27559360248009585
+     },
+     {
+      "stat_date": "20261130",
+      "end_type": "Web",
+      "signup_uv": 19250,
+      "visitor_uv": 108524,
+      "visitor_signup_rate": 0.17738011868342488
+     },
+     {
+      "stat_date": "20261130",
+      "end_type": "总体",
+      "signup_uv": 27073,
+      "visitor_uv": 131447,
+      "visitor_signup_rate": 0.20596133802977626
+     }
+    ]
+   }
+  ],
+  "chk_vs_ads_dau": {
+   "20261031": {
+    "埋点 Web/App/总体": [
+     119480,
+     28142,
+     143975
+    ],
+    "用户活跃日表 WEB/APP/汇总": [
+     118629,
+     28338,
+     143308
+    ]
+   },
+   "20261130": {
+    "埋点 Web/App/总体": [
+     110791,
+     28386,
+     133714
+    ],
+    "用户活跃日表 WEB/APP/汇总": [
+     108532,
+     28535,
+     131583
+    ]
+   },
+   "埋点 platform_type 未知的访客": 0,
+   "说明": "剔机器访客后 Web 与日表差 8 人（日表按接收日分区计活跃）"
+  },
+  "chk_both_ends_20261130": {
+   "同一访客 ID 同日 Web、App 都有事件": 5463,
+   "占 Web 访客": "4.9%"
+  },
+  "unfiltered_runs_for_reference": {
+   "20261031 总体": 143975,
+   "20261130 总体": 133714,
+   "机器访客 Web 20261031/20261130": [
+    859,
+    2267
+   ]
+  }
+ },
+ "M-USR-004": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "day_new_login_uv": 7141,
+    "period_new_login_uv": 11108,
+    "unidentified_uv": 1
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "day_new_login_uv": 29578,
+    "period_new_login_uv": 37532,
+    "unidentified_uv": 0
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "day_new_login_uv": 36119,
+    "period_new_login_uv": 47472,
+    "unidentified_uv": 1
+   }
+  ]
+ },
+ "M-USR-005": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "rolling_30d_visitor_active": 474786
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "rolling_30d_visitor_active": 2578872
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "rolling_30d_visitor_active": 2991757
+   }
+  ]
+ },
+ "M-USR-006": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "subscribed_active_uv": 3354
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "subscribed_active_uv": 8973
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "subscribed_active_uv": 11244
+   }
+  ]
+ },
+ "M-USR-007": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "visitor_uv": 28338,
+    "d1_retention": 0.2937751429176371,
+    "d3_retention": 0.25259369045098456,
+    "d7_retention": 0.2009316112640271
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "visitor_uv": 118629,
+    "d1_retention": 0.16383852177798008,
+    "d3_retention": 0.13339908454087954,
+    "d7_retention": 0.11064748080149037
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "visitor_uv": 143308,
+    "d1_retention": 0.1870516649454322,
+    "d3_retention": 0.1542551706813297,
+    "d7_retention": 0.1266014458369386
+   }
+  ]
+ },
+ "M-USR-008": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "login_visit_uv": 24962
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "login_visit_uv": 76382
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "login_visit_uv": 96704
+   }
+  ]
+ },
+ "M-USR-009": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "APP",
+    "login_visitor_uv": 22720,
+    "visitor_uv": 28338,
+    "visitor_login_share": 0.8017502999505963
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "WEB",
+    "login_visitor_uv": 67528,
+    "visitor_uv": 118629,
+    "visitor_login_share": 0.5692368645103643
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "login_visitor_uv": 86699,
+    "visitor_uv": 143308,
+    "visitor_login_share": 0.604983671532643
+   }
+  ]
+ },
+ "M-USR-010": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "end_type": "App",
+    "login_uv": 24962,
+    "d1_retention": 0.42724941911705794,
+    "d3_retention": 0.38614694335389793,
+    "d7_retention": 0.3327457735758353
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "Web",
+    "login_uv": 76382,
+    "d1_retention": 0.3493100468696813,
+    "d3_retention": 0.30344845644261736,
+    "d7_retention": 0.2671833678091697
+   },
+   {
+    "stat_date": "20261031",
+    "end_type": "总体",
+    "login_uv": 96704,
+    "d1_retention": 0.3710704831237591,
+    "d3_retention": 0.32692546326935806,
+    "d7_retention": 0.2869477994705493
+   }
+  ]
+ },
+ "CHK-USR-010-retention-table": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "stat_date": "20261031",
+    "client_type": "APP",
+    "active_cnt": 20941,
+    "d1": 0.3339382073444439,
+    "d3": 0.30628909794183656,
+    "d7": 0.263884246215558
+   },
+   {
+    "stat_date": "20261031",
+    "client_type": "WEB",
+    "active_cnt": 65062,
+    "d1": 0.29038455626940457,
+    "d3": 0.24636500568688327,
+    "d7": 0.2168546924472042
+   },
+   {
+    "stat_date": "20261031",
+    "client_type": "汇总",
+    "active_cnt": 82768,
+    "d1": 0.3039459694567949,
+    "d3": 0.2637855209742896,
+    "d7": 0.23134544751594818
+   }
+  ]
+ },
+ "DIM-USER-ATTR": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "dim": "用户擦边标记",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "用户擦边标记",
+    "v": "擦边用户",
+    "login_uv": 30157
+   },
+   {
+    "dim": "用户擦边标记",
+    "v": "非擦边用户",
+    "login_uv": 66546
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "0",
+    "login_uv": 58789
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "11-30",
+    "login_uv": 8944
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "101+",
+    "login_uv": 6435
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "31-100",
+    "login_uv": 7604
+   },
+   {
+    "dim": "近30日创作次数分层",
+    "v": "1-10",
+    "login_uv": 14931
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "未付费",
+    "login_uv": 88180
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(1000,+inf)",
+    "login_uv": 380
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(0,10]",
+    "login_uv": 297
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(10,50]",
+    "login_uv": 3556
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(100,300]",
+    "login_uv": 2058
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(300,1000]",
+    "login_uv": 876
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "近30日付费分层",
+    "v": "(50,100]",
+    "login_uv": 1356
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "T1",
+    "login_uv": 57710
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "T3",
+    "login_uv": 15645
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "T2",
+    "login_uv": 23348
+   },
+   {
+    "dim": "注册国家分层",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "获客一级渠道",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "获客一级渠道",
+    "v": "空",
+    "login_uv": 96703
+   },
+   {
+    "dim": "生命周期阶段",
+    "v": "ACTIVE",
+    "login_uv": 55318
+   },
+   {
+    "dim": "生命周期阶段",
+    "v": "NEW",
+    "login_uv": 41385
+   },
+   {
+    "dim": "生命周期阶段",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "是否在订",
+    "v": "在订",
+    "login_uv": 11641
+   },
+   {
+    "dim": "是否在订",
+    "v": "未在订",
+    "login_uv": 85062
+   },
+   {
+    "dim": "是否在订",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "PRO",
+    "login_uv": 7237
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "ULTRA",
+    "login_uv": 1892
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "LITE",
+    "login_uv": 2509
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "当前订阅档位",
+    "v": "空",
+    "login_uv": 85065
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "空",
+    "login_uv": 85070
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "月订",
+    "login_uv": 6381
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "年订",
+    "login_uv": 4810
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "当前计费周期",
+    "v": "周订",
+    "login_uv": 442
+   },
+   {
+    "dim": "是否付费过",
+    "v": "未付费过",
+    "login_uv": 82201
+   },
+   {
+    "dim": "是否付费过",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "是否付费过",
+    "v": "付费过",
+    "login_uv": 14502
+   },
+   {
+    "dim": "注册端",
+    "v": "未识别用户",
+    "login_uv": 1
+   },
+   {
+    "dim": "注册端",
+    "v": "IOS",
+    "login_uv": 5536
+   },
+   {
+    "dim": "注册端",
+    "v": "WEB",
+    "login_uv": 83681
+   },
+   {
+    "dim": "注册端",
+    "v": "ANDROID",
+    "login_uv": 7486
+   }
+  ]
+ },
+ "CHK-DIM-tier-vs-paywall": {
+  "params": {
+   "start_date": "20261031",
+   "end_date": "20261031",
+   "snapshot_date": "20261130",
+   "as_of_date": "20261201",
+   "period_start": "20261001",
+   "period_end": "20261031"
+  },
+  "data": [
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_0",
+    "creation_tier_30d_dashboard": "0",
+    "n": 58788
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[1,11)",
+    "creation_tier_30d_dashboard": "1-10",
+    "n": 14929
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[11,31)",
+    "creation_tier_30d_dashboard": "11-30",
+    "n": 8942
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[31,101)",
+    "creation_tier_30d_dashboard": "31-100",
+    "n": 7601
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_[101,+inf)",
+    "creation_tier_30d_dashboard": "101+",
+    "n": 6434
+   },
+   {
+    "creation_cnt_30d_label": "create_cnt_30d_0",
+    "creation_tier_30d_dashboard": null,
+    "n": 1
+   }
+  ]
+ },
+ "CHK-profile-vs-user-table": {
+  "params": {
+   "snapshot_date": "20261130"
+  },
+  "data": [
+   {
+    "u_cnt": 31329384,
+    "p_cnt": 31329384,
+    "only_u": 0,
+    "only_p": 0,
+    "date_diff": 0,
+    "src_diff": 0,
+    "internal": 630
+   }
+  ]
+ },
+ "CHK-acquisition-channel-class": {
+  "note": "全量账号分布；10/31 快照全为空，11-02 起有值，11 月中归类规则变化",
+  "data": {
+   "20261103": {
+    "SEM": 13375343,
+    "其他": 13277420,
+    "UNKNOWN": 2161950,
+    "信息流": 666890,
+    "自然量": 620557
+   },
+   "20261129": {
+    "SEM": 13755446,
+    "自然量": 13396615,
+    "UNKNOWN": 2173248,
+    "自有": 924324,
+    "信息流": 764301,
+    "其他": 6171
+   }
+  }
+ },
+ "_meta": {
+  "run_at": "2026-12-01",
+  "note": "M-USR-008/010 按事件日 = 分区日；M-USR-004 第二轮改埋点人群；CHK 为对照"
+ },
+ "DIM-WEB-CLIENT": {
+  "note": "DS 2026-12-02：两个子端都用过的人两边各算，Web/总体去重一次；SQL = L2_dimensions.shared_cte.web_client + 按子端计数（vis/q_wc.sql 同文）",
+  "runs": [
+   {
+    "params": {
+     "start_date": "20261130",
+     "end_date": "20261130"
+    },
+    "note": "剔机器访客与 MCP 程序调用（12-02 定稿）",
+    "data": [
+     {
+      "stat_date": "20261130",
+      "web_client_type": "H5",
+      "visitor_uv": 64447,
+      "login_uv": 38705
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "MCP",
+      "visitor_uv": 0,
+      "login_uv": 713
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "PC",
+      "visitor_uv": 45203,
+      "login_uv": 29420
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "Web合计",
+      "visitor_uv": 108524,
+      "login_uv": 67270
+     }
+    ]
+   },
+   {
+    "params": {
+     "start_date": "20261130",
+     "end_date": "20261130"
+    },
+    "data": [
+     {
+      "stat_date": "20261130",
+      "web_client_type": "H5",
+      "visitor_uv": 64460,
+      "login_uv": 38705
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "MCP",
+      "visitor_uv": 0,
+      "login_uv": 713
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "PC",
+      "visitor_uv": 47457,
+      "login_uv": 29420
+     },
+     {
+      "stat_date": "20261130",
+      "web_client_type": "Web合计",
+      "visitor_uv": 110791,
+      "login_uv": 67270
+     }
+    ]
+   },
+   {
+    "params": {
+     "start_date": "20261101",
+     "end_date": "20261101"
+    },
+    "data": [
+     {
+      "stat_date": "20261101",
+      "web_client_type": "H5",
+      "visitor_uv": 77899,
+      "login_uv": 47865
+     },
+     {
+      "stat_date": "20261101",
+      "web_client_type": "PC",
+      "visitor_uv": 44242,
+      "login_uv": 30360
+     },
+     {
+      "stat_date": "20261101",
+      "web_client_type": "UNKNOWN",
+      "visitor_uv": 1077,
+      "login_uv": 0
+     },
+     {
+      "stat_date": "20261101",
+      "web_client_type": "Web合计",
+      "visitor_uv": 122303,
+      "login_uv": 77101
+     }
+    ],
+    "说明": "11-05 前 client_type 为空，按机型、系统近似"
+   }
+  ],
+  "vs_warehouse_single_assign_20261130": {
+   "数仓 web_client_type 登录活跃 PC/H5": [
+    28838,
+    38066
+   ],
+   "本口径 登录 PC/H5": [
+    29420,
+    38705
+   ],
+   "同日两种都用过的登录用户": 1181
+  },
+  "app_webview_20261130": {
+   "Agent 两端都访问": 2040,
+   "其中 Web 与 App 访客ID相同": 1902,
+   "全站同一访客ID同日 Web、App 都有事件": 5463
+  }
+ },
+ "CHK-MCP-login": {
+  "20261130 登录 uid 全部": 87047,
+  "剔 mcp_tool_call": 86320,
+  "说明": "mcp_tool_call 11-18 起出现，10/31 证据不受影响"
+ },
+ "CHK-SUBEND-ATTR": {
+  "date": "20261130",
+  "creation_tasks_web": [
+   {
+    "web_client_type": "H5",
+    "task_cnt": 113345
+   },
+   {
+    "web_client_type": "PC",
+    "task_cnt": 108517
+   },
+   {
+    "web_client_type": "UNKNOWN",
+    "task_cnt": 24361
+   }
+  ],
+  "creators_by_n_subend": [
+   {
+    "n": 1,
+    "user_cnt": 19595
+   },
+   {
+    "n": 2,
+    "user_cnt": 296
+   }
+  ],
+  "web_orders_user_day_vs_last_submit": [
+   {
+    "user_client": "无访问",
+    "submit_client": "无提交",
+    "used_both": 0,
+    "order_cnt": 577,
+    "gmv_usd": "20714.99528351679998"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "PC",
+    "used_both": 0,
+    "order_cnt": 498,
+    "gmv_usd": "40270.32746417439982"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "H5",
+    "used_both": 0,
+    "order_cnt": 491,
+    "gmv_usd": "28987.77879879059988"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "无提交",
+    "used_both": 0,
+    "order_cnt": 94,
+    "gmv_usd": "8169.0684753724"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "无提交",
+    "used_both": 0,
+    "order_cnt": 53,
+    "gmv_usd": "3258.10937365999999"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "PC",
+    "used_both": 1,
+    "order_cnt": 49,
+    "gmv_usd": "2913.55339298999997"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "H5",
+    "used_both": 1,
+    "order_cnt": 42,
+    "gmv_usd": "2180.07518564000002"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "H5",
+    "used_both": 1,
+    "order_cnt": 37,
+    "gmv_usd": "3353.91035471239999"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "PC",
+    "used_both": 1,
+    "order_cnt": 34,
+    "gmv_usd": "1956.94740179"
+   },
+   {
+    "user_client": "H5",
+    "submit_client": "无提交",
+    "used_both": 1,
+    "order_cnt": 6,
+    "gmv_usd": "926.67712283"
+   },
+   {
+    "user_client": "PC",
+    "submit_client": "无提交",
+    "used_both": 1,
+    "order_cnt": 4,
+    "gmv_usd": "330.044413074"
+   }
+  ],
+  "summary": {
+   "Web 有效订单": [
+    1885,
+    113061
+   ],
+   "当天无访问": [
+    577,
+    20715
+   ],
+   "两种子端都用过的人的订单": [
+    172,
+    11661
+   ],
+   "按人子端与最后一次提交子端不一致": [
+    71,
+    5311
+   ]
+  }
+ },
+ "CHK-APP-WEBVIEW-SRC": {
+  "note": "Flink 接入 SLS→ODS 原样透传 platform_type、client_type；“h5 含 App 内网页/App WebView”出现在 ODS client_type 字段说明、dim_pollo_common_enum_nfn、dim_pollo_common_enum_map_nfn 三处",
+  "files": [
+   "flink_code/aliyun_ods_access/flink_sql_sls_to_hologres_ods_pollo_log_event.sql",
+   "flink_code/aliyun_ods_access/hologres_ddl_ods_pollo_log_event_dip.sql:96",
+   "bigdata_dw/01_DIM/Sq_dim_pollo_common_enum_nfn.sql:262",
+   "bigdata_dw/01_DIM/Sq_dim_pollo_common_enum_map_nfn.sql:37"
+  ],
+  "20261130": {
+   "同一访客ID同日 Web、App 都有事件": 5463,
+   "Agent 两端都访问": 2040,
+   "其中两边同一访客ID": 1902
+  }
+ },
+ "DIM-WEB-CLIENT-ORDER": {
+  "params": {
+   "start_date": "20261130",
+   "end_date": "20261130"
+  },
+  "note": "DS 2026-12-02 选 A：订单按支付前当天最后一次 Web 付费墙提交的子端",
+  "data": [
+   {
+    "web_client_type": "H5",
+    "order_cnt": 623,
+    "gmv_usd": "37779.87371280299988"
+   },
+   {
+    "web_client_type": "PC",
+    "order_cnt": 675,
+    "gmv_usd": "53309.89673432679979"
+   },
+   {
+    "web_client_type": "UNKNOWN",
+    "order_cnt": 587,
+    "gmv_usd": "21971.71681942079998"
+   }
+  ],
+  "check": "1,885 笔、$113,061.49 = Web 有效订单总额"
+ },
+ "CHK-BOT-DAILY": {
+  "note": "dwd_pollo_behavior_bot_visitor_dip 每日机器访客（R34），按命中特征拆",
+  "data": [
+   {
+    "p_date": "20261001",
+    "bot_uv": 292,
+    "emulator_uv": 94,
+    "aws_ip_uv": 103,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261002",
+    "bot_uv": 336,
+    "emulator_uv": 114,
+    "aws_ip_uv": 126,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261003",
+    "bot_uv": 610,
+    "emulator_uv": 446,
+    "aws_ip_uv": 106,
+    "headless_uv": 59
+   },
+   {
+    "p_date": "20261004",
+    "bot_uv": 644,
+    "emulator_uv": 396,
+    "aws_ip_uv": 135,
+    "headless_uv": 117
+   },
+   {
+    "p_date": "20261005",
+    "bot_uv": 375,
+    "emulator_uv": 98,
+    "aws_ip_uv": 181,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261006",
+    "bot_uv": 289,
+    "emulator_uv": 87,
+    "aws_ip_uv": 109,
+    "headless_uv": 93
+   },
+   {
+    "p_date": "20261007",
+    "bot_uv": 450,
+    "emulator_uv": 161,
+    "aws_ip_uv": 114,
+    "headless_uv": 176
+   },
+   {
+    "p_date": "20261008",
+    "bot_uv": 862,
+    "emulator_uv": 660,
+    "aws_ip_uv": 134,
+    "headless_uv": 69
+   },
+   {
+    "p_date": "20261009",
+    "bot_uv": 782,
+    "emulator_uv": 544,
+    "aws_ip_uv": 99,
+    "headless_uv": 139
+   },
+   {
+    "p_date": "20261010",
+    "bot_uv": 527,
+    "emulator_uv": 298,
+    "aws_ip_uv": 142,
+    "headless_uv": 88
+   },
+   {
+    "p_date": "20261011",
+    "bot_uv": 459,
+    "emulator_uv": 251,
+    "aws_ip_uv": 139,
+    "headless_uv": 69
+   },
+   {
+    "p_date": "20261012",
+    "bot_uv": 426,
+    "emulator_uv": 194,
+    "aws_ip_uv": 152,
+    "headless_uv": 81
+   },
+   {
+    "p_date": "20261013",
+    "bot_uv": 402,
+    "emulator_uv": 112,
+    "aws_ip_uv": 178,
+    "headless_uv": 113
+   },
+   {
+    "p_date": "20261014",
+    "bot_uv": 375,
+    "emulator_uv": 118,
+    "aws_ip_uv": 155,
+    "headless_uv": 104
+   },
+   {
+    "p_date": "20261015",
+    "bot_uv": 390,
+    "emulator_uv": 131,
+    "aws_ip_uv": 164,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261016",
+    "bot_uv": 430,
+    "emulator_uv": 127,
+    "aws_ip_uv": 175,
+    "headless_uv": 128
+   },
+   {
+    "p_date": "20261017",
+    "bot_uv": 462,
+    "emulator_uv": 123,
+    "aws_ip_uv": 203,
+    "headless_uv": 137
+   },
+   {
+    "p_date": "20261018",
+    "bot_uv": 454,
+    "emulator_uv": 199,
+    "aws_ip_uv": 177,
+    "headless_uv": 78
+   },
+   {
+    "p_date": "20261019",
+    "bot_uv": 475,
+    "emulator_uv": 164,
+    "aws_ip_uv": 220,
+    "headless_uv": 91
+   },
+   {
+    "p_date": "20261020",
+    "bot_uv": 669,
+    "emulator_uv": 347,
+    "aws_ip_uv": 177,
+    "headless_uv": 145
+   },
+   {
+    "p_date": "20261021",
+    "bot_uv": 571,
+    "emulator_uv": 305,
+    "aws_ip_uv": 155,
+    "headless_uv": 111
+   },
+   {
+    "p_date": "20261022",
+    "bot_uv": 682,
+    "emulator_uv": 356,
+    "aws_ip_uv": 201,
+    "headless_uv": 126
+   },
+   {
+    "p_date": "20261023",
+    "bot_uv": 646,
+    "emulator_uv": 270,
+    "aws_ip_uv": 205,
+    "headless_uv": 172
+   },
+   {
+    "p_date": "20261024",
+    "bot_uv": 507,
+    "emulator_uv": 284,
+    "aws_ip_uv": 150,
+    "headless_uv": 73
+   },
+   {
+    "p_date": "20261025",
+    "bot_uv": 448,
+    "emulator_uv": 221,
+    "aws_ip_uv": 161,
+    "headless_uv": 67
+   },
+   {
+    "p_date": "20261026",
+    "bot_uv": 502,
+    "emulator_uv": 175,
+    "aws_ip_uv": 214,
+    "headless_uv": 113
+   },
+   {
+    "p_date": "20261027",
+    "bot_uv": 483,
+    "emulator_uv": 200,
+    "aws_ip_uv": 191,
+    "headless_uv": 92
+   },
+   {
+    "p_date": "20261028",
+    "bot_uv": 471,
+    "emulator_uv": 247,
+    "aws_ip_uv": 134,
+    "headless_uv": 91
+   },
+   {
+    "p_date": "20261029",
+    "bot_uv": 483,
+    "emulator_uv": 261,
+    "aws_ip_uv": 139,
+    "headless_uv": 84
+   },
+   {
+    "p_date": "20261030",
+    "bot_uv": 478,
+    "emulator_uv": 229,
+    "aws_ip_uv": 142,
+    "headless_uv": 107
+   },
+   {
+    "p_date": "20261031",
+    "bot_uv": 859,
+    "emulator_uv": 159,
+    "aws_ip_uv": 615,
+    "headless_uv": 85
+   },
+   {
+    "p_date": "20261101",
+    "bot_uv": 3400,
+    "emulator_uv": 167,
+    "aws_ip_uv": 3165,
+    "headless_uv": 68
+   },
+   {
+    "p_date": "20261102",
+    "bot_uv": 3517,
+    "emulator_uv": 120,
+    "aws_ip_uv": 3187,
+    "headless_uv": 210
+   },
+   {
+    "p_date": "20261103",
+    "bot_uv": 3954,
+    "emulator_uv": 210,
+    "aws_ip_uv": 3147,
+    "headless_uv": 597
+   },
+   {
+    "p_date": "20261104",
+    "bot_uv": 4213,
+    "emulator_uv": 175,
+    "aws_ip_uv": 3398,
+    "headless_uv": 640
+   },
+   {
+    "p_date": "20261105",
+    "bot_uv": 4400,
+    "emulator_uv": 212,
+    "aws_ip_uv": 3576,
+    "headless_uv": 612
+   },
+   {
+    "p_date": "20261106",
+    "bot_uv": 4513,
+    "emulator_uv": 219,
+    "aws_ip_uv": 3527,
+    "headless_uv": 767
+   },
+   {
+    "p_date": "20261107",
+    "bot_uv": 3643,
+    "emulator_uv": 246,
+    "aws_ip_uv": 2696,
+    "headless_uv": 701
+   },
+   {
+    "p_date": "20261108",
+    "bot_uv": 4110,
+    "emulator_uv": 332,
+    "aws_ip_uv": 3129,
+    "headless_uv": 649
+   },
+   {
+    "p_date": "20261109",
+    "bot_uv": 3752,
+    "emulator_uv": 260,
+    "aws_ip_uv": 2876,
+    "headless_uv": 616
+   },
+   {
+    "p_date": "20261110",
+    "bot_uv": 3651,
+    "emulator_uv": 265,
+    "aws_ip_uv": 2714,
+    "headless_uv": 672
+   },
+   {
+    "p_date": "20261111",
+    "bot_uv": 3611,
+    "emulator_uv": 241,
+    "aws_ip_uv": 2652,
+    "headless_uv": 719
+   },
+   {
+    "p_date": "20261112",
+    "bot_uv": 3691,
+    "emulator_uv": 271,
+    "aws_ip_uv": 2796,
+    "headless_uv": 624
+   },
+   {
+    "p_date": "20261113",
+    "bot_uv": 2403,
+    "emulator_uv": 329,
+    "aws_ip_uv": 1840,
+    "headless_uv": 234
+   },
+   {
+    "p_date": "20261114",
+    "bot_uv": 2424,
+    "emulator_uv": 364,
+    "aws_ip_uv": 1507,
+    "headless_uv": 554
+   },
+   {
+    "p_date": "20261115",
+    "bot_uv": 3284,
+    "emulator_uv": 433,
+    "aws_ip_uv": 2144,
+    "headless_uv": 707
+   },
+   {
+    "p_date": "20261116",
+    "bot_uv": 3856,
+    "emulator_uv": 324,
+    "aws_ip_uv": 2846,
+    "headless_uv": 686
+   },
+   {
+    "p_date": "20261117",
+    "bot_uv": 3550,
+    "emulator_uv": 33,
+    "aws_ip_uv": 2580,
+    "headless_uv": 937
+   },
+   {
+    "p_date": "20261118",
+    "bot_uv": 3642,
+    "emulator_uv": 361,
+    "aws_ip_uv": 2322,
+    "headless_uv": 959
+   },
+   {
+    "p_date": "20261119",
+    "bot_uv": 4729,
+    "emulator_uv": 1358,
+    "aws_ip_uv": 2576,
+    "headless_uv": 795
+   },
+   {
+    "p_date": "20261120",
+    "bot_uv": 6487,
+    "emulator_uv": 2536,
+    "aws_ip_uv": 3223,
+    "headless_uv": 728
+   },
+   {
+    "p_date": "20261121",
+    "bot_uv": 6180,
+    "emulator_uv": 1885,
+    "aws_ip_uv": 3421,
+    "headless_uv": 874
+   },
+   {
+    "p_date": "20261122",
+    "bot_uv": 5733,
+    "emulator_uv": 2436,
+    "aws_ip_uv": 2545,
+    "headless_uv": 753
+   },
+   {
+    "p_date": "20261123",
+    "bot_uv": 5096,
+    "emulator_uv": 1494,
+    "aws_ip_uv": 2763,
+    "headless_uv": 839
+   },
+   {
+    "p_date": "20261124",
+    "bot_uv": 2707,
+    "emulator_uv": 733,
+    "aws_ip_uv": 1408,
+    "headless_uv": 566
+   },
+   {
+    "p_date": "20261125",
+    "bot_uv": 1124,
+    "emulator_uv": 0,
+    "aws_ip_uv": 417,
+    "headless_uv": 707
+   },
+   {
+    "p_date": "20261126",
+    "bot_uv": 1636,
+    "emulator_uv": 60,
+    "aws_ip_uv": 855,
+    "headless_uv": 721
+   },
+   {
+    "p_date": "20261127",
+    "bot_uv": 1742,
+    "emulator_uv": 88,
+    "aws_ip_uv": 868,
+    "headless_uv": 786
+   },
+   {
+    "p_date": "20261128",
+    "bot_uv": 1877,
+    "emulator_uv": 361,
+    "aws_ip_uv": 850,
+    "headless_uv": 666
+   },
+   {
+    "p_date": "20261129",
+    "bot_uv": 2388,
+    "emulator_uv": 1000,
+    "aws_ip_uv": 966,
+    "headless_uv": 422
+   },
+   {
+    "p_date": "20261130",
+    "bot_uv": 2267,
+    "emulator_uv": 1012,
+    "aws_ip_uv": 872,
+    "headless_uv": 383
+   },
+   {
+    "p_date": "20261201",
+    "bot_uv": 1197,
+    "emulator_uv": 18,
+    "aws_ip_uv": 821,
+    "headless_uv": 358
+   }
+  ],
+  "web_visitor_20261120": 127826,
+  "bot_share_20261120": "6487/127826 = 5.1%"
+ }
+}

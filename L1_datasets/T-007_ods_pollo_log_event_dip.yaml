@@ -7,9 +7,11 @@ primary_key: [record_id]
 partition:
   field: p_date
   suffix: _dip
-  read_rule: p_date 与 TO_CHAR(event_time,'yyyymmdd') 对齐（G-02）；单日去重 UV 即可，跨天不能直接相加
+  read_rule: TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，G-02；DS 2026-12-01）。约 0.2% 事件晚到后续分区，不计入；单日去重 UV 即可，跨天不能直接相加
 default_filters:
   - event_id IS NOT NULL     # 有效埋点（R0 U1）
+  - event_id <> 'mcp_tool_call'     # 程序调用（MCP 工具调用，11-18 起）不算活跃（数仓 R33）
+  - 访客口径另剔机器访客：LEFT ANTI JOIN dwd_pollo_behavior_bot_visitor_dip（同 p_date、anon_id、端；数仓 R34）；机器访客从不登录，uid 口径不受影响
 time_axis: event_time（UTC+8，R0 B-09）
 key_fields:
   anon_id: 匿名设备/浏览器 ID → 访客 UV（R0 U1）
@@ -18,7 +20,7 @@ key_fields:
   properties: 事件属性 JSON，用 GET_JSON_OBJECT 读取（v1 G-13）
   is_first_day: 是否首日访问
   entry_source / ad_id: 来源、广告 ID
-traps: [P-14, P-15]
+traps: [P-14, P-15, P-42]
 producer: 未核对（CNB 无权限）
 status: pilot
 owner: 数据组
@@ -28,3 +30,7 @@ evidence:
   - "2026-11-25 核查（20261031，event_id 非空）：anon_id UV 144,168；uid UV 96,779；未登录 anon UV 113,914"
   - "Section 02，2026-11-26 DS：确认本表用于注册访问 UV，按非空 uid 去重，所有有效事件都算访问"
   - "Section 08 DS：用户域整体同意进入 pilot（限制见 Section 08）"
+  - "2026-12-01 核查：20261031 的 uid 事件在 1030 分区 10 个账号、1101~1107 分区共约 3,500 个账号（去重后新增 85~217 人）；DS 确认按事件日 = 分区日，单日 uid UV 96,704"
+not_for:
+  - 访客 UV 的默认来源：默认用 T-005 dau（M-USR-002），本表 anon_id 去重只在需要自定义事件过滤时使用
+  - 创作任务、成功、采纳等创作指标：取 T-006 / T-012

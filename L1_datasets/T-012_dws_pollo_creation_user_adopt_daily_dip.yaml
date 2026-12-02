@@ -22,6 +22,7 @@ key_fields:
   is_valid_task: 任务有效标记；默认必须筛选 1，不作为可选范围
   is_success_task: 任务成功标记；用于成功状态一致性核查，不因标记异常自行改变已采纳任务的计数
   adopt_date_task_cnt: 同一采纳日对任务 record_id 去重；同任务多作品或多次采纳只算 1 个
+  adopt_date_output_cnt: 采纳日当天至少一次采纳（下载/分享/复用）的作品数，按作品 video_id 去重，不限任务创建日或作品完成日（11-26 新增）→ 当天采纳作品数
   adopt_date_output_cnt: 同一采纳日对作品 video_id 去重；与任务数不能混用
 not_for:
   - 创建日归属的 3 日采纳：使用 T-006 的 create_date_adopted_output_cnt_3d

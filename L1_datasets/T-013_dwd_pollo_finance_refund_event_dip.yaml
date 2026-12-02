@@ -1,0 +1,40 @@
+id: T-013
+table: mc_prd.dwd_pollo_finance_refund_event_dip
+domain: PAY
+purpose: 财务退款流水表，按退款实际完成日记录每一次退款的发生额（部分退款分多次记录）。是“当日退款金额”“当日退款率”和“当天实收GMV”中退款部分的来源（DS 2026-12-01 确认报表默认看当天口径）；经营日报的当日退款金额也取自本表。
+grain: 一行 = 一次退款事件 refund_event_id（同一退款单多次部分退款会有多行）
+primary_key: [refund_event_id]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date（数仓捕获日）与 event_date（退款完成日）双约束，都落在统计期内。2026-10 全部 2,190 次退款的捕获日都等于完成日，不需要多取分区
+default_filters:
+  - status = 'succeeded'
+  - amount_delta_original <> 0
+  - COALESCE(amount_refunded_cum_original,0) <= COALESCE(amount_total_original,0)
+  - NULLIF(TRIM(related_transaction_id),'') IS NOT NULL
+  - COALESCE(is_internal_account,0) = 0      # 财务报表口径排除内部账号；与支付GMV的有效订单一致
+time_axis: event_date（退款完成日，UTC+8）
+key_fields:
+  refund_event_id: 退款事件唯一键
+  related_transaction_id: 原支付交易ID（Stripe 为 payment_intent），= 订单表 transaction_id，用于关联原订单取支付端、交易类型；2026-10 退款 2,190 次匹配 2,189 次，一个交易号只对应一张订单
+  event_date: 退款完成日；统计每日实际退款按此列
+  amount_delta_usd: 本次退款发生额（USD），可直接相加；统计退款用这一列
+  amount_refunded_cum_original: 截至该次的累计退款（原币），是状态量，按日相加会重复，不能用
+  amount_total_original: 原订单金额，不是退款金额，不能用来统计退款
+  source_refund_type: subscription 订阅 / add-on 加量包
+  platform_name: 支付平台 stripe/apple/google/paypal/payinsider
+  is_internal_account: 内部账号退款标记；财务口径须过滤为 0
+not_for:
+  - 按原支付日追踪某批订单的退款：用订单明细表的累计退款 refund_usd_amount，按 pay_date 统计
+  - 直接分端或分交易类型：本表无端别和 pay_type，需按 related_transaction_id = 订单表 transaction_id 关联原订单（K-116）
+  - 用 amount_total_original 或 amount_refunded_cum_original 统计退款金额
+producer: CNB bigdata_etl main pollo/02_数仓/财务-收入/Sq_dwd_pollo_finance_refund_event_dip.sql（2026-12-01 读取）；过滤条件对齐经营日报 pollo/02_数仓/ADS/经营看板/Sq_ads_pollo_business_daily_dip.sql 的 refund_raw
+status: pilot
+owner: 数据组
+reviewed_by: DS
+reviewed_at: "2026-12-01"
+evidence:
+  - "2026-12-02 核对 2026-10：platform_name 与原订单支付端基本一一对应（apple→iOS、google→Android、stripe / payinsider→Web），只有 5 次 stripe 退款（$309）原订单在 iOS；分端仍按关联原订单的 pay_platform（与支付GMV同口径）"
+  - "DS 2026-12-01：日常报表的退款与实收GMV看当天口径；分析某批订单退款问题时用支付日追踪"
+  - "2026-12-01 生产样本（L5_evals/evidence/section15_refund_event_sample_result.json）：退款完成日 20261030 为 $2,405.40（58 次）、20261031 为 $615.34（36 次），内部账号退款为 0；订单表按最近退款日近似对照为 $2,089.06 / $616.52"
