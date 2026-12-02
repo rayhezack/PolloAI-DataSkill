@@ -217,12 +217,12 @@ dimensions:
   - id: D-010
     name: 广告匹配层级
     synonyms: [match_level, 匹配层级, 归因层级]
-    notes: 仅 T-008。DS 2026-12-01：广告域暂只用投放日表，本维度暂不使用；Section09 已确认注册日 cohort 表适用范围。总量不筛层级，不能套到 T-010。
+    notes: DS 2026-12-02：暂停使用（只对已暂停的注册日表 T-008 有效）。仅 T-008。DS 2026-12-01：广告域暂只用投放日表，本维度暂不使用；Section09 已确认注册日 cohort 表适用范围。总量不筛层级，不能套到 T-010。
     expr: "match_level"
     values: {"1": "消耗与归因用户都匹配到（生产 SQL 说明）", "3": "有归因用户/GMV，无消耗（生产 SQL 说明）", "4": "有消耗，无归因用户（生产 SQL 说明）", "5": "只有安装（生产 SQL 说明）"}
     applies_to: [T-008]
     traps: [P-34]
-    status: pending_review
+    status: deprecated
     owner: 数据组
     evidence: ["2026-11-25 核查：2026-10 各层级的消耗/用户/GMV 分布"]
 

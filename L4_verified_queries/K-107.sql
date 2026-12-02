@@ -1,5 +1,5 @@
 -- K-107 大盘获客成本 CAC：每天和期间合计，Web / App / 总体
--- status: pending_review; owner: 数据组; created: 2026-11-27; rewritten: 2026-12-01
+-- status: pilot（DS 2026-12-02 评审确认）; owner: 数据组; created: 2026-11-27; rewritten: 2026-12-01
 -- metric: M-AD-007；table: T-010 投放日表 ads_pollo_ad_attribution_delivery_daily_hip
 -- parameters: ${start_date}, ${end_date} 为投放日 yyyymmdd 闭区间；${as_of_date} 为取数日 yyyymmdd
 -- 口径（DS 2026-12-01）：CAC = 当天广告花费 ÷ 当天广告归因注册数（reg_user_cnt_d0，注册日 = 投放日），同一张表计算。

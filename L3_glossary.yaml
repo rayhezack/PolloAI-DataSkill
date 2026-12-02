@@ -45,7 +45,7 @@ terms:
   - term: 采纳率
     metric: M-CRE-012
     aliases: [任务采纳率]
-    meaning: DS 2026-12-01 默认：3日采纳任务数 ÷ 成功任务数。问“作品采纳率”用 M-CRE-013，问“当天采纳”用 M-CRE-019。
+    meaning: DS 2026-12-01 默认：3日采纳任务数 ÷ 成功任务数。问“作品采纳率”用 M-CRE-013，问“当天采纳”用 M-CRE-019。DS 2026-12-02：问采纳类指标时，采纳日口径（当天采纳任务数、当天采纳作品数）和 3 日口径一并输出（G-21，模板 K-104）。
     reviewed_source: governance/changelog.md
   - term: 成功率
     metric: M-CRE-011

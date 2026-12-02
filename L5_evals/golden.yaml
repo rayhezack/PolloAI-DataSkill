@@ -68,6 +68,7 @@ cases:
     file: L5_evals/evidence/section15_k105_result.json
     match:
       stat_date: '20261031'
+      end_type: 总体
     values:
       visitor_signup_rate: 0.256917465552419
     absolute_tolerance: 1.0e-09
@@ -92,6 +93,7 @@ cases:
     file: L5_evals/evidence/section15_k105_result.json
     match:
       stat_date: '20261031'
+      end_type: 总体
     values:
       visitor_login_share: 0.604983671532643
     absolute_tolerance: 1.0e-09
@@ -256,6 +258,7 @@ cases:
   - file: L5_evals/evidence/section15_cohort_renewal_k115_result.json
     match:
       row_type: period_total
+      end_type: 总体
     values:
       sd_auto_renewal_rate: 0.44861193148257533
       r7_auto_renewal_rate: 0.5215593620791494

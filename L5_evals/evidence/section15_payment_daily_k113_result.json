@@ -1,56 +1,119 @@
 {
-  "query": "K-113",
-  "parameters": {
-    "start_date": "20261030",
-    "end_date": "20261031"
+ "run_at": "2026-12-02",
+ "query": "L4_verified_queries/K-113.sql",
+ "params": {
+  "start_date": "20261030",
+  "end_date": "20261031"
+ },
+ "note": "分端版（G-20）；总体与 12-01 版逐项一致",
+ "data": [
+  {
+   "row_type": "daily",
+   "period_start": "20261030",
+   "period_end": "20261030",
+   "end_type": "App",
+   "pay_gmv_usd": 38423.049594707205,
+   "pay_orders": 1449,
+   "pay_users": 1274,
+   "refund_usd": "971.445",
+   "refund_rate": "0.025282870835265954",
+   "net_gmv_usd": "37451.6045947072"
   },
-  "checked_on": "2026-12-01",
-  "timezone": "Asia/Shanghai",
-  "instance_id": "20261201072547769gk2xavt9ikk2",
-  "columns": [
-    "row_type",
-    "period_start",
-    "period_end",
-    "pay_gmv_usd",
-    "pay_orders",
-    "pay_users",
-    "refund_usd",
-    "refund_rate",
-    "net_gmv_usd"
-  ],
-  "data": [
-    {
-      "row_type": "daily",
-      "period_start": "20261030",
-      "period_end": "20261030",
-      "pay_gmv_usd": 140304.90543860727,
-      "pay_orders": 2902,
-      "pay_users": 2567,
-      "refund_usd": "2405.4044",
-      "refund_rate": "0.017144121885692186",
-      "net_gmv_usd": "137899.501"
-    },
-    {
-      "row_type": "daily",
-      "period_start": "20261031",
-      "period_end": "20261031",
-      "pay_gmv_usd": 142348.41329116916,
-      "pay_orders": 2808,
-      "pay_users": 2380,
-      "refund_usd": "615.3389",
-      "refund_rate": "0.004322766132568992",
-      "net_gmv_usd": "141733.0744"
-    },
-    {
-      "row_type": "period_total",
-      "period_start": "20261030",
-      "period_end": "20261031",
-      "pay_gmv_usd": 282653.3187297764,
-      "pay_orders": 5710,
-      "pay_users": 4732,
-      "refund_usd": "3020.7433",
-      "refund_rate": "0.010687096524793077",
-      "net_gmv_usd": "279632.5754"
-    }
-  ]
+  {
+   "row_type": "daily",
+   "period_start": "20261030",
+   "period_end": "20261030",
+   "end_type": "Web",
+   "pay_gmv_usd": 101881.85584390024,
+   "pay_orders": 1453,
+   "pay_users": 1297,
+   "refund_usd": "1433.9594",
+   "refund_rate": "0.014074727910306838",
+   "net_gmv_usd": "100447.8964439002"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261030",
+   "period_end": "20261030",
+   "end_type": "总体",
+   "pay_gmv_usd": 140304.90543860724,
+   "pay_orders": 2902,
+   "pay_users": 2567,
+   "refund_usd": "2405.4044",
+   "refund_rate": "0.017144121885692198",
+   "net_gmv_usd": "137899.5010386072"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261031",
+   "period_end": "20261031",
+   "end_type": "App",
+   "pay_gmv_usd": 39072.86343602599,
+   "pay_orders": 1392,
+   "pay_users": 1183,
+   "refund_usd": "615.3389",
+   "refund_rate": "0.015748497701160156",
+   "net_gmv_usd": "38457.52453602599"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261031",
+   "period_end": "20261031",
+   "end_type": "Web",
+   "pay_gmv_usd": 103275.5498551435,
+   "pay_orders": 1416,
+   "pay_users": 1206,
+   "refund_usd": "0",
+   "refund_rate": "0",
+   "net_gmv_usd": "103275.5498551435"
+  },
+  {
+   "row_type": "daily",
+   "period_start": "20261031",
+   "period_end": "20261031",
+   "end_type": "总体",
+   "pay_gmv_usd": 142348.4132911692,
+   "pay_orders": 2808,
+   "pay_users": 2380,
+   "refund_usd": "615.3389",
+   "refund_rate": "0.004322766132568992",
+   "net_gmv_usd": "141733.0743911692"
+  },
+  {
+   "row_type": "period_total",
+   "period_start": "20261030",
+   "period_end": "20261031",
+   "end_type": "App",
+   "pay_gmv_usd": 77495.91303073322,
+   "pay_orders": 2841,
+   "pay_users": 2360,
+   "refund_usd": "1586.7839",
+   "refund_rate": "0.020475710756136462",
+   "net_gmv_usd": "75909.12913073322"
+  },
+  {
+   "row_type": "period_total",
+   "period_start": "20261030",
+   "period_end": "20261031",
+   "end_type": "Web",
+   "pay_gmv_usd": 205157.40569904374,
+   "pay_orders": 2869,
+   "pay_users": 2389,
+   "refund_usd": "1433.9594",
+   "refund_rate": "0.006989557092097135",
+   "net_gmv_usd": "203723.4462990437"
+  },
+  {
+   "row_type": "period_total",
+   "period_start": "20261030",
+   "period_end": "20261031",
+   "end_type": "总体",
+   "pay_gmv_usd": 282653.31872977637,
+   "pay_orders": 5710,
+   "pay_users": 4732,
+   "refund_usd": "3020.7433",
+   "refund_rate": "0.010687096523667234",
+   "net_gmv_usd": "279632.5754297764"
+  }
+ ]
 }

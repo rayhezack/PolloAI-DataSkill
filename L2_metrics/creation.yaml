@@ -8,7 +8,7 @@ metrics:
     table: T-006
     type: atomic
     expr: COUNT(DISTINCT record_id)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     dedup_key: record_id
     unit: 个
     aggregation: total
@@ -17,7 +17,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 B-11 DS SQL：task_cnt", "2026-10：7,896,614"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 B-11 DS SQL：task_cnt", "2026-10：7,896,614", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 230,257；App 17,928；总体 248,185"]
 
   - id: M-CRE-002
     name: 请求任务数
@@ -27,7 +27,7 @@ metrics:
     table: T-006
     type: atomic
     expr: COUNT(DISTINCT CASE WHEN submit_time IS NOT NULL THEN record_id END)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     dedup_key: record_id
     unit: 个
     aggregation: total
@@ -36,7 +36,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 请求任务 234,363（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：submit_task_cnt", "2026-10：7,351,742（占任务 93.1%）"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 请求任务 234,363（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：submit_task_cnt", "2026-10：7,351,742（占任务 93.1%）", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 219,151；App 15,212；总体 234,363"]
 
   - id: M-CRE-003
     name: 成功任务数
@@ -44,7 +44,7 @@ metrics:
     table: T-006
     type: atomic
     expr: COUNT(DISTINCT CASE WHEN is_success_by_output = 1 THEN record_id END)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     dedup_key: record_id
     disclaimer: 临时口径；旧加工对转写成功无作品的任务低估约 250 个/天。最新代码已修正，11-24/25 转写成功样本已通过，完整历史回刷未核验（DW-05）；不得把代码提交视为生产数据已修复。
     unit: 个
@@ -54,7 +54,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 成功任务 224,041（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：success_task_cnt", "2026-10：6,946,038（占任务 88.0%）"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 成功任务 224,041（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：success_task_cnt", "2026-10：6,946,038（占任务 88.0%）", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 210,453；App 13,588；总体 224,041"]
 
   - id: M-CRE-004
     name: 采纳任务数
@@ -63,7 +63,7 @@ metrics:
     table: T-006
     type: atomic
     expr: COUNT(DISTINCT CASE WHEN create_date_adopted_output_cnt_3d > 0 THEN record_id END)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     dedup_key: record_id
     unit: 个
     aggregation: total
@@ -74,7 +74,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 3日采纳任务 89,201（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：adopted_task_cnt", "2026-10：2,745,317"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 3日采纳任务 89,201（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：adopted_task_cnt", "2026-10：2,745,317", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 84,197；App 5,004；总体 89,201"]
 
   - id: M-CRE-005
     name: 成功作品数
@@ -83,7 +83,7 @@ metrics:
     table: T-006
     type: atomic
     expr: SUM(success_output_cnt)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: 件
     aggregation: total
     dimensions: [D-007, D-008, D-009]
@@ -91,7 +91,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 B-11 DS SQL：success_output_cnt", "2026-10：9,201,758"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 B-11 DS SQL：success_output_cnt", "2026-10：9,201,758", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 281,383；App 15,240；总体 296,623"]
 
   - id: M-CRE-006
     name: 3日采纳作品数
@@ -100,7 +100,7 @@ metrics:
     type: atomic
     definition: 按任务创建日归属的 3 日采纳作品数；不要求创建满 3 天，不额外标成熟期。
     expr: SUM(create_date_adopted_output_cnt_3d)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: 件
     aggregation: total
     dimensions: [D-007, D-008, D-009]
@@ -110,7 +110,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 3日采纳作品 99,352（section15_creation_metric_cards_20261031_result.json）", "R0 B-11（注释笔误已在 R0 I-2 更正）", "2026-10：3,078,159"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 3日采纳作品 99,352（section15_creation_metric_cards_20261031_result.json）", "R0 B-11（注释笔误已在 R0 I-2 更正）", "2026-10：3,078,159", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 94,111；App 5,241；总体 99,352"]
 
   - id: M-CRE-007
     name: 积分消耗
@@ -119,7 +119,7 @@ metrics:
     type: atomic
     definition: 积分净消耗 = 消耗 − 返还。目标口径按 main@29f9758 为全部有效任务 SUM(credit_consume - return_credit)，其中 credit_consume 是扣减毛额。近期样本已体现返还，完整历史回刷核验前继续执行 DS 批准的成功任务临时口径（DW-01）。
     expr: SUM(CASE WHEN is_success_by_output = 1 THEN credit_consume END)   -- 临时口径
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: 积分
     aggregation: total
     dimensions: [D-007, D-009]
@@ -129,7 +129,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 成功任务积分 3,869,181.5（临时口径）（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：credit_consume", "R1 创作域第 2 版 DS：修正前只算成功任务", "2026-10 临时口径：118,480,427（全部有效任务直接求和为 151,954,808，没扣掉已返还的积分）"]
+    evidence: ["Section 04，2026-11-26 DS：确认当前口径可带限制试用", "2026-12-01 生产字段核验：20261031 成功任务积分 3,869,181.5（临时口径）（section15_creation_metric_cards_20261031_result.json）", "R0 B-11 DS SQL：credit_consume", "R1 创作域第 2 版 DS：修正前只算成功任务", "2026-10 临时口径：118,480,427（全部有效任务直接求和为 151,954,808，没扣掉已返还的积分）", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 3,400,614；App 468,567；总体 3,869,182"]
 
   - id: M-CRE-008
     name: 创作用户数
@@ -138,7 +138,7 @@ metrics:
     table: T-006
     type: atomic
     expr: COUNT(DISTINCT user_id)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     dedup_key: user_id
     unit: 人
     aggregation: total
@@ -148,7 +148,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 C3", "20261031：28,827（用户×端 29,065）"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 C3", "20261031：28,827（用户×端 29,065）", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 25,662；App 3,399；总体 28,827"]
 
   - id: M-CRE-009
     name: 创作渗透率
@@ -159,7 +159,7 @@ metrics:
     expr: M-CRE-008 / M-USR-008   -- 大盘口径；期间按日计算后汇总，不把跨日用户直接去重为一个分母
     numerator: M-CRE-008
     denominator: M-USR-008
-    filters: ["T-006: is_valid_task = 1，p_date 与 CAST(created_time AS DATE) 双约束", "T-007: event_id IS NOT NULL，event_id <> 'mcp_tool_call'（数仓 R33），uid IS NOT NULL 且 uid <> ''，TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，DS 2026-12-01）", "同一天、同一端范围；全站按 user_id/uid 各自去重"]
+    filters: ["T-006: is_valid_task = 1，p_date 与 CAST(created_time AS DATE) 双约束", "T-007: event_id IS NOT NULL，event_id <> 'mcp_tool_call'（数仓 R33），uid IS NOT NULL 且 uid <> ''，TO_CHAR(event_time,'yyyymmdd') = p_date（事件日 = 分区日，DS 2026-12-01）", "同一天、同一端范围；全站按 user_id/uid 各自去重", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-004]
@@ -167,7 +167,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "Section 03 DS 回复：大盘直接用当日创作 UV / 当日登录访问 UV；创作主表继续用 T-006", "原 28,827 / 96,695 = 29.8% 使用旧分母，已不作为新口径证据"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "Section 03 DS 回复：大盘直接用当日创作 UV / 当日登录访问 UV；创作主表继续用 T-006", "原 28,827 / 96,695 = 29.8% 使用旧分母，已不作为新口径证据", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 33.60%；App 13.62%；总体 29.81%（总体 28,827 / 96,704）"]
 
   - id: M-CRE-020
     name: 创作访问匹配用户数
@@ -176,7 +176,7 @@ metrics:
     table: T-007
     type: atomic
     expr: COUNT(DISTINCT uid) -- 与 T-006 按 user_id、业务日及端范围 INNER JOIN
-    filters: ["T-007: event_id IS NOT NULL，event_id <> 'mcp_tool_call'（数仓 R33），uid IS NOT NULL 且 uid <> ''", "T-006: is_valid_task = 1", "同一业务日；分端时两表 platform_type 相同"]
+    filters: ["T-007: event_id IS NOT NULL，event_id <> 'mcp_tool_call'（数仓 R33），uid IS NOT NULL 且 uid <> ''", "T-006: is_valid_task = 1", "同一业务日；分端时两表 platform_type 相同", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     dedup_key: uid × CAST(event_time AS DATE)
     unit: 人
     aggregation: total
@@ -185,7 +185,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：升为可试用；2026-12-01 生产首次跑通 20261031", "Section 03 DS 回复：分析创作链路需要以埋点登录访问 UV 为主表关联创作", "K-102 同时输出独立创作 UV 与匹配创作 UV，尚未远程执行"]
+    evidence: ["DS 2026-12-01：升为可试用；2026-12-01 生产首次跑通 20261031", "Section 03 DS 回复：分析创作链路需要以埋点登录访问 UV 为主表关联创作", "K-102 同时输出独立创作 UV 与匹配创作 UV，尚未远程执行", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 25,121；App 3,380；总体 28,328"]
 
   - id: M-CRE-021
     name: 创作链路匹配渗透率
@@ -196,7 +196,7 @@ metrics:
     expr: M-CRE-020 / M-USR-008
     numerator: M-CRE-020
     denominator: M-USR-008
-    filters: ["同一业务日、同一端范围", "分端时 T-007 与 T-006 的 platform_type 相同", "全站时跨端按用户去重"]
+    filters: ["同一业务日、同一端范围", "分端时 T-007 与 T-006 的 platform_type 相同", "全站时跨端按用户去重", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-004]
@@ -204,7 +204,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：升为可试用；2026-12-01 生产首次跑通 20261031", "Section 03 DS 回复：分析口径需关联登录访问 UV 与创作", "K-102 同时输出两种渗透率，尚未远程执行"]
+    evidence: ["DS 2026-12-01：升为可试用；2026-12-01 生产首次跑通 20261031", "Section 03 DS 回复：分析口径需关联登录访问 UV 与创作", "K-102 同时输出两种渗透率，尚未远程执行", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 32.89%；App 13.54%；总体 29.29%（总体 28,328 / 96,704）"]
 
   - id: M-CRE-010
     name: 人均创作任务数
@@ -215,7 +215,7 @@ metrics:
     expr: M-CRE-001 / M-CRE-008
     numerator: M-CRE-001
     denominator: M-CRE-008
-    filters: ["同 M-CRE-001"]
+    filters: ["同 M-CRE-001", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: 个/人
     aggregation: rate
     dimensions: [D-007, D-008]
@@ -223,7 +223,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10 月度：7,896,614 / 422,584 = 18.7"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10 月度：7,896,614 / 422,584 = 18.7", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 8.97；App 5.27；总体 8.61"]
 
   - id: M-CRE-011
     name: 任务成功率
@@ -235,7 +235,7 @@ metrics:
     numerator: M-CRE-003
     denominator: M-CRE-001
     disclaimer: 成功任务数沿用 M-CRE-003 的临时成功判定及修复限制，不能把旧样本结果视为修复后的结果。
-    filters: ["同 M-CRE-001"]
+    filters: ["同 M-CRE-001", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-009]
@@ -243,7 +243,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：6,946,038 / 7,896,614 = 88.0%", "R1 创作域 Q2 DS：成功任务 ÷ 创作任务"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：6,946,038 / 7,896,614 = 88.0%", "R1 创作域 Q2 DS：成功任务 ÷ 创作任务", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 91.40%；App 75.79%；总体 90.27%"]
 
   - id: M-CRE-012
     name: 任务采纳率
@@ -254,7 +254,7 @@ metrics:
     expr: M-CRE-004 / M-CRE-003
     numerator: M-CRE-004
     denominator: M-CRE-003
-    filters: ["同 M-CRE-004"]
+    filters: ["同 M-CRE-004", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-008]
@@ -263,7 +263,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：2,745,317 / 6,946,038 = 39.5%", "R1 创作域 Q2 DS：采纳任务 ÷ 成功任务"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：2,745,317 / 6,946,038 = 39.5%", "R1 创作域 Q2 DS：采纳任务 ÷ 成功任务", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 40.01%；App 36.83%；总体 39.81%"]
 
   - id: M-CRE-013
     name: 作品采纳率
@@ -274,7 +274,7 @@ metrics:
     expr: M-CRE-006 / M-CRE-005
     numerator: M-CRE-006
     denominator: M-CRE-005
-    filters: ["同 M-CRE-006"]
+    filters: ["同 M-CRE-006", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-008]
@@ -283,7 +283,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：3,078,159 / 9,201,758 = 33.5%", "R1 创作域 Q2 DS：采纳作品 ÷ 成功作品"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：3,078,159 / 9,201,758 = 33.5%", "R1 创作域 Q2 DS：采纳作品 ÷ 成功作品", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 33.45%；App 34.39%；总体 33.49%"]
 
   - id: M-CRE-014
     name: Dn再创作率（点位）
@@ -292,7 +292,7 @@ metrics:
     table: T-006
     type: ratio
     expr: COUNT(DISTINCT 第n日也创作的基期用户) / COUNT(DISTINCT 基期创作用户)   -- 基期日 d 与 d+n 两日自关联 user_id
-    filters: ["is_valid_task = 1", "基期日 + n ≤ 昨日"]
+    filters: ["is_valid_task = 1", "基期日 + n ≤ 昨日", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007]
@@ -302,7 +302,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 C6", "基期 20261030：7,631 / 28,852 = 26.4%（T-005 预计算为 7,639 / 28,924）"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R0 C6", "基期 20261030：7,631 / 28,852 = 26.4%（T-005 预计算为 7,639 / 28,924）", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 26.63%；App 22.80%；总体 26.45%（基期 10/30、N=1；总体 7,631 / 28,852）"]
 
   - id: M-CRE-015
     name: 生成成本
@@ -311,7 +311,7 @@ metrics:
     table: T-006
     type: atomic
     expr: SUM(cost_usd)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: USD
     aggregation: total
     dimensions: [D-007, D-009]
@@ -321,7 +321,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：$1,823,329.67", "成本为空 948,525 个：未提交厂商 543,224、提交后失败 392,878、成功但无成本 12,423（占成功任务 0.18%）", "R1 创作域第 2 版 DS 说明"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10：$1,823,329.67", "成本为空 948,525 个：未提交厂商 543,224、提交后失败 392,878、成功但无成本 12,423（占成功任务 0.18%）", "R1 创作域第 2 版 DS 说明", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web $42,392.32；App $4,188.48；总体 $46,580.80（总体成功任务成本覆盖率 99.68%）"]
 
   - id: M-CRE-016
     name: 人均积分消耗
@@ -333,7 +333,7 @@ metrics:
     numerator: M-CRE-007
     denominator: M-CRE-008
     disclaimer: 分子沿用 M-CRE-007 的成功任务临时积分口径，必须带临时口径说明。
-    filters: ["同 M-CRE-007"]
+    filters: ["同 M-CRE-007", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: 积分/人
     aggregation: rate
     dimensions: [D-007, D-009]
@@ -341,7 +341,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10 月度（临时口径）：118,480,427 / 422,584 = 280.4"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "2026-10 月度（临时口径）：118,480,427 / 422,584 = 280.4", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 132.5；App 137.9；总体 134.2"]
 
   - id: M-CRE-017
     name: 产出作品数
@@ -350,7 +350,7 @@ metrics:
     table: T-006
     type: atomic
     expr: SUM(output_cnt)
-    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束"]
+    filters: ["is_valid_task = 1", "p_date 与 CAST(created_time AS DATE) 双约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: 件
     aggregation: total
     dimensions: [D-007, D-008, D-009]
@@ -358,7 +358,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R1 创作域 Q2 DS 新增（作品成功率的分母）", "2026-10：10,641,670"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R1 创作域 Q2 DS 新增（作品成功率的分母）", "2026-10：10,641,670", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 314,836；App 20,185；总体 335,021"]
 
   - id: M-CRE-018
     name: 作品成功率
@@ -369,7 +369,7 @@ metrics:
     expr: M-CRE-005 / M-CRE-017
     numerator: M-CRE-005
     denominator: M-CRE-017
-    filters: ["同 M-CRE-005"]
+    filters: ["同 M-CRE-005", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     unit: "%"
     aggregation: rate
     dimensions: [D-007, D-008]
@@ -377,7 +377,7 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     owner: 数据组
-    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R1 创作域 Q2 DS：成功产出作品数 ÷ 产出作品数", "2026-10：9,201,758 / 10,641,670 = 86.5%"]
+    evidence: ["DS 2026-12-01：创作核心指标统一升为可试用", "R1 创作域 Q2 DS：成功产出作品数 ÷ 产出作品数", "2026-10：9,201,758 / 10,641,670 = 86.5%", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 89.37%；App 75.50%；总体 88.54%"]
 
   - id: M-CRE-019
     name: 当天采纳任务数
@@ -386,7 +386,7 @@ metrics:
     table: T-012
     type: atomic
     expr: SUM(adopt_date_task_cnt) -- 按 stat_date 分组，表内已按采纳日去重任务
-    filters: ["is_valid_task = 1", "p_date 与 TO_CHAR(stat_date,'yyyymmdd') 同窗约束", "分端时筛任务 platform_type；全站不按事件发生端过滤"]
+    filters: ["is_valid_task = 1", "p_date 与 TO_CHAR(stat_date,'yyyymmdd') 同窗约束", "分端时筛任务 platform_type；全站不按事件发生端过滤", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     time_axis: stat_date（采纳发生日，UTC+8）
     disclaimer: 有效任务为既定默认，不能省略；不因成功标志异常自行删采纳记录，先核验数据一致性。当前选表与过滤已评审，生产核验另记录。
     unit: 个
@@ -395,7 +395,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-26
-    evidence: ["Section 04 DS：当天采纳纳入一期；Section 05 DS：默认来源 A，默认必须限定有效任务", "main@29f9758 的用户采纳日汇总实现；默认 SQL 为 K-104，明细对账草稿为 K-103", "2026-11-26 实跑生产三分区：20261031/20261124/20261125 有效采纳任务为 100856/96365/89998，完整粒度重复额外行均为 0；结果见 L5_evals/evidence/section05_adoption_sample_result.json；全链路对账未完成，不是 verified"]
+    evidence: ["Section 04 DS：当天采纳纳入一期；Section 05 DS：默认来源 A，默认必须限定有效任务", "main@29f9758 的用户采纳日汇总实现；默认 SQL 为 K-104，明细对账草稿为 K-103", "2026-11-26 实跑生产三分区：20261031/20261124/20261125 有效采纳任务为 100856/96365/89998，完整粒度重复额外行均为 0；结果见 L5_evals/evidence/section05_adoption_sample_result.json；全链路对账未完成，不是 verified", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 95,436；App 5,420；总体 100,856"]
 
   - id: M-CRE-022
     name: 当天采纳作品数
@@ -404,7 +404,7 @@ metrics:
     table: T-012
     type: atomic
     expr: SUM(adopt_date_output_cnt)   -- 按 stat_date（采纳日）分组；表内已按作品 video_id 去重
-    filters: ["is_valid_task = 1", "p_date 与 TO_CHAR(stat_date,'yyyymmdd') 同窗约束"]
+    filters: ["is_valid_task = 1", "p_date 与 TO_CHAR(stat_date,'yyyymmdd') 同窗约束", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     time_axis: 采纳发生日 stat_date（UTC+8）
     unit: 个
     aggregation: total
@@ -413,7 +413,7 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：补当日采纳作品数，用用户采纳日汇总表 adopt_date_output_cnt，并给出 SQL", "生产 SQL Sq_dws_pollo_creation_user_adopt_daily_dip.sql：adopt_date_output_cnt 为采纳日当天至少一次采纳的作品数（去重 video_id），11-26 新增", "2026-12-01 生产实跑：20261030 111,976、20261031 112,181（section15_creation_metric_cards_20261031_result.json）"]
+    evidence: ["DS 2026-12-01：补当日采纳作品数，用用户采纳日汇总表 adopt_date_output_cnt，并给出 SQL", "生产 SQL Sq_dws_pollo_creation_user_adopt_daily_dip.sql：adopt_date_output_cnt 为采纳日当天至少一次采纳的作品数（去重 video_id），11-26 新增", "2026-12-01 生产实跑：20261030 111,976、20261031 112,181（section15_creation_metric_cards_20261031_result.json）", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 106,406；App 5,775；总体 112,181"]
 
   - id: M-CRE-023
     name: 当日作品采纳率
@@ -424,7 +424,7 @@ metrics:
     expr: M-CRE-022 / NULLIF(M-CRE-005, 0)   -- 同一统计日
     numerator: M-CRE-022
     denominator: M-CRE-005
-    filters: ["分子同当天采纳作品数（采纳日汇总表，有效任务）", "分母同成功作品数（创作任务表，有效任务，按任务创建日）", "零分母返回 NULL"]
+    filters: ["分子同当天采纳作品数（采纳日汇总表，有效任务）", "分母同成功作品数（创作任务表，有效任务，按任务创建日）", "零分母返回 NULL", "端（G-20）：任务 platform_type，WEB 为 Web，IOS / ANDROID 为 App，其余为未知（只计入总体）；人数类总体跨端去重"]
     time_axis: 统计日（分子按采纳日、分母按任务创建日）
     unit: "%"
     aggregation: rate
@@ -433,4 +433,4 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: "2026-12-01"
-    evidence: ["DS 2026-12-01：作品采纳率除 3日口径外增加当日口径，当日采纳作品数参考采纳日汇总表", "2026-12-01 生产实跑：20261030 111,976 / 281,214 = 39.82%，20261031 112,181 / 296,623 = 37.82%"]
+    evidence: ["DS 2026-12-01：作品采纳率除 3日口径外增加当日口径，当日采纳作品数参考采纳日汇总表", "2026-12-01 生产实跑：20261030 111,976 / 281,214 = 39.82%，20261031 112,181 / 296,623 = 37.82%", "2026-12-02 分端实跑（section15_creation_cards_by_end_result.json，DS G-20）：10/31 Web 37.82%；App 37.89%；总体 37.82%（总体 112,181 / 296,623）"]

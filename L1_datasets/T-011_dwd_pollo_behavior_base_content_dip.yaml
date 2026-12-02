@@ -1,7 +1,7 @@
 id: T-011
 table: mc_prd.dwd_pollo_behavior_base_content_dip
 domain: CRE
-purpose: 内容行为事件明细，用于采纳识别和明细对账。日常问当天采纳任务数默认读 T-012 用户采纳日汇总表（Section 05），不在每次问数时重复实现本表到作品/任务的关联。
+purpose: DS 2026-12-02：只作采纳明细对账参考，不用于问数（对账模板已停用）。内容行为事件明细，用于采纳识别和明细对账。日常问当天采纳任务数默认读 T-012 用户采纳日汇总表（Section 05），不在每次问数时重复实现本表到作品/任务的关联。
 grain: 一行 = 一条内容行为事件
 primary_key: [record_id]   # 唯一性未单独核验
 partition:
@@ -28,7 +28,7 @@ not_for:
   - 日常当天采纳主表：默认使用 T-012；本表只用于明细诊断和对账
 traps: [P-27]
 producer: CNB bigdata_etl main@29f9758 pollo/02_数仓/DWD/Sq_dwd_pollo_behavior_base_content_dip.sql；采纳识别实现见 bigdata_dw/02_DWD/creation/Sq_dwd_pollo_creation_adopt_event_dip.sql
-status: pending_review
+status: deprecated
 owner: 数据组
 evidence:
   - "Section 04 DS 提供行为事件 SQL：表 mc_prd.dwd_pollo_behavior_base_content_dip；Web 使用 content_click/content_id，App 使用 content_download/video_id"

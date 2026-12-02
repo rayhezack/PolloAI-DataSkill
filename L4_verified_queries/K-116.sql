@@ -1,5 +1,5 @@
 -- K-116 分端支付日报（当天口径）：各端的支付GMV、当日退款、当日退款率、当天实收GMV
--- status: pending_review; owner: 数据组; created: 2026-12-01
+-- status: pilot（DS 2026-12-02 评审确认）; owner: 数据组; created: 2026-12-01
 -- metrics: M-PAY-001 支付GMV、M-PAY-003 当日退款金额、M-PAY-004 当日退款率、M-PAY-002 当天实收GMV，按支付端拆分
 -- tables: T-001 订单明细表（按支付日；退款关联原订单取端）、T-013 财务退款流水表（按退款完成日）
 -- parameters: ${start_date}, ${end_date}，yyyymmdd 闭区间（UTC+8）

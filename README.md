@@ -1,6 +1,6 @@
 # Pollo 取数业务知识库（semantic）
 
-一套给 AI 和人共用的取数口径，目标是形成统一事实源（SSOT）。协作仓库：[rayhezack/PolloAI-DataSkill](https://github.com/rayhezack/PolloAI-DataSkill)。DS 已确定由本库维护经评审的最终定义，旧指标登记表逐步改为引用；当前进入知识库整体结构总审阶段（Section 15），尚未开始问数 Skill 准确率测试。
+一套给 AI 和人共用的取数口径，目标是形成统一事实源（SSOT）。协作仓库：[rayhezack/PolloAI-DataSkill](https://github.com/rayhezack/PolloAI-DataSkill)。DS 已确定由本库维护经评审的最终业务定义，口径只认本库（DS 2026-12-02：不以数仓旧登记表为准，冲突时以本库为准）；当前进入知识库整体结构总审阶段（Section 15），尚未开始问数 Skill 准确率测试。
 
 ## 协作入口
 

@@ -2,14 +2,65 @@
  "run_at": "2026-12-02",
  "query": "L4_verified_queries/K-105.sql",
  "params": {
-  "start_date": "20261031",
+  "start_date": "20261030",
   "end_date": "20261031",
   "snapshot_date": "20261130"
  },
- "note": "访客UV 已剔 MCP 程序调用与机器访客（R33/R34）",
+ "note": "分端版（G-20）；访客UV 已剔 MCP 程序调用与机器访客",
  "data": [
   {
+   "stat_date": "20261030",
+   "end_type": "App",
+   "signup_uv": 6936,
+   "visitor_uv": 28126,
+   "visitor_signup_rate": 0.24660456517101614,
+   "login_visitor_uv": 22881,
+   "dau": 28327,
+   "visitor_login_share": 0.8077452607053341
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "Web",
+   "signup_uv": 29079,
+   "visitor_uv": 120293,
+   "visitor_signup_rate": 0.24173476428387355,
+   "login_visitor_uv": 66804,
+   "dau": 120305,
+   "visitor_login_share": 0.5552886413698517
+  },
+  {
+   "stat_date": "20261030",
+   "end_type": "总体",
+   "signup_uv": 36015,
+   "visitor_uv": 144827,
+   "visitor_signup_rate": 0.2486760065457408,
+   "login_visitor_uv": 86183,
+   "dau": 145030,
+   "visitor_login_share": 0.5942425705026546
+  },
+  {
    "stat_date": "20261031",
+   "end_type": "App",
+   "signup_uv": 6755,
+   "visitor_uv": 28142,
+   "visitor_signup_rate": 0.2400326913510056,
+   "login_visitor_uv": 22720,
+   "dau": 28338,
+   "visitor_login_share": 0.8017502999505963
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "Web",
+   "signup_uv": 30014,
+   "visitor_uv": 118621,
+   "visitor_signup_rate": 0.2530243380177203,
+   "login_visitor_uv": 67528,
+   "dau": 118629,
+   "visitor_login_share": 0.5692368645103643
+  },
+  {
+   "stat_date": "20261031",
+   "end_type": "总体",
    "signup_uv": 36769,
    "visitor_uv": 143116,
    "visitor_signup_rate": 0.256917465552419,

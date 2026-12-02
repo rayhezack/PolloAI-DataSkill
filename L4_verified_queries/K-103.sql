@@ -1,5 +1,6 @@
 -- K-103 当天采纳：行为明细关联与 DWS 汇总对账草稿
--- status: pending_review
+-- status: deprecated
+-- DS 2026-12-02：停用。只为明细对账写的草稿，日常问采纳用采纳指标模板（K-104）。
 -- owner: 数据组
 -- created: 2026-11-26
 -- scope: 全端；UTC+8 自然日；任务数、作品数、比例（0~1）
