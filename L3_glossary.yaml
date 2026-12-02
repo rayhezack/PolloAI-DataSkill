@@ -1,6 +1,6 @@
 schema_version: 1
-coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作、新用户须先确认当日新/期间新、转化率须写明环节（提交支付率/曝光支付率等）；不带“Agent”的裸词走大盘指标，带“Agent”走Agent指标；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section12续费金额与用户续订率、Section13支付金额组成、Section14/15 Agent指标、Section15 用户域与用户属性维度（dimension_terms）；其他术语继续查指标卡 synonyms 和维度卡 synonyms，未命中按 README R7 回问。
-usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms、dimension_terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
+coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作、新用户须先确认当日新/期间新、转化率须写明环节（提交支付率/曝光支付率等）；不带“Agent”的裸词走大盘指标，带“Agent”走Agent指标；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section12续费金额与用户续订率、Section13支付金额组成、Section14/15 Agent指标、Section15 用户域与用户属性维度（dimension_terms）；实验域术语（experiment_terms，DS 2026-12-02）：问题在 AB 实验回收语境时走 experiment/README.md，实验指标与大盘同名不同义；其他术语继续查指标卡 synonyms 和维度卡 synonyms，未命中按 README R7 回问。
+usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms、experiment_terms、dimension_terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
 terms:
   - term: Agent访问用户数
     metric: M-AGT-001
@@ -275,3 +275,48 @@ unsupported_terms:
     action: explain_removed
     meaning: DS已删除内部ROI指标；不计算LTV/CAC，不自动将ROI映射为ROAS。ROAS使用M-AD-013。
     reviewed_source: review/Section10_广告域_LTV与ROI衔接.md
+experiment_terms:
+  # 实验域（DS 2026-12-02 建立）：问题落在 AB 实验回收语境时走 experiment/README.md，不走大盘指标卡。
+  # 实验域指标名与大盘同名不同义（如付费墙曝光率在实验里分母是进组UV），口径以 experiment/metrics.yaml 为准。
+  - term: AB实验回收
+    aliases: [实验回收, AB实验, AB测试, ab实验, 实验效果, 实验结果, 实验显著性, 实验数据, 实验指标, 回收实验, 实验分析]
+    route: experiment/README.md
+    action: confirm_then_run
+    meaning: 用 experiment/sql 的回收明细 + experiment/tools/ab_recovery.py 出 SRM、检验（含 CUPED）、趋势图。先确认实验 ID、实验起止日、分流主键（uid / did）、期望分流比例，缺一项回问；分析口径默认首次命中后全实验周期，明确指定才换；Web 实验看 Web、App 实验看 App。
+    reviewed_source: experiment/README.md
+  - term: SRM
+    aliases: [SRM检验, 样本比例失衡, 分流检验, 分流均匀性, 分流是否均匀]
+    route: experiment/README.md
+    action: run
+    meaning: 所有实验都做；清洗后各组单元数对期望比例做卡方检验（SRMTest.py），p < 0.05 判为分流不均，不下实验结论。
+    reviewed_source: experiment/README.md
+  - term: CUPED
+    aliases: [方差缩减, CUPED调整]
+    route: experiment/README.md
+    action: run
+    meaning: 协变量为首次命中前 14 天同一原子指标，θ 在对照 + 实验组合并估计，再走 Welch t；比率指标暂不做（DS 2026-12-02）。
+    reviewed_source: experiment/README.md
+  - term: 进组UV
+    aliases: [进组用户, 进组人数, 实验DAU, 实验样本量]
+    route: experiment/指标口径.md
+    action: answer
+    meaning: 清洗后的实验单元数：uid 为只命中一个组的用户，did 为只命中一个组的设备。火山指标组里写作 DAU。
+    reviewed_source: experiment/metrics.yaml
+  - term: 分析口径
+    aliases: [回收口径, 首次命中后全周期, 首次命中后全实验周期, 命中当天, 每次命中当天, 首次命中后N天, 命中后N天]
+    route: experiment/README.md
+    action: follow_default
+    meaning: 默认首次命中后全实验周期（首次命中日 ≤ 行为日 ≤ 实验结束日）；首次命中后 N 天含命中日共 N 天；每次命中当天单元为单元 × 命中日。需求方明确指定才换。
+    reviewed_source: experiment/README.md
+  - term: 分流主键
+    aliases: [uid分流, did分流, 设备分流, 用户分流, 分流单元, 实验单元]
+    route: experiment/README.md
+    action: confirm
+    meaning: uid 用 experiment/sql/uid_实验回收明细.sql，did 用 experiment/sql/did_实验回收明细.sql；不知道时回问，不按曝光日志自行判断。
+    reviewed_source: experiment/README.md
+  - term: 累积趋势图
+    aliases: [实验趋势图, 累积增量图, 累计趋势图, 置信区间趋势图]
+    route: experiment/README.md
+    action: confirm_metrics
+    meaning: 实验组 − 对照组的逐日累积绝对增量与 95% 置信区间，每个指标去掉最早一个点；画哪些指标要需求方指定，没说先问。
+    reviewed_source: experiment/README.md

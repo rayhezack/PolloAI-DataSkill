@@ -1,0 +1,115 @@
+# 实验回收指标口径（实验域唯一来源）
+# status: pilot（DS 2026-12-02 确认）    reviewed_by: DS    reviewed_at: 2026-12-02    owner: 数据组
+# 来源：DS 在火山引擎创建的 AB 实验指标组（2026-12-02 截图）；原子指标口径 DS 2026-12-02 确认。
+#
+# 规则：
+#   - 派生指标一律写成「原子指标 ÷ 原子指标」。分母为「进组UV」时就是人均 / 渗透率（火山截图里的 DAU 即进组UV）。
+#   - 原子指标都按实验单元（uid = 用户，did = 设备）汇总：is_ 开头的 0/1 标记在回收窗口内取最大值（= 是否发生过），
+#     其余在回收窗口内求和。回收窗口由分析口径决定，见 README 第四节。
+#   - 指标名只在实验域内有效：例如这里的「付费墙曝光率」分母是进组UV，大盘指标卡 M-PAY-013 的分母是付费墙登录DAU，两者不能混用。
+#   - 检验方法由公式自动决定：分子是 0/1 标记、分母是进组UV → 比例检验；分子是数值、分母是进组UV → Welch t 检验；
+#     分母是其他原子指标 → delta 方法（分子分母先汇总到同一个实验单元）。
+
+atoms:
+  # ---------------- 样本
+  - {id: units, name: 进组UV, column: null,
+     expr: "清洗后的实验单元数：uid 为命中且只命中一个组的用户；did 为只命中一个组的设备", source: dwd_video_pollo_exp_log_dip}
+
+  # ---------------- 付费墙（uid：付费墙日表 T-002 现成标记；did：埋点按设备）
+  - {id: is_paywall_expose, name: 付费墙曝光UV, column: is_paywall_expose,
+     expr: "uid：T-002 is_paywall_expose；did：Web 为 sub_start 或账单页 / 定价页 page_view，App 为 sub_start_expose",
+     source: "T-002 / T-007"}
+  - {id: is_paywall_submit, name: 付费墙提交UV, column: is_paywall_submit,
+     expr: "uid：T-002 is_paywall_submit；did：sub_submit，Web 另含 refresh_billing_click", source: "T-002 / T-007"}
+
+  # ---------------- 支付（订单明细 T-001，按付款日；有效订单 is_valid_order = 1；含 API、含税和服务费、不扣退款）
+  - {id: is_pay, name: 支付UV, column: is_pay, expr: "当天支付GMV > 0", source: T-001}
+  - {id: gmv_usd, name: 支付GMV, column: gmv_usd, expr: "SUM(amount_received_usd)", source: T-001}
+  - {id: gmv_usd_95capping, name: 支付GMV_95Capping, column: gmv_usd_95capping,
+     expr: "按天截尾：每天在当天付费单元里取 95 分位（线性插值），单元当天支付GMV 超过则取 95 分位，再按回收窗口累加（同火山）。uid 的分位在该端全部付费用户里算，did 在实验设备里算",
+     source: T-001}
+  - {id: pay_order_cnt, name: 支付订单量, column: pay_order_cnt, expr: "COUNT(DISTINCT payment_id)", source: T-001}
+  - {id: is_newsub_pay, name: 首订支付UV, column: is_newsub_pay, expr: "当天 pay_type = NEW_SUB 的金额 > 0", source: T-001}
+  - {id: newsub_gmv_usd, name: 首订支付GMV, column: newsub_gmv_usd, expr: "pay_type = NEW_SUB 的 SUM(amount_received_usd)", source: T-001}
+  - {id: newsub_order_cnt, name: 首订支付订单量, column: newsub_order_cnt, expr: "pay_type = NEW_SUB 的 COUNT(DISTINCT payment_id)", source: T-001}
+  - {id: is_addon_pay, name: 积分包支付UV, column: is_addon_pay, expr: "当天 pay_type = ADDON 的金额 > 0", source: T-001}
+  - {id: addon_gmv_usd, name: 积分包支付GMV, column: addon_gmv_usd, expr: "pay_type = ADDON 的 SUM(amount_received_usd)", source: T-001}
+  - {id: addon_order_cnt, name: 积分包支付订单量, column: addon_order_cnt, expr: "pay_type = ADDON 的 COUNT(DISTINCT payment_id)", source: T-001}
+  - {id: is_renew_pay, name: 续订UV, column: is_renew_pay,
+     expr: "当天 pay_type = RENEW 的金额 > 0。只算自动扣费（DS 2026-12-02），不含升级、重置周期、降级；火山实验表的续费是 sub_order_type = RENEWAL，范围更大", source: T-001}
+  - {id: renew_gmv_usd, name: 续费GMV, column: renew_gmv_usd, expr: "pay_type = RENEW 的 SUM(amount_received_usd)", source: T-001}
+  - {id: renew_order_cnt, name: 续费订单量, column: renew_order_cnt, expr: "pay_type = RENEW 的 COUNT(DISTINCT payment_id)", source: T-001}
+
+  # ---------------- 创作（创作任务表 T-006，按任务创建日；有效任务 is_valid_task = 1，只排除内部账号和内部 IP；采纳任务数例外，按采纳日取 T-012）
+  - {id: is_create, name: 创作UV, column: is_create, expr: "当天创作任务数 > 0", source: T-006}
+  - {id: creation_task_cnt, name: 创作任务数, column: creation_task_cnt, expr: "COUNT(DISTINCT record_id)", source: T-006}
+  - {id: submit_task_cnt, name: 提交任务数, column: submit_task_cnt,
+     expr: "COUNT(DISTINCT CASE WHEN submit_time IS NOT NULL OR provider_task_id IS NOT NULL THEN record_id END)（DS 2026-12-02；火山实验表只看 submit_time）", source: T-006}
+  - {id: success_task_cnt, name: 创作成功任务数, column: success_task_cnt,
+     expr: "COUNT(DISTINCT CASE WHEN is_success_by_output = 1 THEN record_id END)", source: T-006}
+  - {id: success_output_cnt, name: 成功输出作品数, column: success_output_cnt, expr: "SUM(success_output_cnt)", source: T-006}
+  - {id: adopted_task_cnt, name: 采纳任务数, column: adopted_task_cnt,
+     expr: "采纳日口径（DS 2026-12-02，同当天采纳任务数卡）：SUM(adopt_date_task_cnt)，按采纳发生日落进回收窗口，不限任务创建日；有效任务 is_valid_task = 1，端按任务所属端。跨日相加是「任务·天」，同一任务在不同日被采纳各算一次。火山实验表 adopt_task_cnt 是按创建日的 3 日采纳，口径不同",
+     source: "T-012 dws_pollo_creation_user_adopt_daily_dip"}
+  - {id: gen_duration_sec, name: 任务生成总耗时, column: gen_duration_sec, expr: "SUM(gen_duration_sec)，单任务为空不计（秒）", source: T-006}
+  - {id: queue_wait_sec, name: 任务排队总耗时, column: queue_wait_sec, expr: "SUM(queue_wait_sec)，单任务为空不计（秒）", source: T-006}
+  - {id: credit_consume, name: 任务积分消耗量, column: credit_consume,
+     expr: "SUM(CASE WHEN is_success_by_output = 1 THEN credit_consume END)：只算成功任务（DS 2026-12-02，同 M-CRE-007 临时口径；火山实验表为全部有效任务）", source: T-006}
+
+  # ---------------- 补充（不在火山指标组）
+  - {id: is_visit, name: 访问UV, column: is_visit, expr: "uid：T-002 is_active；did：当天有有效埋点（不含 mcp_tool_call）", source: "T-002 / T-007"}
+  - {id: is_login, name: 登录设备UV（仅 did）, column: is_login, expr: "设备当天有带 uid 的埋点", source: T-007}
+  - {id: is_signup, name: 注册设备UV（仅 did）, column: is_signup, expr: "归属该设备的用户当天注册（画像表注册日，排除内部用户，同 M-USR-001）", source: T-009}
+
+metrics:
+  # ---------------- 付费（火山指标组）
+  - {volc_id: 168816, name: 付费渗透率, numerator: is_pay, denominator: units, group: 付费}
+  - {volc_id: 168817, name: 人均支付GMV, numerator: gmv_usd, denominator: units, group: 付费}
+  - {volc_id: 168818, name: 人均支付GMV（Capping）, numerator: gmv_usd_95capping, denominator: units, group: 付费}
+  - {volc_id: 168819, name: 人均支付订单量, numerator: pay_order_cnt, denominator: units, group: 付费}
+  - {volc_id: 168824, name: 积分包支付率, numerator: is_addon_pay, denominator: units, group: 付费}
+  - {volc_id: 168825, name: 人均积分包支付GMV, numerator: addon_gmv_usd, denominator: units, group: 付费}
+  - {volc_id: 168826, name: 人均积分包支付订单量, numerator: addon_order_cnt, denominator: units, group: 付费}
+  - {volc_id: 168827, name: 续订率, numerator: is_renew_pay, denominator: units, group: 付费}
+  - {volc_id: 168828, name: 续费率, numerator: renew_gmv_usd, denominator: gmv_usd, group: 付费}
+  - {volc_id: 168829, name: 人均续费GMV, numerator: renew_gmv_usd, denominator: units, group: 付费}
+  - {volc_id: 168830, name: 人均续费订单量, numerator: renew_order_cnt, denominator: units, group: 付费}
+  - {volc_id: 168831, name: 首订支付率, numerator: is_newsub_pay, denominator: units, group: 付费}
+  - {volc_id: 168832, name: 人均首订支付GMV, numerator: newsub_gmv_usd, denominator: units, group: 付费}
+  - {volc_id: 168833, name: 人均首订支付订单量, numerator: newsub_order_cnt, denominator: units, group: 付费}
+
+  # ---------------- 付费墙漏斗（火山指标组）
+  - {volc_id: 168885, name: 付费墙曝光率, numerator: is_paywall_expose, denominator: units, group: 付费墙漏斗}
+  - {volc_id: 168886, name: 付费墙提交率, numerator: is_paywall_submit, denominator: units, group: 付费墙漏斗}
+  - {volc_id: 168887, name: 付费墙曝光提交率, numerator: is_paywall_submit, denominator: is_paywall_expose, group: 付费墙漏斗}
+  - {volc_id: 168888, name: 付费墙提交支付率, numerator: is_pay, denominator: is_paywall_submit, group: 付费墙漏斗,
+     note: "支付UV 含不经付费墙直接支付和自动续费的人，比率可能超过 100%"}
+  - {volc_id: 168889, name: 客单价, numerator: gmv_usd, denominator: is_pay, group: 付费墙漏斗}
+
+  # ---------------- 创作（火山指标组）
+  - {volc_id: 168884, name: 创作渗透率, numerator: is_create, denominator: units, group: 创作}
+  - {volc_id: 168834, name: 人均创作任务数, numerator: creation_task_cnt, denominator: units, group: 创作}
+  - {volc_id: 168835, name: 人均提交任务数, numerator: submit_task_cnt, denominator: units, group: 创作}
+  - {volc_id: 168836, name: 任务发起率, numerator: submit_task_cnt, denominator: creation_task_cnt, group: 创作}
+  - {volc_id: 168837, name: 人均创作成功任务数, numerator: success_task_cnt, denominator: units, group: 创作}
+  - {volc_id: 168838, name: 任务创作成功率, numerator: success_task_cnt, denominator: creation_task_cnt, group: 创作}
+  - {volc_id: 168839, name: 人均创作作品数, numerator: success_output_cnt, denominator: units, group: 创作}
+  - {volc_id: 168840, name: 任务均生成耗时, numerator: gen_duration_sec, denominator: success_task_cnt, group: 创作, unit: 秒}
+  - {volc_id: 168841, name: 人均任务生成耗时, numerator: gen_duration_sec, denominator: units, group: 创作, unit: 秒}
+  - {volc_id: 168842, name: 任务均排队耗时, numerator: queue_wait_sec, denominator: creation_task_cnt, group: 创作, unit: 秒}
+  - {volc_id: 168843, name: 人均任务排队耗时, numerator: queue_wait_sec, denominator: units, group: 创作, unit: 秒}
+  - {volc_id: 168844, name: 任务均积分消耗量, numerator: credit_consume, denominator: success_task_cnt, group: 创作}
+  - {volc_id: 168845, name: 人均任务积分消耗量, numerator: credit_consume, denominator: units, group: 创作}
+  - {volc_id: 168883, name: 人均采纳任务数, numerator: adopted_task_cnt, denominator: units, group: 创作}
+
+  # ---------------- 补充：不在火山指标组，标准回收 SQL 与 did 实验常看
+  # 点位留存：首次命中日 + N 天当天有创作 / 访问记 1；这一天还没有数据的单元不进分母。
+  # 火山实验表的 is_creation_dN 是「当天创作的用户 D+N 又创作」的用户日指标，与这里不同。
+  - {name: 首次命中后第 1 天创作留存, numerator: is_creation_d1, denominator: units, group: 留存}
+  - {name: 首次命中后第 3 天创作留存, numerator: is_creation_d3, denominator: units, group: 留存}
+  - {name: 首次命中后第 7 天创作留存, numerator: is_creation_d7, denominator: units, group: 留存}
+  - {name: 首次命中后第 30 天创作留存, numerator: is_creation_d30, denominator: units, group: 留存}
+  - {name: 首次命中后第 1 天访问留存, numerator: is_visit_d1, denominator: units, group: 留存}
+  - {name: 首次命中后第 7 天访问留存, numerator: is_visit_d7, denominator: units, group: 留存}
+  - {name: 登录设备占比, numerator: is_login, denominator: units, group: 设备（仅 did）}
+  - {name: 注册设备占比, numerator: is_signup, denominator: units, group: 设备（仅 did）}
