@@ -2,7 +2,7 @@
 
 由 `scripts/build_catalog.py` 从指标卡、各域全览和取数模板生成，口径改动后重跑即可同步，不要手改本文件。编号只在括号里。
 
-**共 142 个指标，可试用 135 个，全部有可运行的 SQL（取数模板或卡片 SQL），都按 Web / App / 总体出数；草稿和暂停的 7 个不出数。**
+**共 141 个指标，可试用 134 个，全部有可运行的 SQL（取数模板或卡片 SQL），都按 Web / App / 总体出数；草稿和暂停的 7 个不出数。**
 
 怎么读：每张卡先看含义和口径，再看“取数 SQL”。用户、创作、广告、Agent 四个域的卡片下面直接附 SQL；支付域没有逐卡 SQL，卡片写明用哪个取数模板、取哪一列，模板全文在文末附录。
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | [创作渗透率（K-102）](#模板-k-102) | 创作用户数、创作渗透率、创作访问匹配用户数、创作链路匹配渗透率、注册访问UV | 可试用 |
 | [采纳指标（K-104）](#模板-k-104) | 采纳任务数、3日采纳作品数、任务采纳率、作品采纳率、当天采纳任务数、当天采纳作品数、当日作品采纳率 | 可试用 |
-| [访客注册转化率与访客登录占比（K-105）](#模板-k-105) | 访客注册转化率、访客登录占比 | 可试用 |
+| [访客注册转化率（K-105）](#模板-k-105) | 访客注册转化率 | 可试用 |
 | [滚动30日访客活跃数与访客 D1 / D3 / D7 点位留存率（K-106）](#模板-k-106) | 访客UV、滚动30日访客活跃数、访客Dn点位留存率 | 可试用 |
 | [大盘获客成本 CAC（K-107）](#模板-k-107) | 大盘获客成本 CAC | 可试用 |
 | [广告 LTV 与 ROAS（K-109）](#模板-k-109) | 广告消耗、广告注册用户数（Dn）、广告归因GMV（Dn）、广告LTV（Dn）、广告ROAS（Dn） | 可试用 |
@@ -649,7 +649,7 @@
 | 用户这样问也指它 | 套餐升级订单量、升级订单量、套餐升级订单数、升级订单数、升级支付订单量 |
 | 取数 SQL | [分交易类型日报（K-118）](#模板-k-118)，取 `pay_type = UPGRADE` 行的 `orders` |
 
-## 三、用户域（10 个）
+## 三、用户域（9 个）
 
 口径细节和维度见 [用户域全览](Section15_用户域指标卡全览.md)。
 
@@ -739,10 +739,10 @@ ORDER BY stat_date, end_type
 | 时间 | 统计日 |
 | 单位 | % |
 | 状态 | 可试用 |
-| 限制 | 是“当日新注册 ÷ 访客总量”的比率，不是逐个访客关联的注册漏斗。剔机器访客后 Web 分母和用户活跃日表只差约 8 人。历史词“访问注册率”有歧义，要先确认指本指标还是访客登录占比。 |
+| 限制 | 是“当日新注册 ÷ 访客总量”的比率，不是逐个访客关联的注册漏斗。剔机器访客后 Web 分母和用户活跃日表只差约 8 人。“访问注册率”按本指标理解（访客登录占比已删除）。 |
 | 实跑 | 10/31 Web 25.30%（30,014 ÷ 118,621）；App 24.00%（6,755 ÷ 28,142）；总体 25.69%（36,769 ÷ 143,116）。11/30 总体 20.60%（27,073 ÷ 131,447） |
 | 用户这样问也指它 | 注册转化率、访客注册率、新注册转化率 |
-| 取数模板 | [访客注册转化率与访客登录占比（K-105）](#模板-k-105) |
+| 取数模板 | [访客注册转化率（K-105）](#模板-k-105) |
 
 ```sql
 WITH
@@ -972,37 +972,6 @@ WITH login_day AS (
 SELECT stat_date, end_type, COUNT(DISTINCT uid) AS login_visit_uv FROM login_day GROUP BY stat_date, end_type
 UNION ALL
 SELECT stat_date, '总体', COUNT(DISTINCT uid) FROM login_day GROUP BY stat_date
-ORDER BY stat_date, end_type
-```
-
-### 访客登录占比（M-USR-009）
-
-| 项目 | 内容 |
-|---|---|
-| 含义 | 当天访客中登录过账号的比例，老用户也算。不是新注册转化。 |
-| 算法 | `SUM(login_visitor_cnt) / SUM(dau)` |
-| 口径 | 用户活跃日表；三个维度钉住；分子是访客口径（带过 uid 的访客），不能换成按 uid 去重的注册访问UV |
-| 时间 | 统计日 |
-| 单位 | % |
-| 状态 | 可试用 |
-| 限制 | 多日合计按访客人日加权，不是期间去重访客的登录比例。 |
-| 实跑 | 10/31 Web 56.92%；App 80.18%；总体 60.50%（86,699 ÷ 143,308，与 11-26 证据一致） |
-| 用户这样问也指它 | 访客登录比例、已登录访客占比、登录访客占比 |
-| 取数模板 | [访客注册转化率与访客登录占比（K-105）](#模板-k-105) |
-
-```sql
-SELECT p_date AS stat_date,
-       CASE client_type WHEN '汇总' THEN '总体' ELSE client_type END AS end_type,
-       SUM(login_visitor_cnt) AS login_visitor_uv,
-       SUM(dau) AS visitor_uv,
-       SUM(login_visitor_cnt) / NULLIF(SUM(dau), 0) AS visitor_login_share
-FROM mc_prd.ads_pollo_user_active_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND TO_CHAR(stat_date,'yyyymmdd') = p_date
-  AND client_type IN ('汇总', 'WEB', 'APP')
-  AND country = '汇总'
-  AND borderline_tag = '汇总'
-GROUP BY p_date, client_type
 ORDER BY stat_date, end_type
 ```
 
@@ -4169,19 +4138,18 @@ ORDER BY a.row_type, a.stat_date, a.end_type;
 
 ### 模板 K-105
 
-访客注册转化率与访客登录占比（Web / App / 总体，逐日）（`L4_verified_queries/K-105.sql`，可试用）
+访客注册转化率（Web / App / 总体，逐日）（`L4_verified_queries/K-105.sql`，可试用）
 
 ```sql
--- K-105 访客注册转化率与访客登录占比（Web / App / 总体，逐日）
--- status: pilot（DS 2026-12-02 评审：同意分端改写，生产重跑总体与指标卡一致）; owner: 数据组; created: 2026-11-26; rewritten: 2026-12-02（DS：分母改埋点访客UV、剔机器流量；所有指标分端）
--- metrics: M-USR-003 访客注册转化率（分子 T-009 注册用户，分母 T-007 埋点访客UV）、M-USR-009 访客登录占比（T-005）
+-- K-105 访客注册转化率（Web / App / 总体，逐日）
+-- status: pilot（DS 2026-12-02 评审）; owner: 数据组; created: 2026-11-26; rewritten: 2026-12-02（DS：分母用埋点访客UV、剔机器流量、分端；删去访客登录占比）
+-- metrics: M-USR-003 访客注册转化率（分子 T-009 注册用户，分母 T-007 埋点访客UV）
 -- parameters: ${start_date}, ${end_date}, ${snapshot_date}，均为 yyyymmdd；snapshot_date 为画像快照日，日常用昨日（画像表只留 35 天）
 -- 口径：
---   访客注册转化率 = 当日注册用户 ÷ 当日访客UV。分母：埋点 anon_id 去重，事件日 = 分区日，剔 MCP 程序调用与机器访客（G-19）；
---     分子：画像表已注册、排除内部用户，按注册端分端。是当日账号与访客的比率，不是逐访客注册漏斗。
---   访客登录占比 = 登录访客 ÷ 访客，用户活跃日表（已剔机器流量），三个维度钉住，取 WEB、APP、汇总三行。
+--   访客注册转化率 = 当日注册用户 ÷ 当日访客UV；“访问注册率”按它理解。是当日账号与访客的比率，不是逐访客注册漏斗。
+--   分母：埋点 anon_id 去重，事件日 = 分区日，剔 MCP 程序调用与机器访客（G-19）。分子：画像表已注册、排除内部用户，按注册端分端。
 --   端（G-20）：埋点 platform_type 为 web 记 Web，其余记 App（访客没有未知端）；总体跨端去重。
---   原“访问注册率”裸词须先确认指哪一个。signup_uv 为 NULL 时检查画像快照，不当作 0。
+--   signup_uv 为 NULL 时检查画像快照，不当作 0。
 -- evidence: L5_evals/evidence/section15_k105_result.json（2026-12-02 生产实跑）
 WITH
 -- 1. 当日访客（埋点 anon_id；剔 MCP 程序调用和机器访客）
@@ -4208,41 +4176,27 @@ visitor_cnt AS (
     GROUPING SETS ((stat_date, end_type), (stat_date))
 ),
 -- 2. 当日注册用户（画像快照，排除内部用户，按注册端）
-signup_cnt AS (
+signup AS (
     SELECT TO_CHAR(register_date, 'yyyymmdd') AS stat_date,
-           COALESCE(IF(reg_platform = 'WEB', 'Web', 'App'), '总体') AS end_type,
-           COUNT(DISTINCT user_id) AS signup_uv
+           IF(reg_platform = 'WEB', 'Web', 'App') AS end_type,
+           user_id
     FROM mc_prd.ads_pollo_user_profile_dfp
     WHERE p_date = '${snapshot_date}'
       AND is_registered = 1
       AND COALESCE(is_internal_user_da, 0) <> 1
       AND TO_CHAR(register_date, 'yyyymmdd') BETWEEN '${start_date}' AND '${end_date}'
-    GROUP BY TO_CHAR(register_date, 'yyyymmdd'), IF(reg_platform = 'WEB', 'Web', 'App')
-    GROUPING SETS ((TO_CHAR(register_date, 'yyyymmdd'), IF(reg_platform = 'WEB', 'Web', 'App')), (TO_CHAR(register_date, 'yyyymmdd')))
 ),
--- 3. 登录访客与访客（用户活跃日表）
-active AS (
-    SELECT p_date AS stat_date,
-           CASE client_type WHEN 'WEB' THEN 'Web' WHEN 'APP' THEN 'App' ELSE '总体' END AS end_type,
-           SUM(login_visitor_cnt) AS login_visitor_uv,
-           SUM(dau) AS dau
-    FROM mc_prd.ads_pollo_user_active_daily_dip
-    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-      AND TO_CHAR(stat_date, 'yyyymmdd') = p_date
-      AND client_type IN ('汇总', 'WEB', 'APP')
-      AND country = '汇总'
-      AND borderline_tag = '汇总'
-    GROUP BY p_date, client_type
+signup_cnt AS (
+    SELECT stat_date, COALESCE(end_type, '总体') AS end_type, COUNT(DISTINCT user_id) AS signup_uv
+    FROM signup
+    GROUP BY stat_date, end_type
+    GROUPING SETS ((stat_date, end_type), (stat_date))
 )
--- 4. 同日同端相除
-SELECT v.stat_date, v.end_type,
-       s.signup_uv, v.visitor_uv,
-       s.signup_uv / NULLIF(v.visitor_uv, 0) AS visitor_signup_rate,
-       a.login_visitor_uv, a.dau,
-       a.login_visitor_uv / NULLIF(a.dau, 0) AS visitor_login_share
+-- 3. 同日同端相除
+SELECT v.stat_date, v.end_type, s.signup_uv, v.visitor_uv,
+       s.signup_uv / NULLIF(v.visitor_uv, 0) AS visitor_signup_rate
 FROM visitor_cnt v
 LEFT JOIN signup_cnt s ON s.stat_date = v.stat_date AND s.end_type = v.end_type
-LEFT JOIN active a ON a.stat_date = v.stat_date AND a.end_type = v.end_type
 ORDER BY v.stat_date, v.end_type;
 ```
 
@@ -4449,21 +4403,18 @@ refund AS (
       AND NULLIF(TRIM(related_transaction_id),'') IS NOT NULL
       AND COALESCE(is_internal_account,0) = 0
 ),
--- 3. 原订单的支付端（一个交易号对应一张订单）
-order_end AS (
-    SELECT transaction_id,
-           MAX(CASE WHEN UPPER(pay_platform) = 'WEB' THEN 'Web'
-                    WHEN UPPER(pay_platform) IN ('IOS','ANDROID') THEN 'App'
-                    ELSE '未知' END) AS end_type
-    FROM mc_prd.dwd_pollo_transaction_order_detail_view
-    WHERE p_date <= '${end_date}'
-      AND NULLIF(TRIM(transaction_id),'') IS NOT NULL
-    GROUP BY transaction_id
-),
+-- 3. 退款按原订单的支付端（交易号在订单表唯一，直接关联；原订单可能很早，订单表取 end_date 及之前全部分区）
 refund_end AS (
-    SELECT r.stat_date, COALESCE(o.end_type, '未匹配') AS end_type, r.amount_delta_usd
+    SELECT r.stat_date,
+           CASE WHEN UPPER(o.pay_platform) = 'WEB' THEN 'Web'
+                WHEN UPPER(o.pay_platform) IN ('IOS','ANDROID') THEN 'App'
+                WHEN o.transaction_id IS NULL THEN '未匹配'
+                ELSE '未知' END AS end_type,
+           r.amount_delta_usd
     FROM refund r
-    LEFT JOIN order_end o ON o.transaction_id = r.related_transaction_id
+    LEFT JOIN mc_prd.dwd_pollo_transaction_order_detail_view o
+      ON o.transaction_id = r.related_transaction_id
+     AND o.p_date <= '${end_date}'
 ),
 -- 4. 按天、期间汇总：各端一行，总体一行（支付用户跨端去重）
 pay_agg AS (
@@ -4590,7 +4541,7 @@ ORDER BY row_type, period_start, end_type;
 
 ```sql
 -- K-116 分端支付日报（当天口径）：各端的支付GMV、当日退款、当日退款率、当天实收GMV
--- status: pilot（DS 2026-12-02 评审确认）; owner: 数据组; created: 2026-12-01
+-- status: pilot（DS 2026-12-02 评审确认；同日去掉按交易号取 MAX 的冗余 CTE，改直接关联）; owner: 数据组; created: 2026-12-01
 -- metrics: M-PAY-001 支付GMV、M-PAY-003 当日退款金额、M-PAY-004 当日退款率、M-PAY-002 当天实收GMV，按支付端拆分
 -- tables: T-001 订单明细表（按支付日；退款关联原订单取端）、T-013 财务退款流水表（按退款完成日）
 -- parameters: ${start_date}, ${end_date}，yyyymmdd 闭区间（UTC+8）
@@ -4626,24 +4577,18 @@ refund AS (
       AND NULLIF(TRIM(related_transaction_id),'') IS NOT NULL
       AND COALESCE(is_internal_account,0) = 0
 ),
--- 3. 原订单的支付端（一个交易号对应一张订单）
-order_platform AS (
-    SELECT transaction_id, MAX(UPPER(pay_platform)) AS pay_platform
-    FROM mc_prd.dwd_pollo_transaction_order_detail_view
-    WHERE p_date <= '${end_date}'
-      AND NULLIF(TRIM(transaction_id),'') IS NOT NULL
-    GROUP BY transaction_id
-),
--- 4. 退款按原订单的端汇总
+-- 3. 退款按原订单的支付端汇总（交易号在订单表唯一，直接关联；原订单可能很早，订单表取 end_date 及之前全部分区）
 refund_by_platform AS (
     SELECT r.stat_date,
-           COALESCE(o.pay_platform, '未匹配') AS pay_platform,
+           COALESCE(UPPER(o.pay_platform), '未匹配') AS pay_platform,
            SUM(r.amount_delta_usd) AS refund_usd
     FROM refund r
-    LEFT JOIN order_platform o ON r.related_transaction_id = o.transaction_id
-    GROUP BY r.stat_date, COALESCE(o.pay_platform, '未匹配')
+    LEFT JOIN mc_prd.dwd_pollo_transaction_order_detail_view o
+      ON o.transaction_id = r.related_transaction_id
+     AND o.p_date <= '${end_date}'
+    GROUP BY r.stat_date, COALESCE(UPPER(o.pay_platform), '未匹配')
 ),
--- 5. 支付与退款按 天 × 端 合并
+-- 4. 支付与退款按 天 × 端 合并
 daily AS (
     SELECT COALESCE(p.stat_date, r.stat_date) AS stat_date,
            COALESCE(p.pay_platform, r.pay_platform) AS pay_platform,
@@ -4829,48 +4774,32 @@ ORDER BY row_type, period_start, pay_type, end_type;
 --   付费墙日表只用于支付链路，不用来区分新老。支付只含主动支付，不含自动续费；金额不能当支付GMV用（P-19）。
 --   付费墙登录DAU = is_active = 1 的用户（P-24）；曝光率 = 活跃用户中看到过付费墙、定价页或账单页的比例；
 --   付费墙提交率 = 提交 ÷ 曝光；提交支付率 = 主动支付 ÷ 提交（转化写明环节，G-18）。
---   端（G-20）：platform_type，WEB 为 Web，IOS / ANDROID 为 App；分端按“用户 × 日 × 端”计，
---     总体按“用户 × 日”去重（同一人同日在两端，各项取任一端为 1）。
+--   端（G-20）：platform_type，WEB 为 Web，IOS / ANDROID 为 App；人数按用户去重，总体跨端去重（同一人同日在两端只算一次）。
 --   多天合计是人日，不是期间去重人数。
 -- evidence: L5_evals/evidence/section15_payment_gap_templates_result.json（2026-12-02 生产实跑）
 
--- 1. 用户 × 日 × 端（iOS、Android 合并为 App）
-WITH user_end AS (
+-- 1. 付费墙日表（按端）
+WITH paywall AS (
     SELECT TO_CHAR(stat_date,'yyyymmdd') AS stat_date,
            CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
                 WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
                 ELSE '未知' END AS end_type,
-           user_id,
-           MAX(is_active) AS is_active,
-           MAX(is_paywall_expose) AS is_expose,
-           MAX(is_paywall_submit) AS is_submit,
-           MAX(is_pay) AS is_pay
+           user_id, is_active, is_paywall_expose, is_paywall_submit, is_pay
     FROM mc_prd.ads_pollo_transaction_paywall_user_daily_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
       AND TO_CHAR(stat_date,'yyyymmdd') = p_date
-    GROUP BY TO_CHAR(stat_date,'yyyymmdd'),
-             CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
-                  WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
-                  ELSE '未知' END,
-             user_id
 ),
--- 2. 用户 × 日（总体：跨端去重）
-user_all AS (
-    SELECT stat_date, '总体' AS end_type, user_id,
-           MAX(is_active) AS is_active, MAX(is_expose) AS is_expose,
-           MAX(is_submit) AS is_submit, MAX(is_pay) AS is_pay
-    FROM user_end
-    GROUP BY stat_date, user_id
-),
+-- 2. 各步人数：各端一行，总体一行（跨端去重）
 funnel AS (
-    SELECT stat_date, end_type,
-           SUM(is_active) AS paywall_active_uv,
-           SUM(IF(is_active = 1, is_expose, 0)) AS active_expose_uv,
-           SUM(is_expose) AS expose_uv,
-           SUM(is_submit) AS submit_uv,
-           SUM(is_pay) AS pay_uv
-    FROM (SELECT * FROM user_end UNION ALL SELECT * FROM user_all) u
+    SELECT stat_date, COALESCE(end_type, '总体') AS end_type,
+           COUNT(DISTINCT IF(is_active = 1, user_id, NULL)) AS paywall_active_uv,
+           COUNT(DISTINCT IF(is_active = 1 AND is_paywall_expose = 1, user_id, NULL)) AS active_expose_uv,
+           COUNT(DISTINCT IF(is_paywall_expose = 1, user_id, NULL)) AS expose_uv,
+           COUNT(DISTINCT IF(is_paywall_submit = 1, user_id, NULL)) AS submit_uv,
+           COUNT(DISTINCT IF(is_pay = 1, user_id, NULL)) AS pay_uv
+    FROM paywall
     GROUP BY stat_date, end_type
+    GROUPING SETS ((stat_date, end_type), (stat_date))
 )
 SELECT stat_date, end_type,
        paywall_active_uv, active_expose_uv, expose_uv, submit_uv, pay_uv,

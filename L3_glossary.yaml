@@ -19,13 +19,8 @@ terms:
     reviewed_source: governance/changelog.md
   - term: 访客注册转化率
     metric: M-USR-003
-    aliases: [注册转化率, 访客注册率, 新注册转化率]
-    meaning: 当日新注册用户数 ÷ 当日访客 UV
-    reviewed_source: review/Section06_用户域_访问注册率命名.md
-  - term: 访客登录占比
-    metric: M-USR-009
-    aliases: [访客登录比例, 已登录访客占比, 登录访客占比]
-    meaning: login_visitor_cnt ÷ dau，含老用户，按访客口径
+    aliases: [注册转化率, 访客注册率, 新注册转化率, 访问注册率]
+    meaning: 当日新注册用户数 ÷ 当日访客 UV。DS 2026-12-02 删除访客登录占比后，“访问注册率”不再有歧义，按本指标给
     reviewed_source: review/Section06_用户域_访问注册率命名.md
   - term: 访客UV
     metric: M-USR-002
@@ -176,10 +171,6 @@ ambiguous_terms:
     candidate_metrics: [M-AD-007, M-AD-014]
     action: resolve_from_context
     prompt: 没指明渠道给大盘CAC（M-AD-007，Web/App/总体）；指明渠道给渠道CAC（M-AD-014）。都用投放日表花费÷当天广告归因注册，不含自然注册（DS 2026-12-01）。
-  - term: 访问注册率
-    candidate_metrics: [M-USR-003, M-USR-009]
-    action: clarify
-    prompt: 你指当日新注册用户数占访客的比率，还是发生过登录行为的访客占比？
   - term: 留存率
     aliases: [留存, 次日留存, D1留存, D3留存, D7留存]
     candidate_metrics: [M-USR-007, M-USR-010, M-CRE-014]
@@ -273,6 +264,11 @@ unsupported_terms:
     aliases: [千次展示成本, 千次曝光成本]
     action: explain_unavailable
     meaning: DS 2026-12-01 暂停观测千次展示成本，当前不提供；指标卡 M-AD-017 保留为历史、不出数。
+    reviewed_source: governance/changelog.md
+  - term: 访客登录占比
+    aliases: [访客登录比例, 已登录访客占比, 登录访客占比]
+    action: explain_removed
+    meaning: DS 2026-12-02 删除：登录访客 ÷ 访客没有指导意义，不再提供。要看登录用户规模用注册访问UV（M-USR-008），要看注册转化用访客注册转化率（M-USR-003）。
     reviewed_source: governance/changelog.md
   - term: ROI
     aliases: [广告ROI, D0 ROI, D14 ROI, D30 ROI]

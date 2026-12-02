@@ -40,6 +40,7 @@ owner: 数据组
 reviewed_by: DS
 reviewed_at: "2026-11-27"
 evidence:
+  - "2026-12-02 核对：transaction_id 在订单视图唯一（p_date ≤ 20261031 共 1,400,872 行、1,400,872 个交易号），退款关联原订单可直接 JOIN，不用先聚合"
   - "Section13 DS原始回复：含税和服务费收入；聊天确认：含税和服务费的金额。金额公式未变，无需因本次说明重算历史GMV"
   - "2026-11-24 核查（2026-10，is_valid_order=1，非 API）：90,540 单，amount_received_usd 合计 $4,079,093.74，与 order_dip 一致"
   - "2026-11-24 核查：各 pay_type 下 amount_received_usd − refund_usd_amount − revenue_usd_amount 的差值均为 0"

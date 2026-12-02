@@ -35,5 +35,6 @@ owner: 数据组
 reviewed_by: DS
 reviewed_at: "2026-12-01"
 evidence:
+  - "2026-12-02 核对 2026-10：platform_name 与原订单支付端基本一一对应（apple→iOS、google→Android、stripe / payinsider→Web），只有 5 次 stripe 退款（$309）原订单在 iOS；分端仍按关联原订单的 pay_platform（与支付GMV同口径）"
   - "DS 2026-12-01：日常报表的退款与实收GMV看当天口径；分析某批订单退款问题时用支付日追踪"
   - "2026-12-01 生产样本（L5_evals/evidence/section15_refund_event_sample_result.json）：退款完成日 20261030 为 $2,405.40（58 次）、20261031 为 $615.34（36 次），内部账号退款为 0；订单表按最近退款日近似对照为 $2,089.06 / $616.52"

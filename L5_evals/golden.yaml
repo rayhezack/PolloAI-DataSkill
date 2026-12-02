@@ -77,13 +77,26 @@ cases:
   status: draft
   question: 2026-10-31访客登录占比是多少？
   expected:
+    behavior: explain_removed
+    metrics: []
+    tables: []
+    checks:
+    - DS 2026-12-02 已删除访客登录占比，不再计算；可提示改看注册访问UV或访客注册转化率。
+  decision_sources:
+  - governance/changelog.md
+- id: GQ-005
+  domain: USR
+  status: draft
+  question: 帮我看2026-10-31的访问注册率。
+  expected:
     behavior: answer
     metrics:
-    - M-USR-009
+    - M-USR-003
     tables:
-    - T-005
+    - T-009
+    - T-007
     checks:
-    - login_visitor_cnt/dau，含老用户。
+    - 访问注册率按访客注册转化率理解（访客登录占比已删除），当日注册 ÷ 埋点当日访客UV（剔机器访客）。
     query: K-105
     parameters:
       start_date: '20261031'
@@ -95,24 +108,11 @@ cases:
       stat_date: '20261031'
       end_type: 总体
     values:
-      visitor_login_share: 0.604983671532643
+      visitor_signup_rate: 0.256917465552419
     absolute_tolerance: 1.0e-09
-- id: GQ-005
-  domain: USR
-  status: draft
-  question: 帮我看2026-10-31的访问注册率。
-  expected:
-    behavior: clarify
-    metrics:
-    - M-USR-003
-    - M-USR-009
-    tables:
-    - T-009
-    - T-005
-    checks:
-    - 先确认指新注册/访客还是登录访客/访客，不能凭名称选择。
   decision_sources:
   - review/Section06_用户域_访问注册率命名.md
+  - governance/changelog.md
 - id: GQ-006
   domain: USR
   status: draft

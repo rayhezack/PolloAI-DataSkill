@@ -36,21 +36,18 @@ refund AS (
       AND NULLIF(TRIM(related_transaction_id),'') IS NOT NULL
       AND COALESCE(is_internal_account,0) = 0
 ),
--- 3. 原订单的支付端（一个交易号对应一张订单）
-order_end AS (
-    SELECT transaction_id,
-           MAX(CASE WHEN UPPER(pay_platform) = 'WEB' THEN 'Web'
-                    WHEN UPPER(pay_platform) IN ('IOS','ANDROID') THEN 'App'
-                    ELSE '未知' END) AS end_type
-    FROM mc_prd.dwd_pollo_transaction_order_detail_view
-    WHERE p_date <= '${end_date}'
-      AND NULLIF(TRIM(transaction_id),'') IS NOT NULL
-    GROUP BY transaction_id
-),
+-- 3. 退款按原订单的支付端（交易号在订单表唯一，直接关联；原订单可能很早，订单表取 end_date 及之前全部分区）
 refund_end AS (
-    SELECT r.stat_date, COALESCE(o.end_type, '未匹配') AS end_type, r.amount_delta_usd
+    SELECT r.stat_date,
+           CASE WHEN UPPER(o.pay_platform) = 'WEB' THEN 'Web'
+                WHEN UPPER(o.pay_platform) IN ('IOS','ANDROID') THEN 'App'
+                WHEN o.transaction_id IS NULL THEN '未匹配'
+                ELSE '未知' END AS end_type,
+           r.amount_delta_usd
     FROM refund r
-    LEFT JOIN order_end o ON o.transaction_id = r.related_transaction_id
+    LEFT JOIN mc_prd.dwd_pollo_transaction_order_detail_view o
+      ON o.transaction_id = r.related_transaction_id
+     AND o.p_date <= '${end_date}'
 ),
 -- 4. 按天、期间汇总：各端一行，总体一行（支付用户跨端去重）
 pay_agg AS (
