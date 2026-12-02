@@ -234,12 +234,12 @@ metrics:
   - id: M-PAY-013
     name: 付费墙曝光率
     synonyms: [曝光率, paywall 曝光率]
-    definition: 当天活跃用户中，看到过付费墙、定价页或账单页的比例；按用户×日×端计，分端时按人日累加。
+    definition: 付费墙曝光用户 ÷ 付费墙登录DAU（DS 2026-12-02）：当天看到过付费墙、定价页或账单页的用户占当天活跃登录用户的比例。人数按用户去重，分端按端去重，总体跨端去重。
     table: T-002
     type: ratio
-    expr: SUM(is_paywall_expose) / SUM(is_active)   -- 分端按人日累加
-    denominator: 活跃人日
-    filters: ["is_active = 1", "p_date = TO_CHAR(stat_date,'yyyymmdd')"]
+    expr: COUNT(DISTINCT IF(is_paywall_expose = 1, user_id, NULL)) / COUNT(DISTINCT IF(is_active = 1, user_id, NULL))   -- expose_uv / paywall_active_uv
+    denominator: 付费墙登录DAU（M-PAY-012）
+    filters: ["p_date = TO_CHAR(stat_date,'yyyymmdd')", "端（G-20）：Web / App / 总体，模板 K-119"]
     time_axis: stat_date（活跃日，UTC+8）
     unit: "%"
     aggregation: rate
@@ -249,15 +249,15 @@ metrics:
     owner: 数据组
     reviewed_by: DS
     reviewed_at: 2026-11-25
-    evidence: ["v1 K-014；R1 Q6", "2026-12-02 分端实跑（模板 K-119，section15_payment_gap_templates_result.json，DS G-20）：10/31：Web 48.39%；App 63.37%；总体 53.44%"]
+    evidence: ["DS 2026-12-02：曝光率 = expose_uv ÷ paywall_active_uv，去掉与曝光用户重复的“活跃曝光用户”；10/30~31 重跑比率不变（曝光用户都是活跃用户）", "v1 K-014；R1 Q6", "2026-12-02 分端实跑（模板 K-119，section15_payment_gap_templates_result.json，DS G-20）：10/31：Web 48.39%；App 63.37%；总体 53.44%"]
 
   - id: M-PAY-014
     name: 付费墙提交率
     synonyms: [提交率]
-    definition: 当天看到过付费墙的用户中，在付费墙点击过提交的比例；按用户×日×端计。
+    definition: 当天看到过付费墙的用户中，在付费墙点击过提交的比例：提交用户 ÷ 曝光用户；人数按用户去重，分端按端去重，总体跨端去重。
     table: T-002
     type: ratio
-    expr: SUM(is_paywall_submit) / SUM(is_paywall_expose)
+    expr: COUNT(DISTINCT IF(is_paywall_submit = 1, user_id, NULL)) / COUNT(DISTINCT IF(is_paywall_expose = 1, user_id, NULL))   -- submit_uv / expose_uv
     denominator: 曝光人日
     filters: ["p_date = TO_CHAR(stat_date,'yyyymmdd')"]
     time_axis: stat_date（活跃日，UTC+8）
@@ -272,11 +272,11 @@ metrics:
 
   - id: M-PAY-015
     name: 提交支付率
-    definition: 付费墙提交后的支付转化：当天在付费墙点过提交的用户中，当天有主动支付的比例；按用户 × 日 × 端计，只含主动付费（DS 2026-12-01 命名为提交支付率，转化须写明环节）。
+    definition: 付费墙提交后的支付转化：当天在付费墙点过提交的用户中，当天有主动支付的比例：支付用户 ÷ 提交用户；人数按用户去重，只含主动付费（DS 2026-12-01 命名为提交支付率，转化须写明环节）。
     synonyms: [提交→支付率, 提交后支付率, 支付成功率, 提交转化率]   # DS 2026-12-01：“支付转化率”不指定环节时须回问，见 L3_glossary
     table: T-002
     type: ratio
-    expr: SUM(is_pay) / SUM(is_paywall_submit)
+    expr: COUNT(DISTINCT IF(is_pay = 1, user_id, NULL)) / COUNT(DISTINCT IF(is_paywall_submit = 1, user_id, NULL))   -- pay_uv / submit_uv
     denominator: 提交人日
     filters: ["p_date = TO_CHAR(stat_date,'yyyymmdd')"]
     time_axis: stat_date（活跃日，UTC+8）

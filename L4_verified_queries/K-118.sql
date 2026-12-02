@@ -1,5 +1,5 @@
 -- K-118 分交易类型日报：各交易类型的支付GMV、订单、用户（Web / App / 总体），含首订、积分包、套餐升级、当日续费（按付款日）
--- status: pending_review; owner: 数据组; created: 2026-12-02
+-- status: pilot（DS 2026-12-02 评审通过）; owner: 数据组; created: 2026-12-02
 -- metrics: M-PAY-010 首订用户数、M-PAY-011 首订GMV、M-PAY-036 首订订单量（NEW_SUB）；
 --          M-PAY-037 积分包GMV、M-PAY-038 积分包支付订单量（ADDON）；M-PAY-039 套餐升级GMV、M-PAY-040 套餐升级支付订单量（UPGRADE）；
 --          M-PAY-028 当日续费金额、M-PAY-029 当日续订用户数、M-PAY-030 当日续订订单量（RENEW，按付款日）

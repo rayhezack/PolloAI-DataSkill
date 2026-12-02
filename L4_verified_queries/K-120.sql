@@ -1,5 +1,5 @@
 -- K-120 按支付日追踪退款（分析用）：某天 / 某批订单到取数日为止被退了多少（Web / App / 总体）
--- status: pending_review; owner: 数据组; created: 2026-12-02
+-- status: pilot（DS 2026-12-02 评审通过）; owner: 数据组; created: 2026-12-02
 -- metrics: M-PAY-025 按支付日追踪的退款金额、M-PAY-026 按支付日的订单退款率、M-PAY-027 按支付日实收GMV；M-PAY-001 支付GMV 作分母
 -- table: T-001 订单明细表 dwd_pollo_transaction_order_detail_view（按支付日）
 -- parameters: ${start_date}, ${end_date}，支付日 yyyymmdd 闭区间（UTC+8）

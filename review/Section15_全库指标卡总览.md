@@ -21,10 +21,10 @@
 | [续订/续费日报（K-115）](#模板-k-115) | 到期用户数、7日自动续订率、7日自动续费金额、当日自动续订率、7日续订率（财务口径）、到期当日续费金额（财务口径）、7日续费金额（财务口径）、当期续订率（财务口径）、到期应续金额、当日金额续费率、7日金额续费率、当期金额续费率（财务口径）、7日金额续费率（财务口径） | 可试用 |
 | [分端支付日报（K-116）](#模板-k-116) | 支付GMV、当天实收GMV、当日退款金额、当日退款率（金额） | 可试用 |
 | [创作日报（K-117）](#模板-k-117) | 创作任务数、请求任务数、成功任务数、采纳任务数、成功作品数、3日采纳作品数、积分消耗、创作用户数、生成成本、产出作品数、当天采纳任务数、当天采纳作品数、当日作品采纳率 | 可试用 |
-| [分交易类型日报（K-118）](#模板-k-118) | 首订用户数、首订GMV、当日续费金额、当日续订用户数、当日续订订单量、首订订单量、积分包GMV、积分包支付订单量、套餐升级GMV、套餐升级支付订单量 | 待审 |
-| [付费墙漏斗日报（K-119）](#模板-k-119) | 付费墙登录DAU、付费墙曝光率、付费墙提交率、提交支付率 | 待审 |
-| [按支付日追踪退款（K-120）](#模板-k-120) | 支付GMV、按支付日追踪的退款金额、按支付日的订单退款率、按支付日实收GMV | 待审 |
-| [在订用户数与活跃在订用户数（K-121）](#模板-k-121) | 在订用户数、活跃在订用户数 | 待审 |
+| [分交易类型日报（K-118）](#模板-k-118) | 首订用户数、首订GMV、当日续费金额、当日续订用户数、当日续订订单量、首订订单量、积分包GMV、积分包支付订单量、套餐升级GMV、套餐升级支付订单量 | 可试用 |
+| [付费墙漏斗日报（K-119）](#模板-k-119) | 付费墙登录DAU、付费墙曝光率、付费墙提交率、提交支付率 | 可试用 |
+| [按支付日追踪退款（K-120）](#模板-k-120) | 支付GMV、按支付日追踪的退款金额、按支付日的订单退款率、按支付日实收GMV | 可试用 |
+| [在订用户数与活跃在订用户数（K-121）](#模板-k-121) | 在订用户数、活跃在订用户数 | 可试用 |
 
 ## 二、支付域（40 个）
 
@@ -219,10 +219,10 @@
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 当天活跃用户中，看到过付费墙、定价页或账单页的比例；按用户×日×端计，分端时按人日累加。 |
-| 算法 | `SUM(is_paywall_expose) / SUM(is_active)   -- 分端按人日累加` |
+| 含义 | 付费墙曝光用户 ÷ 付费墙登录DAU（DS 2026-12-02）：当天看到过付费墙、定价页或账单页的用户占当天活跃登录用户的比例。人数按用户去重，分端按端去重，总体跨端去重。 |
+| 算法 | `COUNT(DISTINCT IF(is_paywall_expose = 1, user_id, NULL)) / COUNT(DISTINCT IF(is_active = 1, user_id, NULL))   -- expose_uv / paywall_active_uv` |
 | 用表 | `ads_pollo_transaction_paywall_user_daily_dip` |
-| 口径 | is_active = 1；p_date = TO_CHAR(stat_date,'yyyymmdd')；端：Web / App / 总体（G-20），App = iOS + Android，未知单列计入总体 |
+| 口径 | p_date = TO_CHAR(stat_date,'yyyymmdd')；端（G-20）：Web / App / 总体，模板 K-119；端：Web / App / 总体（G-20），App = iOS + Android，未知单列计入总体 |
 | 时间 | stat_date（活跃日，UTC+8） |
 | 单位 | % |
 | 状态 | 可试用 |
@@ -234,8 +234,8 @@
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 当天看到过付费墙的用户中，在付费墙点击过提交的比例；按用户×日×端计。 |
-| 算法 | `SUM(is_paywall_submit) / SUM(is_paywall_expose)` |
+| 含义 | 当天看到过付费墙的用户中，在付费墙点击过提交的比例：提交用户 ÷ 曝光用户；人数按用户去重，分端按端去重，总体跨端去重。 |
+| 算法 | `COUNT(DISTINCT IF(is_paywall_submit = 1, user_id, NULL)) / COUNT(DISTINCT IF(is_paywall_expose = 1, user_id, NULL))   -- submit_uv / expose_uv` |
 | 用表 | `ads_pollo_transaction_paywall_user_daily_dip` |
 | 口径 | p_date = TO_CHAR(stat_date,'yyyymmdd')；端：Web / App / 总体（G-20），App = iOS + Android，未知单列计入总体 |
 | 时间 | stat_date（活跃日，UTC+8） |
@@ -249,8 +249,8 @@
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 付费墙提交后的支付转化：当天在付费墙点过提交的用户中，当天有主动支付的比例；按用户 × 日 × 端计，只含主动付费（DS 2026-12-01 命名为提交支付率，转化须写明环节）。 |
-| 算法 | `SUM(is_pay) / SUM(is_paywall_submit)` |
+| 含义 | 付费墙提交后的支付转化：当天在付费墙点过提交的用户中，当天有主动支付的比例：支付用户 ÷ 提交用户；人数按用户去重，只含主动付费（DS 2026-12-01 命名为提交支付率，转化须写明环节）。 |
+| 算法 | `COUNT(DISTINCT IF(is_pay = 1, user_id, NULL)) / COUNT(DISTINCT IF(is_paywall_submit = 1, user_id, NULL))   -- pay_uv / submit_uv` |
 | 用表 | `ads_pollo_transaction_paywall_user_daily_dip` |
 | 口径 | p_date = TO_CHAR(stat_date,'yyyymmdd')；端：Web / App / 总体（G-20），App = iOS + Android，未知单列计入总体 |
 | 时间 | stat_date（活跃日，UTC+8） |
@@ -4714,11 +4714,11 @@ ORDER BY t.row_type, t.period_start, t.end_type;
 
 ### 模板 K-118
 
-分交易类型日报：各交易类型的支付GMV、订单、用户（Web / App / 总体），含首订、积分包、套餐升级、当日续费（按付款日）（`L4_verified_queries/K-118.sql`，待审）
+分交易类型日报：各交易类型的支付GMV、订单、用户（Web / App / 总体），含首订、积分包、套餐升级、当日续费（按付款日）（`L4_verified_queries/K-118.sql`，可试用）
 
 ```sql
 -- K-118 分交易类型日报：各交易类型的支付GMV、订单、用户（Web / App / 总体），含首订、积分包、套餐升级、当日续费（按付款日）
--- status: pending_review; owner: 数据组; created: 2026-12-02
+-- status: pilot（DS 2026-12-02 评审通过）; owner: 数据组; created: 2026-12-02
 -- metrics: M-PAY-010 首订用户数、M-PAY-011 首订GMV、M-PAY-036 首订订单量（NEW_SUB）；
 --          M-PAY-037 积分包GMV、M-PAY-038 积分包支付订单量（ADDON）；M-PAY-039 套餐升级GMV、M-PAY-040 套餐升级支付订单量（UPGRADE）；
 --          M-PAY-028 当日续费金额、M-PAY-029 当日续订用户数、M-PAY-030 当日续订订单量（RENEW，按付款日）
@@ -4762,17 +4762,17 @@ ORDER BY row_type, period_start, pay_type, end_type;
 
 ### 模板 K-119
 
-付费墙漏斗日报：付费墙登录DAU、曝光率、付费墙提交率、提交支付率（Web / App / 总体）（`L4_verified_queries/K-119.sql`，待审）
+付费墙漏斗日报：付费墙登录DAU、曝光率、付费墙提交率、提交支付率（Web / App / 总体）（`L4_verified_queries/K-119.sql`，可试用）
 
 ```sql
 -- K-119 付费墙漏斗日报：付费墙登录DAU、曝光率、付费墙提交率、提交支付率（Web / App / 总体）
--- status: pending_review; owner: 数据组; created: 2026-12-02
+-- status: pilot（DS 2026-12-02 评审：四个人数 + 三个比率）; owner: 数据组; created: 2026-12-02
 -- metrics: M-PAY-012 付费墙登录DAU、M-PAY-013 付费墙曝光率、M-PAY-014 付费墙提交率、M-PAY-015 提交支付率
 -- table: T-002 付费墙日表 ads_pollo_transaction_paywall_user_daily_dip（一行 = 用户 × 日 × 端）
 -- parameters: ${start_date}, ${end_date}，yyyymmdd 闭区间（UTC+8）
 -- 口径（DS 2026-12-01）：
 --   付费墙日表只用于支付链路，不用来区分新老。支付只含主动支付，不含自动续费；金额不能当支付GMV用（P-19）。
---   付费墙登录DAU = is_active = 1 的用户（P-24）；曝光率 = 活跃用户中看到过付费墙、定价页或账单页的比例；
+--   付费墙登录DAU = is_active = 1 的用户（P-24）；曝光率 = 曝光用户 ÷ 付费墙登录DAU（DS 2026-12-02）；
 --   付费墙提交率 = 提交 ÷ 曝光；提交支付率 = 主动支付 ÷ 提交（转化写明环节，G-18）。
 --   端（G-20）：platform_type，WEB 为 Web，IOS / ANDROID 为 App；人数按用户去重，总体跨端去重（同一人同日在两端只算一次）。
 --   多天合计是人日，不是期间去重人数。
@@ -4793,7 +4793,6 @@ WITH paywall AS (
 funnel AS (
     SELECT stat_date, COALESCE(end_type, '总体') AS end_type,
            COUNT(DISTINCT IF(is_active = 1, user_id, NULL)) AS paywall_active_uv,
-           COUNT(DISTINCT IF(is_active = 1 AND is_paywall_expose = 1, user_id, NULL)) AS active_expose_uv,
            COUNT(DISTINCT IF(is_paywall_expose = 1, user_id, NULL)) AS expose_uv,
            COUNT(DISTINCT IF(is_paywall_submit = 1, user_id, NULL)) AS submit_uv,
            COUNT(DISTINCT IF(is_pay = 1, user_id, NULL)) AS pay_uv
@@ -4802,8 +4801,8 @@ funnel AS (
     GROUPING SETS ((stat_date, end_type), (stat_date))
 )
 SELECT stat_date, end_type,
-       paywall_active_uv, active_expose_uv, expose_uv, submit_uv, pay_uv,
-       active_expose_uv / NULLIF(paywall_active_uv, 0) AS paywall_expose_rate,
+       paywall_active_uv, expose_uv, submit_uv, pay_uv,
+       expose_uv / NULLIF(paywall_active_uv, 0)        AS paywall_expose_rate,
        submit_uv / NULLIF(expose_uv, 0)                AS paywall_submit_rate,
        pay_uv / NULLIF(submit_uv, 0)                   AS submit_pay_rate
 FROM funnel
@@ -4812,11 +4811,11 @@ ORDER BY stat_date, end_type;
 
 ### 模板 K-120
 
-按支付日追踪退款（分析用）：某天 / 某批订单到取数日为止被退了多少（Web / App / 总体）（`L4_verified_queries/K-120.sql`，待审）
+按支付日追踪退款（分析用）：某天 / 某批订单到取数日为止被退了多少（Web / App / 总体）（`L4_verified_queries/K-120.sql`，可试用）
 
 ```sql
 -- K-120 按支付日追踪退款（分析用）：某天 / 某批订单到取数日为止被退了多少（Web / App / 总体）
--- status: pending_review; owner: 数据组; created: 2026-12-02
+-- status: pilot（DS 2026-12-02 评审通过）; owner: 数据组; created: 2026-12-02
 -- metrics: M-PAY-025 按支付日追踪的退款金额、M-PAY-026 按支付日的订单退款率、M-PAY-027 按支付日实收GMV；M-PAY-001 支付GMV 作分母
 -- table: T-001 订单明细表 dwd_pollo_transaction_order_detail_view（按支付日）
 -- parameters: ${start_date}, ${end_date}，支付日 yyyymmdd 闭区间（UTC+8）
@@ -4857,11 +4856,11 @@ ORDER BY row_type, period_start, end_type;
 
 ### 模板 K-121
 
-在订用户数与活跃在订用户数（Web / App / 总体，逐日）（`L4_verified_queries/K-121.sql`，待审）
+在订用户数与活跃在订用户数（Web / App / 总体，逐日）（`L4_verified_queries/K-121.sql`，可试用）
 
 ```sql
 -- K-121 在订用户数与活跃在订用户数（Web / App / 总体，逐日）
--- status: pending_review; owner: 数据组; created: 2026-12-02
+-- status: pilot（DS 2026-12-02 评审通过）; owner: 数据组; created: 2026-12-02
 -- metrics: M-PAY-019 在订用户数、M-USR-006 活跃在订用户数
 -- table: T-005 用户活跃日表 ads_pollo_user_active_daily_dip
 -- parameters: ${start_date}, ${end_date}，yyyymmdd 闭区间（UTC+8）

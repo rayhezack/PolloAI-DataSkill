@@ -7219,7 +7219,6 @@
     "stat_date": "20261030",
     "end_type": "App",
     "paywall_active_uv": 25274,
-    "active_expose_uv": 15993,
     "expose_uv": 15993,
     "submit_uv": 1670,
     "pay_uv": 691,
@@ -7231,7 +7230,6 @@
     "stat_date": "20261030",
     "end_type": "Web",
     "paywall_active_uv": 76041,
-    "active_expose_uv": 33979,
     "expose_uv": 33979,
     "submit_uv": 3435,
     "pay_uv": 750,
@@ -7243,7 +7241,6 @@
     "stat_date": "20261030",
     "end_type": "总体",
     "paywall_active_uv": 96671,
-    "active_expose_uv": 49066,
     "expose_uv": 49066,
     "submit_uv": 5055,
     "pay_uv": 1438,
@@ -7255,7 +7252,6 @@
     "stat_date": "20261031",
     "end_type": "App",
     "paywall_active_uv": 24958,
-    "active_expose_uv": 15815,
     "expose_uv": 15815,
     "submit_uv": 1706,
     "pay_uv": 743,
@@ -7267,7 +7263,6 @@
     "stat_date": "20261031",
     "end_type": "Web",
     "paywall_active_uv": 76377,
-    "active_expose_uv": 36962,
     "expose_uv": 36962,
     "submit_uv": 3486,
     "pay_uv": 785,
@@ -7279,7 +7274,6 @@
     "stat_date": "20261031",
     "end_type": "总体",
     "paywall_active_uv": 96695,
-    "active_expose_uv": 51676,
     "expose_uv": 51676,
     "submit_uv": 5130,
     "pay_uv": 1520,
@@ -7288,7 +7282,7 @@
     "submit_pay_rate": 0.2962962962962963
    }
   ],
-  "note": "12-02 简化为按端去重计数后重跑，人数与首版逐项一致"
+  "note": "DS 2026-12-02：只保留四个人数，曝光率 = expose_uv ÷ paywall_active_uv；重跑比率与首版一致"
  },
  "K-120": {
   "params": {

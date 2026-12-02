@@ -1,5 +1,5 @@
 -- K-121 在订用户数与活跃在订用户数（Web / App / 总体，逐日）
--- status: pending_review; owner: 数据组; created: 2026-12-02
+-- status: pilot（DS 2026-12-02 评审通过）; owner: 数据组; created: 2026-12-02
 -- metrics: M-PAY-019 在订用户数、M-USR-006 活跃在订用户数
 -- table: T-005 用户活跃日表 ads_pollo_user_active_daily_dip
 -- parameters: ${start_date}, ${end_date}，yyyymmdd 闭区间（UTC+8）
