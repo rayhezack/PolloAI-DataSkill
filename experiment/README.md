@@ -1,6 +1,6 @@
 # 实验域：AB 实验回收
 
-状态：pilot（DS 2026-12-02 确认）：两份回收明细 SQL、回收工具、`metrics.yaml` 均可试用。本域只处理 AB 实验回收，问数 Skill 的常规取数不读本目录。
+状态：pilot（DS 2026-12-02 确认）：两份回收明细 SQL、回收工具、`metrics.yaml` 均可试用。本域只处理 AB 实验回收：问数入口遇到 AB 实验回收问题时路由到这里（`AGENTS.md` 第 0 步、术语表 `experiment_terms`），常规取数不读本目录。实验题见 `evals.yaml`。
 
 ## 一、回收流程
 
@@ -101,5 +101,6 @@ python3 experiment/tools/ab_recovery.py \
 | `sql/uid_实验回收明细.sql`、`sql/did_实验回收明细.sql` | 回收明细，pending_review |
 | `tools/ab_recovery.py` | 口径展开、SRM、检验、CUPED、趋势图、报告 |
 | `tools/algorithms/` | DS 提供的检验与 SRM 算法，原样使用 |
+| `evals.yaml`、`tools/check_evals.py` | 实验题草案 11 道（取数 / 回问 / 解释）及校验脚本；Section 16 并入总题集 |
 | `metrics.yaml`、`指标口径.md` | 回收指标口径（原子指标与派生指标）；后者由 `tools/build_metric_doc.py` 生成 |
 | `archive/K-101_设备分流实验离线测算.sql` | 旧 did 测算 SQL，DS 2026-12-02 下线，只作历史对照（含空串 did 问题） |

@@ -79,7 +79,7 @@
 
 | 事项 | 说明 |
 |---|---|
-| 实验域 | 2026-12-02 建立并完成：`experiment/README.md` 为入口，uid / did 回收明细 SQL + `experiment/tools/ab_recovery.py`；N 天口径已确认（含命中日共 N 天）；回收 SQL、工具、`metrics.yaml` 全部 pilot（DS 2026-12-02，实验域完成）；K-101 下线移到 `experiment/archive/`；后续：问数 Skill 接入实验域、实验类测试题；总览 `review/Section15_实验域总览.md`；分析工具输出格式见 `L3_analysis_patterns.md` 与 `scripts/decompose.py` |
+| 实验域 | 2026-12-02 建立并完成：`experiment/README.md` 为入口，uid / did 回收明细 SQL + `experiment/tools/ab_recovery.py`；N 天口径已确认（含命中日共 N 天）；回收 SQL、工具、`metrics.yaml` 全部 pilot（DS 2026-12-02，实验域完成）；K-101 下线移到 `experiment/archive/`；问数入口已接入（AGENTS.md 第 0 步、术语表 experiment_terms、lookup.py 实验指标检索），实验题草案 `experiment/evals.yaml` 11 道（单独存放，Section 16 并入总题集）；总览 `review/Section15_实验域总览.md`；分析工具输出格式见 `L3_analysis_patterns.md` 与 `scripts/decompose.py` |
 | Agent 全览 | DS 组织多人评审中 |
 | 第 4~6 步 | 术语规则通读 → 旧 SQL 复查 → 黄金题评审 → Section 16 |
 | 数仓待办 | DW-01/04/05 回刷、DW-07 广告成本缺失、DW-09 iOS 首订误判为升级、DW-10~14 Agent（端组、积分不足、session 列、下载数、留存只含新版且偏低）、DW-15 留存表 register 人群。对外页面：https://claude.ai/artifact/AjPyb8ZeUsG5y2Z2NqaBtS（源文件 `../deliverables/数仓待办清单.html`，更新后用同一路径重新发布） |

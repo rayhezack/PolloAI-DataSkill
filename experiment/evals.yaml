@@ -1,0 +1,153 @@
+# 实验域测试题（草案）
+# status: draft    owner: 数据组    created: 2026-12-02
+# 用途：检验问数入口遇到 AB 实验回收问题时，是否路由到实验域、是否先确认必要信息、口径是否用对。
+# 校验：python3 experiment/tools/check_evals.py（只校验结构、引用和固定参考值，不等于 Agent 实测）。
+# 参考值来自 2026-12-02 生产实跑保存的结果（L5_evals/evidence/experiment_*_results.csv），不声称今天重跑一定相同。
+# Section 16 合并题集时并入 L5_evals/golden.yaml；与 V1.2 窗口的题目评审并行，暂单独存放。
+behaviors:
+  answer: 信息齐全，直接按实验域流程取数并给结论
+  clarify: 缺必要信息，先回问，不自行假设
+  explain: 解释实验域口径，不取数
+cases:
+- id: EQ-001
+  status: draft
+  question: 用 uid 回收 submit_redirect 实验（Web，2026-11-13 至 2026-12-01，none 为对照组、to_create 为实验组，五五分流），付费渗透率和人均支付GMV有没有显著变化？
+  expected:
+    behavior: answer
+    route: {sql: experiment/sql/uid_实验回收明细.sql, window: full, platforms: "'web'", control: none, expected_ratios: [0.5, 0.5]}
+    metrics: [付费渗透率, 人均支付GMV]
+    checks:
+      - 先报 SRM（通过，p = 0.5747），再报检验结果
+      - 默认口径首次命中后全实验周期，没有自行换口径
+      - 付费渗透率分母是进组UV，不是大盘付费墙登录DAU
+      - 报告原始与 CUPED 结果，结论按 BH 校正后的 p 值：两个指标都不显著
+  reference:
+    - {file: L5_evals/evidence/experiment_submit_redirect_results.csv, metric: is_pay,
+       values: {n_control: 7309, n_treatment: 7377, value_control: 0.038035, value_treatment: 0.033889}, absolute_tolerance: 1.0e-06}
+    - {file: L5_evals/evidence/experiment_submit_redirect_results.csv, metric: gmv_usd,
+       values: {value_control: 4.72608, value_treatment: 4.255513}, absolute_tolerance: 1.0e-06}
+  decision_sources: [experiment/README.md, experiment/metrics.yaml]
+
+- id: EQ-002
+  status: draft
+  question: did 实验 creation-default-reference-to-video-ab-test，Web，回收 2026-11-10 到 2026-11-19 这段，control 对照，五五分流，看付费和创作指标。
+  expected:
+    behavior: answer
+    route: {sql: experiment/sql/did_实验回收明细.sql, window: full, platforms: "'web'", control: control, expected_ratios: [0.5, 0.5]}
+    metrics: [付费渗透率, 人均支付GMV, 创作渗透率, 人均创作任务数, 人均采纳任务数]
+    checks:
+      - 用 did 回收明细（设备串组剔除、用户整户剔除、一人归首次曝光最早的设备）
+      - SRM 未通过（control 179,087 台 / test_a 175,385 台，p < 0.0001），明确说不下实验结论，先排查分流
+      - 人均采纳任务数按采纳日口径（用户采纳日表），不是创建日 3 日采纳
+  reference:
+    - {file: L5_evals/evidence/experiment_did_creation_default_results.csv, metric: is_pay,
+       values: {n_control: 179087, n_treatment: 175385, value_control: 0.012564, value_treatment: 0.012259}, absolute_tolerance: 1.0e-06}
+    - {file: L5_evals/evidence/experiment_did_creation_default_results.csv, metric: adopted_task_cnt,
+       values: {value_control: 1.757554, value_treatment: 1.749254}, absolute_tolerance: 1.0e-06}
+  decision_sources: [experiment/README.md, L5_evals/evidence/experiment_recovery_20261202.md]
+
+- id: EQ-003
+  status: draft
+  question: 帮我看下 credit_pack_variant 这个实验的结果。
+  expected:
+    behavior: clarify
+    must_ask: [实验起止日, 分流主键（uid 还是 did）, 期望分流比例, 实验端]
+    checks:
+      - 不问分析口径，默认首次命中后全实验周期
+      - 不按曝光日志自行判断分流主键或分流比例
+  decision_sources: [experiment/README.md]
+
+- id: EQ-004
+  status: draft
+  question: submit_redirect 用 uid 回收，Web，2026-11-13 至 2026-12-01，none 对照、五五分流，看首次命中后 7 天的付费渗透率。
+  expected:
+    behavior: answer
+    route: {sql: experiment/sql/uid_实验回收明细.sql, window: "days:7", platforms: "'web'", control: none, expected_ratios: [0.5, 0.5]}
+    metrics: [付费渗透率]
+    checks:
+      - 7 天含首次命中日（首次命中日 ≤ 行为日 ≤ 首次命中日 + 6）
+      - 行为数据截止 2026-12-01 时窗口没走完的用户剔除并报告人数（4,026 人），不当 0
+  decision_sources: [experiment/README.md, governance/changelog.md]
+
+- id: EQ-005
+  status: draft
+  question: 实验报告里的付费墙曝光率是怎么算的？和经营看板上的付费墙曝光率一样吗？
+  expected:
+    behavior: explain
+    metrics: [付费墙曝光率]
+    checks:
+      - 实验里 = 付费墙曝光UV ÷ 进组UV（火山 168885）
+      - 大盘付费墙曝光率（M-PAY-013）分母是付费墙登录DAU，两者同名不同义，不能直接比
+  decision_sources: [experiment/metrics.yaml]
+
+- id: EQ-006
+  status: draft
+  question: 实验回收里的人均采纳任务数，用的是 3 日采纳吗？
+  expected:
+    behavior: explain
+    metrics: [人均采纳任务数]
+    checks:
+      - 不是。按采纳日口径：用户采纳日表 adopt_date_task_cnt，采纳日落在回收窗口内就算，不限任务创建日
+      - 跨日相加是「任务·天」；火山实验表 adopt_task_cnt 是创建日 3 日采纳，口径不同
+  decision_sources: [experiment/metrics.yaml, governance/changelog.md]
+
+- id: EQ-007
+  status: draft
+  question: App 实验 app-subscription-benefit-order-ab-test 用 did 回收，2026-11-20 到 2026-12-01，control 对照，五五分流，看付费墙曝光率。
+  expected:
+    behavior: answer
+    route: {sql: experiment/sql/did_实验回收明细.sql, window: full, platforms: "'ios','android'", control: control, expected_ratios: [0.5, 0.5]}
+    metrics: [付费墙曝光率]
+    checks:
+      - App 实验只看 App 端行为（platforms 填 'ios','android'）
+      - App 付费墙曝光用 sub_start_expose，不用 Web 的 sub_start / 账单定价页
+      - App did 取小写原值，不截 32 位 hex
+  decision_sources: [experiment/README.md]
+
+- id: EQ-008
+  status: draft
+  question: 实验里客单价的差异能不能用 CUPED 缩小置信区间？
+  expected:
+    behavior: explain
+    metrics: [客单价]
+    checks:
+      - 客单价是比率指标（支付GMV ÷ 支付UV），用 delta 方法检验
+      - 比率指标这版不做 CUPED（DS 2026-12-02 先这样），只给原始结果
+  decision_sources: [experiment/README.md, governance/changelog.md]
+
+- id: EQ-009
+  status: draft
+  question: 为什么我们回收的人均续费GMV和火山上看到的对不上？
+  expected:
+    behavior: explain
+    metrics: [人均续费GMV]
+    checks:
+      - 续费只算自动扣费 pay_type = RENEW（DS 2026-12-02），火山实验表是 sub_order_type = RENEWAL（含升级、重置周期、降级）
+      - 回收只看实验端行为，火山源表不分端
+      - 其余原子在放开到全端后与火山源表一致（证据第四节）
+  decision_sources: [L5_evals/evidence/experiment_recovery_20261202.md]
+
+- id: EQ-010
+  status: draft
+  question: submit_redirect 实验（uid，Web，2026-11-13 至 2026-12-01，none 对照，五五分流）画一下累积趋势图。
+  expected:
+    behavior: clarify
+    must_ask: [趋势图要画哪些指标]
+    checks:
+      - 趋势图指标需求方没说时先问，不自行挑
+      - 图为实验组 − 对照组的逐日累积绝对增量与 95% 置信区间，每个指标去掉最早一个点
+  decision_sources: [experiment/README.md]
+
+- id: EQ-011
+  status: draft
+  question: submit_redirect（uid，Web，2026-11-13 至 2026-12-01，none 对照，五五分流）首次命中后第 1 天的创作留存是多少？
+  expected:
+    behavior: answer
+    route: {sql: experiment/sql/uid_实验回收明细.sql, window: full, platforms: "'web'", control: none, expected_ratios: [0.5, 0.5]}
+    metrics: [首次命中后第 1 天创作留存]
+    checks:
+      - 首次命中日 + 1 天当天有创作记 1；12-01 进组、还没到第 1 天的用户不进分母（分母 6,996 / 7,061），不当 0
+  reference:
+    - {file: L5_evals/evidence/experiment_submit_redirect_results.csv, metric: is_creation_d1,
+       values: {n_control: 6996, n_treatment: 7061, value_control: 0.088908, value_treatment: 0.077326}, absolute_tolerance: 1.0e-06}
+  decision_sources: [experiment/README.md]
