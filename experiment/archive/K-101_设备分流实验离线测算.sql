@@ -9,7 +9,9 @@
 --    5) D1/D7 留存无成熟度判断，窗口未满会记成 0（通用要求返回 NULL）；
 --    6) 用 sub_order_type 'RENEWAL'/'FIRST_SUB' 区分续费/首订，与 D-002 pay_type 枚举（RENEW/NEW_SUB）不同，需实测取值；
 --    另：读订单底表而非 T-001、加 amount_received_usd>0、只按日期比较行为先后。
--- status: pending_review          owner: 数据组          created: 2026-11-25
+-- status: deprecated（DS 2026-12-02 下线，只作历史对照；did 回收用 experiment/sql/did_实验回收明细.sql）
+-- 另一已知问题：REGEXP_EXTRACT 匹配不到返回空串，IS NOT NULL 拦不住，非法 did 会被并成一台设备
+-- owner: 数据组          created: 2026-11-25
 -- 用途：did 实验结论的兜底与 DataTester 平台口径复核（平台宽表不知道分组和串组，这里补上）
 -- 口径来源：《设备分流实验 ID Mapping 与样本清洗口径》2026-11-23；
 --           指标：M-PAY-001 支付GMV（含 API）、M-CRE-001 创作任务数，及 uid 实验回收标准 SQL
