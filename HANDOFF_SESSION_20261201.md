@@ -9,7 +9,7 @@
 | 工作目录 | `/Users/ray/Desktop/Pollo Claude Projects/数据基建/26Q4/A:B实验平台/semantic`（2026-12-01 从 Codex 目录迁入，Codex 原目录不再编辑） |
 | 分支 | `review/section15-total-audit`，从 `main@307bfc5` 切出，**未推送** |
 | 已提交 | `d540842` 支付域与全库清理；`dda6b17` 创作域；`7a15055` 广告域；Agent 域重建与本交接文档（本分支最新一次提交） |
-| 未提交 | 只有 `review/Section01_口径维护与冲突裁决.md`（用户自己的改动，提交时不要带，由用户决定） |
+| 未提交 | 无（Section01 用户改动已于 2026-12-02 按 DS 指示提交） |
 | 校验 | `python3 scripts/lint.py`、`python3 scripts/check_golden.py --report L5_evals/reports/R2_draft_check.json`、`git diff --check` 全部通过 |
 
 指标状态：支付 40 pilot；创作 23 pilot；广告 16 pilot + 1 暂停（CPM）；用户 10 pilot；用户属性维度 9 个 pilot（D-015~D-023）；Agent 46 pilot + 6 draft。
