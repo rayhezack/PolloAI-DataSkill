@@ -511,3 +511,21 @@ SELECT c.web_client_type, COUNT(DISTINCT c.payment_id) AS order_cnt, SUM(a.amoun
 FROM order_web_client c
 JOIN order_amt a ON a.payment_id = c.payment_id
 GROUP BY c.web_client_type;
+
+-- ===== CHK-BOT-DAILY =====
+SELECT p_date,
+       COUNT(DISTINCT anon_id) AS bot_uv,
+       COUNT(DISTINCT IF(is_mobile_emulator_hit = 1, anon_id, NULL)) AS emulator_uv,
+       COUNT(DISTINCT IF(is_aws_ip_hit = 1, anon_id, NULL)) AS aws_ip_uv,
+       COUNT(DISTINCT IF(is_headless_fingerprint_hit = 1, anon_id, NULL)) AS headless_uv
+FROM mc_prd.dwd_pollo_behavior_bot_visitor_dip
+WHERE p_date BETWEEN '20261001' AND '20261201'
+GROUP BY p_date
+ORDER BY p_date;
+
+-- ===== CHK-BOT-DAILY Web 访客 20261120 =====
+SELECT COUNT(DISTINCT anon_id) AS web_visitor_uv
+FROM mc_prd.ods_pollo_log_event_dip
+WHERE p_date = '20261120' AND TO_CHAR(event_time,'yyyymmdd') = p_date
+  AND event_id IS NOT NULL AND event_id <> 'mcp_tool_call'
+  AND anon_id IS NOT NULL AND anon_id <> '' AND LOWER(platform_type) = 'web';

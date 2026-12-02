@@ -1023,5 +1023,446 @@
    }
   ],
   "check": "1,885 笔、$113,061.49 = Web 有效订单总额"
+ },
+ "CHK-BOT-DAILY": {
+  "note": "dwd_pollo_behavior_bot_visitor_dip 每日机器访客（R34），按命中特征拆",
+  "data": [
+   {
+    "p_date": "20261001",
+    "bot_uv": 292,
+    "emulator_uv": 94,
+    "aws_ip_uv": 103,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261002",
+    "bot_uv": 336,
+    "emulator_uv": 114,
+    "aws_ip_uv": 126,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261003",
+    "bot_uv": 610,
+    "emulator_uv": 446,
+    "aws_ip_uv": 106,
+    "headless_uv": 59
+   },
+   {
+    "p_date": "20261004",
+    "bot_uv": 644,
+    "emulator_uv": 396,
+    "aws_ip_uv": 135,
+    "headless_uv": 117
+   },
+   {
+    "p_date": "20261005",
+    "bot_uv": 375,
+    "emulator_uv": 98,
+    "aws_ip_uv": 181,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261006",
+    "bot_uv": 289,
+    "emulator_uv": 87,
+    "aws_ip_uv": 109,
+    "headless_uv": 93
+   },
+   {
+    "p_date": "20261007",
+    "bot_uv": 450,
+    "emulator_uv": 161,
+    "aws_ip_uv": 114,
+    "headless_uv": 176
+   },
+   {
+    "p_date": "20261008",
+    "bot_uv": 862,
+    "emulator_uv": 660,
+    "aws_ip_uv": 134,
+    "headless_uv": 69
+   },
+   {
+    "p_date": "20261009",
+    "bot_uv": 782,
+    "emulator_uv": 544,
+    "aws_ip_uv": 99,
+    "headless_uv": 139
+   },
+   {
+    "p_date": "20261010",
+    "bot_uv": 527,
+    "emulator_uv": 298,
+    "aws_ip_uv": 142,
+    "headless_uv": 88
+   },
+   {
+    "p_date": "20261011",
+    "bot_uv": 459,
+    "emulator_uv": 251,
+    "aws_ip_uv": 139,
+    "headless_uv": 69
+   },
+   {
+    "p_date": "20261012",
+    "bot_uv": 426,
+    "emulator_uv": 194,
+    "aws_ip_uv": 152,
+    "headless_uv": 81
+   },
+   {
+    "p_date": "20261013",
+    "bot_uv": 402,
+    "emulator_uv": 112,
+    "aws_ip_uv": 178,
+    "headless_uv": 113
+   },
+   {
+    "p_date": "20261014",
+    "bot_uv": 375,
+    "emulator_uv": 118,
+    "aws_ip_uv": 155,
+    "headless_uv": 104
+   },
+   {
+    "p_date": "20261015",
+    "bot_uv": 390,
+    "emulator_uv": 131,
+    "aws_ip_uv": 164,
+    "headless_uv": 96
+   },
+   {
+    "p_date": "20261016",
+    "bot_uv": 430,
+    "emulator_uv": 127,
+    "aws_ip_uv": 175,
+    "headless_uv": 128
+   },
+   {
+    "p_date": "20261017",
+    "bot_uv": 462,
+    "emulator_uv": 123,
+    "aws_ip_uv": 203,
+    "headless_uv": 137
+   },
+   {
+    "p_date": "20261018",
+    "bot_uv": 454,
+    "emulator_uv": 199,
+    "aws_ip_uv": 177,
+    "headless_uv": 78
+   },
+   {
+    "p_date": "20261019",
+    "bot_uv": 475,
+    "emulator_uv": 164,
+    "aws_ip_uv": 220,
+    "headless_uv": 91
+   },
+   {
+    "p_date": "20261020",
+    "bot_uv": 669,
+    "emulator_uv": 347,
+    "aws_ip_uv": 177,
+    "headless_uv": 145
+   },
+   {
+    "p_date": "20261021",
+    "bot_uv": 571,
+    "emulator_uv": 305,
+    "aws_ip_uv": 155,
+    "headless_uv": 111
+   },
+   {
+    "p_date": "20261022",
+    "bot_uv": 682,
+    "emulator_uv": 356,
+    "aws_ip_uv": 201,
+    "headless_uv": 126
+   },
+   {
+    "p_date": "20261023",
+    "bot_uv": 646,
+    "emulator_uv": 270,
+    "aws_ip_uv": 205,
+    "headless_uv": 172
+   },
+   {
+    "p_date": "20261024",
+    "bot_uv": 507,
+    "emulator_uv": 284,
+    "aws_ip_uv": 150,
+    "headless_uv": 73
+   },
+   {
+    "p_date": "20261025",
+    "bot_uv": 448,
+    "emulator_uv": 221,
+    "aws_ip_uv": 161,
+    "headless_uv": 67
+   },
+   {
+    "p_date": "20261026",
+    "bot_uv": 502,
+    "emulator_uv": 175,
+    "aws_ip_uv": 214,
+    "headless_uv": 113
+   },
+   {
+    "p_date": "20261027",
+    "bot_uv": 483,
+    "emulator_uv": 200,
+    "aws_ip_uv": 191,
+    "headless_uv": 92
+   },
+   {
+    "p_date": "20261028",
+    "bot_uv": 471,
+    "emulator_uv": 247,
+    "aws_ip_uv": 134,
+    "headless_uv": 91
+   },
+   {
+    "p_date": "20261029",
+    "bot_uv": 483,
+    "emulator_uv": 261,
+    "aws_ip_uv": 139,
+    "headless_uv": 84
+   },
+   {
+    "p_date": "20261030",
+    "bot_uv": 478,
+    "emulator_uv": 229,
+    "aws_ip_uv": 142,
+    "headless_uv": 107
+   },
+   {
+    "p_date": "20261031",
+    "bot_uv": 859,
+    "emulator_uv": 159,
+    "aws_ip_uv": 615,
+    "headless_uv": 85
+   },
+   {
+    "p_date": "20261101",
+    "bot_uv": 3400,
+    "emulator_uv": 167,
+    "aws_ip_uv": 3165,
+    "headless_uv": 68
+   },
+   {
+    "p_date": "20261102",
+    "bot_uv": 3517,
+    "emulator_uv": 120,
+    "aws_ip_uv": 3187,
+    "headless_uv": 210
+   },
+   {
+    "p_date": "20261103",
+    "bot_uv": 3954,
+    "emulator_uv": 210,
+    "aws_ip_uv": 3147,
+    "headless_uv": 597
+   },
+   {
+    "p_date": "20261104",
+    "bot_uv": 4213,
+    "emulator_uv": 175,
+    "aws_ip_uv": 3398,
+    "headless_uv": 640
+   },
+   {
+    "p_date": "20261105",
+    "bot_uv": 4400,
+    "emulator_uv": 212,
+    "aws_ip_uv": 3576,
+    "headless_uv": 612
+   },
+   {
+    "p_date": "20261106",
+    "bot_uv": 4513,
+    "emulator_uv": 219,
+    "aws_ip_uv": 3527,
+    "headless_uv": 767
+   },
+   {
+    "p_date": "20261107",
+    "bot_uv": 3643,
+    "emulator_uv": 246,
+    "aws_ip_uv": 2696,
+    "headless_uv": 701
+   },
+   {
+    "p_date": "20261108",
+    "bot_uv": 4110,
+    "emulator_uv": 332,
+    "aws_ip_uv": 3129,
+    "headless_uv": 649
+   },
+   {
+    "p_date": "20261109",
+    "bot_uv": 3752,
+    "emulator_uv": 260,
+    "aws_ip_uv": 2876,
+    "headless_uv": 616
+   },
+   {
+    "p_date": "20261110",
+    "bot_uv": 3651,
+    "emulator_uv": 265,
+    "aws_ip_uv": 2714,
+    "headless_uv": 672
+   },
+   {
+    "p_date": "20261111",
+    "bot_uv": 3611,
+    "emulator_uv": 241,
+    "aws_ip_uv": 2652,
+    "headless_uv": 719
+   },
+   {
+    "p_date": "20261112",
+    "bot_uv": 3691,
+    "emulator_uv": 271,
+    "aws_ip_uv": 2796,
+    "headless_uv": 624
+   },
+   {
+    "p_date": "20261113",
+    "bot_uv": 2403,
+    "emulator_uv": 329,
+    "aws_ip_uv": 1840,
+    "headless_uv": 234
+   },
+   {
+    "p_date": "20261114",
+    "bot_uv": 2424,
+    "emulator_uv": 364,
+    "aws_ip_uv": 1507,
+    "headless_uv": 554
+   },
+   {
+    "p_date": "20261115",
+    "bot_uv": 3284,
+    "emulator_uv": 433,
+    "aws_ip_uv": 2144,
+    "headless_uv": 707
+   },
+   {
+    "p_date": "20261116",
+    "bot_uv": 3856,
+    "emulator_uv": 324,
+    "aws_ip_uv": 2846,
+    "headless_uv": 686
+   },
+   {
+    "p_date": "20261117",
+    "bot_uv": 3550,
+    "emulator_uv": 33,
+    "aws_ip_uv": 2580,
+    "headless_uv": 937
+   },
+   {
+    "p_date": "20261118",
+    "bot_uv": 3642,
+    "emulator_uv": 361,
+    "aws_ip_uv": 2322,
+    "headless_uv": 959
+   },
+   {
+    "p_date": "20261119",
+    "bot_uv": 4729,
+    "emulator_uv": 1358,
+    "aws_ip_uv": 2576,
+    "headless_uv": 795
+   },
+   {
+    "p_date": "20261120",
+    "bot_uv": 6487,
+    "emulator_uv": 2536,
+    "aws_ip_uv": 3223,
+    "headless_uv": 728
+   },
+   {
+    "p_date": "20261121",
+    "bot_uv": 6180,
+    "emulator_uv": 1885,
+    "aws_ip_uv": 3421,
+    "headless_uv": 874
+   },
+   {
+    "p_date": "20261122",
+    "bot_uv": 5733,
+    "emulator_uv": 2436,
+    "aws_ip_uv": 2545,
+    "headless_uv": 753
+   },
+   {
+    "p_date": "20261123",
+    "bot_uv": 5096,
+    "emulator_uv": 1494,
+    "aws_ip_uv": 2763,
+    "headless_uv": 839
+   },
+   {
+    "p_date": "20261124",
+    "bot_uv": 2707,
+    "emulator_uv": 733,
+    "aws_ip_uv": 1408,
+    "headless_uv": 566
+   },
+   {
+    "p_date": "20261125",
+    "bot_uv": 1124,
+    "emulator_uv": 0,
+    "aws_ip_uv": 417,
+    "headless_uv": 707
+   },
+   {
+    "p_date": "20261126",
+    "bot_uv": 1636,
+    "emulator_uv": 60,
+    "aws_ip_uv": 855,
+    "headless_uv": 721
+   },
+   {
+    "p_date": "20261127",
+    "bot_uv": 1742,
+    "emulator_uv": 88,
+    "aws_ip_uv": 868,
+    "headless_uv": 786
+   },
+   {
+    "p_date": "20261128",
+    "bot_uv": 1877,
+    "emulator_uv": 361,
+    "aws_ip_uv": 850,
+    "headless_uv": 666
+   },
+   {
+    "p_date": "20261129",
+    "bot_uv": 2388,
+    "emulator_uv": 1000,
+    "aws_ip_uv": 966,
+    "headless_uv": 422
+   },
+   {
+    "p_date": "20261130",
+    "bot_uv": 2267,
+    "emulator_uv": 1012,
+    "aws_ip_uv": 872,
+    "headless_uv": 383
+   },
+   {
+    "p_date": "20261201",
+    "bot_uv": 1197,
+    "emulator_uv": 18,
+    "aws_ip_uv": 821,
+    "headless_uv": 358
+   }
+  ],
+  "web_visitor_20261120": 127826,
+  "bot_share_20261120": "6487/127826 = 5.1%"
  }
 }
