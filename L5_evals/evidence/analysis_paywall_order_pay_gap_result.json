@@ -1,0 +1,697 @@
+{
+ "query": "L5_evals/evidence/analysis_paywall_order_pay_gap.sql",
+ "run_date": "2026-12-03",
+ "instance": "20261203030621552gxu3o5flna",
+ "window": "20261116-20261129",
+ "note": "订单表主动支付（有效订单、剔除 RENEW 与 API）逐用户日对比付费墙日表 is_pay / gmv_usd",
+ "rows": [
+  {
+   "gap_type": "一致",
+   "pay_types": "UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 2206,
+   "order_amt": 177220.953509552,
+   "paywall_amt": "177220.95350955160031"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON",
+   "pay_platform": "WEB",
+   "user_days": 2916,
+   "order_amt": 377947.64863432484,
+   "paywall_amt": "377947.6486343246008"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 1064,
+   "order_amt": 74883.99904465576,
+   "paywall_amt": "74883.99904465570022"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON",
+   "pay_platform": "ANDROID",
+   "user_days": 1044,
+   "order_amt": 73072.1500000004,
+   "paywall_amt": "73072.14999999999684"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "RESUBSCRIBE",
+   "pay_platform": "ANDROID",
+   "user_days": 224,
+   "order_amt": 4397.254337643801,
+   "paywall_amt": "4397.254337643799969"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 92,
+   "order_amt": 20534.7165483419,
+   "paywall_amt": "20534.71654834189999"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB",
+   "pay_platform": "IOS",
+   "user_days": 2662,
+   "order_amt": 67814.94545981831,
+   "paywall_amt": "67814.94545981839975"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,NEW_SUB",
+   "pay_platform": "ANDROID",
+   "user_days": 310,
+   "order_amt": 15559.358844097489,
+   "paywall_amt": "15559.358844097499613"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "RESUBSCRIBE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 104,
+   "order_amt": 8347.609876848,
+   "paywall_amt": "8347.609876848"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 44,
+   "order_amt": 2046.9662228165,
+   "paywall_amt": "2046.9662228165000089"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "CYCLE_RESET",
+   "pay_platform": "ANDROID",
+   "user_days": 59,
+   "order_amt": 1537.7527908037,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON",
+   "pay_platform": "WEB",
+   "user_days": 35,
+   "order_amt": 4356.25990169,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "RESUBSCRIBE,UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 7,
+   "order_amt": 344.47570633739997,
+   "paywall_amt": "344.47570633740001"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 3,
+   "order_amt": 95.39416118,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET,RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 8,
+   "order_amt": 534.5052864,
+   "paywall_amt": "534.50528639999998"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,RESUBSCRIBE",
+   "pay_platform": "IOS",
+   "user_days": 23,
+   "order_amt": 1409.0119856542,
+   "paywall_amt": "1409.011985654199951"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,DOWNGRADE",
+   "pay_platform": "IOS",
+   "user_days": 3,
+   "order_amt": 196.73745120259997,
+   "paywall_amt": "196.73745120259999"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 30,
+   "order_amt": 1193.8062738800002,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB,UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 27,
+   "order_amt": 1959.3514556009,
+   "paywall_amt": "1959.35145560089997"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,NEW_SUB",
+   "pay_platform": "WEB",
+   "user_days": 17,
+   "order_amt": 6352.5547275416,
+   "paywall_amt": "6352.55472754159996"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "RESUBSCRIBE",
+   "pay_platform": "ANDROID",
+   "user_days": 7,
+   "order_amt": 57.47417712530001,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON",
+   "pay_platform": "ANDROID",
+   "user_days": 19,
+   "order_amt": 1064.73,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "RESUBSCRIBE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 2,
+   "order_amt": 115.827516,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 25,
+   "order_amt": 2938.3681818100004,
+   "paywall_amt": "2938.36818181000002"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 13,
+   "order_amt": 407.41861219,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB,RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 26,
+   "order_amt": 1548.369349003,
+   "paywall_amt": "1548.369349002999981"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET,NEW_SUB",
+   "pay_platform": "WEB",
+   "user_days": 29,
+   "order_amt": 1435.729879722,
+   "paywall_amt": "1435.72987972200002"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "CYCLE_RESET",
+   "pay_platform": "WEB",
+   "user_days": 26,
+   "order_amt": 3181.8195035699996,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB,RESUBSCRIBE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 4,
+   "order_amt": 2719.694589164,
+   "paywall_amt": "2719.694589164"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,NEW_SUB,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 15,
+   "order_amt": 4719.5143638,
+   "paywall_amt": "4719.51436380000004"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "DOWNGRADE,UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 2,
+   "order_amt": 159.522785,
+   "paywall_amt": "159.522785"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 4,
+   "order_amt": 452.9235641975,
+   "paywall_amt": "452.92356419749999"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "NEW_SUB",
+   "pay_platform": "IOS",
+   "user_days": 2,
+   "order_amt": 44.0,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,NEW_SUB,UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 5,
+   "order_amt": 273.8796015417,
+   "paywall_amt": "273.8796015417000111"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET",
+   "pay_platform": "IOS",
+   "user_days": 6,
+   "order_amt": 169.27746,
+   "paywall_amt": "169.27746"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON,CYCLE_RESET",
+   "pay_platform": "IOS",
+   "user_days": 1,
+   "order_amt": 32.989999999999995,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON,NEW_SUB",
+   "pay_platform": "ANDROID",
+   "user_days": 3,
+   "order_amt": 83.4634661665,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,NEW_SUB,RESUBSCRIBE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 221.27,
+   "paywall_amt": "221.27"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "DOWNGRADE",
+   "pay_platform": "WEB",
+   "user_days": 3,
+   "order_amt": 221.43838997999998,
+   "paywall_amt": "221.43838998"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "CYCLE_RESET,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 3,
+   "order_amt": 712.3094258899999,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET,UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 1,
+   "order_amt": 29.029999999999998,
+   "paywall_amt": "29.03"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON,RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 66.01760451,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB",
+   "pay_platform": "ANDROID",
+   "user_days": 2886,
+   "order_amt": 30525.451306289382,
+   "paywall_amt": "30525.451306289400147"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB",
+   "pay_platform": "WEB",
+   "user_days": 3297,
+   "order_amt": 164518.09140076564,
+   "paywall_amt": "164518.091400765900039"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET",
+   "pay_platform": "WEB",
+   "user_days": 1710,
+   "order_amt": 176277.1086994899,
+   "paywall_amt": "176277.10869948980039"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 460,
+   "order_amt": 33474.367827574715,
+   "paywall_amt": "33474.36782757470016"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON",
+   "pay_platform": "IOS",
+   "user_days": 46,
+   "order_amt": 2713.4851539642004,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON",
+   "pay_platform": "IOS",
+   "user_days": 1816,
+   "order_amt": 137761.3439475979,
+   "paywall_amt": "137761.34394759809823"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "RESUBSCRIBE",
+   "pay_platform": "IOS",
+   "user_days": 136,
+   "order_amt": 4055.8053296496,
+   "paywall_amt": "4055.805329649599979"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,CYCLE_RESET",
+   "pay_platform": "WEB",
+   "user_days": 13,
+   "order_amt": 2706.7530786671005,
+   "paywall_amt": "2706.7530786671"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 115,
+   "order_amt": 6929.659309428,
+   "paywall_amt": "6929.65930942799995"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 18,
+   "order_amt": 4338.5860287241,
+   "paywall_amt": "4338.58602872409996"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "DOWNGRADE",
+   "pay_platform": "IOS",
+   "user_days": 3,
+   "order_amt": 52.1097045402,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,NEW_SUB",
+   "pay_platform": "IOS",
+   "user_days": 356,
+   "order_amt": 24846.57599103058,
+   "paywall_amt": "24846.57599103059978"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "NEW_SUB",
+   "pay_platform": "WEB",
+   "user_days": 105,
+   "order_amt": 6436.23891277,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "NEW_SUB,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 10,
+   "order_amt": 625.5902587200001,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "RESUBSCRIBE",
+   "pay_platform": "IOS",
+   "user_days": 32,
+   "order_amt": 1038.0035951754,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,RESUBSCRIBE",
+   "pay_platform": "ANDROID",
+   "user_days": 46,
+   "order_amt": 3409.1655469931993,
+   "paywall_amt": "3409.165546993199853"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET",
+   "pay_platform": "ANDROID",
+   "user_days": 28,
+   "order_amt": 739.5030634625999,
+   "paywall_amt": "739.5030634626"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "DOWNGRADE",
+   "pay_platform": "IOS",
+   "user_days": 31,
+   "order_amt": 701.1923765378,
+   "paywall_amt": "701.19237653779999"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON,RESUBSCRIBE",
+   "pay_platform": "IOS",
+   "user_days": 2,
+   "order_amt": 117.94000000000001,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 16,
+   "order_amt": 1780.4824036482,
+   "paywall_amt": "1780.48240364819998"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "NEW_SUB,UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 29,
+   "order_amt": 1196.631635577,
+   "paywall_amt": "1196.631635577000003"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET,RESUBSCRIBE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 117.0,
+   "paywall_amt": "117"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "NEW_SUB",
+   "pay_platform": "ANDROID",
+   "user_days": 8,
+   "order_amt": 78.5034346962,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,CYCLE_RESET",
+   "pay_platform": "ANDROID",
+   "user_days": 3,
+   "order_amt": 250.9128027533,
+   "paywall_amt": "250.91280275329998"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,NEW_SUB,UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 6,
+   "order_amt": 555.023807617,
+   "paywall_amt": "555.023807617"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "DOWNGRADE,RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 48.56152875,
+   "paywall_amt": "48.56152875"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "CYCLE_RESET",
+   "pay_platform": "IOS",
+   "user_days": 5,
+   "order_amt": 237.0,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 15,
+   "order_amt": 474.6988394154,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "RESUBSCRIBE,UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 3,
+   "order_amt": 195.7799139666,
+   "paywall_amt": "195.7799139666"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,DOWNGRADE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 434.85444343999995,
+   "paywall_amt": "434.85444344000001"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,RESUBSCRIBE,UPGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 1,
+   "order_amt": 104.9767613815,
+   "paywall_amt": "104.97676138149999"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "CYCLE_RESET,NEW_SUB,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 4,
+   "order_amt": 580.1354367763,
+   "paywall_amt": "580.1354367763"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,RESUBSCRIBE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 7,
+   "order_amt": 1575.22648868,
+   "paywall_amt": "1575.22648868"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 3,
+   "order_amt": 210.2615300337,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,CYCLE_RESET,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 512.79022226,
+   "paywall_amt": "512.79022226"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "RESUBSCRIBE,UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 2,
+   "order_amt": 89.52100080599999,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "两边都有、金额不等",
+   "pay_types": "ADDON,NEW_SUB",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 258.78942201,
+   "paywall_amt": "107.85494076"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "DOWNGRADE,UPGRADE",
+   "pay_platform": "IOS",
+   "user_days": 1,
+   "order_amt": 44.0,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "NEW_SUB,RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 41.56821558,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "CYCLE_RESET,RESUBSCRIBE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 111.82248678,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON,RESUBSCRIBE,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 99.536888,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "订单有、付费墙日表无此用户日",
+   "pay_types": "ADDON,CYCLE_RESET",
+   "pay_platform": "ANDROID",
+   "user_days": 1,
+   "order_amt": 50.849991717099996,
+   "paywall_amt": "0"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,DOWNGRADE",
+   "pay_platform": "ANDROID",
+   "user_days": 1,
+   "order_amt": 42.39,
+   "paywall_amt": "42.39"
+  },
+  {
+   "gap_type": "一致",
+   "pay_types": "ADDON,CYCLE_RESET,NEW_SUB,UPGRADE",
+   "pay_platform": "WEB",
+   "user_days": 1,
+   "order_amt": 512.26773312,
+   "paywall_amt": "512.26773312000001"
+  }
+ ]
+}

@@ -284,7 +284,7 @@ metrics:
     aggregation: rate
     dimensions: [D-003, D-004, D-005]
     traps: [P-16, P-19]
-    disclaimer: 只统计主动付费链路，自动扣费（RENEW）按设计不在内，不要拿订单表去对。存在不提交直接支付的情况，所以比率可能超过 100%。
+    disclaimer: 只统计主动付费链路，自动扣费（RENEW）按设计不在内。存在不提交直接支付的情况，所以比率可能超过 100%。DS 2026-12-03：付费墙日表支付字段应与订单表主动支付（剔除 RENEW 与 API）完全一致，当前漏约 2% 的支付用户（DW-18）；大盘主动付费链的提交支付率分子改用订单表主动支付用户（M-PAY-042）。
     status: pilot
     owner: 数据组
     reviewed_by: DS
@@ -776,3 +776,101 @@ metrics:
     reviewed_by: DS
     reviewed_at: "2026-12-01"
     evidence: ["DS 2026-12-01：保留交易类型维度，同时单列积分包、套餐升级（及首订订单量）", "2026-10：7,392 单（其中子类型为 FIRST_SUB 的 59 单）（2026-12-01 生产按类型汇总）", "2026-12-02 分端实跑（模板 K-118，section15_payment_gap_templates_result.json，DS G-20）：2026-10：Web 6,640；App 752；总体 7,392 单"]
+
+  - id: M-PAY-041
+    name: 主动付费GMV
+    synonyms: [主动付费金额, 主动支付GMV, 主动支付金额, 主动收入]
+    definition: 大盘支付GMV 剔除自动扣费（RENEW）和 API 后的实付金额，即用户主动下单付费的部分（DS 2026-12-03）。按付款日，含税款和服务费，不扣退款。是大盘主动付费链（登录访问UV × 付费墙曝光率 × 付费墙提交率 × 提交支付率 × 客单价）的拆解目标。
+    table: T-001
+    type: atomic
+    expr: SUM(CAST(amount_received_usd AS DOUBLE))
+    filters: ["is_valid_order = 1", "UPPER(pay_type) NOT IN ('RENEW', 'API')", "p_date 与 pay_date 双约束", "端（G-20）：支付端 pay_platform，WEB 为 Web，IOS / ANDROID 为 App"]
+    time_axis: pay_date（支付日，UTC+8）
+    unit: USD
+    aggregation: total
+    dimensions: [D-001, D-002]
+    disclaimer: 取订单表，不取付费墙日表 gmv_usd：付费墙日表漏掉部分当天支付用户，金额约少 1.7%，已记数仓待办 DW-18。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-03"
+    evidence: ["DS 2026-12-03：主动付费GMV 就是大盘GMV 剔除自动扣费和 API", "2026-12-03 生产实跑（analysis/sql/大盘主动付费链.sql，analysis_chain_active_pay_gmv_result.json）：2026-11-16~22 合计 $ Web 531,218.90；App 198,062.35；总体 729,281.25；与独立查询一致；付费墙日表 gmv_usd 同期 Web 521,565.91（少 1.8%，DW-18）"]
+
+  - id: M-PAY-042
+    name: 主动支付用户数
+    synonyms: [主动付费用户数, 主动支付UV, 主动付费UV]
+    definition: 当天有主动付费（剔除自动扣费 RENEW 和 API）且实付金额大于 0 的去重用户，取订单表（DS 2026-12-03）。是大盘主动付费链里提交支付率的分子、客单价的分母。跨天相加为人日。
+    table: T-001
+    type: atomic
+    expr: COUNT(DISTINCT IF(amount_usd > 0, user_id, NULL))   -- amount_usd = 用户当天主动付费实付合计
+    filters: ["is_valid_order = 1", "UPPER(pay_type) NOT IN ('RENEW', 'API')", "p_date 与 pay_date 双约束", "端（G-20）：支付端 pay_platform；总体按天跨端去重"]
+    dedup_key: user_id × 支付日
+    time_axis: pay_date（支付日，UTC+8）
+    unit: 人
+    aggregation: per_day
+    dimensions: [D-001]
+    disclaimer: 付费墙日表 is_pay（提交支付率卡的分子）比本指标少约 2%（DW-18），数仓修复前两者不等。
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-03"
+    evidence: ["DS 2026-12-03：主动付费链用订单表主动支付用户", "2026-12-03 生产实跑（同上）：2026-11-16~22 人日 Web 6,011；App 5,087；总体 11,062；付费墙日表 is_pay 同期 Web 5,897（少 1.9%，DW-18）"]
+
+  - id: M-PAY-043
+    name: 主动付费客单价
+    synonyms: [主动付费ARPPU, 主动客单价]
+    definition: 主动付费GMV ÷ 主动支付用户数（同一期间、同端），即大盘主动付费链里的“客单价”。与大盘客单价（支付GMV ÷ 支付用户数，含自动扣费和 API）不同。
+    table: T-001
+    type: ratio
+    expr: M-PAY-041 / M-PAY-042
+    numerator: M-PAY-041
+    denominator: 主动支付用户数（M-PAY-042，多天为人日）
+    filters: ["同 M-PAY-041"]
+    unit: USD
+    aggregation: rate
+    dimensions: [D-001]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-03"
+    evidence: ["DS 2026-12-03 主动付费链公式中的客单价，分母用订单表主动支付用户", "2026-12-03 生产实跑（同上）：2026-11-16~22 Web 88.37；App 38.94；总体 65.93 美元"]
+
+  - id: M-PAY-044
+    name: 当日续订客单价
+    synonyms: [当日自动续订客单价]
+    definition: 到期批次中到期当日自动续费金额 ÷ 当日自动续订用户数，即自动续费链（到期用户数 × 当日自动续订率 × 当日续订客单价）的最后一环（DS 2026-12-03）。
+    table: T-003
+    type: ratio
+    expr: SUM(renew_same_day_auto_amount_usd) / NULLIF(SUM(renew_same_day_auto_user_cnt), 0)
+    denominator: 当日自动续订用户数
+    filters: ["p_date 与 stat_date（到期日）双约束且到期日 <= 昨日", "5 个 rollup 维度全部钉住（默认 'ALL'）"]
+    time_axis: stat_date 为订阅到期日（到期 cohort）
+    unit: USD
+    aggregation: rate
+    dimensions: [D-006]
+    traps: [P-20]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-03"
+    evidence: ["DS 2026-12-03 自动续费链公式中的续订客单价", "2026-12-03 生产实跑（analysis/sql/自动续费链.sql，analysis_chain_auto_renew_gmv_result.json）：到期日 2026-11-16~22 Web 44.54；App 11.34；总体 29.01 美元"]
+
+  - id: M-PAY-045
+    name: 7日续订客单价
+    synonyms: [7日自动续订客单价]
+    definition: 到期批次中 7 日内自动续费金额 ÷ 7 日自动续订用户数，即自动续费链 7 日窗口的最后一环（DS 2026-12-03）。
+    table: T-003
+    type: ratio
+    expr: SUM(renew_7d_auto_amount_usd) / NULLIF(SUM(renew_7d_auto_user_cnt), 0)
+    denominator: 7 日自动续订用户数
+    filters: ["p_date 与 stat_date（到期日）双约束", "is_7d_closed = 1", "5 个 rollup 维度全部钉住"]
+    time_axis: stat_date 为订阅到期日（到期 cohort）
+    unit: USD
+    aggregation: rate
+    dimensions: [D-006]
+    traps: [P-13, P-20]
+    status: pilot
+    owner: 数据组
+    reviewed_by: DS
+    reviewed_at: "2026-12-03"
+    evidence: ["DS 2026-12-03 自动续费链公式中的续订客单价（7 日窗口）", "2026-12-03 生产实跑（同上，is_7d_closed = 1）：到期日 2026-11-16~22 Web 46.01；App 11.46；总体 29.88 美元"]

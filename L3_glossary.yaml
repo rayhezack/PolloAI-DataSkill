@@ -1,6 +1,6 @@
 schema_version: 1
-coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作、新用户须先确认当日新/期间新、转化率须写明环节（提交支付率/曝光支付率等）；不带“Agent”的裸词走大盘指标，带“Agent”走Agent指标；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section12续费金额与用户续订率、Section13支付金额组成、Section14/15 Agent指标、Section15 用户域与用户属性维度（dimension_terms）；实验域术语（experiment_terms，DS 2026-12-02）：问题在 AB 实验回收语境时走 experiment/README.md，实验指标与大盘同名不同义；其他术语继续查指标卡 synonyms 和维度卡 synonyms，未命中按 README R7 回问。
-usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms、experiment_terms、dimension_terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
+coverage: 2026-12-01 DS默认：收入→支付GMV、净收入→实收GMV、DAU/日活→访客UV（明确登录→登录活跃UV）、续费→金额、续订→用户续订率、留存须先确认访问/创作、新用户须先确认当日新/期间新、转化率须写明环节（提交支付率/曝光支付率等）；不带“Agent”的裸词走大盘指标，带“Agent”走Agent指标；当前覆盖 Section02/06 注册访问及两个访客比率、Section09~11广告CAC、LTV、ROAS和选表路由、Section12续费金额与用户续订率、Section13支付金额组成、Section14/15 Agent指标、Section15 用户域与用户属性维度（dimension_terms）；实验域术语（experiment_terms，DS 2026-12-02）：问题在 AB 实验回收语境时走 experiment/README.md，实验指标与大盘同名不同义；分析工具术语（analysis_terms，DS 2026-12-03）：问指标为什么变化、拆解、贡献度时走 analysis/README.md；其他术语继续查指标卡 synonyms 和维度卡 synonyms，未命中按 README R7 回问。
+usage: 先匹配 unsupported_terms，再匹配 ambiguous_terms、terms、experiment_terms、analysis_terms、dimension_terms 和 table_routes；命中后仍须检查指标卡的状态、适用范围和过滤条件，不因术语可检索就视为 verified。
 terms:
   - term: Agent访问用户数
     metric: M-AGT-001
@@ -320,3 +320,29 @@ experiment_terms:
     action: confirm_metrics
     meaning: 实验组 − 对照组的逐日累积绝对增量与 95% 置信区间，每个指标去掉最早一个点；画哪些指标要需求方指定，没说先问。
     reviewed_source: experiment/README.md
+analysis_terms:
+  # 分析工具（DS 2026-12-03）：问指标为什么变化、哪个环节或哪类贡献最大时，走 analysis/README.md。
+  - term: 拆解
+    aliases: [指标拆解, 变化拆解, 波动拆解, GMV拆解, 收入拆解, 链路拆解, 漏斗拆解, LMDI, 乘法拆解, 因子拆解]
+    route: analysis/README.md
+    action: run_chain_or_clarify
+    meaning: 目标能写成标准乘法链（大盘主动付费GMV、自动续费GMV）时用 analysis/run_chain.py 做 LMDI；先确认基准期、分析期和端。Agent 两条链只有公式，暂不出数。
+    reviewed_source: analysis/chains.yaml
+  - term: 归因分析
+    aliases: [归因, 贡献度, 贡献拆解, 为什么涨, 为什么跌, 为什么下降, 为什么上涨, 涨跌原因, 波动归因, 变化归因]
+    route: analysis/README.md
+    action: run_chain_or_clarify
+    meaning: 两期对比的算术归因，只解释变化、不证明因果。乘法链用 LMDI，可加的量用维度下钻，率类指标按分组用两因子 Shapley；输出格式见 L3_analysis_patterns.md。“归因”在广告、Agent 语境下另有含义（广告归因、Agent 归因 GMV），先看上下文。
+    reviewed_source: L3_analysis_patterns.md
+  - term: 维度下钻
+    aliases: [下钻, 分维度拆, 按维度拆解, 结构拆解]
+    route: analysis/README.md
+    action: run
+    meaning: 可加的量（GMV、订单数）按维度卡拆，给各维度值的基准期、分析期、变化、较基准期、贡献度；率类指标按维度拆改用两因子 Shapley。
+    reviewed_source: L3_analysis_patterns.md
+  - term: Shapley
+    aliases: [两因子Shapley, 效率结构拆解, 结构效率拆解, 结构与效率]
+    route: analysis/README.md
+    action: run
+    meaning: 率 = Σ 占比 × 组内率，拆成效率、结构、未归因三部分，各组合计等于整体率变化。
+    reviewed_source: L3_analysis_patterns.md
