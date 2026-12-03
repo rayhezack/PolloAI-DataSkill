@@ -1,0 +1,470 @@
+{
+ "query_id": "MKT-SOCIAL-SURVEY",
+ "executed_at": "2026-12-02",
+ "valid_for_current_definition": true,
+ "note": "没有上线时间 925 行、去重链接 1,933 条与 11-29 快照相同，业务尚未补录。",
+ "results": {
+  "s1_social_resolved": [
+   {
+    "platform": "INSTAGRAM",
+    "rows_all": "667",
+    "rows_valid_url": "667",
+    "distinct_urls": "662",
+    "parent_rows": "365",
+    "launch_null_after_inherit": "286",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "68",
+    "play_zero": "5",
+    "play_null": "371",
+    "play_sum_rows": "6362041",
+    "min_launch": "2026-10-14",
+    "max_launch": "2026-11-29"
+   },
+   {
+    "platform": "LINKEDIN",
+    "rows_all": "28",
+    "rows_valid_url": "28",
+    "distinct_urls": "27",
+    "parent_rows": "0",
+    "launch_null_after_inherit": "20",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "8",
+    "play_zero": "0",
+    "play_null": "28",
+    "play_sum_rows": "",
+    "min_launch": "2026-10-14",
+    "max_launch": "2026-11-17"
+   },
+   {
+    "platform": "OTHER",
+    "rows_all": "57",
+    "rows_valid_url": "4",
+    "distinct_urls": "3",
+    "parent_rows": "0",
+    "launch_null_after_inherit": "4",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "0",
+    "play_zero": "0",
+    "play_null": "4",
+    "play_sum_rows": "",
+    "min_launch": "",
+    "max_launch": ""
+   },
+   {
+    "platform": "FACEBOOK",
+    "rows_all": "434",
+    "rows_valid_url": "434",
+    "distinct_urls": "430",
+    "parent_rows": "29",
+    "launch_null_after_inherit": "197",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "52",
+    "play_zero": "34",
+    "play_null": "267",
+    "play_sum_rows": "4529887",
+    "min_launch": "2026-10-14",
+    "max_launch": "2026-11-30"
+   },
+   {
+    "platform": "THREADS",
+    "rows_all": "25",
+    "rows_valid_url": "25",
+    "distinct_urls": "25",
+    "parent_rows": "0",
+    "launch_null_after_inherit": "25",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "3",
+    "play_zero": "0",
+    "play_null": "25",
+    "play_sum_rows": "",
+    "min_launch": "",
+    "max_launch": ""
+   },
+   {
+    "platform": "TIKTOK",
+    "rows_all": "82",
+    "rows_valid_url": "82",
+    "distinct_urls": "78",
+    "parent_rows": "0",
+    "launch_null_after_inherit": "55",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "12",
+    "play_zero": "0",
+    "play_null": "56",
+    "play_sum_rows": "10226",
+    "min_launch": "2026-10-15",
+    "max_launch": "2026-11-17"
+   },
+   {
+    "platform": "X",
+    "rows_all": "612",
+    "rows_valid_url": "612",
+    "distinct_urls": "603",
+    "parent_rows": "472",
+    "launch_null_after_inherit": "292",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "45",
+    "play_zero": "0",
+    "play_null": "315",
+    "play_sum_rows": "891784",
+    "min_launch": "2026-10-14",
+    "max_launch": "2026-11-29"
+   },
+   {
+    "platform": "YOUTUBE",
+    "rows_all": "107",
+    "rows_valid_url": "107",
+    "distinct_urls": "105",
+    "parent_rows": "0",
+    "launch_null_after_inherit": "46",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "12",
+    "play_zero": "0",
+    "play_null": "60",
+    "play_sum_rows": "446009",
+    "min_launch": "2026-10-14",
+    "max_launch": "2026-11-17"
+   },
+   {
+    "platform": "ALL",
+    "rows_all": "2012",
+    "rows_valid_url": "1959",
+    "distinct_urls": "1933",
+    "parent_rows": "866",
+    "launch_null_after_inherit": "925",
+    "launch_after_snapshot": "0",
+    "acct_null_after_inherit": "200",
+    "play_zero": "39",
+    "play_null": "1126",
+    "play_sum_rows": "12239947",
+    "min_launch": "2026-10-14",
+    "max_launch": "2026-11-30"
+   }
+  ],
+  "s2_social_dups_accounts": [
+   {
+    "item": "dup_url_groups",
+    "v1": "25",
+    "v2": "51"
+   },
+   {
+    "item": "acct_英语官媒",
+    "v1": "215",
+    "v2": "48"
+   },
+   {
+    "item": "acct_creator",
+    "v1": "196",
+    "v2": "66"
+   },
+   {
+    "item": "acct_日语官媒",
+    "v1": "223",
+    "v2": "223"
+   },
+   {
+    "item": "acct_韩语官媒",
+    "v1": "262",
+    "v2": "89"
+   },
+   {
+    "item": "acct_德语官媒",
+    "v1": "182",
+    "v2": "70"
+   },
+   {
+    "item": "acct_法语官媒",
+    "v1": "255",
+    "v2": "107"
+   },
+   {
+    "item": "acct_西语官媒",
+    "v1": "125",
+    "v2": "93"
+   },
+   {
+    "item": "acct_葡语官媒",
+    "v1": "296",
+    "v2": "87"
+   },
+   {
+    "item": "acct_<NULL>",
+    "v1": "205",
+    "v2": "83"
+   }
+  ],
+  "s3_social_monthly": [
+   {
+    "launch_month": "2026-10",
+    "distinct_urls": "588",
+    "distinct_contents": "216",
+    "rows_with_play": "542",
+    "plays_rows": "11113848"
+   },
+   {
+    "launch_month": "2026-11",
+    "distinct_urls": "436",
+    "distinct_contents": "193",
+    "rows_with_play": "21",
+    "plays_rows": "15726"
+   },
+   {
+    "launch_month": "<NULL>",
+    "distinct_urls": "921",
+    "distinct_contents": "459",
+    "rows_with_play": "231",
+    "plays_rows": "1110373"
+   }
+  ],
+  "s4_accounts": [
+   {
+    "lang_region": "DE",
+    "social_platform": "DISCORD",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "DE",
+    "social_platform": "FB",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "DE",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "DE",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-CREATOR",
+    "social_platform": "FB",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-CREATOR",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-CREATOR",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-OFFICIAL",
+    "social_platform": "DISCORD",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-OFFICIAL",
+    "social_platform": "FB",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-OFFICIAL",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-OFFICIAL",
+    "social_platform": "Linkedin",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-OFFICIAL",
+    "social_platform": "TK",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-OFFICIAL",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "EN-OFFICIAL",
+    "social_platform": "YT",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "ES",
+    "social_platform": "DISCORD",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "ES",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "ES",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "FR",
+    "social_platform": "FB",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "FR",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "FR",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "JP",
+    "social_platform": "DISCORD",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "JP",
+    "social_platform": "FB",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "JP",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "JP",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "JP",
+    "social_platform": "其他",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "KR",
+    "social_platform": "DISCORD",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "KR",
+    "social_platform": "FB",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "KR",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "KR",
+    "social_platform": "TK",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "KR",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "KR",
+    "social_platform": "其他",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "PT",
+    "social_platform": "DISCORD",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "PT",
+    "social_platform": "FB",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "PT",
+    "social_platform": "INS",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "PT",
+    "social_platform": "TK",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "PT",
+    "social_platform": "X",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "PT",
+    "social_platform": "YT",
+    "has_url": "1"
+   },
+   {
+    "lang_region": "PT",
+    "social_platform": "其他",
+    "has_url": "1"
+   }
+  ],
+  "s5_infer_dates": [
+   {
+    "platform": "TIKTOK",
+    "launch_state": "launch_filled",
+    "id_month": "2026-10",
+    "n": "17",
+    "filled_match_within_1d": "17"
+   },
+   {
+    "platform": "TIKTOK",
+    "launch_state": "launch_filled",
+    "id_month": "2026-11",
+    "n": "6",
+    "filled_match_within_1d": "6"
+   },
+   {
+    "platform": "TIKTOK",
+    "launch_state": "launch_null",
+    "id_month": "2026-10",
+    "n": "9",
+    "filled_match_within_1d": "0"
+   },
+   {
+    "platform": "TIKTOK",
+    "launch_state": "launch_null",
+    "id_month": "2026-11",
+    "n": "41",
+    "filled_match_within_1d": "0"
+   },
+   {
+    "platform": "X",
+    "launch_state": "launch_filled",
+    "id_month": "2026-10",
+    "n": "183",
+    "filled_match_within_1d": "181"
+   },
+   {
+    "platform": "X",
+    "launch_state": "launch_filled",
+    "id_month": "2026-11",
+    "n": "137",
+    "filled_match_within_1d": "136"
+   },
+   {
+    "platform": "X",
+    "launch_state": "launch_null",
+    "id_month": "2026-10",
+    "n": "109",
+    "filled_match_within_1d": "0"
+   },
+   {
+    "platform": "X",
+    "launch_state": "launch_null",
+    "id_month": "2026-11",
+    "n": "183",
+    "filled_match_within_1d": "0"
+   }
+  ]
+ }
+}

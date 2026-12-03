@@ -1,0 +1,37 @@
+id: T-019
+table: mc_prd.dwd_pollo_marketing_kol_post_view_daily_dip
+domain: MKT
+purpose: 自家 KOL 合作内容上线后 0~7 天逐日观看量表（增量分区），用于观察单条或分业务线合作内容的冷启动放量曲线；首周观看量取上线后第 7 天的累计观看（M-MKT-006，S3），不加总逐日新增。
+grain: 一行 = 一条已上线内容在上线后第 days_after_launch（0~7）天的累计与当天新增观看量（主键 kol_post_day_id = kol_post_id:yyyymmdd）
+primary_key: [kol_post_day_id]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: 每日 06:00 更新，保留 10 年；p_date = TO_CHAR(stat_date, 'yyyymmdd')，统计某日或某段日新增时限定 p_date 与 stat_date 双约束；看单条内容 7 天趋势须跨多个 p_date 分区读取
+default_filters:
+  - days_after_launch BETWEEN 0 AND 7
+time_axis: stat_date（观测统计日，UTC+8）；另含 published_date（上线日）与 days_after_launch（0~7）
+key_fields:
+  kol_post_day_id: 主键 = kol_post_id:yyyymmdd
+  kol_post_id: 合作内容 ID，关联 T-018
+  stat_date / published_date: 观测统计日与内容上线日
+  days_after_launch: 上线后第几天 = stat_date - published_date（0~7，上线当天为 0）
+  kol_line: 业务线（X / LONG_VIDEO / SHORT_VIDEO）；日本营销部（JAPAN）不进本表 → D-025
+  social_platform / kol_account_key / owner: 平台规范码、KOL 账号键、负责人
+  view_count: 截至统计日读到的累计观看量（次）；不可跨天 SUM
+  view_increase: 当天新增观看量 = 当天累计 - 前一天累计（前一天无记录为空；X 组手动不定期更新只在更新日跳涨，为 0 不代表没涨；源数值改小时保留负值）
+  like_count: 累计点赞数（仅 coco、KOL Manager 有）
+  view_asof_date: 观看量截至日；早于 stat_date 说明当天来源未更新
+not_for:
+  - 不用于统计日本营销部观看量或全历史累计观看（请用 T-018）。
+  - 严禁把 view_count 跨多个 p_date 相加；首周观看量取第 7 天累计（M-MKT-006、K-123），不加总 view_increase（P-52）。
+traps: [P-46, P-52]
+producer: MaxCompute mc_prd.dwd_pollo_marketing_kol_post_view_daily_dip（由 T-018 每日快照推出，每日 06:00 更新，保留 3650 天）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 15 列完整 Schema 与列注释，确认日本营销部不入本表、KOL Manager 11-17 起存快照、X 组手填跳涨；2026-12-02 复查线上仍为 15 列"
+  - "2026-12-02 实跑：最新分区 20261201（mkt_s2_kol_tables_checks_result.json）"
+  - "S2（2026-12-02）营销域评审人建议：上线后逐日放量用本表（待 DS 评审）"
+  - "2026-12-02 实跑 K-123 上线日 2026-11-17~11-23：404 条，348 条第 7 天有观看，合计 22,498,757 次；KOL Manager 第 7 天读数 187/247 条滞后 1 天（mkt_s3_k123_result.json、mkt_s3_kol_checks_result.json q11）"
+  - "S3（2026-12-02）营销域评审人业务建议：首周观看量取第 7 天累计（待 DS 评审）"

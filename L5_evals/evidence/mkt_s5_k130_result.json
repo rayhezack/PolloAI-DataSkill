@@ -1,0 +1,144 @@
+{
+ "query_id": "K-130",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "snapshot_date": "20261201",
+  "start_date": "2026-11-01",
+  "end_date": "2026-11-30"
+ },
+ "valid_for_current_definition": true,
+ "data": [
+  {
+   "post_type": "ALL",
+   "campaign_name_std": "ALL",
+   "submissions": 161,
+   "qualified_posts": 111,
+   "countable_posts": 93,
+   "countable_views": 21365400,
+   "after_7d_posts": 7,
+   "after_7d_views_reference": 258395,
+   "final_cost_usd": 19216.7,
+   "estimated_pending_usd": 0
+  },
+  {
+   "post_type": "NO_PUBLISHED_AT",
+   "campaign_name_std": "ALL",
+   "submissions": 7,
+   "qualified_posts": 7,
+   "countable_posts": 7,
+   "countable_views": 4028700,
+   "after_7d_posts": 0,
+   "after_7d_views_reference": null,
+   "final_cost_usd": 0,
+   "estimated_pending_usd": null
+  },
+  {
+   "post_type": "campaign",
+   "campaign_name_std": "ALL",
+   "submissions": 126,
+   "qualified_posts": 91,
+   "countable_posts": 86,
+   "countable_views": 20928921,
+   "after_7d_posts": 5,
+   "after_7d_views_reference": 1222,
+   "final_cost_usd": 18680,
+   "estimated_pending_usd": 0
+  },
+  {
+   "post_type": "campaign",
+   "campaign_name_std": "Kling4.0 X Pollo AI",
+   "submissions": 3,
+   "qualified_posts": 3,
+   "countable_posts": 3,
+   "countable_views": 502302,
+   "after_7d_posts": 0,
+   "after_7d_views_reference": null,
+   "final_cost_usd": 50,
+   "estimated_pending_usd": null
+  },
+  {
+   "post_type": "campaign",
+   "campaign_name_std": "Pollo AI Influencer",
+   "submissions": 29,
+   "qualified_posts": 27,
+   "countable_posts": 29,
+   "countable_views": 12749248,
+   "after_7d_posts": 0,
+   "after_7d_views_reference": null,
+   "final_cost_usd": 10470,
+   "estimated_pending_usd": null
+  },
+  {
+   "post_type": "campaign",
+   "campaign_name_std": "Pollo Cinema",
+   "submissions": 31,
+   "qualified_posts": 25,
+   "countable_posts": 10,
+   "countable_views": 127890,
+   "after_7d_posts": 1,
+   "after_7d_views_reference": null,
+   "final_cost_usd": 1025,
+   "estimated_pending_usd": 0
+  },
+  {
+   "post_type": "campaign",
+   "campaign_name_std": "Pollo Motion",
+   "submissions": 8,
+   "qualified_posts": 4,
+   "countable_posts": 3,
+   "countable_views": 12749,
+   "after_7d_posts": 1,
+   "after_7d_views_reference": 813,
+   "final_cost_usd": 10,
+   "estimated_pending_usd": null
+  },
+  {
+   "post_type": "campaign",
+   "campaign_name_std": "Pollo Story",
+   "submissions": 14,
+   "qualified_posts": 3,
+   "countable_posts": 1,
+   "countable_views": 5404,
+   "after_7d_posts": 3,
+   "after_7d_views_reference": 409,
+   "final_cost_usd": 0,
+   "estimated_pending_usd": 0
+  },
+  {
+   "post_type": "campaign",
+   "campaign_name_std": "Pollo X kling4",
+   "submissions": 41,
+   "qualified_posts": 29,
+   "countable_posts": 40,
+   "countable_views": 7531328,
+   "after_7d_posts": 0,
+   "after_7d_views_reference": null,
+   "final_cost_usd": 7125,
+   "estimated_pending_usd": null
+  },
+  {
+   "post_type": "viral",
+   "campaign_name_std": "ALL",
+   "submissions": 35,
+   "qualified_posts": 20,
+   "countable_posts": 7,
+   "countable_views": 436479,
+   "after_7d_posts": 2,
+   "after_7d_views_reference": 257173,
+   "final_cost_usd": 536.7,
+   "estimated_pending_usd": 0
+  },
+  {
+   "post_type": "viral",
+   "campaign_name_std": "Viral",
+   "submissions": 35,
+   "qualified_posts": 20,
+   "countable_posts": 7,
+   "countable_views": 436479,
+   "after_7d_posts": 2,
+   "after_7d_views_reference": 257173,
+   "final_cost_usd": 536.7,
+   "estimated_pending_usd": 0
+  }
+ ]
+}

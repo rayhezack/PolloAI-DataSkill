@@ -1,0 +1,46 @@
+id: T-018
+table: mc_prd.dwd_pollo_marketing_kol_post_dfp
+domain: MKT
+purpose: 自家 KOL 合作内容明细主表（每日全量快照）。整合 X 组、日本营销部（JAPAN，11-23 起拆出）、长视频（YouTube 汇总与 8 月前旧表）及短视频（10 月前 coco、10 月起 KOL Manager）。用于统计自家 KOL 上线条数、KOL 发布账号数（可按时间窗口）、排期中还没发的合作（is_launched = 0，只有 X 组和日本营销部）、花费、观看量与 CPM。短视频只含 Ines 团队 12 人的合作，涉及短视频时须注明（S2）。
+grain: 一行 = 一条自家 KOL 合作内容（主键 kol_post_id = source_system:src_id）；含排期行（is_launched=0）与重复录入行（is_dup_entry=1）
+primary_key: [kol_post_id]
+partition:
+  field: p_date
+  suffix: _dfp
+  read_rule: 每日 05:30 产出全量快照，只取最新单个分区 p_date = TO_CHAR(DATEADD(GETDATE(), -1, 'dd'), 'yyyymmdd')；禁止跨分区 SUM 或 COUNT（P-46）；当天早上未产出时改读前一天分区，并在结果中写明实际快照日；最早快照 20261116，分区保留 365 天
+default_filters:
+  - is_launched = 1      # 仅统计已上线内容，排除排期行（P-46）
+  - is_dup_entry = 0     # 排除同表重复录入及日本营销部跨表重复行（P-46）
+time_axis: published_date（内容上线日期，UTC+8）；观看量截至时间另看 view_asof_date
+key_fields:
+  kol_post_id: 主键 = source_system:src_id
+  source_system: 来源系统（kol_base_x_*、jp_base_x_*、jp_base_ja_*、kol_base_moon/kelsey、youtube_base_main、coco_platform、kol_manager）
+  kol_line: 业务线：X / JAPAN（20261123 起拆出）/ LONG_VIDEO / SHORT_VIDEO → D-025
+  owner / owner_group: 负责人；短视频含 owner_group（英语组 / 多语言组）
+  kol_account_key: KOL 账号键（平台码:账号），按红人去重及与账号库、竞品红人比对用；长视频 Moon/Kelsey 旧表全空
+  kol_name / kol_handle / kol_homepage_url: 红人名称、小写去@账号名与主页链接
+  social_platform: 作品发布平台规范码（X/YOUTUBE/INSTAGRAM/TIKTOK/FACEBOOK/LINKEDIN/THREADS 等，没填保留为空）→ D-026
+  post_url / post_url_key: 作品链接及归一链接（repost 合作多 KOL 共用原帖链接，非唯一键）
+  is_launched / is_dup_entry: 是否已上线（1/0）与是否重复录入（1/0），默认分别限定 1 和 0
+  published_date: 内容上线日期（DATE，UTC+8；比较字符串区间时建议 CAST(published_date AS STRING)）
+  content_form / cooperation_type_raw: 内容形式（VIDEO/POST/ARTICLE）与合作形式原值
+  country_raw / language_raw: 国家原值与语言原值；国家未统一编码，长视频没有国家、日本营销部非 X 平台多为空；按国家统计用 D-028 归属（S3、P-49、DW-19）
+  product_raw / feature_raw / model_raw / promoted_end_raw: 推广产品、功能、模型与端原值（不同来源填充率差异大）；推广功能 feature_raw 归一后为 D-029（K-125），X 组完全没填（DW-24）；推广产品几乎都是 Pollo，模型只有约两成填了
+  cost_usd: 合作花费（USD）：0=免费/置换，空=未填或打包价记在同批另一条上（短视频打包价不分摊）；汇总结果是花费下限（M-MKT-003、P-50、DW-20）；长视频源表没填的价格被记成 0（DW-22）
+  view_count / view_asof_date: 累计观看量（次，X/日本原按千填已乘 1000）及截至日；更新频率跨线差异大（日本部次月 5 号前回填上月、X 组不定期手填）
+  like_count / comment_count / repost_count: 累计点赞、评论、转发数（截至 view_asof_date）。只有短视频（KOL Manager、10 月前 coco）有点赞；评论、转发 11 月全部为空（P-53）
+  cpm_usd: 单条 CPM = cost_usd / view_count × 1000；跨行汇总须在花费和观看都有、观看大于 0 的子集上先 SUM(cost_usd) / SUM(view_count) × 1000，不能直接平均单条 CPM（M-MKT-005、P-51）
+not_for:
+  - 不用于“账号库累计已合作账号数”（请用 T-020；两表范围不同，见 P-47）。
+  - 不用于查询上线后逐日观看走势（请用 T-019）。
+  - 严禁不加说明把本表 cost_usd 和广告域广告花费相加（S1：付费广告口径留在广告域）。
+traps: [P-46, P-47, P-49, P-50, P-51, P-53, P-60]
+producer: MaxCompute mc_prd.dwd_pollo_marketing_kol_post_dfp（每日 05:30 全量快照，保留 365 天）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 41 列完整 Schema 与列注释；2026-12-02 复查线上仍为 41 列，表卡提到的字段都在"
+  - "2026-12-02 实跑快照 20261201：有效内容 21,015 条、5,614 个账号（短视频 14,453、X 3,692、日本营销部 2,114、长视频 756），最早上线 2024-04-13；短视频负责人 12 人（mkt_s2_kol_tables_checks_result.json）"
+  - "S2（2026-12-02）营销域评审人建议：带时间窗口的投入产出与合作 KOL 账号数用本表；短视频按现表范围统计并注明（待 DS 评审）"
+  - "2026-12-02 实跑 K-122 快照 20261201、上线日 2026-11：1,708 条，按 D-028 归属国家分组合计不变；长视频花费为 0 的 44 条中 28 条源表没填（mkt_s3_k122_result.json、mkt_s3_kol_checks_result.json）"
+  - "S3（2026-12-02）营销域评审人业务建议：国家归属、花费下限、KOL CPM 算法（待 DS 评审）"

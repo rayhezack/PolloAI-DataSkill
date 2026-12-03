@@ -1,0 +1,35 @@
+id: T-029
+table: mc_prd.ads_pollo_marketing_competitor_kol_dfp
+domain: MKT
+purpose: 竞品红人比对表（营销需求表四，每日全量快照）。收集与竞品有关的红人账号（含只被提及的），并与红人账号表 T-020 按账号比对，标出我们是否接触过、接触状态和最近合作日，用于统计竞品合作红人数和“竞品合作过、我们从没接触过”的红人缺口。
+grain: 一行 = 一个与竞品有关的红人账号（主键 creator_account_key = 平台码:账号，小写，与 T-020 的 kol_account_key 同格式）
+primary_key: [creator_account_key]
+partition:
+  field: p_date
+  suffix: _dfp
+  read_rule: 每日全量快照，只取最新单个分区，禁止跨分区汇总；分区保留 35 天。2026-11-30 建表，首个快照 20261130（ETL 于 12-01 13:02 写入），日常产出时间待观察；交付写明快照日
+default_filters:
+  - 无默认过滤。is_competitor_coop = 1 表示和竞品合作过（合作等级 A～C，或来自 11-20 人工名单），= 0 表示只被提及（D 级）；竞品合作红人 = is_competitor_coop = 1，缺口 = 竞品合作且 is_contacted = 0，接触过没合作成的单列（S6，K-132）
+time_axis: p_date（快照业务日，与 T-020 同日）；竞品合作帖时间看 first_coop_at_utc / last_coop_at_utc（UTC）
+key_fields:
+  creator_account_key: 主键 = 平台码:账号（小写），与 T-020 kol_account_key 同格式
+  creator_platform / creator_handle / profile_url / full_name: 平台码（目前只有 INSTAGRAM、X）、账号名、主页链接、主页名字
+  follower_count / median_play_count / median_sample_cnt / tier: 粉丝数；Instagram 均播 = 近 12 条 Reels 播放中位数；层级 KOL（均播 ≥ 5 万）/ KOC（2 千～5 万）/ 长尾（< 2 千）/ 样本不足 / 未拉主页 / 待定（X，层级待定）
+  country_code / primary_language / category_raw: 国家两位码（只放资料里直接读到的，大多为空）、主语种、平台类目原值（行业分类二期）
+  is_competitor_coop / best_match_level: 是否与至少一家竞品合作（1 = A～C 级或名单；0 = 只被提及 D 级）与最高合作等级。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）
+  coop_competitors / coop_competitor_cnt / mention_competitors: 合作过的竞品（逗号分隔）、合作竞品数、只被提及的竞品
+  coop_post_cnt / first_coop_at_utc / last_coop_at_utc / last_coop_post_url: 竞品合作帖数及最早、最近合作帖时间（UTC）与链接；11-20 名单来源没有帖子明细
+  is_contacted / match_via / matched_kol_account_keys: 我们是否接触过（T-020 有这个账号，或外链页找到的其他平台账号在 T-020）、命中方式（same_account / linked_channel）与命中的 T-020 账号键
+  contact_status / business_lines / owners / last_cooperation_date: 我们的接触状态（取值同 T-020）、接触过的业务线和负责人、最近一次合作上线日
+  data_sources: 竞品关系来源：crawl（11-25 起自动采集，有帖子明细和合作等级，首次回看近 180 天）/ list_20261120（11-20 人工名单，近半年，没有帖子明细、合作等级未知）
+not_for:
+  - 不能把 median_play_count 和 T-020 的 coop_median_view_count 直接比较（口径不同，P-48）。
+  - 不能用单个快照讲趋势；采集从 11-25 才开始累积，账号数会随采集增长。
+  - 不含竞品红人的逐条内容和播放量（竞品内容矩阵 M-MKT-011 仍无生产表）。
+traps: [P-48, P-59]
+producer: MaxCompute mc_prd.ads_pollo_marketing_competitor_kol_dfp（2026-11-30 建表，每日全量快照，保留 35 天）；口径见飞书《自家 KOL 合作数据交付说明》第七节
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-12-02 复查（营销域重建）：分区 20261130~20261201 共 2 个，线上 35 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"

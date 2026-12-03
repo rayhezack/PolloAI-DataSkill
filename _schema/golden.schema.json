@@ -31,7 +31,7 @@
       "required": ["id", "domain", "status", "question", "expected"],
       "properties": {
         "id": {"type": "string", "pattern": "^GQ-[0-9]{3}$"},
-        "domain": {"enum": ["USR", "PAY", "CRE", "AD", "AGT"]},
+        "domain": {"enum": ["USR", "PAY", "CRE", "AD", "AGT", "MKT"]},
         "status": {"enum": ["draft", "pending_review", "pilot", "verified"]},
         "question": {"type": "string", "minLength": 1},
         "expected": {

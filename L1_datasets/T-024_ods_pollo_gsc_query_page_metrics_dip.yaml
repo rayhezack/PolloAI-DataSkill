@@ -1,0 +1,31 @@
+id: T-024
+table: mc_prd.ods_pollo_gsc_query_page_metrics_dip
+domain: MKT
+purpose: GSC 搜索词×落地页×国家×设备每日明细表，用于分析头部搜索词、品牌词（如 pollo / pollo ai）与非品牌词表现，是营销复盘验证 Google Trends 品牌搜索真伪的核心明细源。
+grain: 一行 = data_date × query × page × country × device（PT 自然日）
+primary_key: [data_date, query, page, country, device]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date = REPLACE(data_date, '-', '')（PT 自然日）；节点每天回刷近 5 天，近 2~3 天 is_final=0 为临时值（P-55）
+default_filters:
+  - 正式复盘/终值口径建议筛选 is_final = 1；含近 2~3 天时须标注临时值（P-55）
+  - 明细不完整（近 31 天覆盖全站 55%~62% 点击、73%~79% 展示，每天 5 万行上限），严禁加总当全站或页面总量（P-54）；接口截掉的是 0 点击的冷门组合，所以截断主要影响展示数（表注释给的范围是 56%~72% 点击、44%~83% 展示）
+time_axis: data_date（美国太平洋时间 PT 自然日，yyyy-mm-dd）；和北京时间日度数据并排时后移一天近似对齐（K-126 的 bj_aligned_date，S4）（P-55）
+key_fields:
+  data_date / is_final / site_url / search_type: 同 T-021
+  query: 用户在 Google 输入的原始搜索词；匿名搜索词（两三个月内搜的人很少）Google 不提供，不在本表；表内没有品牌词标签列，品牌词按 D-032 判定（S4，写法见 K-126）
+  page: 落地页完整 URL（GSC 原值）
+  country / device: ISO alpha-3 小写国家码（usa/jpn/zzz）与设备（DESKTOP/MOBILE/TABLET）
+  clicks / impressions: 展示与点击（因匿名词隐藏及接口每日 5 万行上限，合计远低于全站总量，P-54）
+  ctr / position: 跨行汇总须重算 CTR 与按 impressions 加权平均排名（P-54）
+not_for:
+  - 严禁把本表加总当作全站总量（用 T-021）、分国总量（用 T-022）或落地页总量（用 T-023）。
+traps: [P-54, P-55, P-61]
+producer: MaxCompute mc_prd.ods_pollo_gsc_query_page_metrics_dip（每日回刷近 5 天，单日接口上限 5 万行）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 14 列完整 Schema 与列注释，确认仅覆盖约 56%~72% 点击、44%~83% 展示及每日 5 万行上限"
+  - "2026-12-02 复查（营销域重建）：分区 20260101~20261201 共 335 个，线上 14 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"

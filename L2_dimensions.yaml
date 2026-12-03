@@ -417,3 +417,145 @@ dimensions:
     reviewed_by: DS
     reviewed_at: "2026-12-02"
     evidence: ["CNB：web_client_type 判定（R36），映射表 dim_pollo_common_enum_map_nfn（TRACKING_CLIENT_TYPE：web→PC、h5→H5、mcp→MCP）", "DS 2026-12-02：两个子端都算，全端去重只算一人", "2026-12-02 实跑 20261130（两边各算，剔机器访客和 MCP 程序调用）：访客 PC 45,203、H5 64,447、Web 108,524；登录 PC 29,420、H5 38,705、Web 67,270（含只有 MCP 小组件事件的 713 人）。数仓单归口径登录 PC 28,838、H5 38,066", "数仓创作按任务、付费按人当天子端归属（R37、R36），11/30 实测见 section15_user_metric_cards_result.json CHK-SUBEND-ATTR", "2026-12-02 实跑 20261101（近似判定）：访客 PC 44,242、H5 77,899、UNKNOWN 1,077、Web 122,303", "DS 2026-12-02：创作、付费按行为发生的子端（选 A）", "2026-12-02 实跑 20261130 Web 有效订单（order_web_client）：PC 675 笔 $53,309.90、H5 623 笔 $37,779.87、UNKNOWN 587 笔 $21,971.72，合计 1,885 笔 $113,061.49 = Web 总额"]
+
+  # ---- 营销域（MKT）：营销域评审人 S3 业务建议，待 DS 评审 ----
+  - id: D-025
+    name: KOL 业务线
+    synonyms: [kol_line, 营销业务线, KOL团队, 长视频, 短视频, 日本营销部]
+    expr: kol_line
+    values: {X: "X 组（含该组在 Instagram 等其他平台的合作）", JAPAN: "日本营销部（20261123 分区起独立，此前 Hina/Niko 记在 X；不进 T-019 逐日观看表）", LONG_VIDEO: "长视频（YouTube 上线汇总 + 8 月前 Moon/Kelsey 旧表；没有国家字段）", SHORT_VIDEO: "短视频（10 月前 coco、10 月起 KOL Manager；只含 Ines 团队 12 人）"}
+    applies_to: [T-018, T-019]
+    notes: 跨业务线比较时注明观看更新频率和花费填写率的差异（P-50）。
+    traps: [P-47, P-50]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑快照 20261201、上线日 2026-11：短视频 931、X 组 417、日本营销部 270、长视频 90 条；短视频负责人 12 人（mkt_s3_kol_checks_result.json q9、mkt_s2_kol_tables_checks_result.json）", "S3（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-026
+    name: KOL 发布平台
+    synonyms: [social_platform, KOL平台, 红人发布平台]
+    expr: "T-018/T-019：social_platform；T-020：kol_account_platform"
+    values: {X: X / Twitter, YOUTUBE: YouTube, INSTAGRAM: Instagram, TIKTOK: TikTok, FACEBOOK: Facebook, LINKEDIN: LinkedIn, THREADS: Threads, REDDIT: Reddit, MEDIUM: Medium, SUBSTACK: Substack, NAVER_BLOG: Naver 博客, OTHER: "不在规范清单内的其他平台（如日本 note 博客）"}
+    applies_to: [T-018, T-019, T-020]
+    notes: T-018 源表没填平台时保留为空，不按链接推断，统计时单列空值。T-020 的账号平台另有 PINTEREST 等账号平台码。Earn 和官方社媒的平台字段在 S5 再定。
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-11-27 实查 T-018/T-020 生产列注释；2026-12-02 复查线上字段不变（mkt_s2_kol_tables_checks_result.json）", "S3（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-027
+    name: KOL 接触状态
+    synonyms: [contact_status, 红人状态, 红人合作状态]
+    expr: contact_status
+    values: {COOPERATED: 已合作（已上线）, NEGOTIATING: 沟通中, CONTACTED: 已联系, REJECTED: 拒绝合作, CANCELLED: 取消合作, NOT_CONSIDERED: 不考虑合作, UNREACHABLE: 联系不上, TO_CONTACT: 待联系}
+    applies_to: [T-020]
+    notes: 多来源按进度取最进一步；资源库里非统一写法的状态置空（账号照收），统计时单列空值。
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑快照 20261201：已合作 11,708、已联系 2,737、沟通中 253、状态为空 179 个等（mkt_s3_kol_checks_result.json q10）", "S3（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-028
+    name: KOL 归属国家
+    synonyms: [KOL国家, 红人国家, KOL地区, 日本KOL, 美国KOL]
+    expr: "K-122 的 kol_country：kol_line='JAPAN' 记 JP；kol_line='LONG_VIDEO' 记 LANG:语言；其他线按 country_raw 归一到两位码；区域值记 REGION:原值；没归一上的记 UNMAPPED:原值；空值记 UNKNOWN"
+    values: {两位国家码: "按 country_raw 归一（美国=US/USA/UNITED STATES/美国，日本=JP/JPN/JAPAN/日本 等，映射表见 K-122）；日本营销部整线记 JP", "LANG:xx": "长视频没有国家字段，按内容语言单列参考（如 LANG:en、LANG:ja），不并入任何国家", "REGION:xx": "区域值（北美、SOUTH ASIA、非洲等）单列，不拆到国家", "UNMAPPED:xx": "映射表里还没有的写法，单列并补进 K-122 映射", UNKNOWN: "长视频与日本营销部以外、国家为空的内容"}
+    applies_to: [T-018]
+    notes: 回答“某国 KOL”时给该国两位码的汇总，并列出可能相关但没并入的部分：日本附 LANG:ja 长视频，美国附 LANG:en 长视频与 REGION:北美 / NORTH AMERICA（S3）。数仓统一国家编码后（DW-19）改用标准字段。
+    traps: [P-49]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑 K-122 快照 20261201、上线日 2026-11-01~11-30：1,708 条按归属国家分组后合计不变；JP 286 条、花费下限 18,672.98 USD；US 50 条、5,844 USD；LANG:ja 15 条、9,537 USD；LANG:en 31 条、28,606 USD；UNKNOWN 14 条；UNMAPPED 0 条（补了 CZ 映射）（mkt_s3_k122_result.json）", "S3（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-029
+    name: KOL 推广功能
+    synonyms: [推广功能, 推广项目, 推广内容, feature_raw, KOL推广项目]
+    expr: "K-125 的 feature：feature_raw 按 | ｜ 、 , ， / + & 换行拆成多项，每项按映射归到标准功能"
+    values: {STORY_VIDEO: "Story Video、Pollo Story", CINEMA: Pollo Cinema, RECAST: "Recast、Pollo Recast", AI_INFLUENCER: "AI Influencer、Pollo AI Influencer", MOTION: Pollo Motion, SHORT_DRAMA: Short Drama, DIRECTOR: "Director、Pollo Director", MCP: "MCP、MCP2", AGENT: "Agent、Agent2.0、Pollo Agent 等", MIMIC: "Mimic、Pollo Mimic", MARKETING_STUDIO: "Marketing / Commerce / Creative Studio、Brand Kit", AD_TOOLS: "Photo to Ad(s)、Photo to Video Ads、Clone Video Ads、Product Listing / Showcase", MODEL: "推广具体模型（Seedance、Kling、GPT Image、Happy Horse、Nano Banana、MiniMax 等）", PLAN: "Ultra Plan 等套餐", GENERAL_GENERATION: "视频生成、图片生成、图生视频、图生图、文生视频等通用生成", UGC: UGC, EFFECTS: "特效、Visual Effects", "OTHER:xx": "映射里还没有的写法，看到后补进 K-125", NOT_FILLED: "没填推广功能"}
+    applies_to: [T-018]
+    notes: 一条内容写了几个功能就在每个功能下各算一次，各功能之间不能相加，合计按内容去重（P-60）。X 组完全没填，日本营销部 11 月只填了 25%，按推广功能出数时必须报出没填的条数（DW-24）。营销域评审人 2026-12-02 选“建维度并合并写法”。
+    traps: [P-60]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 勘查快照 20261201：feature_raw 历史 100 多种写法；11 月短视频 929/931、长视频 88/90、日本营销部 68/270、X 组 0/417 有填（mkt_s3_k125_result.json）", "2026-12-02 实跑 K-125：11 月 1,708 条中没填 623 条，其余全部归到标准功能（OTHER 只有 review 4 条）；全部历史归不进标准功能的约 2%", "S3（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-030
+    name: GSC 国家与设备
+    synonyms: [GSC国家, GSC设备, 搜索国家, 搜索设备]
+    expr: "country（三位小写国家码 usa、jpn，zzz 为未知）、device（DESKTOP / MOBILE / TABLET）"
+    values: {country: "ISO 3166-1 alpha-3 小写；和端内两位码对照时要映射（usa↔US、jpn↔JP）", device: "搜索设备：DESKTOP / MOBILE / TABLET，不是 Pollo 的 Web/App 端"}
+    applies_to: [T-022, T-024]
+    notes: 国家×设备表加总等于全站；搜索词表只覆盖部分点击。
+    traps: [P-55]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 复查：太平洋时间 2026-10-30~11-29 国家×设备表加总与全站逐天相等（mkt_s4_gsc_seo_checks_result.json g3）", "S4（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-031
+    name: SEO 页面与语言
+    synonyms: [SEO页面, SEO语言, 落地页语言, locale_code, 语言目录]
+    expr: "SEO 页面日报：normalized_path（保留语言前缀）/ base_path（去语言前缀，跨语言合并）/ locale_code；GSC 落地页表：page 路径第一段是名单里的语言码（ja、es、de、ko、pt、fr、it、ru、tr、ar、zh、id、tw、th、pl、nl、da、nb 等，见 K-127）就归该语言，否则记 en（/m/、/im/ 竞品替代页、/hub/ 博客都是英文）；SEO 页面日报 locale_code 目前只有 en、es、pt、ja、de、ko 六种"
+    values: {locale_code: "en / ja / es / de / ko / pt 等 URL 语言码", base_path: "去掉语言前缀的路径，跨语言合并同一页面用"}
+    applies_to: [T-023, T-025]
+    notes: SEO 页面日报只覆盖飞书 SEO 清单内的 Web 页面（2026-09-01 起）。
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑统计日 2026-11：6 个语言、11,441 个页面（mkt_s4_gsc_seo_checks_result.json s1）", "S4（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-032
+    name: GSC 品牌词
+    synonyms: [品牌词, 品牌搜索, 品牌词搜索, brand query]
+    expr: "LOWER(query) 含 pollo，或命中 polo ai / poloai / ポロai / ポロエーアイ / 폴로ai / поло аи 等拼写和音译变体；去掉 pollos、receta、chicken、frito 等非品牌词（完整写法见 K-126）"
+    values: {品牌词: 命中上述规则, 非品牌词: 其余搜索词（只能在搜索词表覆盖的部分里看，不能用全站减品牌词算）}
+    applies_to: [T-024]
+    notes: 单独的 “polo”（如 polo 衫）不算；发现新写法就补进 K-126 和本维度。营销域北极星候选（品牌词自然搜索点击数）用这个规则。
+    traps: [P-61]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑太平洋时间 2026-10-30~11-29：只认含 pollo 点击 123,756；加变体、去非品牌词后 138,744（+12.1%），日本 +19.1%、美国 +4.5%（mkt_s4_gsc_seo_checks_result.json g8）", "S4（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-033
+    name: SEO 页面分档
+    synonyms: [首页与内容页, 品牌直接进站, SEO内容页, page_group]
+    expr: "CASE WHEN normalized_path = '/' OR normalized_path RLIKE '^/[a-z]{2}/?$' THEN 'home' ELSE 'content' END"
+    values: {home: "各语言首页（/、/ja、/es 等），叫“品牌/直接进站”：混着品牌词搜索和直接输网址、书签、口碑", content: "其余页面，叫“SEO 内容页自然量”", ALL: "两档合计，等于数仓口径"}
+    applies_to: [T-025]
+    notes: 问“SEO 带来多少注册、GMV、LTV”默认给 content 并注明 home；营销复盘看 home（S4）。/home（登录后首页）、/es/sign-up 等站内功能页目前归 content（9 月首访 /home 945 人）；营销域评审人 2026-12-03 要求分档交数仓处理，加页面类型字段（DW-30）。
+    traps: [P-63]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑首访日 2026-09、观测分区 20261201：首页 37,877 人（31.6%）、D30 LTV 2.83 USD、占 D30 GMV 70.3%；内容页 82,050 人、D30 LTV 0.55 USD（mkt_s4_k128_result.json）", "S4（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-034
+    name: Earn 投稿类型与标准活动
+    synonyms: [post_type, campaign_name_std, Earn活动, KOC活动]
+    expr: post_type, campaign_name_std
+    values: {campaign: "定向活动投稿（按 campaign_name_std 聚合）", viral: "爆款激励投稿（campaign_name_std 统一为 Viral）"}
+    applies_to: [T-026]
+    notes: 统计活动用 campaign_name_std，不用原值 campaign_name（历史表有截断和错字，P-58）。
+    traps: [P-58]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑快照 20261201：11 月发布投稿 campaign 126、viral 35（mkt_cards_s5_result.json）", "S5（2026-12-02）营销域评审人业务建议，待 DS 评审"]
+
+  - id: D-035
+    name: 官方社媒账号与平台
+    synonyms: [官媒账号, 官方社媒语种, account_name, lang_region, 官方社媒平台]
+    expr: "账号：T-027 的 account_name（子记录继承父记录，没填记 <未填账号>），对应 T-028 的 lang_region；平台：按帖子链接域名推（K-131）"
+    values: {英语官媒: EN-OFFICIAL, creator: EN-CREATOR, 法语官媒: FR, 德语官媒: DE, 葡语官媒: PT, 西语官媒: ES, 日语官媒: JP, 韩语官媒: KR, 平台: "X、INSTAGRAM、FACEBOOK、YOUTUBE、TIKTOK、LINKEDIN、THREADS，推不出的记 OTHER"}
+    applies_to: [T-027, T-028]
+    notes: 继承父记录后仍有 200 行没有账号，单列为 <未填账号>（DW-23）。官方社媒条目回答时标“未评审”。
+    traps: [P-57]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 勘查快照 20261130 / 20261201（mkt_social_survey_20261202_result.json）", "S5（2026-12-02）营销域评审人业务建议；没有发帖日的帖子降到 5% 以下后再提交 DS 评审"]
+
+  - id: D-036
+    name: 竞品红人关系、层级与竞品
+    synonyms: [竞品合作等级, 竞品红人层级, 合作竞品]
+    expr: "is_competitor_coop / best_match_level（关系）、tier（层级）、coop_competitors（合作竞品，逗号分隔）"
+    values: {竞品合作: "is_competitor_coop = 1，合作等级 A～C 或来自 11-20 人工名单", 只被提及: "is_competitor_coop = 0（D 级），单列，不算竞品合作红人", KOL: "Instagram 均播 ≥ 5 万", KOC: "Instagram 均播 2 千～5 万", 长尾: "Instagram 均播 < 2 千", 样本不足 / 未拉主页 / 待定: "有播放的视频少于 3 条 / 还没拉主页 / X 层级待定"}
+    applies_to: [T-029]
+    notes: 按合作竞品展开时一个账号会出现在多个竞品下，竞品之间不能相加（S6）。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。快照 20261202 竞品帖子：Instagram A 2 / B 1,158 / C 2,063 / D 149 条，X B 165 / C 887 / D 1,860 条。
+    traps: [P-59]
+    status: pending_review
+    owner: 数据组
+    evidence: ["2026-12-02 实跑快照 20261201（mkt_s6_k132_result.json）", "S6（2026-12-02）营销域评审人业务建议；连续 7 个快照稳定后再提交 DS 评审"]

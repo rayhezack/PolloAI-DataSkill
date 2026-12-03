@@ -1,0 +1,374 @@
+{
+ "query_id": "MKT-S4-CHECKS",
+ "executed_at": "2026-12-02",
+ "valid_for_current_definition": true,
+ "results": {
+  "g1_partitions": [
+   {
+    "tbl": "T-016",
+    "earliest_p": 20260101,
+    "latest_p": 20261201,
+    "n_parts": 335,
+    "n_rows": 335
+   },
+   {
+    "tbl": "T-017",
+    "earliest_p": 20260101,
+    "latest_p": 20261201,
+    "n_parts": 335,
+    "n_rows": 203403
+   },
+   {
+    "tbl": "T-018",
+    "earliest_p": 20260101,
+    "latest_p": 20261201,
+    "n_parts": 335,
+    "n_rows": 1538143
+   },
+   {
+    "tbl": "T-019",
+    "earliest_p": 20260101,
+    "latest_p": 20261201,
+    "n_parts": 335,
+    "n_rows": 16798227
+   },
+   {
+    "tbl": "T-020",
+    "earliest_p": 20260901,
+    "latest_p": 20261201,
+    "n_parts": 92,
+    "n_rows": 282891
+   }
+  ],
+  "g2_recent_site": [
+   {
+    "p_date": 20261122,
+    "data_date": "2026-11-22",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 27851,
+    "impressions": 877664,
+    "ctr": 0.0317,
+    "position": 7.46
+   },
+   {
+    "p_date": 20261123,
+    "data_date": "2026-11-23",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 27784,
+    "impressions": 964786,
+    "ctr": 0.0288,
+    "position": 7.33
+   },
+   {
+    "p_date": 20261124,
+    "data_date": "2026-11-24",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 28652,
+    "impressions": 959021,
+    "ctr": 0.0299,
+    "position": 7.22
+   },
+   {
+    "p_date": 20261125,
+    "data_date": "2026-11-25",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 27943,
+    "impressions": 960424,
+    "ctr": 0.0291,
+    "position": 7.35
+   },
+   {
+    "p_date": 20261126,
+    "data_date": "2026-11-26",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 29032,
+    "impressions": 931905,
+    "ctr": 0.0312,
+    "position": 7.46
+   },
+   {
+    "p_date": 20261127,
+    "data_date": "2026-11-27",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 27137,
+    "impressions": 928933,
+    "ctr": 0.0292,
+    "position": 7.54
+   },
+   {
+    "p_date": 20261128,
+    "data_date": "2026-11-28",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 28007,
+    "impressions": 912226,
+    "ctr": 0.0307,
+    "position": 7.89
+   },
+   {
+    "p_date": 20261129,
+    "data_date": "2026-11-29",
+    "is_final": 1,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 27162,
+    "impressions": 967061,
+    "ctr": 0.0281,
+    "position": 8.1
+   },
+   {
+    "p_date": 20261130,
+    "data_date": "2026-11-30",
+    "is_final": 0,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 26159,
+    "impressions": 1015104,
+    "ctr": 0.0258,
+    "position": 8.07
+   },
+   {
+    "p_date": 20261201,
+    "data_date": "2026-12-01",
+    "is_final": 0,
+    "site_url": "https://pollo.ai/",
+    "search_type": "web",
+    "clicks": 15503,
+    "impressions": 592757,
+    "ctr": 0.0262,
+    "position": 7.74
+   }
+  ],
+  "g3_consistency": [
+   {
+    "days": 31,
+    "site_clicks": 753645,
+    "site_impr": 26244158,
+    "cd_clicks": 753645,
+    "cd_impr": 26244158,
+    "cd_max_day_click_diff": 0,
+    "cd_max_day_impr_diff": 0,
+    "page_clicks": 762123,
+    "page_impr": 27791007,
+    "qp_clicks": 435430,
+    "qp_impr": 19737258,
+    "qp_max_rows_per_day": 50000,
+    "qp_click_share_min": 0.5507,
+    "qp_click_share_max": 0.615,
+    "qp_impr_share_min": 0.7292,
+    "qp_impr_share_max": 0.7814
+   }
+  ],
+  "g6_brand_split": [
+   {
+    "bucket": "non_brand",
+    "queries": 107734,
+    "clicks": 300032,
+    "impressions": 16437674
+   },
+   {
+    "bucket": "pollo_brand",
+    "queries": 917,
+    "clicks": 123708,
+    "impressions": 3043385
+   },
+   {
+    "bucket": "pollo_food_or_other_brand",
+    "queries": 52,
+    "clicks": 48,
+    "impressions": 10548
+   },
+   {
+    "bucket": "variant_polo_ai",
+    "queries": 42,
+    "clicks": 11642,
+    "impressions": 245651
+   }
+  ],
+  "g8_brand_rule_compare": [
+   {
+    "cty": "other",
+    "all_clicks": 358712,
+    "all_impr": 17262142,
+    "r0_clicks": 87177,
+    "r0_impr": 2487179,
+    "r1_clicks": 95940,
+    "r1_impr": 2703888,
+    "added_variant_clicks": 8810,
+    "removed_nonbrand_clicks": 47
+   },
+   {
+    "cty": "jpn",
+    "all_clicks": 51621,
+    "all_impr": 804885,
+    "r0_clicks": 31407,
+    "r0_impr": 379674,
+    "r1_clicks": 37399,
+    "r1_impr": 434511,
+    "added_variant_clicks": 5992,
+    "removed_nonbrand_clicks": 0
+   },
+   {
+    "cty": "usa",
+    "all_clicks": 25097,
+    "all_impr": 1670231,
+    "r0_clicks": 5172,
+    "r0_impr": 187080,
+    "r1_clicks": 5405,
+    "r1_impr": 191668,
+    "added_variant_clicks": 234,
+    "removed_nonbrand_clicks": 1
+   },
+   {
+    "cty": "ALL",
+    "all_clicks": 435430,
+    "all_impr": 19737258,
+    "r0_clicks": 123756,
+    "r0_impr": 3053933,
+    "r1_clicks": 138744,
+    "r1_impr": 3330067,
+    "added_variant_clicks": 15036,
+    "removed_nonbrand_clicks": 48
+   }
+  ],
+  "s1_seo_overview": [
+   {
+    "locale_code": "de",
+    "pages": 2301,
+    "pv": 164621,
+    "reg_users": 2980,
+    "pay_d0": 35,
+    "gmv_d0": 1662.35,
+    "gmv_d30": 2810.65,
+    "gmv_all": 2810.65
+   },
+   {
+    "locale_code": "en",
+    "pages": 2596,
+    "pv": 3589511,
+    "reg_users": 79050,
+    "pay_d0": 599,
+    "gmv_d0": 35444.28,
+    "gmv_d30": 70040.34,
+    "gmv_all": 70040.34
+   },
+   {
+    "locale_code": "es",
+    "pages": 986,
+    "pv": 1829156,
+    "reg_users": 26202,
+    "pay_d0": 72,
+    "gmv_d0": 3069.27,
+    "gmv_d30": 4851.22,
+    "gmv_all": 4851.22
+   },
+   {
+    "locale_code": "ja",
+    "pages": 2292,
+    "pv": 4475911,
+    "reg_users": 5053,
+    "pay_d0": 92,
+    "gmv_d0": 8238.6,
+    "gmv_d30": 14957.69,
+    "gmv_all": 14957.69
+   },
+   {
+    "locale_code": "ko",
+    "pages": 950,
+    "pv": 423432,
+    "reg_users": 2609,
+    "pay_d0": 54,
+    "gmv_d0": 2878.28,
+    "gmv_d30": 5544.12,
+    "gmv_all": 5544.12
+   },
+   {
+    "locale_code": "pt",
+    "pages": 2316,
+    "pv": 304453,
+    "reg_users": 9907,
+    "pay_d0": 31,
+    "gmv_d0": 1562.39,
+    "gmv_d30": 2082.21,
+    "gmv_all": 2082.21
+   },
+   {
+    "locale_code": "ALL",
+    "pages": 11441,
+    "pv": 10787084,
+    "reg_users": 125801,
+    "pay_d0": 883,
+    "gmv_d0": 52855.18,
+    "gmv_d30": 100286.22,
+    "gmv_all": 100286.22
+   }
+  ],
+  "s2_seo_maturity": [
+   {
+    "first_visit_month": 202609,
+    "days": 30,
+    "reg_users": 119927,
+    "pay_d0": 822,
+    "pay_d30": 1182,
+    "pay_all": 1294,
+    "gmv_d0": 62888.31,
+    "gmv_d30": 152239.61,
+    "gmv_all": 208495.14,
+    "min_stat": 20260901,
+    "max_stat": 20260930
+   },
+   {
+    "first_visit_month": 202610,
+    "days": 31,
+    "reg_users": 119098,
+    "pay_d0": 791,
+    "pay_d30": 1112,
+    "pay_all": 1144,
+    "gmv_d0": 51276.15,
+    "gmv_d30": 106844.22,
+    "gmv_all": 134076.06,
+    "min_stat": 20261001,
+    "max_stat": 20261031
+   },
+   {
+    "first_visit_month": 202612,
+    "days": 1,
+    "reg_users": 4379,
+    "pay_d0": 42,
+    "pay_d30": 42,
+    "pay_all": 42,
+    "gmv_d0": 2364.68,
+    "gmv_d30": 2364.68,
+    "gmv_all": 2364.68,
+    "min_stat": 20261201,
+    "max_stat": 20261201
+   },
+   {
+    "first_visit_month": 202611,
+    "days": 30,
+    "reg_users": 125801,
+    "pay_d0": 883,
+    "pay_d30": 1204,
+    "pay_all": 1204,
+    "gmv_d0": 52855.18,
+    "gmv_d30": 100286.22,
+    "gmv_all": 100286.22,
+    "min_stat": 20261101,
+    "max_stat": 20261130
+   }
+  ]
+ }
+}
