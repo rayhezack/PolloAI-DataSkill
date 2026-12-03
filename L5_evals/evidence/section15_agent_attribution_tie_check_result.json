@@ -1,0 +1,51 @@
+{
+ "run_at": "2026-12-03",
+ "period": "20261101~20261130",
+ "note": "复刻订单来源证据 Agent 归因：付款前最后一次提交那一刻的构成；以及最后一次提交是账单页点击的 Web 订单中，点击前当天有 Agent 曝光的数量",
+ "last_moment": [
+  {
+   "end_type": "App",
+   "last_moment_type": "1 条提交，来自非 Agent 付费墙",
+   "orders": 14845,
+   "attributed_orders": 0
+  },
+  {
+   "end_type": "App",
+   "last_moment_type": "1 条提交，来自 Agent（归因）",
+   "orders": 11347,
+   "attributed_orders": 11347
+  },
+  {
+   "end_type": "App",
+   "last_moment_type": "1 条提交，没有会话 ID（账单页点击）",
+   "orders": 257,
+   "attributed_orders": 0
+  },
+  {
+   "end_type": "Web",
+   "last_moment_type": "1 条提交，来自非 Agent 付费墙",
+   "orders": 25025,
+   "attributed_orders": 0
+  },
+  {
+   "end_type": "Web",
+   "last_moment_type": "1 条提交，没有会话 ID（账单页点击）",
+   "orders": 4606,
+   "attributed_orders": 0
+  },
+  {
+   "end_type": "Web",
+   "last_moment_type": "1 条提交，来自 Agent（归因）",
+   "orders": 1634,
+   "attributed_orders": 1634
+  }
+ ],
+ "billing_last_web": [
+  {
+   "billing_last_orders": 4606,
+   "with_agent_billing_page_before": 38,
+   "with_agent_popup_before": 32,
+   "with_any_agent_before": 53
+  }
+ ]
+}

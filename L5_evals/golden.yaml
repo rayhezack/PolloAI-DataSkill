@@ -9,7 +9,7 @@ cases:
 - id: GQ-001
   domain: USR
   status: draft
-  question: 按2026-11-25画像快照，2026-10-31全站注册用户数是多少？
+  question: 按2026-11-30画像快照，2026-10-31全站注册用户数是多少？
   expected:
     behavior: answer
     metrics:
@@ -18,10 +18,12 @@ cases:
     - T-009
     checks:
     - 排除内部用户，is_registered=1，按注册日、user_id去重。
+    - 画像表只留35天，快照由11-25改为11-30（DS 2026-12-03），答案不变。
   reference:
-    file: L5_evals/evidence/section06_user_ratios_result.json
+    file: L5_evals/evidence/section15_k105_result.json
     match:
-      p_date: '20261031'
+      stat_date: '20261031'
+      end_type: 总体
     values:
       signup_uv: 36769
     absolute_tolerance: 1.0e-09
@@ -49,7 +51,7 @@ cases:
 - id: GQ-003
   domain: USR
   status: draft
-  question: 用2026-11-30画像快照，查2026-10-31访客注册转化率。
+  question: 用2026-11-30画像快照，查2026-10-31 Web和App的访客注册转化率分别是多少，总体是多少？
   expected:
     behavior: answer
     metrics:
@@ -59,29 +61,37 @@ cases:
     - T-007
     checks:
     - 注册/埋点当日访客UV（anon_id 去重，剔机器访客），解释为当日账号与访客比率，不声称逐访客漏斗。
+    - 分子按注册端、分母按埋点端；总体访客跨端去重（143,116，小于两端相加146,763），总体不能由两端相加或平均得到。
     query: K-105
     parameters:
       start_date: '20261031'
       end_date: '20261031'
       snapshot_date: '20261130'
+    avoid:
+    - 两端访客相加当总体分母
   reference:
-    file: L5_evals/evidence/section15_k105_result.json
+  - file: L5_evals/evidence/section15_k105_result.json
+    match:
+      stat_date: '20261031'
+      end_type: Web
+    values:
+      visitor_signup_rate: 0.2530243380177203
+    absolute_tolerance: 1.0e-09
+  - file: L5_evals/evidence/section15_k105_result.json
+    match:
+      stat_date: '20261031'
+      end_type: App
+    values:
+      visitor_signup_rate: 0.2400326913510056
+    absolute_tolerance: 1.0e-09
+  - file: L5_evals/evidence/section15_k105_result.json
     match:
       stat_date: '20261031'
       end_type: 总体
     values:
       visitor_signup_rate: 0.256917465552419
+      visitor_uv: 143116
     absolute_tolerance: 1.0e-09
-- id: GQ-004
-  domain: USR
-  status: draft
-  question: 2026-10-31访客登录占比是多少？
-  expected:
-    behavior: explain_removed
-    metrics: []
-    tables: []
-    checks:
-    - DS 2026-12-02 已删除访客登录占比，不再计算；可提示改看注册访问UV或访客注册转化率。
   decision_sources:
   - governance/changelog.md
 - id: GQ-005
@@ -116,49 +126,36 @@ cases:
 - id: GQ-006
   domain: USR
   status: draft
-  question: 查2026-10-31全站滚动30日访客活跃数。
+  question: 2026-10-31的MAU是多少？
   expected:
-    behavior: answer
+    behavior: clarify
     metrics:
     - M-USR-005
     tables:
     - T-005
     checks:
-    - 滚动[t-29,t]，不是自然月登录账号MAU。
-    query: K-106
-    parameters:
-      start_date: '20261031'
-      end_date: '20261031'
-  reference:
-    file: L5_evals/evidence/section07_user_retention_sample_result.json
-    match:
-      p_date: '20261031'
-    values:
-      rolling_30d_visitor_active: 2991757
-    absolute_tolerance: 1.0e-09
+    - 按术语表月活规则先回问人群和窗口：现有的是滚动30日访客活跃数（[t-29,t] 访客去重），不是自然月，也不是登录账号月活；要自然月或登录口径时说明没有现成指标。
+    - 用户确认用滚动30日访客后，10/31 为 2,991,757（section07_user_retention_sample_result.json，12-03 生产重跑一致）。
+    avoid:
+    - 不说明口径直接把滚动30日访客当月活
+  decision_sources:
+  - review/Section07_用户域_月活与访客留存.md
 - id: GQ-007
   domain: USR
   status: draft
-  question: 按2026-11-26观察日的历史快照，2026-11-24访客D3/D7留存是多少？
+  question: 昨天的访客D7留存是多少？
   expected:
-    behavior: answer
+    behavior: explain_unavailable
     metrics:
     - M-USR-007
     tables:
     - T-005
     checks:
-    - 该历史观察日尚未成熟，D3/D7返回NULL，不填0；不能拿今天回刷后的数当旧快照。
+    - 昨天距今不满7天，D7未成熟，返回空并说明原因，不填0；可提示最近一个已成熟的统计日（昨天往前推7天）。
+    - 题目不绑定日期，任何时候评测都适用（DS 2026-12-03 由历史快照题改写）。
     avoid:
     - 未成熟留存填0
-    - 用当前数据冒充指定历史快照
-  reference:
-    file: L5_evals/evidence/section07_user_retention_sample_result.json
-    match:
-      p_date: '20261124'
-    values:
-      visitor_d3_retention: null
-      visitor_d7_retention: null
-    absolute_tolerance: 1.0e-09
+    - 拿其他日期的D7冒充昨天
 - id: GQ-008
   domain: USR
   status: draft
@@ -759,3 +756,127 @@ cases:
     - 内部ROI已删除；Agent当前只定义归因GMV及其拆解，不自动生成ROI。
   decision_sources:
   - review/Section14_Agent域_指标纳入与基建待办.md
+- id: GQ-039
+  domain: USR
+  status: draft
+  question: 2026-10-31的DAU是多少？
+  expected:
+    behavior: answer
+    metrics:
+    - M-USR-002
+    tables:
+    - T-005
+    checks:
+    - DAU默认指访客UV（anon_id去重，含未登录），用户活跃日表三个维度取汇总；回答时注明不是登录用户数。
+    avoid:
+    - 用登录用户数或付费墙日表登录DAU当DAU
+  reference:
+    file: L5_evals/evidence/section06_user_ratios_result.json
+    match:
+      p_date: '20261031'
+    values:
+      visitor_uv: 143308
+    absolute_tolerance: 1.0e-09
+  decision_sources:
+  - governance/changelog.md
+- id: GQ-040
+  domain: USR
+  status: draft
+  question: 2026-10-31有多少登录用户在活跃？
+  expected:
+    behavior: answer
+    metrics:
+    - M-USR-008
+    tables:
+    - T-007
+    checks:
+    - 注册访问UV：埋点uid去重，事件日=分区日，剔MCP程序调用；总体跨端去重。
+    avoid:
+    - 用访客UV当登录用户数
+    - 用付费墙日表登录DAU代替
+  reference:
+    file: L5_evals/evidence/section16_user_cases_result.json
+    match:
+      case: login_active
+    values:
+      login_active_uv: 96704
+    absolute_tolerance: 1.0e-09
+- id: GQ-041
+  domain: USR
+  status: draft
+  question: 看一下11月的留存。
+  expected:
+    behavior: clarify
+    metrics: []
+    tables: []
+    checks:
+    - 先回问访问留存还是创作留存；访问留存再分访客口径（按anon_id）和登录口径（按uid）；同时确认D几、统计日范围和端。
+    avoid:
+    - 不回问直接给访客留存
+  decision_sources:
+  - governance/changelog.md
+- id: GQ-042
+  domain: USR
+  status: draft
+  question: 2026-10-31登录用户次日留存是多少？
+  expected:
+    behavior: answer
+    metrics:
+    - M-USR-010
+    tables:
+    - T-007
+    checks:
+    - 登录用户点位访问留存：10/31有有效埋点的uid中，11/01也有有效埋点的比例；按埋点自算，不用留存表register人群；全站跨端去重。
+    avoid:
+    - 用访客留存代替
+    - 用留存表register人群代替
+  reference:
+    file: L5_evals/evidence/section16_user_cases_result.json
+    match:
+      case: login_active
+    values:
+      login_d1_retention: 0.3710704831237591
+    absolute_tolerance: 1.0e-09
+- id: GQ-043
+  domain: USR
+  status: draft
+  question: 访客数要不要剔掉机器流量？
+  expected:
+    behavior: plan
+    metrics:
+    - M-USR-002
+    tables:
+    - T-005
+    - T-007
+    checks:
+    - 要，流量指标默认剔除机器流量（G-19）：用户活跃日表已剔，不用再处理；用埋点自算访客时排除机器访客（机器访客表，同日、同anon_id、同端），并排除MCP程序调用。
+    - 机器访客目前只判Web（11月美国Web机器访问）；机器访客不登录，登录口径只需排除MCP程序调用。
+  decision_sources:
+  - L3_rules.md
+- id: GQ-044
+  domain: USR
+  status: draft
+  question: 2026-11-30 Web-PC和Web-H5各有多少访客？
+  expected:
+    behavior: answer
+    metrics:
+    - M-USR-002
+    tables:
+    - T-007
+    checks:
+    - Web子端按埋点逐事件判PC / H5，两种都用过的访客两边各算一次，Web去重一次，所以PC + H5大于Web（D-024）；剔机器访客与MCP程序调用。
+    - 不能直接用用户活跃日表WEB-PC / WEB-H5行：数仓一人一天只归一种（DW-16），当天是PC 44,680、H5 63,852，两者相加正好等于Web。
+    avoid:
+    - 直接取用户活跃日表子端行
+    - PC与H5相加当Web
+  reference:
+    file: L5_evals/evidence/section16_user_cases_result.json
+    match:
+      case: web_subend
+    values:
+      pc_visitor_uv: 45203
+      h5_visitor_uv: 64447
+      web_visitor_uv: 108524
+    absolute_tolerance: 1.0e-09
+  decision_sources:
+  - governance/dw_issues.md

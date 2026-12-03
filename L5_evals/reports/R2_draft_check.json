@@ -1,21 +1,21 @@
 {
   "suite_status": "draft",
-  "cases": 38,
+  "cases": 43,
   "domains": {
-    "USR": 8,
+    "USR": 13,
     "PAY": 8,
     "CRE": 6,
     "AD": 8,
     "AGT": 8
   },
   "expected_behaviors": {
-    "answer": 21,
-    "explain_removed": 3,
-    "clarify": 3,
-    "plan": 10,
-    "explain_unavailable": 1
+    "answer": 23,
+    "clarify": 5,
+    "explain_unavailable": 2,
+    "plan": 11,
+    "explain_removed": 2
   },
-  "stored_value_checks": 23,
+  "stored_value_checks": 29,
   "agent_evaluation_run": false,
   "note": "Only structure, references and stored values checked; no Agent accuracy or R3 result.",
   "errors": [],

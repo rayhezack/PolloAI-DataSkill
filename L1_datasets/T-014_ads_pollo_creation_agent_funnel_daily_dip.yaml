@@ -27,6 +27,7 @@ key_fields:
   credit_insufficient_uv / credit_insufficient_share: 积分不足，目前恒为空（数仓待办）
   adoption_mature_flag: 采纳指标是否已成熟（日期早于取数日为 1）
 not_for:
+  - Agent 访问用户数（agent_visit_uv）：只认 Web 的 agent 页，少算 motion、marketing-studio（DS 2026-12-03，数仓待办 DW-35）；Agent 访问及以它为分母的比率用埋点自算（M-AGT-001）
   - 跨日把用户数直接相加当期间去重人数（是人·天）
   - 用表里的比率列做周/月平均：先汇总原子列再相除
   - 积分不足、下载作品数/次数：当前为空

@@ -1,0 +1,15 @@
+{
+ "run_at": "2026-12-03",
+ "timezone": "Asia/Shanghai",
+ "purpose": "题库用户域补充题标准答案（DS 2026-12-03 同意补题）",
+ "sources": {
+  "login": "L5_evals/evidence/section16_user_login_active_retention.sql（12-03 实跑，与 section15_user_metric_cards_result.json M-USR-008 / M-USR-010 的 12-01 结果一致）",
+  "web_subend": "D-024 埋点自算，取自 section15_user_metric_cards_result.json DIM-WEB-CLIENT 12-02 实跑（剔机器访客与 MCP 程序调用）",
+  "web_subend_dw_single": "对照：L5_evals/evidence/section16_user_web_subend.sql 12-03 实跑，用户活跃日表 WEB-PC / WEB-H5 行（数仓一人一天只归一种，DW-16），不是知识库口径"
+ },
+ "data": [
+  {"case": "login_active", "stat_date": "20261031", "login_active_uv": 96704, "retained_d1": 35884, "login_d1_retention": 0.3710704831237591},
+  {"case": "web_subend", "stat_date": "20261130", "pc_visitor_uv": 45203, "h5_visitor_uv": 64447, "web_visitor_uv": 108524},
+  {"case": "web_subend_dw_single", "stat_date": "20261130", "pc_visitor_uv": 44680, "h5_visitor_uv": 63852, "web_visitor_uv": 108532}
+ ]
+}

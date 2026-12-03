@@ -48,6 +48,7 @@ PAY_SQL = {
     "M-PAY-025": ("K-120", "`paydate_refund_usd`"), "M-PAY-026": ("K-120", "`paydate_refund_rate`"),
     "M-PAY-027": ("K-120", "`paydate_net_gmv_usd`"), "M-PAY-019": ("K-121", "`subscribed_users`"),
 }
+LAST_SQL = [None]  # 支付域分析工具卡：证据写“同上”时沿用
 PAY_DETAIL = {"M-PAY-001", "M-PAY-002", "M-PAY-003", "M-PAY-004"}  # iOS / Android 明细另见 K-116
 
 
@@ -84,7 +85,7 @@ def load_templates():
         s = open(f, encoding="utf-8").read()
         k = Path(f).stem
         st = re.search(r"status: (\w+)", s).group(1)
-        if st != "pilot" and k not in ("K-118", "K-119", "K-120", "K-121"):
+        if st == "deprecated":
             continue
         head = "\n".join(line for line in s.splitlines() if line.startswith("--"))
         ids = ids_in(head)
@@ -115,6 +116,14 @@ def tpl_ref(tpl, keys):
 
 def pay_card(m, tables, tpl):
     i = m["id"]
+    if i not in PAY_SQL:  # 不在取数模板里的卡（如分析工具新增）：指向证据里写的 SQL 文件
+        ev = " ".join(str(e) for e in (m.get("evidence") or []))
+        paths = re.findall(r"analysis/sql/[^\s，、）)]+?\.sql", ev)
+        if paths:
+            LAST_SQL[0] = paths[0]
+        elif "同上" in ev and LAST_SQL[0]:  # 证据写“同上”时沿用上一张卡的 SQL
+            paths = [LAST_SQL[0]]
+        PAY_SQL[i] = (None, f"[{paths[0]}](../{paths[0]})" if paths else "**缺：只有指标卡公式**")
     k, col = PAY_SQL[i]
     filters = "；".join(m.get("filters") or [])
     filters = (filters + "；" if filters else "") + "端：Web / App / 总体（G-20），App = iOS + Android，未知单列计入总体"
@@ -135,7 +144,7 @@ def pay_card(m, tables, tpl):
     rows.append(("实跑", run))
     if m.get("synonyms"):
         rows.append(("用户这样问也指它", "、".join(m["synonyms"])))
-    sql = f"{tpl_ref(tpl, [k])}，取 {col}"
+    sql = f"{tpl_ref(tpl, [k])}，取 {col}" if k else f"分析工具 SQL：{col}"
     if i in PAY_DETAIL:
         sql += f"；iOS / Android 明细用 {tpl_ref(tpl, ['K-116'])}"
     rows.append(("取数 SQL", sql))

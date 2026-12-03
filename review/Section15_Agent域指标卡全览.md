@@ -8,6 +8,14 @@
 
 ## 多人评审怎么看（2026-12-02）
 
+**评审进度（2026-12-03）**：支付链路 13 张卡（一、二节）DS 与同事评审通过，以现行归因逻辑为准：
+
+- Agent 访问：Web 浏览 agent、motion、marketing-studio，App 浏览 agentV2Chat、aiAgentChat 或导航栏点 Agent 标签（数仓待办 DW-35，知识库自算）；
+- 归因：付款前、同一天同一端最后一次提交来自 Agent 付费墙；最后一次是账单页点击时看点击前最近一次曝光（数仓待办 DW-36，知识库用模板 K-135 补算）；
+- App 的 Agent 曝光按付费墙功能码 ai_agent 识别，积分包页等页面弹出的也算，维持现状。
+
+创作链路（三节起）待评审。
+
 - **已由 DS 定的**：口径来源（两份 Agent 链路文档）、同名卡加“Agent”前缀、转化率写明环节、所有指标按 Web / App / 总体给。这些不用再讨论。
 - **请评审的**：每张卡的含义和算法是否符合业务理解、名称和“用户这样问也指它”是否顺口、6 个草稿要不要等数仓补齐后上线、下面“数仓待办”的优先级。
 - **生产口径**：Agent 支付漏斗日报每个原子指标在数仓代码里怎么算，逐层写在 [Agent 支付日报生产口径](Section15_Agent支付日报生产口径.md)，末节列了 8 个需要评审判断的口径选择。
@@ -36,7 +44,7 @@
 
 参考 SQL 只算 Web（事件、订单都限 web）。日报的 App 和总体还含 App 付费墙（`sub_start_expose` 且 `sub_feature_code` = ai_agent）归因的订单：11/30 Web $1,666.51、App $9,006.97、总体 $10,673.48。拿参考 SQL 和总体或 App 数比，差距来自这里。
 
-**两端相加不等于总体。** 11/30 Agent 访问 Web 6,875 + App 7,216 = 14,091，总体 12,053：有 2,040 人同日两端都有访问，其中 1,902 人两边是同一个访客 ID，基本是安卓 App 里嵌的 Agent 网页被上报成了 Web。DS 2026-12-02 定：App 内嵌网页属于 App，已交数仓（DW-17）；修好前 Agent 的 Web 分端含这部分 App 用户。总体一律取汇总行，不把两端相加。
+**两端相加不等于总体。** 11/30 Agent 访问（数仓日报口径）Web 6,875 + App 7,216 = 14,091，总体 12,053：有 2,040 人同日两端都有访问，其中 1,902 人两边是同一个访客 ID，基本是安卓 App 里嵌的 Agent 网页被上报成了 Web。DS 2026-12-02 定：App 内嵌网页属于 App，已交数仓（DW-17）；修好前 Agent 的 Web 分端含这部分 App 用户。总体一律取汇总行，不把两端相加。
 
 其他请留意：
 
@@ -76,23 +84,23 @@
 
 | 指标 | 状态 | 实跑 |
 |---|---|---|
-| Agent 归因 GMV | 可试用 | 11/30 Web $1,666.51；App $9,006.97；总体 $10,673.48 |
-| Agent 访问率 | 可试用 | 11/30 Web 10.11%；App 27.94%；总体 13.85% |
-| 付费墙触达率 | 可试用 | 11/30 Web 47.39%；App 69.53%；总体 68.36% |
+| Agent 归因 GMV | 可试用 | 11/30 Web $1,725.23；App $9,006.97；总体 $10,732.20 |
+| Agent 访问率 | 可试用 | 11/30 Web 10.80%；App 29.82%；总体 14.97% |
+| 付费墙触达率 | 可试用 | 11/30 Web 44.86%；App 65.12%；总体 63.78% |
 | Agent 付费墙提交率 | 可试用 | 11/30 Web 6.97%；App 15.87%；总体 12.39% |
-| Agent 提交支付率 | 可试用 | 11/30 Web 17.62%；App 43.09%；总体 37.51% |
-| Agent ARPPU | 可试用 | 11/30 Web $41.66；App $26.26；总体 $27.87 |
-| Agent 曝光支付率 | 可试用 | 11/30 Web 1.23%；App 6.84%；总体 4.65% |
-| Agent 收入占比 | 可试用 | 11/30 Web 1.47%；App 24.12%；总体 7.10% |
-| Agent 访问用户数 | 可试用 | 11/30 Web 6,875；App 7,216；总体 12,053 |
+| Agent 提交支付率 | 可试用 | 11/30 Web 18.06%；App 43.09%；总体 37.61% |
+| Agent ARPPU | 可试用 | 11/30 Web $42.08；App $26.26；总体 $27.95 |
+| Agent 曝光支付率 | 可试用 | 11/30 Web 1.26%；App 6.84%；总体 4.66% |
+| Agent 收入占比 | 可试用 | 11/30 Web 1.53%；App 24.12%；总体 7.14% |
+| Agent 访问用户数 | 可试用 | 11/30 Web 7,263；App 7,704；总体 12,919 |
 | 付费墙曝光用户数 | 可试用 | 11/30 Web 3,258；App 5,017；总体 8,240 |
 | 付费墙提交用户数 | 可试用 | 11/30 Web 227；App 796；总体 1,021 |
-| Agent 支付用户数 | 可试用 | 11/30 Web 40；App 343；总体 383 |
-| Agent 归因订单数 | 可试用 | 11/30 Web 47；App 415；总体 462 |
+| Agent 支付用户数 | 可试用 | 11/30 Web 41；App 343；总体 384 |
+| Agent 归因订单数 | 可试用 | 11/30 Web 48；App 415；总体 463 |
 | Agent 成功创作用户数 | 可试用 | 11/30 Web 902；App 1,207；总体 2,107 |
 | Agent 使用用户数 | 可试用 | 11/30 Web 4,315；App 6,776；总体 11,022 |
 | Agent 使用渗透率 | 可试用 | 11/30 Web 6.34%；App 26.23%；总体 12.66% |
-| 发消息率 | 可试用 | 11/30 Web 62.76%；App 93.90%；总体 91.45% |
+| 发消息率 | 可试用 | 11/30 Web 59.47%；App 87.97%；总体 85.35% |
 | 发起生成用户数 | 可试用 | 11/30 Web 939；App 1,251；总体 2,188 |
 | 生成发起率 | 可试用 | 11/30 Web 21.76%；App 18.46%；总体 19.85% |
 | Agent 生成成功率（用户） | 可试用 | 11/30 Web 96.06%；App 96.48%；总体 96.30% |
@@ -129,30 +137,169 @@
 | Agent 首次使用留存（D1 / D7 / D30） | 可试用 | 首次使用日 11/20（总体）：D1 2.95%（217 人），D7 0.18%（13 人），D30 未满为空 |
 | Agent 7 天内留存 | 可试用 | 首次使用日 11/20（总体）：7 天内 5.05%（372 人） |
 
+## Agent 支付怎么归因（给业务的说明）
+
+**一句话**：一笔订单算 Agent 带来的，要求用户**付款前最后一次点“提交订阅”的那个付费墙，是在 Agent 里弹出的**；同一天、同一端才算。Agent 归因 GMV、Agent 归因订单数、Agent 支付用户数都按这条规则数。
+
+**数仓怎么判定**（订单来源证据 `dwd_pollo_transaction_order_source_dip` 的 `is_agent_attributed`，与 DS《Agent付费链路》参考 SQL 一致）：
+
+1. **先圈订单**：当天的有效订单、实付大于 0、主动付费（首订、重新订阅、升级、周期重置、降级、积分包）。自动续费、API 不参与。
+2. **找付款前最后一次提交**：同一用户、同一端（Web 订单看 Web 端的提交，App 订单看 App 端的提交）、支付当天、不晚于付款时刻的所有“提交订阅”（`sub_submit`、`refresh_billing_click`），只取最晚的那一刻。
+3. **看这次提交来自哪个付费墙**：每次付费墙弹出都有一个会话 ID（`sub_start_id`），提交会带上它。用会话 ID 找回当天、不晚于提交的那次付费墙曝光，如果这次曝光是 Agent 付费墙，就归因给 Agent。
+   - Web 的 Agent 付费墙：在 agent 页面弹出的付费墙（`sub_start`），或从 agent 页跳到账单页 / 定价页；
+   - App 的 Agent 付费墙：功能码为 ai_agent 的付费墙（`sub_start_expose` 且 `sub_feature_code = 'ai_agent'`），不看在哪个页面弹出。
+4. **账单页点击补充（DS 2026-12-03）**：Web 的最后一次提交如果是账单页“刷新账单”点击（不带会话 ID），就看点击前当天最近一次付费墙曝光（弹窗，或进入账单页 / 定价页）：是 Agent 的就归给 Agent，是其他功能的就不归。数仓还没实现这条（数仓待办 DW-36），知识库用 Agent 支付归因模板补算；11 月补进 24 单、$1,226.26（数仓已归因 1,634 单、$75,242.42）。
+5. **其余连不到 Agent 的不归因**：最后一次提交来自其他功能的付费墙；账单页点击前最近一次曝光不是 Agent；App 少数提交（约 1%）不带会话 ID。代码里还有一条“最后那一刻有多条提交时，要每条都来自 Agent 才算”，是为同一时间戳并列多条提交准备的；11 月生产实测这种并列 0 笔，实际不生效。
+6. **金额**：订单实收美元，不扣退款；**支付用户** = 当天至少有 1 笔 Agent 归因订单的人。
+
+**取数 SQL**（Agent 支付归因模板 `L4_verified_queries/K-135.sql`，Agent 归因 GMV、归因订单数、支付用户数、提交支付率、曝光支付率、ARPPU、收入占比都从它取）：
+
+```sql
+-- K-135 Agent 支付归因（含账单页点击补充）：归因订单、归因 GMV、支付用户及支付侧比率（Web / App / 总体，逐日）
+-- status: pending_review; owner: 数据组; created: 2026-12-03
+-- metrics: M-AGT-010 Agent 归因 GMV、M-AGT-014 Agent 归因订单数、M-AGT-013 Agent 支付用户数、
+--          M-AGT-016 Agent 提交支付率、M-AGT-027 Agent 曝光支付率、M-AGT-017 Agent ARPPU、M-AGT-018 Agent 收入占比
+-- tables: 订单来源证据 dwd_pollo_transaction_order_source_dip、订单事实 dwd_pollo_transaction_order_dip、
+--         付费墙事件事实 dwd_pollo_behavior_paywall_event_dip、账号维 dim_pollo_user_account_dfp、Agent 支付漏斗日报（曝光、提交、全站 GMV）
+-- parameters: ${start_date}, ${end_date}，支付日 yyyymmdd 闭区间（UTC+8）
+-- 归因规则（DS 2026-12-03）：
+--   1. 数仓已归因：付款前、同一天同一端最后一次提交订阅，按付费墙会话 ID 连到 Agent 付费墙曝光（订单来源证据 is_agent_attributed = 1）。
+--   2. 账单页点击补充（数仓未实现，DW-36）：Web 订单付款前最后一次提交是账单页“刷新账单”点击（refresh_billing_click，没有会话 ID），
+--      且点击前当天最近一次付费墙曝光（弹窗 sub_start，或进入账单页 / 定价页）是 Agent 的，也归给 Agent。
+--   订单范围：主动付费、实付大于 0（订单来源证据收录范围）；金额为实收美元，不扣退款；剔除内部账号（任一规则命中）。
+--   端（G-20）：支付端 pay_platform，WEB 为 Web，IOS / ANDROID 为 App，其余为未知；支付用户总体跨端去重。
+--   比率的曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报（端组 APP 含未知端，DW-10）。多天看时先合计再相除。
+-- evidence: L5_evals/evidence/section15_agent_attribution_k135_result.json（2026-12-03 生产实跑）
+WITH
+-- 1. 主动付费订单（订单来源证据），带金额与支付端
+pay_order AS (
+    SELECT s.payment_id, s.p_date AS stat_date, s.user_id, s.pay_time, s.is_agent_attributed,
+           UPPER(s.pay_platform) AS pay_platform,
+           o.amount_received_usd
+    FROM mc_prd.dwd_pollo_transaction_order_source_dip s
+    JOIN mc_prd.dwd_pollo_transaction_order_dip o
+      ON o.payment_id = s.payment_id AND o.p_date = s.p_date
+    WHERE s.p_date BETWEEN '${start_date}' AND '${end_date}'
+),
+-- 2. Web 订单付款前、当天的提交，取最后一次
+web_submit AS (
+    SELECT p.payment_id, p.stat_date, p.user_id, e.event_time AS submit_time, e.sub_start_id,
+           MAX(e.event_time) OVER (PARTITION BY p.payment_id) AS last_submit_time
+    FROM pay_order p
+    JOIN mc_prd.dwd_pollo_behavior_paywall_event_dip e
+      ON e.p_date = p.stat_date AND e.uid = p.user_id
+    WHERE p.pay_platform = 'WEB'
+      AND p.is_agent_attributed = 0
+      AND e.p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND e.event_date = e.p_date
+      AND e.platform_type = 'WEB'
+      AND e.event_step IN ('SUBMIT', 'BILLING')
+      AND e.event_time <= p.pay_time
+),
+-- 3. 最后一次提交是账单页点击（没有会话 ID）的订单
+billing_last AS (
+    SELECT payment_id, stat_date, user_id, MAX(last_submit_time) AS click_time
+    FROM web_submit
+    WHERE submit_time = last_submit_time
+    GROUP BY payment_id, stat_date, user_id
+    HAVING COUNT(*) = SUM(IF(sub_start_id IS NULL, 1, 0))
+),
+-- 4. 点击前当天最近一次付费墙曝光（弹窗或账单页 / 定价页）是否 Agent
+billing_agent AS (
+    SELECT b.payment_id,
+           MAX_BY(e.is_agent_expose, CONCAT(TO_CHAR(e.event_time, 'yyyymmddhh24missff3'), e.event_record_id)) AS latest_is_agent
+    FROM billing_last b
+    JOIN mc_prd.dwd_pollo_behavior_paywall_event_dip e
+      ON e.p_date = b.stat_date AND e.uid = b.user_id
+    WHERE e.p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND e.event_date = e.p_date
+      AND e.platform_type = 'WEB'
+      AND e.event_step IN ('EXPOSE', 'PAGE')
+      AND e.event_time <= b.click_time
+    GROUP BY b.payment_id
+),
+-- 5. Agent 归因订单 = 数仓已归因 + 账单页点击补充，剔除内部账号
+agent_order AS (
+    SELECT p.stat_date,
+           CASE WHEN p.pay_platform = 'WEB' THEN 'Web'
+                WHEN p.pay_platform IN ('IOS', 'ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
+           p.payment_id, p.user_id, p.amount_received_usd
+    FROM pay_order p
+    LEFT JOIN billing_agent b ON b.payment_id = p.payment_id
+    LEFT ANTI JOIN (
+        SELECT user_id FROM mc_prd.dim_pollo_user_account_dfp
+        WHERE p_date = '${end_date}' AND (is_internal_account = 1 OR is_internal_user_da = 1)
+    ) i ON i.user_id = p.user_id
+    WHERE p.is_agent_attributed = 1 OR b.latest_is_agent = 1
+),
+agent_pay AS (
+    SELECT stat_date, COALESCE(end_type, '总体') AS end_type,
+           COUNT(DISTINCT payment_id) AS agent_pay_order_cnt,
+           SUM(amount_received_usd) AS agent_gmv_usd,
+           COUNT(DISTINCT user_id) AS agent_pay_uv
+    FROM agent_order
+    GROUP BY stat_date, end_type
+    GROUPING SETS ((stat_date, end_type), (stat_date))
+),
+-- 6. 曝光、提交用户与全站 GMV（Agent 支付漏斗日报，三个维度钉住“汇总”）
+funnel AS (
+    SELECT p_date AS stat_date,
+           CASE platform_group WHEN 'WEB' THEN 'Web' WHEN 'APP' THEN 'App' ELSE '总体' END AS end_type,
+           paywall_expose_uv, paywall_submit_uv, site_gmv_usd
+    FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND agent_user_type = '汇总' AND sub_status = '汇总'
+)
+-- 7. 同日同端合并与相除
+SELECT f.stat_date, f.end_type,
+       COALESCE(a.agent_pay_order_cnt, 0) AS agent_pay_order_cnt,
+       COALESCE(a.agent_gmv_usd, 0) AS agent_gmv_usd,
+       COALESCE(a.agent_pay_uv, 0) AS agent_pay_uv,
+       f.paywall_expose_uv, f.paywall_submit_uv, f.site_gmv_usd,
+       COALESCE(a.agent_pay_uv, 0) / NULLIF(f.paywall_submit_uv, 0) AS submit_to_pay_rate,
+       COALESCE(a.agent_pay_uv, 0) / NULLIF(f.paywall_expose_uv, 0) AS pay_conv_rate,
+       a.agent_gmv_usd / NULLIF(a.agent_pay_uv, 0) AS arppu_usd,
+       COALESCE(a.agent_gmv_usd, 0) / NULLIF(f.site_gmv_usd, 0) AS agent_gmv_share
+FROM funnel f
+LEFT JOIN agent_pay a ON a.stat_date = f.stat_date AND a.end_type = f.end_type
+ORDER BY f.stat_date, f.end_type;
+```
+
+**三个例子**
+
+| 情形 | 是否归因 | 原因 |
+|---|---|---|
+| 用户在 Agent 对话里弹出付费墙，点提交，当天付款 | 归因 | 付款前最后一次提交来自 Agent 付费墙 |
+| 用户先在 Agent 里看到付费墙没买，之后在模板页又弹了付费墙并提交付款 | 不归因 | 付款前最后一次提交来自模板页付费墙 |
+| 用户今天在 Agent 里提交了，明天才付款 | 不归因 | 只看付款当天的提交 |
+| 用户从 Agent 页进入账单页，点“刷新账单”后付款 | 归因 | 最后一次是账单页点击，点击前最近一次付费墙曝光来自 Agent |
+
+**规模（11/30）**：Agent 归因 463 单、$10,732.20、384 人（含账单页点击补充 1 单 $58.72）。当天有 Agent 付费墙曝光却没归因的订单：Web 53 单（最后一次提交不来自 Agent 33 单 $2,254.97、付款后才看到 Agent 付费墙 19 单、当天没有提交 1 单），App 125 单（对应 71 单 $1,699.68、53 单、1 单）。归因 GMV 与 DS 参考 SQL 逐日对账，Web 11 月 29 天一分不差。
+
+**业务常问**：
+
+- **是不是“用过 Agent 的人付的钱”？** 不是。用过 Agent 但最后在别的付费墙付款的不算；没用 Agent 对话、但从 Agent 付费墙付款的算。
+- **App 积分包页的钱为什么算 Agent？** App 只看付费墙功能码，积分包页弹出的、功能码为 ai_agent 的付费墙也算 Agent。11/30 App 归因 GMV 中积分包页 $3,483.35、其他页面 $206.27，合计占 41%。这一点正在评审，见 [Agent 支付日报生产口径](Section15_Agent支付日报生产口径.md) 第五节。
+- **是不是因果增量？** 不是。归因 GMV 是“最后一次提交来自 Agent 付费墙”的收入，不等于没有 Agent 就会少的收入。
+
 ## 一、支付链路：北极星与拆解
 
 ### Agent 归因 GMV（M-AGT-010）
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交来自 Agent 曝光；最近一次提交同一时刻混有非 Agent 来源时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × Agent 付费墙提交率 × Agent 提交支付率 × Agent ARPPU。 |
+| 含义 | 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交（按付费墙会话 ID）来自 Agent 曝光；最近一次提交没有会话 ID（Web 账单页点击）时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × Agent 付费墙提交率 × Agent 提交支付率 × Agent ARPPU。 |
 | 算法 | `SUM(agent_gmv_usd)` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | Agent 支付归因模板（K-135）：订单来源证据、订单事实、付费墙事件事实（账单页点击补充）；曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
+| 口径 | 归因含账单页点击补充（DS 2026-12-03，数仓未实现，DW-36），规则见上文“Agent 支付怎么归因”；剔除内部账号；端按支付端 Web / App / 总体，支付用户总体跨端去重。原数仓口径：按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
 | 时间 | 支付日 |
 | 单位 | USD |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web $1,666.51；App $9,006.97；总体 $10,673.48 |
+| 实跑 | 11/30 Web $1,725.23；App $9,006.97；总体 $10,732.20（数仓日报 Web $1,666.51、总体 $10,673.48，差额为账单页点击补充 1 单） |
 | 用户这样问也指它 | Agent归因GMV、Agent支付GMV、Agent收入、Agent GMV |
 
-```sql
-SELECT p_date AS stat_date, platform_group,
-       agent_gmv_usd
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-ORDER BY stat_date, platform_group
-```
+取数 SQL：用上文“Agent 支付怎么归因”里的 Agent 支付归因模板（`L4_verified_queries/K-135.sql`），取 `agent_gmv_usd` 列；看多天时把订单、GMV、用户、曝光、提交、全站 GMV 先合计再相除。
 
 ### Agent 访问率（M-AGT-028）
 
@@ -160,71 +307,143 @@ ORDER BY stat_date, platform_group
 |---|---|
 | 含义 | Agent 访问用户数 ÷ 全站注册访问UV（埋点登录账号去重）。商业化北极星拆解的第一个比率。 |
 | 算法 | `M-AGT-001 / M-USR-008` |
-| 用表 | Agent 创作漏斗日报 `ads_pollo_creation_agent_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group；内部账号已在表内剔除（任一规则命中） |
+| 用表 | 埋点事件表 `ods_pollo_log_event_dip`（分子分母都自算） |
+| 口径 | 分子按 DS 2026-12-03 访问口径（Web 三个页面；App 新旧两版页面或导航栏 Agent 标签点击；剔内部账号）；分母剔除 MCP 程序调用；同日同端相除，总体跨端去重 |
 | 时间 | 行为发生日 |
 | 单位 | % |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 10.11%；App 27.94%；总体 13.85% |
+| 实跑 | 11/30 Web 10.80%（7,263 ÷ 67,270）；App 29.82%（7,704 ÷ 25,831）；总体 14.97%（12,919 ÷ 86,320） |
 | 用户这样问也指它 | Agent访问率 |
 
 ```sql
--- 1. 全站注册访问UV：埋点登录账号 uid 去重（同用户域注册访问UV），按端组 WEB / APP / UNKNOWN 及汇总
-WITH site_user AS (
-    SELECT p_date AS stat_date,
-           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'WEB'
-                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'APP' ELSE 'UNKNOWN' END AS platform_group,
-           CAST(uid AS STRING) AS uid
+-- Agent 访问用户按 DS 2026-12-03 口径自算（数仓日报 agent_visit_uv 只认 Web 的 agent 页，数仓待办 DW-35）
+WITH
+-- 1. 当日访问 Agent 的登录用户：Web 浏览 agent / motion / marketing-studio；App 浏览 agentV2Chat（新版）/ aiAgentChat（旧版），或导航栏点 Agent 标签
+agent_visit AS (
+    SELECT DISTINCT TO_CHAR(event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
+                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
+           CAST(uid AS STRING) AS user_id
     FROM mc_prd.ods_pollo_log_event_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
       AND TO_CHAR(event_time,'yyyymmdd') = p_date
-      AND event_id IS NOT NULL AND uid IS NOT NULL AND uid <> ''
-    GROUP BY p_date, CASE WHEN UPPER(platform_type) = 'WEB' THEN 'WEB'
-                          WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'APP' ELSE 'UNKNOWN' END, CAST(uid AS STRING)
+      AND NULLIF(TRIM(uid),'') IS NOT NULL
+      AND (   (event_id = 'page_view' AND UPPER(platform_type) = 'WEB'
+               AND LOWER(page_name) IN ('agent','motion','marketing-studio'))
+           OR (event_id = 'page_view' AND COALESCE(UPPER(platform_type),'') <> 'WEB'
+               AND page_name IN ('agentV2Chat','aiAgentChat'))
+           -- 导航栏点 Agent 标签（DS 2026-12-03；11 月只在 App 出现）
+           OR (event_id = 'navigation_bar_click' AND GET_JSON_OBJECT(properties,'$.button_name') = 'tab_agent'))
 ),
-site_uv AS (
-    SELECT stat_date, platform_group, COUNT(DISTINCT uid) AS site_uv FROM site_user GROUP BY stat_date, platform_group
-    UNION ALL
-    SELECT stat_date, '汇总', COUNT(DISTINCT uid) FROM site_user GROUP BY stat_date
+-- 2. 内部账号（任一规则命中即剔除，同 Agent 日报）
+internal AS (
+    SELECT user_id
+    FROM mc_prd.dim_pollo_user_account_dfp
+    WHERE p_date = '${end_date}'
+      AND (is_internal_account = 1 OR is_internal_user_da = 1)
 ),
--- 2. Agent 侧用户数（创作漏斗日报）
-agent AS (
-    SELECT p_date AS stat_date, platform_group, agent_visit_uv AS agent_uv
-    FROM mc_prd.ads_pollo_creation_agent_funnel_daily_dip
+-- 3. Agent 访问用户：各端一行，总体一行（跨端去重）
+visit_cnt AS (
+    SELECT v.stat_date, COALESCE(v.end_type, '总体') AS end_type, COUNT(DISTINCT v.user_id) AS agent_visit_uv
+    FROM agent_visit v
+    LEFT ANTI JOIN internal i ON i.user_id = v.user_id
+    GROUP BY v.stat_date, v.end_type
+    GROUPING SETS ((v.stat_date, v.end_type), (v.stat_date))
+),
+-- 4. 全站注册访问UV：埋点登录账号 uid 去重，剔除 MCP 程序调用（同用户域注册访问UV）
+site_user AS (
+    SELECT DISTINCT TO_CHAR(event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
+                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
+           CAST(uid AS STRING) AS user_id
+    FROM mc_prd.ods_pollo_log_event_dip
     WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-      AND agent_arch = '汇总' AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
+      AND TO_CHAR(event_time,'yyyymmdd') = p_date
+      AND event_id IS NOT NULL
+      AND event_id <> 'mcp_tool_call'
+      AND NULLIF(TRIM(uid),'') IS NOT NULL
+),
+site_cnt AS (
+    SELECT stat_date, COALESCE(end_type, '总体') AS end_type, COUNT(DISTINCT user_id) AS site_uv
+    FROM site_user
+    GROUP BY stat_date, end_type
+    GROUPING SETS ((stat_date, end_type), (stat_date))
 )
--- 3. 同日同端相除
-SELECT s.stat_date, s.platform_group, a.agent_uv, s.site_uv, a.agent_uv / NULLIF(s.site_uv, 0) AS agent_visit_rate
-FROM site_uv s
-LEFT JOIN agent a ON s.stat_date = a.stat_date AND s.platform_group = a.platform_group
-ORDER BY s.stat_date, s.platform_group
+-- 5. 同日同端相除
+SELECT s.stat_date, s.end_type, v.agent_visit_uv, s.site_uv,
+       v.agent_visit_uv / NULLIF(s.site_uv, 0) AS agent_visit_rate
+FROM site_cnt s
+LEFT JOIN visit_cnt v ON v.stat_date = s.stat_date AND v.end_type = s.end_type
+ORDER BY s.stat_date, s.end_type
 ```
 
 ### 付费墙触达率（M-AGT-015）
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 付费墙曝光用户数 ÷ Agent 访问用户数。 |
+| 含义 | Agent 付费墙曝光用户数 ÷ Agent 访问用户数。 |
 | 算法 | `M-AGT-011 / M-AGT-001` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | 分子：Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip`；分母：埋点事件表自算 Agent 访问用户 |
+| 口径 | 分子取支付漏斗日报 `paywall_expose_uv`（三个维度钉住“汇总”，本表 App 含未知端，DW-10）；分母按 DS 2026-12-03 访问口径；同日同端相除 |
 | 时间 | 行为发生日 |
 | 单位 | % |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 47.39%；App 69.53%；总体 68.36% |
+| 实跑 | 11/30 Web 44.86%（3,258 ÷ 7,263）；App 65.12%（5,017 ÷ 7,704）；总体 63.78%（8,240 ÷ 12,919） |
 | 用户这样问也指它 | Agent付费墙触达率、Agent曝光率 |
 
 ```sql
--- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
-SELECT p_date AS stat_date, platform_group,
-       SUM(paywall_expose_uv) AS num, SUM(agent_visit_uv) AS den,
-       SUM(paywall_expose_uv) / NULLIF(SUM(agent_visit_uv), 0) AS paywall_reach_rate
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-GROUP BY p_date, platform_group
-ORDER BY stat_date, platform_group
+-- Agent 访问用户按 DS 2026-12-03 口径自算（数仓日报 agent_visit_uv 只认 Web 的 agent 页，数仓待办 DW-35）
+WITH
+-- 1. 当日访问 Agent 的登录用户：Web 浏览 agent / motion / marketing-studio；App 浏览 agentV2Chat（新版）/ aiAgentChat（旧版），或导航栏点 Agent 标签
+agent_visit AS (
+    SELECT DISTINCT TO_CHAR(event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
+                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
+           CAST(uid AS STRING) AS user_id
+    FROM mc_prd.ods_pollo_log_event_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND TO_CHAR(event_time,'yyyymmdd') = p_date
+      AND NULLIF(TRIM(uid),'') IS NOT NULL
+      AND (   (event_id = 'page_view' AND UPPER(platform_type) = 'WEB'
+               AND LOWER(page_name) IN ('agent','motion','marketing-studio'))
+           OR (event_id = 'page_view' AND COALESCE(UPPER(platform_type),'') <> 'WEB'
+               AND page_name IN ('agentV2Chat','aiAgentChat'))
+           -- 导航栏点 Agent 标签（DS 2026-12-03；11 月只在 App 出现）
+           OR (event_id = 'navigation_bar_click' AND GET_JSON_OBJECT(properties,'$.button_name') = 'tab_agent'))
+),
+-- 2. 内部账号（任一规则命中即剔除，同 Agent 日报）
+internal AS (
+    SELECT user_id
+    FROM mc_prd.dim_pollo_user_account_dfp
+    WHERE p_date = '${end_date}'
+      AND (is_internal_account = 1 OR is_internal_user_da = 1)
+),
+-- 3. Agent 访问用户：各端一行，总体一行（跨端去重）
+visit_cnt AS (
+    SELECT v.stat_date, COALESCE(v.end_type, '总体') AS end_type, COUNT(DISTINCT v.user_id) AS agent_visit_uv
+    FROM agent_visit v
+    LEFT ANTI JOIN internal i ON i.user_id = v.user_id
+    GROUP BY v.stat_date, v.end_type
+    GROUPING SETS ((v.stat_date, v.end_type), (v.stat_date))
+),
+-- 4. Agent 付费墙曝光用户（Agent 支付漏斗日报；本表 App 含未知端，DW-10）
+expose AS (
+    SELECT p_date AS stat_date,
+           CASE platform_group WHEN 'WEB' THEN 'Web' WHEN 'APP' THEN 'App' WHEN 'UNKNOWN' THEN '未知' ELSE '总体' END AS end_type,
+           paywall_expose_uv
+    FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND agent_user_type = '汇总' AND sub_status = '汇总'
+)
+-- 5. 同日同端相除（多天看时先合计分子分母再相除）
+SELECT e.stat_date, e.end_type, e.paywall_expose_uv, v.agent_visit_uv,
+       e.paywall_expose_uv / NULLIF(v.agent_visit_uv, 0) AS paywall_reach_rate
+FROM expose e
+LEFT JOIN visit_cnt v ON v.stat_date = e.stat_date AND v.end_type = e.end_type
+ORDER BY e.stat_date, e.end_type
 ```
 
 ### Agent 付费墙提交率（M-AGT-026）
@@ -259,25 +478,15 @@ ORDER BY stat_date, platform_group
 |---|---|
 | 含义 | Agent 支付用户数 ÷ 付费墙提交用户数，即提交后的支付转化。DS 2026-12-01：转化要写明环节，提交后叫提交支付率，付费墙曝光后叫曝光支付率；只说“支付转化率”时先回问。 |
 | 算法 | `M-AGT-013 / M-AGT-012` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | Agent 支付归因模板（K-135）：订单来源证据、订单事实、付费墙事件事实（账单页点击补充）；曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
+| 口径 | 归因含账单页点击补充（DS 2026-12-03，数仓未实现，DW-36），规则见上文“Agent 支付怎么归因”；剔除内部账号；端按支付端 Web / App / 总体，支付用户总体跨端去重。原数仓口径：按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
 | 时间 | 支付日 |
 | 单位 | % |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 17.62%；App 43.09%；总体 37.51% |
+| 实跑 | 11/30 Web 18.06%；App 43.09%；总体 37.61% |
 | 用户这样问也指它 | Agent提交支付率、Agent提交后支付率 |
 
-```sql
--- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
-SELECT p_date AS stat_date, platform_group,
-       SUM(agent_pay_uv) AS num, SUM(paywall_submit_uv) AS den,
-       SUM(agent_pay_uv) / NULLIF(SUM(paywall_submit_uv), 0) AS submit_to_pay_rate
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-GROUP BY p_date, platform_group
-ORDER BY stat_date, platform_group
-```
+取数 SQL：用上文“Agent 支付怎么归因”里的 Agent 支付归因模板（`L4_verified_queries/K-135.sql`），取 `submit_to_pay_rate` 列；看多天时把订单、GMV、用户、曝光、提交、全站 GMV 先合计再相除。
 
 ### Agent ARPPU（M-AGT-017）
 
@@ -285,25 +494,15 @@ ORDER BY stat_date, platform_group
 |---|---|
 | 含义 | Agent 归因 GMV ÷ Agent 支付用户数。 |
 | 算法 | `M-AGT-010 / M-AGT-013` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | Agent 支付归因模板（K-135）：订单来源证据、订单事实、付费墙事件事实（账单页点击补充）；曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
+| 口径 | 归因含账单页点击补充（DS 2026-12-03，数仓未实现，DW-36），规则见上文“Agent 支付怎么归因”；剔除内部账号；端按支付端 Web / App / 总体，支付用户总体跨端去重。原数仓口径：按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
 | 时间 | 支付日 |
 | 单位 | USD/人 |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web $41.66；App $26.26；总体 $27.87 |
+| 实跑 | 11/30 Web $42.08；App $26.26；总体 $27.95 |
 | 用户这样问也指它 | Agent付费用户ARPPU |
 
-```sql
--- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
-SELECT p_date AS stat_date, platform_group,
-       SUM(agent_gmv_usd) AS num, SUM(agent_pay_uv) AS den,
-       SUM(agent_gmv_usd) / NULLIF(SUM(agent_pay_uv), 0) AS arppu_usd
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-GROUP BY p_date, platform_group
-ORDER BY stat_date, platform_group
-```
+取数 SQL：用上文“Agent 支付怎么归因”里的 Agent 支付归因模板（`L4_verified_queries/K-135.sql`），取 `arppu_usd` 列；看多天时把订单、GMV、用户、曝光、提交、全站 GMV 先合计再相除。
 
 ### Agent 曝光支付率（M-AGT-027）
 
@@ -311,25 +510,15 @@ ORDER BY stat_date, platform_group
 |---|---|
 | 含义 | Agent 支付用户数 ÷ 付费墙曝光用户数，即付费墙曝光后的支付转化（曝光支付率）。 |
 | 算法 | `M-AGT-013 / M-AGT-011` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | Agent 支付归因模板（K-135）：订单来源证据、订单事实、付费墙事件事实（账单页点击补充）；曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
+| 口径 | 归因含账单页点击补充（DS 2026-12-03，数仓未实现，DW-36），规则见上文“Agent 支付怎么归因”；剔除内部账号；端按支付端 Web / App / 总体，支付用户总体跨端去重。原数仓口径：按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
 | 时间 | 支付日 |
 | 单位 | % |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 1.23%；App 6.84%；总体 4.65% |
+| 实跑 | 11/30 Web 1.26%；App 6.84%；总体 4.66% |
 | 用户这样问也指它 | Agent曝光支付率、Agent支付率 |
 
-```sql
--- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
-SELECT p_date AS stat_date, platform_group,
-       SUM(agent_pay_uv) AS num, SUM(paywall_expose_uv) AS den,
-       SUM(agent_pay_uv) / NULLIF(SUM(paywall_expose_uv), 0) AS pay_rate
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-GROUP BY p_date, platform_group
-ORDER BY stat_date, platform_group
-```
+取数 SQL：用上文“Agent 支付怎么归因”里的 Agent 支付归因模板（`L4_verified_queries/K-135.sql`），取 `pay_conv_rate` 列；看多天时把订单、GMV、用户、曝光、提交、全站 GMV 先合计再相除。
 
 ### Agent 收入占比（M-AGT-018）
 
@@ -337,26 +526,16 @@ ORDER BY stat_date, platform_group
 |---|---|
 | 含义 | Agent 归因 GMV ÷ 全站支付 GMV（同端同日有效订单实收）。是收入贡献，不等于因果增量。 |
 | 算法 | `M-AGT-010 / 全站GMV` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | Agent 支付归因模板（K-135）：订单来源证据、订单事实、付费墙事件事实（账单页点击补充）；曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
+| 口径 | 归因含账单页点击补充（DS 2026-12-03，数仓未实现，DW-36），规则见上文“Agent 支付怎么归因”；剔除内部账号；端按支付端 Web / App / 总体，支付用户总体跨端去重。原数仓口径：按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
 | 时间 | 支付日 |
 | 单位 | % |
 | 状态 | 可试用 |
 | 限制 | 是收入贡献，不等于因果增量。 |
-| 实跑 | 11/30 Web 1.47%；App 24.12%；总体 7.10% |
+| 实跑 | 11/30 Web 1.53%；App 24.12%；总体 7.14% |
 | 用户这样问也指它 | Agent收入占比 |
 
-```sql
--- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
-SELECT p_date AS stat_date, platform_group,
-       SUM(agent_gmv_usd) AS num, SUM(site_gmv_usd) AS den,
-       SUM(agent_gmv_usd) / NULLIF(SUM(site_gmv_usd), 0) AS agent_gmv_share
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-GROUP BY p_date, platform_group
-ORDER BY stat_date, platform_group
-```
+取数 SQL：用上文“Agent 支付怎么归因”里的 Agent 支付归因模板（`L4_verified_queries/K-135.sql`），取 `agent_gmv_share` 列；看多天时把订单、GMV、用户、曝光、提交、全站 GMV 先合计再相除。
 
 ## 二、支付链路：原子指标
 
@@ -364,23 +543,51 @@ ORDER BY stat_date, platform_group
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 当日进入 Agent 对话页的去重登录用户，创作和支付链路共用。Web：page_name = agent；App：agentV2Chat（新版）或 aiAgentChat（旧版），新旧都算。 |
-| 算法 | `SUM(agent_visit_uv)` |
-| 用表 | Agent 创作漏斗日报 `ads_pollo_creation_agent_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group；内部账号已在表内剔除（任一规则命中） |
+| 含义 | 当日访问过 Agent 页面的去重登录用户，创作和支付链路共用（DS 2026-12-03）。Web：`page_view` 且页面为 agent、motion、marketing-studio 任一；App：浏览 agentV2Chat（新版）或 aiAgentChat（旧版），或导航栏点 Agent 标签（`navigation_bar_click` 且 `button_name = 'tab_agent'`，DS 2026-12-03 新增；11 月只在 App 出现）。 |
+| 算法 | 埋点表按端对登录 `uid` 去重（页面浏览或导航栏点击任一），剔除内部账号 |
+| 用表 | 埋点事件表 `ods_pollo_log_event_dip`、账号维 `dim_pollo_user_account_dfp` |
+| 口径 | 事件日 = 分区日；端按埋点 `platform_type`：Web、App（iOS + Android）、未知，总体跨端去重；内部账号任一规则命中即剔除。数仓日报的 `agent_visit_uv` 只认 Web 的 agent 页，少算 motion、marketing-studio，也不含导航栏点击，暂不用（数仓待办 DW-35） |
 | 时间 | 行为发生日 |
 | 单位 | 人 |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 6,875；App 7,216；总体 12,053 |
+| 实跑 | 11/30 Web 7,263；App 7,704；总体 12,919（数仓日报 Web 6,875、App 7,216、总体 12,053。Web 多出 motion、marketing-studio 页面；App 多出只点了导航栏 Agent 标签、当天没有页面浏览的 488 人） |
 | 用户这样问也指它 | Agent访问用户数、Agent访问UV、Agent活跃用户、Agent DAU |
 
 ```sql
-SELECT p_date AS stat_date, platform_group,
-       agent_visit_uv
-FROM mc_prd.ads_pollo_creation_agent_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_arch = '汇总' AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-ORDER BY stat_date, platform_group
+-- Agent 访问用户数（DS 2026-12-03）：数仓日报的 agent_visit_uv 只认 Web 的 agent 页，暂按本 SQL 自算（数仓待办 DW-35）
+WITH
+-- 1. 当日访问 Agent 的登录用户：Web 浏览 agent / motion / marketing-studio；App 浏览 agentV2Chat（新版）/ aiAgentChat（旧版），或导航栏点 Agent 标签
+agent_visit AS (
+    SELECT DISTINCT TO_CHAR(event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
+                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
+           CAST(uid AS STRING) AS user_id
+    FROM mc_prd.ods_pollo_log_event_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND TO_CHAR(event_time,'yyyymmdd') = p_date
+      AND NULLIF(TRIM(uid),'') IS NOT NULL
+      AND (   (event_id = 'page_view' AND UPPER(platform_type) = 'WEB'
+               AND LOWER(page_name) IN ('agent','motion','marketing-studio'))
+           OR (event_id = 'page_view' AND COALESCE(UPPER(platform_type),'') <> 'WEB'
+               AND page_name IN ('agentV2Chat','aiAgentChat'))
+           -- 导航栏点 Agent 标签（DS 2026-12-03；11 月只在 App 出现）
+           OR (event_id = 'navigation_bar_click' AND GET_JSON_OBJECT(properties,'$.button_name') = 'tab_agent'))
+),
+-- 2. 内部账号（任一规则命中即剔除，同 Agent 日报）
+internal AS (
+    SELECT user_id
+    FROM mc_prd.dim_pollo_user_account_dfp
+    WHERE p_date = '${end_date}'
+      AND (is_internal_account = 1 OR is_internal_user_da = 1)
+)
+-- 3. 各端一行，总体一行（跨端去重）
+SELECT v.stat_date, COALESCE(v.end_type, '总体') AS end_type, COUNT(DISTINCT v.user_id) AS agent_visit_uv
+FROM agent_visit v
+LEFT ANTI JOIN internal i ON i.user_id = v.user_id
+GROUP BY v.stat_date, v.end_type
+GROUPING SETS ((v.stat_date, v.end_type), (v.stat_date))
+ORDER BY v.stat_date, end_type
 ```
 
 ### 付费墙曝光用户数（M-AGT-011）
@@ -433,24 +640,17 @@ ORDER BY stat_date, platform_group
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | 当日至少有 1 笔 Agent 归因订单的去重用户。 |
+| 含义 | 当日至少有 1 笔 Agent 归因订单的去重用户。归因规则：付款前、同一天同一端最后一次提交订阅来自 Agent 付费墙，详见上文“Agent 支付怎么归因”。 |
 | 算法 | `SUM(agent_pay_uv)` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | Agent 支付归因模板（K-135）：订单来源证据、订单事实、付费墙事件事实（账单页点击补充）；曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
+| 口径 | 归因含账单页点击补充（DS 2026-12-03，数仓未实现，DW-36），规则见上文“Agent 支付怎么归因”；剔除内部账号；端按支付端 Web / App / 总体，支付用户总体跨端去重。原数仓口径：按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
 | 时间 | 支付日 |
 | 单位 | 人 |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 40；App 343；总体 383 |
+| 实跑 | 11/30 Web 41；App 343；总体 384（数仓日报 Web 40） |
 | 用户这样问也指它 | Agent支付用户数、Agent付费UV、Agent支付UV |
 
-```sql
-SELECT p_date AS stat_date, platform_group,
-       agent_pay_uv
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-ORDER BY stat_date, platform_group
-```
+取数 SQL：用上文“Agent 支付怎么归因”里的 Agent 支付归因模板（`L4_verified_queries/K-135.sql`），取 `agent_pay_uv` 列；看多天时把订单、GMV、用户、曝光、提交、全站 GMV 先合计再相除。
 
 ### Agent 归因订单数（M-AGT-014）
 
@@ -458,22 +658,15 @@ ORDER BY stat_date, platform_group
 |---|---|
 | 含义 | 支付前同日最近一次订阅提交来自 Agent 的有效订单数（订单视角）。 |
 | 算法 | `SUM(agent_pay_order_cnt)` |
-| 用表 | Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
+| 用表 | Agent 支付归因模板（K-135）：订单来源证据、订单事实、付费墙事件事实（账单页点击补充）；曝光、提交用户和全站 GMV 取 Agent 支付漏斗日报 `ads_pollo_transaction_agent_pay_funnel_daily_dip` |
+| 口径 | 归因含账单页点击补充（DS 2026-12-03，数仓未实现，DW-36），规则见上文“Agent 支付怎么归因”；剔除内部账号；端按支付端 Web / App / 总体，支付用户总体跨端去重。原数仓口径：按端组给：Web、App（iOS + Android）、未知、总体；三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group；内部账号已在表内剔除（任一规则命中）；注意：本表 App = 非 Web（含端别未知），数仓待办 |
 | 时间 | 支付日 |
 | 单位 | 单 |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 47；App 415；总体 462 |
+| 实跑 | 11/30 Web 48；App 415；总体 463（数仓日报 Web 47） |
 | 用户这样问也指它 | Agent支付订单数、Agent归因订单数 |
 
-```sql
-SELECT p_date AS stat_date, platform_group,
-       agent_pay_order_cnt
-FROM mc_prd.ads_pollo_transaction_agent_pay_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-ORDER BY stat_date, platform_group
-```
+取数 SQL：用上文“Agent 支付怎么归因”里的 Agent 支付归因模板（`L4_verified_queries/K-135.sql`），取 `agent_pay_order_cnt` 列；看多天时把订单、GMV、用户、曝光、提交、全站 GMV 先合计再相除。
 
 ## 三、创作链路：北极星与漏斗（用户视角）
 
@@ -574,26 +767,67 @@ ORDER BY s.stat_date, s.platform_group
 
 | 项目 | 内容 |
 |---|---|
-| 含义 | Agent 使用用户数 ÷ Agent 访问用户数。 |
+| 含义 | Agent 使用用户数（发过消息）÷ Agent 访问用户数。 |
 | 算法 | `M-AGT-002 / M-AGT-001` |
-| 用表 | Agent 创作漏斗日报 `ads_pollo_creation_agent_funnel_daily_dip` |
-| 口径 | 按端组给：Web、App（iOS + Android）、未知、总体；四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group；内部账号已在表内剔除（任一规则命中） |
+| 用表 | 分子：Agent 创作漏斗日报 `ads_pollo_creation_agent_funnel_daily_dip`；分母：埋点事件表自算 Agent 访问用户 |
+| 口径 | 分子取创作漏斗日报 `msg_uv`（四个维度钉住“汇总”，App 含新老两版）；分母按 DS 2026-12-03 访问口径；同日同端相除 |
 | 时间 | 行为发生日 |
 | 单位 | % |
 | 状态 | 可试用 |
-| 实跑 | 11/30 Web 62.76%；App 93.90%；总体 91.45% |
+| 实跑 | 11/30 Web 59.47%（4,319 ÷ 7,263）；App 87.97%（6,777 ÷ 7,704）；总体 85.35%（11,027 ÷ 12,919） |
 | 用户这样问也指它 | Agent发消息率 |
 
 ```sql
--- 由原子列相除；看多天时去掉 stat_date 分组，先合计分子分母再相除
-SELECT p_date AS stat_date, platform_group,
-       SUM(msg_uv) AS num, SUM(agent_visit_uv) AS den,
-       SUM(msg_uv) / NULLIF(SUM(agent_visit_uv), 0) AS msg_rate
-FROM mc_prd.ads_pollo_creation_agent_funnel_daily_dip
-WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
-  AND agent_arch = '汇总' AND agent_user_type = '汇总' AND sub_status = '汇总'   -- 其他维度全部钉住；端看 platform_group
-GROUP BY p_date, platform_group
-ORDER BY stat_date, platform_group
+-- Agent 访问用户按 DS 2026-12-03 口径自算（数仓日报 agent_visit_uv 只认 Web 的 agent 页，数仓待办 DW-35）
+WITH
+-- 1. 当日访问 Agent 的登录用户：Web 浏览 agent / motion / marketing-studio；App 浏览 agentV2Chat（新版）/ aiAgentChat（旧版），或导航栏点 Agent 标签
+agent_visit AS (
+    SELECT DISTINCT TO_CHAR(event_time,'yyyymmdd') AS stat_date,
+           CASE WHEN UPPER(platform_type) = 'WEB' THEN 'Web'
+                WHEN UPPER(platform_type) IN ('IOS','ANDROID') THEN 'App'
+                ELSE '未知' END AS end_type,
+           CAST(uid AS STRING) AS user_id
+    FROM mc_prd.ods_pollo_log_event_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND TO_CHAR(event_time,'yyyymmdd') = p_date
+      AND NULLIF(TRIM(uid),'') IS NOT NULL
+      AND (   (event_id = 'page_view' AND UPPER(platform_type) = 'WEB'
+               AND LOWER(page_name) IN ('agent','motion','marketing-studio'))
+           OR (event_id = 'page_view' AND COALESCE(UPPER(platform_type),'') <> 'WEB'
+               AND page_name IN ('agentV2Chat','aiAgentChat'))
+           -- 导航栏点 Agent 标签（DS 2026-12-03；11 月只在 App 出现）
+           OR (event_id = 'navigation_bar_click' AND GET_JSON_OBJECT(properties,'$.button_name') = 'tab_agent'))
+),
+-- 2. 内部账号（任一规则命中即剔除，同 Agent 日报）
+internal AS (
+    SELECT user_id
+    FROM mc_prd.dim_pollo_user_account_dfp
+    WHERE p_date = '${end_date}'
+      AND (is_internal_account = 1 OR is_internal_user_da = 1)
+),
+-- 3. Agent 访问用户：各端一行，总体一行（跨端去重）
+visit_cnt AS (
+    SELECT v.stat_date, COALESCE(v.end_type, '总体') AS end_type, COUNT(DISTINCT v.user_id) AS agent_visit_uv
+    FROM agent_visit v
+    LEFT ANTI JOIN internal i ON i.user_id = v.user_id
+    GROUP BY v.stat_date, v.end_type
+    GROUPING SETS ((v.stat_date, v.end_type), (v.stat_date))
+),
+-- 4. Agent 使用用户（发过消息，Agent 创作漏斗日报，新旧两版都算）
+msg AS (
+    SELECT p_date AS stat_date,
+           CASE platform_group WHEN 'WEB' THEN 'Web' WHEN 'APP' THEN 'App' WHEN 'UNKNOWN' THEN '未知' ELSE '总体' END AS end_type,
+           msg_uv
+    FROM mc_prd.ads_pollo_creation_agent_funnel_daily_dip
+    WHERE p_date BETWEEN '${start_date}' AND '${end_date}'
+      AND agent_arch = '汇总' AND agent_user_type = '汇总' AND sub_status = '汇总'
+)
+-- 5. 同日同端相除（多天看时先合计分子分母再相除）
+SELECT m.stat_date, m.end_type, m.msg_uv, v.agent_visit_uv,
+       m.msg_uv / NULLIF(v.agent_visit_uv, 0) AS msg_rate
+FROM msg m
+LEFT JOIN visit_cnt v ON v.stat_date = m.stat_date AND v.end_type = m.end_type
+ORDER BY m.stat_date, m.end_type
 ```
 
 ### 发起生成用户数（M-AGT-003）

@@ -9,7 +9,7 @@ metrics:
   - Agent支付GMV
   - Agent收入
   - Agent GMV
-  definition: 商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交来自 Agent 曝光；最近一次提交同一时刻混有非 Agent 来源时不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × Agent 付费墙提交率 × Agent 提交支付率 × Agent ARPPU。
+  definition: "商业化北极星。归因给 Agent 的有效订单实收金额（不扣退款）：同端、同用户、同支付日、支付前最近一次订阅提交（按付费墙会话 ID）来自 Agent 曝光；最近一次提交没有会话 ID（Web 账单页点击）时连不到曝光，不归因。拆解：注册访问用户 × Agent 访问率 × 付费墙触达率 × Agent 付费墙提交率 × Agent 提交支付率 × Agent ARPPU。 DS 2026-12-03：归因含账单页点击补充（Web 最后一次提交是账单页点击时，点击前当天最近一次付费墙曝光是 Agent 的也归 Agent），用模板 K-135 取数，数仓未实现（DW-36）。"
   table: T-015
   type: atomic
   expr: SUM(agent_gmv_usd)
@@ -18,22 +18,25 @@ metrics:
   - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
   - 内部账号已在表内剔除（任一规则命中）
   - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  - "取数用模板 K-135（数仓已归因 + 账单页点击补充，剔除内部账号）；曝光、提交、全站 GMV 取 Agent 支付漏斗日报"
   time_axis: 支付日
   unit: USD
   aggregation: total
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web $1,666.51；App $9,006.97；总体 $10,673.48
   - 2026-12-01 与 DS 参考 SQL（只算 Web）逐日对账 11/01~11/30（section15_agent_gmv_crosscheck_result.json）：归因 GMV 29 天一致；11/15 参考 SQL 多 1 笔自动续订 $29、11/27 多 1 笔实付 $0 升级单，数仓只收主动付费且实付大于 0
+  - "2026-12-03 模板 K-135 生产实跑（section15_agent_attribution_k135_result.json）：11/30 GMV Web $1,725.23、App $9,006.97、总体 $10,732.20；Web 比数仓日报多账单页点击补充 1 单 $58.72"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-028
   name: Agent 访问率
   synonyms:
   - Agent访问率
-  definition: Agent 访问用户数 ÷ 全站注册访问UV（埋点登录账号去重）。商业化北极星拆解的第一个比率。
+  definition: "Agent 访问用户数 ÷ 全站注册访问UV（埋点登录账号去重）。商业化北极星拆解的第一个比率。 分子 Agent 访问用户按 DS 2026-12-03 口径自算（Web 三个页面）。"
   table: T-014
   type: ratio
   expr: M-AGT-001 / M-USR-008
@@ -49,10 +52,13 @@ metrics:
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 10.11%；App 27.94%；总体 13.85%
+  - "2026-12-03 改用新访问口径重跑：11/30 Web 10.80%（7,263 ÷ 67,270）、App 27.94%、总体 14.41%（12,440 ÷ 86,320）；分母剔 MCP 程序调用"
+  - "2026-12-03 加导航栏点击后 11/30 Web 10.80%、App 29.82%、总体 14.97%"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-011
   name: 付费墙曝光用户数
   synonyms:
@@ -74,16 +80,18 @@ metrics:
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 3,258；App 5,017；总体 8,240
+  - "DS 2026-12-03 用参考 SQL 自行校验 11/30：Web 3,260 对日报 3,258，App 5,018 对 5,017，个位数差异（日报剔内部账号），口径确认"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-015
   name: 付费墙触达率
   synonyms:
   - Agent付费墙触达率
   - Agent曝光率
-  definition: 付费墙曝光用户数 ÷ Agent 访问用户数。
+  definition: "付费墙曝光用户数 ÷ Agent 访问用户数。 分母 Agent 访问用户按 DS 2026-12-03 口径自算（Web 三个页面），分子取支付漏斗日报曝光用户。"
   table: T-015
   type: ratio
   expr: M-AGT-011 / M-AGT-001
@@ -100,10 +108,13 @@ metrics:
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 47.39%；App 69.53%；总体 68.36%
+  - "2026-12-03 改用新访问口径重跑：11/30 Web 44.86%（3,258 ÷ 7,263）、App 69.53%、总体 66.24%（8,240 ÷ 12,440）"
+  - "2026-12-03 加导航栏点击后 11/30 Web 44.86%、App 65.12%、总体 63.78%"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-012
   name: 付费墙提交用户数
   synonyms:
@@ -124,10 +135,11 @@ metrics:
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 227；App 796；总体 1,021
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-026
   name: Agent 付费墙提交率
   synonyms:
@@ -150,17 +162,18 @@ metrics:
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 6.97%；App 15.87%；总体 12.39%
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-013
   name: Agent 支付用户数
   synonyms:
   - Agent支付用户数
   - Agent付费UV
   - Agent支付UV
-  definition: 当日至少有 1 笔 Agent 归因订单的去重用户。
+  definition: "当日至少有 1 笔 Agent 归因订单的去重用户。 归因规则：付款前、同一天同一端最后一次提交订阅的付费墙会话来自 Agent 付费墙才算；最后一次提交没有会话 ID（Web 账单页点击）时不归因（见 Agent 全览“Agent 支付怎么归因”）。 DS 2026-12-03：归因含账单页点击补充（Web 最后一次提交是账单页点击时，点击前当天最近一次付费墙曝光是 Agent 的也归 Agent），用模板 K-135 取数，数仓未实现（DW-36）。"
   table: T-015
   type: atomic
   expr: SUM(agent_pay_uv)
@@ -169,22 +182,25 @@ metrics:
   - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
   - 内部账号已在表内剔除（任一规则命中）
   - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  - "取数用模板 K-135（数仓已归因 + 账单页点击补充，剔除内部账号）；曝光、提交、全站 GMV 取 Agent 支付漏斗日报"
   time_axis: 支付日
   unit: 人
   aggregation: total
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 40；App 343；总体 383
+  - "2026-12-03 模板 K-135 生产实跑（section15_agent_attribution_k135_result.json）：11/30 支付用户 Web 41、App 343、总体 384；Web 比数仓日报多账单页点击补充 1 单 $58.72"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-016
   name: Agent 提交支付率
   synonyms:
   - Agent提交支付率
   - Agent提交后支付率
-  definition: Agent 支付用户数 ÷ 付费墙提交用户数，即提交后的支付转化。DS 2026-12-01：“支付转化率”必须写明环节，提交后叫提交支付率、付费墙曝光后叫曝光支付率（M-AGT-027）；裸词“支付转化率”先回问。
+  definition: "Agent 支付用户数 ÷ 付费墙提交用户数，即提交后的支付转化。DS 2026-12-01：“支付转化率”必须写明环节，提交后叫提交支付率、付费墙曝光后叫曝光支付率（M-AGT-027）；裸词“支付转化率”先回问。 DS 2026-12-03：归因含账单页点击补充（Web 最后一次提交是账单页点击时，点击前当天最近一次付费墙曝光是 Agent 的也归 Agent），用模板 K-135 取数，数仓未实现（DW-36）。"
   table: T-015
   type: ratio
   expr: M-AGT-013 / M-AGT-012
@@ -195,22 +211,25 @@ metrics:
   - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
   - 内部账号已在表内剔除（任一规则命中）
   - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  - "取数用模板 K-135（数仓已归因 + 账单页点击补充，剔除内部账号）；曝光、提交、全站 GMV 取 Agent 支付漏斗日报"
   time_axis: 支付日
   unit: '%'
   aggregation: rate
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 17.62%；App 43.09%；总体 37.51%
+  - "2026-12-03 模板 K-135 生产实跑（section15_agent_attribution_k135_result.json）：11/30 提交支付率 Web 18.06%、App 43.09%、总体 37.61%；Web 比数仓日报多账单页点击补充 1 单 $58.72"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-027
   name: Agent 曝光支付率
   synonyms:
   - Agent曝光支付率
   - Agent支付率
-  definition: Agent 支付用户数 ÷ 付费墙曝光用户数，即付费墙曝光后的支付转化（DS 2026-12-01 命名：曝光支付率）。
+  definition: "Agent 支付用户数 ÷ 付费墙曝光用户数，即付费墙曝光后的支付转化（DS 2026-12-01 命名：曝光支付率）。 DS 2026-12-03：归因含账单页点击补充（Web 最后一次提交是账单页点击时，点击前当天最近一次付费墙曝光是 Agent 的也归 Agent），用模板 K-135 取数，数仓未实现（DW-36）。"
   table: T-015
   type: ratio
   expr: M-AGT-013 / M-AGT-011
@@ -221,22 +240,25 @@ metrics:
   - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
   - 内部账号已在表内剔除（任一规则命中）
   - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  - "取数用模板 K-135（数仓已归因 + 账单页点击补充，剔除内部账号）；曝光、提交、全站 GMV 取 Agent 支付漏斗日报"
   time_axis: 支付日
   unit: '%'
   aggregation: rate
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 1.23%；App 6.84%；总体 4.65%
+  - "2026-12-03 模板 K-135 生产实跑（section15_agent_attribution_k135_result.json）：11/30 曝光支付率 Web 1.26%、App 6.84%、总体 4.66%；Web 比数仓日报多账单页点击补充 1 单 $58.72"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-014
   name: Agent 归因订单数
   synonyms:
   - Agent支付订单数
   - Agent归因订单数
-  definition: 支付前同日最近一次订阅提交来自 Agent 的有效订单数（订单视角）。
+  definition: "支付前同日最近一次订阅提交来自 Agent 的有效订单数（订单视角）。 DS 2026-12-03：归因含账单页点击补充（Web 最后一次提交是账单页点击时，点击前当天最近一次付费墙曝光是 Agent 的也归 Agent），用模板 K-135 取数，数仓未实现（DW-36）。"
   table: T-015
   type: atomic
   expr: SUM(agent_pay_order_cnt)
@@ -245,22 +267,25 @@ metrics:
   - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
   - 内部账号已在表内剔除（任一规则命中）
   - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  - "取数用模板 K-135（数仓已归因 + 账单页点击补充，剔除内部账号）；曝光、提交、全站 GMV 取 Agent 支付漏斗日报"
   time_axis: 支付日
   unit: 单
   aggregation: total
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 47；App 415；总体 462
+  - "2026-12-03 模板 K-135 生产实跑（section15_agent_attribution_k135_result.json）：11/30 订单 Web 48、App 415、总体 463；Web 比数仓日报多账单页点击补充 1 单 $58.72"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-017
   name: Agent ARPPU
   synonyms:
   - AgentARPPU
   - Agent付费用户ARPPU
-  definition: Agent 归因 GMV ÷ Agent 支付用户数。
+  definition: "Agent 归因 GMV ÷ Agent 支付用户数。 DS 2026-12-03：归因含账单页点击补充（Web 最后一次提交是账单页点击时，点击前当天最近一次付费墙曝光是 Agent 的也归 Agent），用模板 K-135 取数，数仓未实现（DW-36）。"
   table: T-015
   type: ratio
   expr: M-AGT-010 / M-AGT-013
@@ -271,21 +296,24 @@ metrics:
   - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
   - 内部账号已在表内剔除（任一规则命中）
   - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  - "取数用模板 K-135（数仓已归因 + 账单页点击补充，剔除内部账号）；曝光、提交、全站 GMV 取 Agent 支付漏斗日报"
   time_axis: 支付日
   unit: USD/人
   aggregation: rate
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web $41.66；App $26.26；总体 $27.87
+  - "2026-12-03 模板 K-135 生产实跑（section15_agent_attribution_k135_result.json）：11/30 ARPPU Web $42.08、App $26.26、总体 $27.95；Web 比数仓日报多账单页点击补充 1 单 $58.72"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-018
   name: Agent 收入占比
   synonyms:
   - Agent收入占比
-  definition: Agent 归因 GMV ÷ 全站支付 GMV（同端同日有效订单实收）。是收入贡献，不等于因果增量。
+  definition: "Agent 归因 GMV ÷ 全站支付 GMV（同端同日有效订单实收）。是收入贡献，不等于因果增量。 DS 2026-12-03：归因含账单页点击补充（Web 最后一次提交是账单页点击时，点击前当天最近一次付费墙曝光是 Agent 的也归 Agent），用模板 K-135 取数，数仓未实现（DW-36）。"
   table: T-015
   type: ratio
   expr: M-AGT-010 / 全站GMV
@@ -295,6 +323,7 @@ metrics:
   - 三个维度全部钉住：agent_user_type、sub_status 取“汇总”，端看 platform_group
   - 内部账号已在表内剔除（任一规则命中）
   - 注意：本表 App = 非 Web（含端别未知），数仓待办
+  - "取数用模板 K-135（数仓已归因 + 账单页点击补充，剔除内部账号）；曝光、提交、全站 GMV 取 Agent 支付漏斗日报"
   time_axis: 支付日
   unit: '%'
   aggregation: rate
@@ -302,10 +331,12 @@ metrics:
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 支付漏斗日报）：11/30 Web 1.47%；App 24.12%；总体 7.10%
+  - "2026-12-03 模板 K-135 生产实跑（section15_agent_attribution_k135_result.json）：11/30 收入占比 Web 1.53%、App 24.12%、总体 7.14%；Web 比数仓日报多账单页点击补充 1 单 $58.72"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-004
   name: Agent 成功创作用户数
   synonyms:
@@ -337,24 +368,31 @@ metrics:
   - Agent访问UV
   - Agent活跃用户
   - Agent DAU
-  definition: 当日进入 Agent 对话页的去重登录用户，创作和支付链路共用。Web：page_name = agent；App：agentV2Chat（新版）或 aiAgentChat（旧版），新旧都算。
-  table: T-014
+  definition: "当日访问 Agent 的去重登录用户，创作和支付链路共用。DS 2026-12-03：Web 为 page_view 且 page_name 为 agent、motion、marketing-studio 任一；App 为浏览 agentV2Chat（新版）或 aiAgentChat（旧版），或导航栏点 Agent 标签（navigation_bar_click 且 button_name = 'tab_agent'，11 月只在 App 出现）。数仓日报 agent_visit_uv 只认 Web 的 agent 页、不含导航栏点击，暂按埋点自算（DW-35）。"
+  table: T-007
   type: atomic
-  expr: SUM(agent_visit_uv)
+  expr: "COUNT(DISTINCT uid)   -- 埋点 page_view，按端去重，总体跨端去重，剔除内部账号"
   filters:
-  - 按端组给：Web、App（iOS + Android）、未知、总体
-  - 四个维度全部钉住：agent_arch、agent_user_type、sub_status 取“汇总”（App 含新老两版），端看 platform_group
-  - 内部账号已在表内剔除（任一规则命中）
+  - "页面浏览 event_id = 'page_view'；事件日 = 分区日（TO_CHAR(event_time,'yyyymmdd') = p_date）；uid 非空"
+  - "Web：UPPER(platform_type) = 'WEB' 且 LOWER(page_name) IN ('agent','motion','marketing-studio')"
+  - "App：platform_type 不是 WEB 且 page_name IN ('agentV2Chat','aiAgentChat')；iOS、Android 为 App，其余为未知"
+  - "或 event_id = 'navigation_bar_click' 且 GET_JSON_OBJECT(properties,'$.button_name') = 'tab_agent'（导航栏点 Agent 标签，任一端）"
+  - "剔除内部账号：账号维 is_internal_account = 1 或 is_internal_user_da = 1（任一命中）"
   time_axis: 行为发生日
   unit: 人
   aggregation: total
   status: pilot
   owner: 数据组
   reviewed_by: DS
-  reviewed_at: '2026-12-01'
+  reviewed_at: '2026-12-03'
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 6,875；App 7,216；总体 12,053
+  - "DS 2026-12-03：Agent 访问口径改为 Web 三个页面（agent、motion、marketing-studio），给出参考 SQL；11/30 Web 7,275（含内部账号）"
+  - "2026-12-03 生产实跑（section15_agent_visit_fix_result.json）：11/30 Web 7,263、App 7,216、总体 12,440（剔内部账号）；数仓日报 Web 6,875、App 7,216、总体 12,053。App 与日报完全一致"
+  - "DS 2026-12-03 确认：App 的 Agent 访问照旧，按 agentV2Chat（新版）、aiAgentChat（旧版）两个页面"
+  - "DS 2026-12-03：访问再加导航栏 Agent 标签点击。11/30 点击 1,018 人（全在 App），其中当天没有 Agent 页面浏览的 490 人；加入后 11/30 Web 7,263、App 7,704、总体 12,919（剔内部账号）"
+  - "DS 与同事 2026-12-03 评审通过：Agent 支付链路指标全部通过，以现行归因逻辑为准（付款前最后一次提交来自 Agent 付费墙，含账单页点击补充；App 按付费墙功能码 ai_agent 识别 Agent 曝光，含积分包页等页面）"
 - id: M-AGT-002
   name: Agent 使用用户数
   synonyms:
@@ -408,7 +446,7 @@ metrics:
   name: 发消息率
   synonyms:
   - Agent发消息率
-  definition: Agent 使用用户数 ÷ Agent 访问用户数。
+  definition: "Agent 使用用户数 ÷ Agent 访问用户数。 分母 Agent 访问用户按 DS 2026-12-03 口径自算（Web 三个页面），分子取创作漏斗日报 msg_uv。"
   table: T-014
   type: ratio
   expr: M-AGT-002 / M-AGT-001
@@ -428,6 +466,8 @@ metrics:
   evidence:
   - DS 2026-12-01：口径依据《Agent创作链路口径》《Agent付费链路》（用户提供的 xlsx）
   - 2026-12-01 生产实跑（section15_agent_metric_cards_result.json，Agent 创作漏斗日报）：11/30 Web 62.76%；App 93.90%；总体 91.45%
+  - "2026-12-03 改用新访问口径重跑：11/30 Web 59.47%（4,319 ÷ 7,263）、App 93.92%、总体 88.64%（11,027 ÷ 12,440）"
+  - "2026-12-03 加导航栏点击后 11/30 Web 59.47%、App 87.97%、总体 85.35%"
 - id: M-AGT-003
   name: 发起生成用户数
   synonyms:

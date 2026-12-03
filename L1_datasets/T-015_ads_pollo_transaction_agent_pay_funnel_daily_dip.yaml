@@ -20,6 +20,7 @@ key_fields:
   site_pay_order_cnt / site_gmv_usd: 全站有效订单数、全站 GMV（收入占比分母）
   active_uv: 全站登录活跃，只用于和参考 SQL 对账，不作为 Agent 访问率分母
 not_for:
+  - Agent 访问用户数（agent_visit_uv）：只认 Web 的 agent 页，少算 motion、marketing-studio（DS 2026-12-03，数仓待办 DW-35）；Agent 访问及以它为分母的比率用埋点自算（M-AGT-001）
   - 端别按 iOS + Android 拆 App（表内 App 含未知端）
   - 跨日相加用户数当期间去重人数
 producer: CNB bigdata_etl main bigdata_dw/04_ADS/支付链路/Sq_ads_pollo_transaction_agent_pay_funnel_daily_dip.sql（2026-12-01 读取）；需求来源《Agent 数据基建：数仓表设计》（11-20），2026-11-25 初版

@@ -1,0 +1,625 @@
+{
+ "run_at": "2026-12-03",
+ "note": "DS 2026-12-03 账单页点击补充归因：Web 最后一次提交是账单页点击、点击前当天最近一次付费墙曝光为 Agent 时归 Agent",
+ "supplement_by_day_202611": [
+  {
+   "p_date": "20261101",
+   "attributed_orders": 32,
+   "billing_last_orders": 160,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "1524.7824232017"
+  },
+  {
+   "p_date": "20261102",
+   "attributed_orders": 44,
+   "billing_last_orders": 175,
+   "supplement_orders": 3,
+   "supplement_gmv": "129.40364268",
+   "attributed_gmv": "1490.504701646"
+  },
+  {
+   "p_date": "20261103",
+   "attributed_orders": 43,
+   "billing_last_orders": 158,
+   "supplement_orders": 5,
+   "supplement_gmv": "256.00035721",
+   "attributed_gmv": "2137.5772954492"
+  },
+  {
+   "p_date": "20261104",
+   "attributed_orders": 40,
+   "billing_last_orders": 122,
+   "supplement_orders": 1,
+   "supplement_gmv": "57.46155159",
+   "attributed_gmv": "1547.647925761"
+  },
+  {
+   "p_date": "20261105",
+   "attributed_orders": 51,
+   "billing_last_orders": 160,
+   "supplement_orders": 4,
+   "supplement_gmv": "228.96907776",
+   "attributed_gmv": "2299.7806764014999"
+  },
+  {
+   "p_date": "20261106",
+   "attributed_orders": 47,
+   "billing_last_orders": 145,
+   "supplement_orders": 2,
+   "supplement_gmv": "71.74576658",
+   "attributed_gmv": "1537.7011394205"
+  },
+  {
+   "p_date": "20261107",
+   "attributed_orders": 36,
+   "billing_last_orders": 172,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "3608.35552640000001"
+  },
+  {
+   "p_date": "20261108",
+   "attributed_orders": 33,
+   "billing_last_orders": 142,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "1127.554503108"
+  },
+  {
+   "p_date": "20261109",
+   "attributed_orders": 33,
+   "billing_last_orders": 148,
+   "supplement_orders": 2,
+   "supplement_gmv": "114.1680288",
+   "attributed_gmv": "1051.71170527199999"
+  },
+  {
+   "p_date": "20261110",
+   "attributed_orders": 61,
+   "billing_last_orders": 148,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "3373.6275494758"
+  },
+  {
+   "p_date": "20261111",
+   "attributed_orders": 50,
+   "billing_last_orders": 131,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "1957.677156729"
+  },
+  {
+   "p_date": "20261112",
+   "attributed_orders": 47,
+   "billing_last_orders": 164,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "2489.6256725945"
+  },
+  {
+   "p_date": "20261113",
+   "attributed_orders": 30,
+   "billing_last_orders": 134,
+   "supplement_orders": 1,
+   "supplement_gmv": "56.36542491",
+   "attributed_gmv": "952.59580107599999"
+  },
+  {
+   "p_date": "20261114",
+   "attributed_orders": 45,
+   "billing_last_orders": 191,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "3438.4717379118"
+  },
+  {
+   "p_date": "20261115",
+   "attributed_orders": 43,
+   "billing_last_orders": 154,
+   "supplement_orders": 1,
+   "supplement_gmv": "85.10073957",
+   "attributed_gmv": "1932.920860816"
+  },
+  {
+   "p_date": "20261116",
+   "attributed_orders": 65,
+   "billing_last_orders": 168,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "2594.545182571"
+  },
+  {
+   "p_date": "20261117",
+   "attributed_orders": 80,
+   "billing_last_orders": 133,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "3349.74785389000009"
+  },
+  {
+   "p_date": "20261118",
+   "attributed_orders": 75,
+   "billing_last_orders": 131,
+   "supplement_orders": 1,
+   "supplement_gmv": "29",
+   "attributed_gmv": "2219.19978867800001"
+  },
+  {
+   "p_date": "20261119",
+   "attributed_orders": 59,
+   "billing_last_orders": 145,
+   "supplement_orders": 1,
+   "supplement_gmv": "56.05935708000001",
+   "attributed_gmv": "2904.042018596"
+  },
+  {
+   "p_date": "20261120",
+   "attributed_orders": 80,
+   "billing_last_orders": 156,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "4386.96438199710001"
+  },
+  {
+   "p_date": "20261121",
+   "attributed_orders": 73,
+   "billing_last_orders": 138,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "2981.5951471179999"
+  },
+  {
+   "p_date": "20261122",
+   "attributed_orders": 86,
+   "billing_last_orders": 156,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "3165.14247535529999"
+  },
+  {
+   "p_date": "20261123",
+   "attributed_orders": 66,
+   "billing_last_orders": 150,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "2337.6278808938"
+  },
+  {
+   "p_date": "20261124",
+   "attributed_orders": 67,
+   "billing_last_orders": 157,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "4478.90527997999998"
+  },
+  {
+   "p_date": "20261125",
+   "attributed_orders": 77,
+   "billing_last_orders": 163,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "4548.7891563683"
+  },
+  {
+   "p_date": "20261126",
+   "attributed_orders": 60,
+   "billing_last_orders": 160,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "2761.5630089063001"
+  },
+  {
+   "p_date": "20261127",
+   "attributed_orders": 61,
+   "billing_last_orders": 148,
+   "supplement_orders": 0,
+   "supplement_gmv": "0",
+   "attributed_gmv": "2904.58700222200002"
+  },
+  {
+   "p_date": "20261128",
+   "attributed_orders": 54,
+   "billing_last_orders": 175,
+   "supplement_orders": 1,
+   "supplement_gmv": "27.39245725",
+   "attributed_gmv": "2596.48153584"
+  },
+  {
+   "p_date": "20261129",
+   "attributed_orders": 49,
+   "billing_last_orders": 166,
+   "supplement_orders": 1,
+   "supplement_gmv": "55.88061279",
+   "attributed_gmv": "1876.17616650999999"
+  },
+  {
+   "p_date": "20261130",
+   "attributed_orders": 47,
+   "billing_last_orders": 156,
+   "supplement_orders": 1,
+   "supplement_gmv": "58.7168415",
+   "attributed_gmv": "1666.51377381439999"
+  }
+ ],
+ "supplement_total_202611": {
+  "attributed_orders": 1634,
+  "attributed_gmv": 75242.42,
+  "billing_last_orders": 4606,
+  "supplement_orders": 24,
+  "supplement_gmv": 1226.26
+ },
+ "k135_20261124_30": [
+  {
+   "stat_date": "20261124",
+   "end_type": "App",
+   "agent_pay_order_cnt": 386,
+   "agent_gmv_usd": "7583.248074674999992",
+   "agent_pay_uv": 343,
+   "paywall_expose_uv": 4831,
+   "paywall_submit_uv": 774,
+   "site_gmv_usd": "31155.9126",
+   "submit_to_pay_rate": 0.44315245478036175,
+   "pay_conv_rate": 0.07099979300351894,
+   "arppu_usd": "22.10859496989795916",
+   "agent_gmv_share": "0.243396756565397477"
+  },
+  {
+   "stat_date": "20261124",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 67,
+   "agent_gmv_usd": "4478.90527997999998",
+   "agent_pay_uv": 56,
+   "paywall_expose_uv": 4453,
+   "paywall_submit_uv": 325,
+   "site_gmv_usd": "96268.7733",
+   "submit_to_pay_rate": 0.1723076923076923,
+   "pay_conv_rate": 0.012575791601167752,
+   "arppu_usd": "79.980451428214285357",
+   "agent_gmv_share": "0.046525006255377308"
+  },
+  {
+   "stat_date": "20261124",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 453,
+   "agent_gmv_usd": "12062.153354654999972",
+   "agent_pay_uv": 399,
+   "paywall_expose_uv": 9240,
+   "paywall_submit_uv": 1095,
+   "site_gmv_usd": "127424.6859",
+   "submit_to_pay_rate": 0.3643835616438356,
+   "pay_conv_rate": 0.04318181818181818,
+   "arppu_usd": "30.230960788609022486",
+   "agent_gmv_share": "0.094661040515501871"
+  },
+  {
+   "stat_date": "20261125",
+   "end_type": "App",
+   "agent_pay_order_cnt": 360,
+   "agent_gmv_usd": "7404.357653733799925",
+   "agent_pay_uv": 307,
+   "paywall_expose_uv": 4784,
+   "paywall_submit_uv": 743,
+   "site_gmv_usd": "33004.6217",
+   "submit_to_pay_rate": 0.41318977119784656,
+   "pay_conv_rate": 0.06417224080267558,
+   "arppu_usd": "24.118428839523778257",
+   "agent_gmv_share": "0.22434305477083532"
+  },
+  {
+   "stat_date": "20261125",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 77,
+   "agent_gmv_usd": "4548.7891563683",
+   "agent_pay_uv": 54,
+   "paywall_expose_uv": 3815,
+   "paywall_submit_uv": 287,
+   "site_gmv_usd": "96587.1884",
+   "submit_to_pay_rate": 0.18815331010452963,
+   "pay_conv_rate": 0.014154652686762779,
+   "arppu_usd": "84.236836229042592593",
+   "agent_gmv_share": "0.047095160670069779"
+  },
+  {
+   "stat_date": "20261125",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 437,
+   "agent_gmv_usd": "11953.146810102099925",
+   "agent_pay_uv": 361,
+   "paywall_expose_uv": 8548,
+   "paywall_submit_uv": 1025,
+   "site_gmv_usd": "129591.8101",
+   "submit_to_pay_rate": 0.3521951219512195,
+   "pay_conv_rate": 0.042232101076275154,
+   "arppu_usd": "33.111210000282825277",
+   "agent_gmv_share": "0.092236899854075732"
+  },
+  {
+   "stat_date": "20261126",
+   "end_type": "App",
+   "agent_pay_order_cnt": 346,
+   "agent_gmv_usd": "7362.957379871799993",
+   "agent_pay_uv": 296,
+   "paywall_expose_uv": 4690,
+   "paywall_submit_uv": 734,
+   "site_gmv_usd": "29997.7214",
+   "submit_to_pay_rate": 0.4032697547683924,
+   "pay_conv_rate": 0.06311300639658848,
+   "arppu_usd": "24.874856013080405382",
+   "agent_gmv_share": "0.245450555450248298"
+  },
+  {
+   "stat_date": "20261126",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 60,
+   "agent_gmv_usd": "2761.5630089063001",
+   "agent_pay_uv": 46,
+   "paywall_expose_uv": 3388,
+   "paywall_submit_uv": 231,
+   "site_gmv_usd": "96854.4518",
+   "submit_to_pay_rate": 0.19913419913419914,
+   "pay_conv_rate": 0.01357733175914994,
+   "arppu_usd": "60.033978454484784783",
+   "agent_gmv_share": "0.028512504666370948"
+  },
+  {
+   "stat_date": "20261126",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 406,
+   "agent_gmv_usd": "10124.520388778100093",
+   "agent_pay_uv": 342,
+   "paywall_expose_uv": 8036,
+   "paywall_submit_uv": 961,
+   "site_gmv_usd": "126852.1732",
+   "submit_to_pay_rate": 0.3558792924037461,
+   "pay_conv_rate": 0.04255848680935789,
+   "arppu_usd": "29.603860785900877465",
+   "agent_gmv_share": "0.079813535183314464"
+  },
+  {
+   "stat_date": "20261127",
+   "end_type": "App",
+   "agent_pay_order_cnt": 350,
+   "agent_gmv_usd": "7187.893747090099953",
+   "agent_pay_uv": 302,
+   "paywall_expose_uv": 4773,
+   "paywall_submit_uv": 725,
+   "site_gmv_usd": "33823.4425",
+   "submit_to_pay_rate": 0.416551724137931,
+   "pay_conv_rate": 0.06327257490048188,
+   "arppu_usd": "23.800972672483774679",
+   "agent_gmv_share": "0.212512187282240711"
+  },
+  {
+   "stat_date": "20261127",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 61,
+   "agent_gmv_usd": "2904.58700222200002",
+   "agent_pay_uv": 48,
+   "paywall_expose_uv": 3151,
+   "paywall_submit_uv": 202,
+   "site_gmv_usd": "108105.9418",
+   "submit_to_pay_rate": 0.2376237623762376,
+   "pay_conv_rate": 0.015233259282767376,
+   "arppu_usd": "60.51222921295833375",
+   "agent_gmv_share": "0.026867968160303285"
+  },
+  {
+   "stat_date": "20261127",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 411,
+   "agent_gmv_usd": "10092.480749312099973",
+   "agent_pay_uv": 350,
+   "paywall_expose_uv": 7896,
+   "paywall_submit_uv": 926,
+   "site_gmv_usd": "141929.3842",
+   "submit_to_pay_rate": 0.3779697624190065,
+   "pay_conv_rate": 0.044326241134751775,
+   "arppu_usd": "28.835659283748857066",
+   "agent_gmv_share": "0.071109170283514131"
+  },
+  {
+   "stat_date": "20261128",
+   "end_type": "App",
+   "agent_pay_order_cnt": 361,
+   "agent_gmv_usd": "7896.816939860099956",
+   "agent_pay_uv": 306,
+   "paywall_expose_uv": 4804,
+   "paywall_submit_uv": 711,
+   "site_gmv_usd": "32740.5207",
+   "submit_to_pay_rate": 0.43037974683544306,
+   "pay_conv_rate": 0.0636969192339717,
+   "arppu_usd": "25.806591306732352797",
+   "agent_gmv_share": "0.241193993590337125"
+  },
+  {
+   "stat_date": "20261128",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 55,
+   "agent_gmv_usd": "2623.87399309",
+   "agent_pay_uv": 41,
+   "paywall_expose_uv": 3318,
+   "paywall_submit_uv": 217,
+   "site_gmv_usd": "111321.3768",
+   "submit_to_pay_rate": 0.1889400921658986,
+   "pay_conv_rate": 0.01235684147076552,
+   "arppu_usd": "63.996926660731707317",
+   "agent_gmv_share": "0.023570261781832364"
+  },
+  {
+   "stat_date": "20261128",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 416,
+   "agent_gmv_usd": "10520.690932950099956",
+   "agent_pay_uv": 347,
+   "paywall_expose_uv": 8091,
+   "paywall_submit_uv": 924,
+   "site_gmv_usd": "144061.8975",
+   "submit_to_pay_rate": 0.37554112554112556,
+   "pay_conv_rate": 0.042887158571252006,
+   "arppu_usd": "30.318994043083861545",
+   "agent_gmv_share": "0.07302896265787489"
+  },
+  {
+   "stat_date": "20261129",
+   "end_type": "App",
+   "agent_pay_order_cnt": 393,
+   "agent_gmv_usd": "10021.132154712499926",
+   "agent_pay_uv": 330,
+   "paywall_expose_uv": 4969,
+   "paywall_submit_uv": 793,
+   "site_gmv_usd": "40530.5645",
+   "submit_to_pay_rate": 0.416141235813367,
+   "pay_conv_rate": 0.06641175286778024,
+   "arppu_usd": "30.367067135492424018",
+   "agent_gmv_share": "0.247248768388422025"
+  },
+  {
+   "stat_date": "20261129",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 50,
+   "agent_gmv_usd": "1932.05677929999999",
+   "agent_pay_uv": 40,
+   "paywall_expose_uv": 3410,
+   "paywall_submit_uv": 232,
+   "site_gmv_usd": "114087.7935",
+   "submit_to_pay_rate": 0.1724137931034483,
+   "pay_conv_rate": 0.011730205278592375,
+   "arppu_usd": "48.30141948249999975",
+   "agent_gmv_share": "0.016934824664656171"
+  },
+  {
+   "stat_date": "20261129",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 443,
+   "agent_gmv_usd": "11953.188934012499916",
+   "agent_pay_uv": 369,
+   "paywall_expose_uv": 8345,
+   "paywall_submit_uv": 1023,
+   "site_gmv_usd": "154618.358",
+   "submit_to_pay_rate": 0.36070381231671556,
+   "pay_conv_rate": 0.04421809466746555,
+   "arppu_usd": "32.393465945833333106",
+   "agent_gmv_share": "0.077307695467911384"
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "agent_pay_order_cnt": 415,
+   "agent_gmv_usd": "9006.969912067199912",
+   "agent_pay_uv": 343,
+   "paywall_expose_uv": 5017,
+   "paywall_submit_uv": 796,
+   "site_gmv_usd": "37345.9318",
+   "submit_to_pay_rate": 0.43090452261306533,
+   "pay_conv_rate": 0.0683675503288818,
+   "arppu_usd": "26.259387498738192163",
+   "agent_gmv_share": "0.24117673540193205"
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 48,
+   "agent_gmv_usd": "1725.23061531439999",
+   "agent_pay_uv": 41,
+   "paywall_expose_uv": 3258,
+   "paywall_submit_uv": 227,
+   "site_gmv_usd": "113061.4873",
+   "submit_to_pay_rate": 0.18061674008810572,
+   "pay_conv_rate": 0.012584407612031922,
+   "arppu_usd": "42.078795495473170488",
+   "agent_gmv_share": "0.015259224484962175"
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 463,
+   "agent_gmv_usd": "10732.200527381599902",
+   "agent_pay_uv": 384,
+   "paywall_expose_uv": 8240,
+   "paywall_submit_uv": 1021,
+   "site_gmv_usd": "150407.4191",
+   "submit_to_pay_rate": 0.376101860920666,
+   "pay_conv_rate": 0.04660194174757282,
+   "arppu_usd": "27.948438873389583078",
+   "agent_gmv_share": "0.071354196432598715"
+  }
+ ],
+ "k135_20261120": [
+  {
+   "stat_date": "20261120",
+   "end_type": "App",
+   "agent_pay_order_cnt": 366,
+   "agent_gmv_usd": "8047.614282182599731",
+   "agent_pay_uv": 319,
+   "paywall_expose_uv": 4441,
+   "paywall_submit_uv": 733,
+   "site_gmv_usd": "33803.1637",
+   "submit_to_pay_rate": 0.43519781718963163,
+   "pay_conv_rate": 0.07183066876829543,
+   "arppu_usd": "25.227630978628839282",
+   "agent_gmv_share": "0.238072813349793047"
+  },
+  {
+   "stat_date": "20261120",
+   "end_type": "Web",
+   "agent_pay_order_cnt": 80,
+   "agent_gmv_usd": "4386.96438199710001",
+   "agent_pay_uv": 66,
+   "paywall_expose_uv": 5073,
+   "paywall_submit_uv": 380,
+   "site_gmv_usd": "101619.0951",
+   "submit_to_pay_rate": 0.1736842105263158,
+   "pay_conv_rate": 0.013010053222945003,
+   "arppu_usd": "66.469157302986363788",
+   "agent_gmv_share": "0.043170669623460365"
+  },
+  {
+   "stat_date": "20261120",
+   "end_type": "总体",
+   "agent_pay_order_cnt": 446,
+   "agent_gmv_usd": "12434.578664179699741",
+   "agent_pay_uv": 385,
+   "paywall_expose_uv": 9476,
+   "paywall_submit_uv": 1111,
+   "site_gmv_usd": "135422.2588",
+   "submit_to_pay_rate": 0.3465346534653465,
+   "pay_conv_rate": 0.04062895736597721,
+   "arppu_usd": "32.297606919947272055",
+   "agent_gmv_share": "0.091820789096007161"
+  }
+ ],
+ "ads_20261120": [
+  {
+   "platform_group": "WEB",
+   "agent_pay_order_cnt": 80,
+   "agent_gmv_usd": "4386.9644",
+   "agent_pay_uv": 66,
+   "agent_gmv_v2_usd": "4386.9644",
+   "agent_gmv_v1_usd": "0",
+   "agent_gmv_credit_page_usd": "0",
+   "agent_gmv_other_page_usd": "0"
+  },
+  {
+   "platform_group": "APP",
+   "agent_pay_order_cnt": 366,
+   "agent_gmv_usd": "8047.6143",
+   "agent_pay_uv": 319,
+   "agent_gmv_v2_usd": "674.853",
+   "agent_gmv_v1_usd": "3707.2235",
+   "agent_gmv_credit_page_usd": "3430.3505",
+   "agent_gmv_other_page_usd": "235.1874"
+  },
+  {
+   "platform_group": "汇总",
+   "agent_pay_order_cnt": 446,
+   "agent_gmv_usd": "12434.5787",
+   "agent_pay_uv": 385,
+   "agent_gmv_v2_usd": "5061.8173",
+   "agent_gmv_v1_usd": "3707.2235",
+   "agent_gmv_credit_page_usd": "3430.3505",
+   "agent_gmv_other_page_usd": "235.1874"
+  }
+ ]
+}

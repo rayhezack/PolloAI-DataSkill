@@ -13,7 +13,7 @@ default_filters:
 rollup_dims: [client_type, country, borderline_tag]
 time_axis: stat_date（UTC+8）
 key_fields:
-  client_type: 汇总 / WEB / APP / IOS / ANDROID / 未知；11-25 起新增 WEB-PC / WEB-H5（WEB 的复制拆分行，P-40）。APP = IOS ∪ ANDROID 的合并行
+  client_type: 汇总 / WEB / APP / IOS / ANDROID / 未知；11-25 起新增 WEB-PC / WEB-H5（WEB 的复制拆分行，P-40；一人一天只归一种，按子端看活跃人数时不用这两行，按 D-024 用埋点自算，DW-16）。APP = IOS ∪ ANDROID 的合并行
   country: 汇总 / 国家代码
   borderline_tag: 汇总 / BORDERLINE_RAW / NON_BORDERLINE_RAW。两个明细行加起来不等于汇总行（P-26）
   vpu: 在订用户数（时点值）→ M-PAY-019

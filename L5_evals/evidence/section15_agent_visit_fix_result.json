@@ -1,0 +1,312 @@
+{
+ "run_at": "2026-12-03",
+ "stat_date": "20261130",
+ "ds_reference_sql": [
+  {
+   "event_dt": "2026-11-30",
+   "platform_type": "APP",
+   "agent_visit_uv": 0,
+   "site_visit_uv": 25831
+  },
+  {
+   "event_dt": "2026-11-30",
+   "platform_type": "WEB",
+   "agent_visit_uv": 7275,
+   "site_visit_uv": 68017
+  }
+ ],
+ "pages_by_end": [
+  {
+   "platform_group": "APP",
+   "page_name": "aiAgentChat",
+   "uv": 5150
+  },
+  {
+   "platform_group": "APP",
+   "page_name": "agentV2Chat",
+   "uv": 2112
+  },
+  {
+   "platform_group": "WEB",
+   "page_name": "agent",
+   "uv": 6887
+  },
+  {
+   "platform_group": "WEB",
+   "page_name": "motion",
+   "uv": 322
+  },
+  {
+   "platform_group": "WEB",
+   "page_name": "marketing-studio",
+   "uv": 265
+  }
+ ],
+ "kb_visit_excl_internal": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "agent_visit_uv": 7216
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "agent_visit_uv": 7263
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "agent_visit_uv": 12440
+  }
+ ],
+ "warehouse_ads": [
+  {
+   "platform_group": "WEB",
+   "agent_visit_uv": 6875,
+   "msg_uv": 4319
+  },
+  {
+   "platform_group": "汇总",
+   "agent_visit_uv": 12053,
+   "msg_uv": 11027
+  },
+  {
+   "platform_group": "UNKNOWN",
+   "agent_visit_uv": 0,
+   "msg_uv": 3
+  },
+  {
+   "platform_group": "APP",
+   "agent_visit_uv": 7216,
+   "msg_uv": 6777
+  }
+ ],
+ "agent_visit_rate": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "agent_visit_uv": 7216,
+   "site_uv": 25831,
+   "agent_visit_rate": 0.27935426425612636
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "agent_visit_uv": 7263,
+   "site_uv": 67270,
+   "agent_visit_rate": 0.10796789059015906
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "agent_visit_uv": 12440,
+   "site_uv": 86320,
+   "agent_visit_rate": 0.14411492122335495
+  }
+ ],
+ "paywall_reach_rate": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "paywall_expose_uv": 5017,
+   "agent_visit_uv": 7216,
+   "paywall_reach_rate": 0.6952605321507761
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "paywall_expose_uv": 3258,
+   "agent_visit_uv": 7263,
+   "paywall_reach_rate": 0.4485749690210657
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "paywall_expose_uv": 8240,
+   "agent_visit_uv": 12440,
+   "paywall_reach_rate": 0.662379421221865
+  }
+ ],
+ "msg_rate": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "msg_uv": 6777,
+   "agent_visit_uv": 7216,
+   "msg_rate": 0.9391629711751663
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "msg_uv": 4319,
+   "agent_visit_uv": 7263,
+   "msg_rate": 0.5946578548809032
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "msg_uv": 11027,
+   "agent_visit_uv": 12440,
+   "msg_rate": 0.8864147909967846
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "未知",
+   "msg_uv": 3,
+   "agent_visit_uv": null,
+   "msg_rate": null
+  }
+ ],
+ "expose_check_by_ds": {
+  "Web": {
+   "ds_sql": 3260,
+   "ads": 3258
+  },
+  "App": {
+   "ds_sql": 5018,
+   "ads": 5017
+  },
+  "note": "DS 2026-12-03 自行校验，个位数差异为内部账号"
+ },
+ "note": "DS 2026-12-03：Agent 访问 Web 改为 agent / motion / marketing-studio 三个页面；数仓日报只认 agent 页（DW-35）；12-03 再加导航栏 Agent 标签点击（navigation_bar_click / tab_agent）",
+ "nav_click_20261130": {
+  "by_end": [
+   {
+    "end_type": "App",
+    "nav_uv": 1018,
+    "nav_only_uv": 490
+   }
+  ],
+  "by_page": [
+   {
+    "end_type": "App",
+    "page_name": "tab_creation",
+    "events": 1564,
+    "uv": 964
+   },
+   {
+    "end_type": "App",
+    "page_name": "tab_home",
+    "events": 87,
+    "uv": 61
+   },
+   {
+    "end_type": "App",
+    "page_name": "mainTab",
+    "events": 2,
+    "uv": 2
+   },
+   {
+    "end_type": "App",
+    "page_name": "",
+    "events": 1,
+    "uv": 1
+   },
+   {
+    "end_type": "App",
+    "page_name": "history_dialog",
+    "events": 2,
+    "uv": 1
+   },
+   {
+    "end_type": "App",
+    "page_name": "myCreationSingle?videoId=cmx28s86vbolv1ull72c363cd",
+    "events": 1,
+    "uv": 1
+   }
+  ]
+ },
+ "with_nav_m001": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "agent_visit_uv": 7704
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "agent_visit_uv": 7263
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "agent_visit_uv": 12919
+  }
+ ],
+ "with_nav_q028": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "agent_visit_uv": 7704,
+   "site_uv": 25831,
+   "agent_visit_rate": 0.2982462932135806
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "agent_visit_uv": 7263,
+   "site_uv": 67270,
+   "agent_visit_rate": 0.10796789059015906
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "agent_visit_uv": 12919,
+   "site_uv": 86320,
+   "agent_visit_rate": 0.1496640407784986
+  }
+ ],
+ "with_nav_q015": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "paywall_expose_uv": 5017,
+   "agent_visit_uv": 7704,
+   "paywall_reach_rate": 0.6512201453790238
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "paywall_expose_uv": 3258,
+   "agent_visit_uv": 7263,
+   "paywall_reach_rate": 0.4485749690210657
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "paywall_expose_uv": 8240,
+   "agent_visit_uv": 12919,
+   "paywall_reach_rate": 0.637820264726372
+  }
+ ],
+ "with_nav_q005": [
+  {
+   "stat_date": "20261130",
+   "end_type": "App",
+   "msg_uv": 6777,
+   "agent_visit_uv": 7704,
+   "msg_rate": 0.8796728971962616
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "Web",
+   "msg_uv": 4319,
+   "agent_visit_uv": 7263,
+   "msg_rate": 0.5946578548809032
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "总体",
+   "msg_uv": 11027,
+   "agent_visit_uv": 12919,
+   "msg_rate": 0.8535490363031194
+  },
+  {
+   "stat_date": "20261130",
+   "end_type": "未知",
+   "msg_uv": 3,
+   "agent_visit_uv": null,
+   "msg_rate": null
+  }
+ ]
+}

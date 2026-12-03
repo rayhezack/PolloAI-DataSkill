@@ -31,10 +31,10 @@
 | 第 0 步 入口（README / AGENTS / CONTRIBUTING） | 完成 |
 | 第 1 步 治理（规范、待拍板、纠错、数仓待办、存量对照） | 完成；待拍板表已无未决事项 |
 | 第 2 步 表卡 | 完成；新增退款流水表（T-013）和 4 张 Agent 表（T-014~T-017） |
-| 第 3 步 指标与维度 | 支付、创作、广告已逐卡确认并提交；**Agent 全览由 DS 组织多人评审（2026-12-02 起）**；用户域全览已逐卡确认（10 指标、9 个用户属性维度全部 pilot） |
+| 第 3 步 指标与维度 | 支付、创作、广告已逐卡确认并提交；**Agent 全览多人评审：支付链路已通过（12-03），创作链路待评审**；用户域全览已逐卡确认（10 指标、9 个用户属性维度全部 pilot） |
 | 第 4 步 术语与规则（`L3_glossary.yaml`、`L3_rules.md`、分析方法） | 完成，评审文档 `review/Section15_第4步_术语与规则通读.md`，DS 已确认全部问题 |
 | 第 5 步 SQL 与证据 | 完成（DS 2026-12-02）：所有在用模板分端（G-20）并转 pilot；采纳两种口径一起给（G-21）；实验模板移到 `experiment/`（实验域待建）；创作域 23 张卡改为分端；支付域补 4 个模板（K-118~121，待审）；全库指标卡总览由 `scripts/build_catalog.py` 生成 |
-| 第 6 步 评测资产 | 38 道测试题评审文档 `review/Section15_第6步_测试题评审.md` 待 DS 结论；建议补新口径题、找同事提真实问题 |
+| 第 6 步 评测资产 | 题目设计已定稿（DS 2026-12-03）：`review/Section15_第6步_题目重设计.md`，总题 43 → 64（基本问数 + 18 道分析题），实验题 11 道覆盖多个真实实验；DS 正用 Antigravity 写标准答案，存 `L5_evals/answers/`，交接见 `HANDOFF_TO_ANTIGRAVITY_20261203.md`；营销域题目和通用问题待 DS 结论；题库文件 `L5_evals/golden.yaml` 还是旧 43 道 |
 
 各域全览文档：`review/Section15_支付域口径总览.md`、`review/Section15_创作域指标卡全览.md`、`review/Section15_广告域指标卡全览.md`、`review/Section15_Agent域指标卡全览.md`、`review/Section15_用户域指标卡全览.md`。
 
@@ -81,7 +81,7 @@
 |---|---|
 | 实验域 | 2026-12-02 建立并完成：`experiment/README.md` 为入口，uid / did 回收明细 SQL + `experiment/tools/ab_recovery.py`；N 天口径已确认（含命中日共 N 天）；回收 SQL、工具、`metrics.yaml` 全部 pilot（DS 2026-12-02，实验域完成）；K-101 下线移到 `experiment/archive/`；问数入口已接入（AGENTS.md 第 0 步、术语表 experiment_terms、lookup.py 实验指标检索），实验题草案 `experiment/evals.yaml` 11 道（单独存放，Section 16 并入总题集）；总览 `review/Section15_实验域总览.md`；分析工具输出格式见 `L3_analysis_patterns.md` 与 `scripts/decompose.py` |
 | 分析工具 | 2026-12-03 建设并完成（pilot）：`analysis/README.md` 为入口，4 条标准链路（大盘 2 条可出数、Agent 2 条只有公式）+ 2 个标准分组拆解（交易类型下钻、支付渠道 Shapley），两期模板、`run_chain.py`、回归检查 54 项；新卡 M-PAY-041~045；数仓待办 DW-18；总览 `review/Section15_分析工具总览.md` |
-| Agent 全览 | DS 组织多人评审中 |
+| Agent 全览 | 支付链路 13 张卡 2026-12-03 评审通过（访问口径自算 DW-35、归因模板 K-135 含账单页点击补充 DW-36）；创作链路待评审 |
 | 第 4~6 步 | 术语规则通读 → 旧 SQL 复查 → 黄金题评审 → Section 16 |
 | 数仓待办 | DW-01/04/05 回刷、DW-07 广告成本缺失、DW-09 iOS 首订误判为升级、DW-10~14 Agent（端组、积分不足、session 列、下载数、留存只含新版且偏低）、DW-15 留存表 register 人群。对外页面：https://claude.ai/artifact/AjPyb8ZeUsG5y2Z2NqaBtS（源文件 `../deliverables/数仓待办清单.html`，更新后用同一路径重新发布） |
 | 留存数值核对 | Agent 11/20 cohort D7 仅 0.18%，已写数仓待办，结论前需核实 |
