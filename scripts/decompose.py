@@ -2,13 +2,14 @@
 """两期对比的三种拆解，输出格式固定（L3_analysis_patterns.md「输出格式」）。
 
   drilldown  维度下钻：可加总指标（如 GMV）按维度拆，给各维度值的变化与贡献度
-  lmdi       链路拆解：目标 = 因子连乘（如 GMV = DAU × 曝光率 × 提交率 × 提交支付率 × 客单价），LMDI 加法分解
+  lmdi       链路拆解：目标 = 因子连乘（如 主动付费GMV = 登录访问UV × 曝光率 × 提交率 × 提交支付率 × 客单价），LMDI 加法分解
   shapley    两因子 Shapley：整体率 = Σ 占比 × 组内率，拆成效率（组内率）与结构（占比）
 
 输入 CSV（列名固定）：
   drilldown: item, base, current            —— 基准期、分析期取值；两期天数不同时用 --base-days / --current-days 折日均
   lmdi:      item, base, current, kind      —— 第一行是目标指标，其余为因子；kind = count / rate / amount
-  shapley:   item, base_num, base_den, current_num, current_den —— 组内率 = num ÷ den，占比 = den ÷ 全部 den
+  shapley:   item, base_num, base_den, current_num, current_den —— 组内率 = num ÷ den，占比 = den ÷ 全部 den；
+             两期 den 都为 0 的行（如不经提交直接支付）整块记未归因
 用法：python3 scripts/decompose.py lmdi input.csv [--target-label 主动付费GMV]
 """
 import argparse
@@ -81,7 +82,7 @@ def shapley(df):
     R0, R1 = d["base_num"].sum() / d["base_den"].sum(), d["current_num"].sum() / d["current_den"].sum()
     R_bar, dR = (R0 + R1) / 2, R1 - R0
     both = d["r0"].notna() & d["r1"].notna()
-    # 两期都有的分组：效率 = 平均占比 × 组内率变化；结构 = 占比变化 × (组平均率 − 整体平均率)
+    # 两期都有的分组：效率 = 平均占比 × 组内率变化；结构 = 占比变化 × (组平均率 − 整体平均率)（图 3 写法，DS 2026-12-03 确认）
     d["eff"] = ((d["w0"] + d["w1"]) / 2 * (d["r1"] - d["r0"])).where(both, 0.0)
     d["struct"] = ((d["w1"] - d["w0"]) * ((d["r0"] + d["r1"]) / 2 - R_bar)).where(both, 0.0)
     # 只在一期出现的分组：整块记为未归因
@@ -89,6 +90,9 @@ def shapley(df):
     only0, only1 = d["r0"].notna() & d["r1"].isna(), d["r1"].notna() & d["r0"].isna()
     d.loc[only0, "unattr"] = -d["w0"] * (d["r0"] - R_bar)
     d.loc[only1, "unattr"] = d["w1"] * (d["r1"] - R_bar)
+    # 没有分母的分组（如「不经提交直接支付」：有支付、没有提交）：不参与占比，整块记未归因 = 它在整体率里所占份额的变化（DS 2026-12-03）
+    no_den = (d["base_den"] == 0) & (d["current_den"] == 0)
+    d.loc[no_den, "unattr"] = d["current_num"] / d["current_den"].sum() - d["base_num"] / d["base_den"].sum()
     d["total"] = d["eff"] + d["struct"] + d["unattr"]
     gap = d["total"].sum() - dR
     if abs(gap) > 1e-9:

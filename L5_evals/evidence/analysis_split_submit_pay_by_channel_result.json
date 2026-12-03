@@ -1,0 +1,290 @@
+{
+ "chain": "submit_pay_by_channel",
+ "base": "20261116-20261122",
+ "current": "20261123-20261129",
+ "rows": [
+  {
+   "period": "base",
+   "end_type": "App",
+   "item": "web",
+   "submit_ud": 419,
+   "pay_ud": 67
+  },
+  {
+   "period": "base",
+   "end_type": "Web",
+   "item": "payinsider",
+   "submit_ud": 4223,
+   "pay_ud": 1197
+  },
+  {
+   "period": "base",
+   "end_type": "Web",
+   "item": "paypal",
+   "submit_ud": 2,
+   "pay_ud": 0
+  },
+  {
+   "period": "base",
+   "end_type": "Web",
+   "item": "stripe",
+   "submit_ud": 13392,
+   "pay_ud": 3864
+  },
+  {
+   "period": "base",
+   "end_type": "Web",
+   "item": "空渠道",
+   "submit_ud": 850,
+   "pay_ud": 804
+  },
+  {
+   "period": "current",
+   "end_type": "Web",
+   "item": "paypal",
+   "submit_ud": 5,
+   "pay_ud": 3
+  },
+  {
+   "period": "current",
+   "end_type": "Web",
+   "item": "stripe",
+   "submit_ud": 12026,
+   "pay_ud": 3976
+  },
+  {
+   "period": "current",
+   "end_type": "Web",
+   "item": "不经提交直接支付",
+   "submit_ud": 0,
+   "pay_ud": 145
+  },
+  {
+   "period": "base",
+   "end_type": "App",
+   "item": "apple",
+   "submit_ud": 4954,
+   "pay_ud": 2596
+  },
+  {
+   "period": "base",
+   "end_type": "App",
+   "item": "google",
+   "submit_ud": 7440,
+   "pay_ud": 2300
+  },
+  {
+   "period": "base",
+   "end_type": "App",
+   "item": "不经提交直接支付",
+   "submit_ud": 0,
+   "pay_ud": 124
+  },
+  {
+   "period": "base",
+   "end_type": "Web",
+   "item": "不经提交直接支付",
+   "submit_ud": 0,
+   "pay_ud": 146
+  },
+  {
+   "period": "current",
+   "end_type": "App",
+   "item": "apple",
+   "submit_ud": 5203,
+   "pay_ud": 2495
+  },
+  {
+   "period": "current",
+   "end_type": "App",
+   "item": "google",
+   "submit_ud": 7178,
+   "pay_ud": 2343
+  },
+  {
+   "period": "current",
+   "end_type": "App",
+   "item": "web",
+   "submit_ud": 426,
+   "pay_ud": 74
+  },
+  {
+   "period": "current",
+   "end_type": "App",
+   "item": "不经提交直接支付",
+   "submit_ud": 0,
+   "pay_ud": 111
+  },
+  {
+   "period": "current",
+   "end_type": "Web",
+   "item": "payinsider",
+   "submit_ud": 4141,
+   "pay_ud": 1266
+  },
+  {
+   "period": "current",
+   "end_type": "Web",
+   "item": "空渠道",
+   "submit_ud": 904,
+   "pay_ud": 855
+  }
+ ],
+ "tables": [
+  {
+   "window": "main",
+   "end": "Web",
+   "header": [
+    "分组",
+    "基准期率",
+    "分析期率",
+    "基准期占比",
+    "分析期占比",
+    "效率 · pp",
+    "结构 · pp",
+    "未归因 · pp",
+    "变化贡献度"
+   ],
+   "rows": [
+    [
+     "stripe",
+     "28.85%",
+     "33.06%",
+     "72.52%",
+     "70.43%",
+     "+3.01 pp",
+     "+0.08 pp",
+     "+0.00 pp",
+     "+76.7%"
+    ],
+    [
+     "payinsider",
+     "28.34%",
+     "30.57%",
+     "22.87%",
+     "24.25%",
+     "+0.52 pp",
+     "-0.07 pp",
+     "+0.00 pp",
+     "+11.3%"
+    ],
+    [
+     "空渠道",
+     "94.59%",
+     "94.58%",
+     "4.60%",
+     "5.29%",
+     "-0.00 pp",
+     "+0.41 pp",
+     "+0.00 pp",
+     "+10.3%"
+    ],
+    [
+     "paypal",
+     "0.00%",
+     "60.00%",
+     "0.01%",
+     "0.03%",
+     "+0.01 pp",
+     "-0.00 pp",
+     "+0.00 pp",
+     "+0.3%"
+    ],
+    [
+     "不经提交直接支付",
+     "—",
+     "—",
+     "0.00%",
+     "0.00%",
+     "+0.00 pp",
+     "+0.00 pp",
+     "+0.06 pp",
+     "+1.5%"
+    ],
+    [
+     "合计",
+     "32.55%",
+     "36.57%",
+     "100.00%",
+     "100.00%",
+     "+3.54 pp",
+     "+0.42 pp",
+     "+0.06 pp",
+     "100%"
+    ]
+   ]
+  },
+  {
+   "window": "main",
+   "end": "App",
+   "header": [
+    "分组",
+    "基准期率",
+    "分析期率",
+    "基准期占比",
+    "分析期占比",
+    "效率 · pp",
+    "结构 · pp",
+    "未归因 · pp",
+    "变化贡献度"
+   ],
+   "rows": [
+    [
+     "google",
+     "30.91%",
+     "32.64%",
+     "58.07%",
+     "56.05%",
+     "+0.99 pp",
+     "+0.16 pp",
+     "+0.00 pp",
+     "-237.1%"
+    ],
+    [
+     "apple",
+     "52.40%",
+     "47.95%",
+     "38.66%",
+     "40.63%",
+     "-1.76 pp",
+     "+0.21 pp",
+     "+0.00 pp",
+     "+322.9%"
+    ],
+    [
+     "web",
+     "15.99%",
+     "17.37%",
+     "3.27%",
+     "3.33%",
+     "+0.05 pp",
+     "-0.01 pp",
+     "+0.00 pp",
+     "-6.8%"
+    ],
+    [
+     "不经提交直接支付",
+     "—",
+     "—",
+     "0.00%",
+     "0.00%",
+     "+0.00 pp",
+     "+0.00 pp",
+     "-0.10 pp",
+     "+21.0%"
+    ],
+    [
+     "合计",
+     "39.70%",
+     "39.22%",
+     "100.00%",
+     "100.00%",
+     "-0.73 pp",
+     "+0.35 pp",
+     "-0.10 pp",
+     "100%"
+    ]
+   ]
+  }
+ ]
+}

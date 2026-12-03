@@ -3,6 +3,7 @@
 本仓库保存业务口径及执行证据。先读README的评审权责、检索流程，再处理取数请求。
 
 0. 问题是 AB 实验回收（给了实验 ID、对照组 / 实验组、问实验效果、显著性、SRM、CUPED、累积趋势）时，不走下面的大盘流程，读 `experiment/README.md`：确认实验 ID、起止日、分流主键（uid / did）、期望分流比例，缺一项回问；分析口径默认首次命中后全实验周期；用回收明细 SQL + `experiment/tools/ab_recovery.py` 出结果。实验指标与大盘同名不同义（如付费墙曝光率在实验里分母是进组UV），口径以 `experiment/metrics.yaml` 为准。
+0b. 问题是某个指标「为什么涨 / 跌」、要拆解、归因、贡献度、维度下钻时，读 `analysis/README.md`：能写成标准乘法链（大盘主动付费GMV、自动续费GMV）的用 `analysis/run_chain.py` 做 LMDI，可加的量用维度下钻，率类指标按分组用两因子 Shapley，输出格式按 `L3_analysis_patterns.md`。先确认基准期、分析期和端；拆解只解释算术变化，不说因果。
 1. 从问题中提取明确的指标词。可运行 `python3 scripts/lookup.py '业务词或M-ID'` 检索现有术语和指标卡；该工具只做精确关键词检索，不理解完整问题，也不执行SQL。
 2. 先处理 `L3_glossary.yaml` 的已删除术语和歧义规则，再确定指标、时间范围、端、汇总层级。命中已确认的业务默认时直接使用，不要求用户重新评审公式。
 3. 读取对应L2指标的definition、expr、filters、status、disclaimer、evidence，再读L1表卡和L3规则。历史评审建议不能覆盖最新DS回复。已批准业务定义与SQL实跑进度分开说明。

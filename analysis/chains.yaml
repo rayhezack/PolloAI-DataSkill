@@ -1,0 +1,117 @@
+# 标准拆解链路（LMDI 乘法链）
+# owner: 数据组    created: 2026-12-03
+# 链路公式由 DS 2026-12-03 给出。每条链的因子 = 明细列 ÷ 明细列，连乘必须严格等于目标（后一环的分母就是前一环的分子），
+# 两期对比时目标和规模类因子都折成日均（R5）。取数模板与回收工具见 analysis/README.md。
+#
+# 字段：
+#   status    pilot = 公式、模板与工具已由 DS 确认可试用（2026-12-03）；pending_review = 已生产实跑、待 DS 评审；formula_only = 只有公式，暂不出数
+#   sql       两期取数模板（formula_only 的链没有）
+#   ends      输出哪些端；各端一张表，总体跨端去重
+#   target / factors：num ÷ den；den 为 days 时表示折日均；card 为对应指标卡，note 写与卡片的差异
+
+chains:
+  - id: active_pay_gmv
+    name: 大盘主动付费GMV 链
+    status: pilot
+    formula: 主动付费GMV = 登录访问UV × 付费墙曝光率 × 付费墙提交率 × 提交支付率 × 客单价
+    sql: analysis/sql/大盘主动付费链.sql
+    ends: [Web, App, 总体]
+    target: {name: 主动付费GMV（日均）, num: active_gmv, den: days, kind: amount, card: M-PAY-041}
+    factors:
+      - {name: 登录访问UV（日均）, num: login_ud, den: days, kind: count, card: M-USR-008}
+      - {name: 付费墙曝光率, num: expose_ud, den: login_ud, kind: rate, card: M-PAY-013,
+         note: "分母为登录访问UV（埋点 uid），卡片分母为付费墙登录DAU；两者同口径，2026-11 两周差 0.05%"}
+      - {name: 付费墙提交率, num: submit_ud, den: expose_ud, kind: rate, card: M-PAY-014}
+      - {name: 提交支付率, num: pay_ud, den: submit_ud, kind: rate, card: M-PAY-015,
+         note: "分子为订单表主动支付用户（DS 2026-12-03）；卡片分子为付费墙日表支付用户，DW-18 修复前比本链低约 2%"}
+      - {name: 客单价, num: active_gmv, den: pay_ud, kind: amount, card: M-PAY-043}
+    caveats:
+      - 主动付费GMV = 大盘支付GMV 剔除自动扣费（RENEW）和 API，按付款日；与付费墙日表 gmv_usd 差约 1.7%（DW-18）
+      - 多天合计为人日，再除以天数得日均；总体按天跨端去重
+
+  - id: auto_renew_gmv
+    name: 自动续费GMV 链
+    status: pilot
+    formula: 自动续费GMV = 到期用户数 × 续订率（UV 口径） × 续订客单价
+    sql: analysis/sql/自动续费链.sql
+    ends: [Web, App, 总体]
+    default_window: d7   # DS 2026-12-03：默认给 7 日口径（renew_7d_auto_amount_usd）；当日窗口要明确指定 --window same_day
+    windows:
+      - id: d7
+        name: 7 日
+        require_closed: true
+        target: {name: 7日自动续费GMV（到期日日均）, num: renew_7d_amt, den: days_7d, kind: amount, card: M-PAY-018}
+        factors:
+          - {name: 到期用户数（7 日已成熟，日均）, num: expire_uv_7d, den: days_7d, kind: count, card: M-PAY-016}
+          - {name: 7日自动续订率, num: renew_7d_uv, den: expire_uv_7d, kind: rate, card: M-PAY-017}
+          - {name: 7日续订客单价, num: renew_7d_amt, den: renew_7d_uv, kind: amount, card: M-PAY-045}
+      - id: same_day
+        name: 当日
+        target: {name: 当日自动续费GMV（到期日日均）, num: renew_d0_amt, den: days, kind: amount}
+        factors:
+          - {name: 到期用户数（日均）, num: expire_uv, den: days, kind: count, card: M-PAY-016}
+          - {name: 当日自动续订率, num: renew_d0_uv, den: expire_uv, kind: rate, card: M-PAY-020}
+          - {name: 当日续订客单价, num: renew_d0_amt, den: renew_d0_uv, kind: amount, card: M-PAY-044}
+    caveats:
+      - 按到期批次（续费表 stat_date = 到期日），不是按付款日；不能和主动付费链相加成大盘GMV（时间轴不同，L3 规则）
+      - 续订只算自动扣费；默认 7 日窗口（DS 2026-12-03），只拆观察期已结束（is_7d_closed = 1）的到期日，两期有未结束的日子时不出表，最近 7 天的到期批次要等观察期结束
+
+  - id: agent_success_creators
+    name: Agent 成功创作用户数链
+    status: formula_only
+    formula: Agent 成功创作用户数 = 登录访问UV × Agent 访问率 × 发消息率 × 生成发起率 × 生成成功率
+    target: {name: Agent 成功创作用户数, card: M-AGT-004}
+    factors:
+      - {name: 登录访问UV, card: M-USR-008}
+      - {name: Agent 访问率, card: M-AGT-028}
+      - {name: 发消息率, card: M-AGT-005}
+      - {name: 生成发起率, card: M-AGT-006}
+      - {name: 生成成功率, card: M-AGT-007}
+    caveats:
+      - Agent 数据基建未完成（DS 2026-12-03），只登记公式，暂不出数
+
+  - id: agent_attributed_gmv
+    name: Agent 归因订单金额链
+    status: formula_only
+    formula: 归因给 Agent 的有效订单金额 = 登录访问UV × Agent 访问率 × 付费墙曝光率 × 付费墙提交率 × 提交后支付率 × 客单价
+    target: {name: Agent 归因 GMV, card: M-AGT-010}
+    factors:
+      - {name: 登录访问UV, card: M-USR-008}
+      - {name: Agent 访问率, card: M-AGT-028}
+      - {name: 付费墙曝光率（卡名：付费墙触达率）, card: M-AGT-015}
+      - {name: 付费墙提交率（卡名：Agent 付费墙提交率）, card: M-AGT-026}
+      - {name: 提交后支付率（卡名：Agent 提交支付率）, card: M-AGT-016}
+      - {name: 客单价（卡名：Agent ARPPU）, card: M-AGT-017}
+    caveats:
+      - Agent 数据基建未完成（DS 2026-12-03），只登记公式，暂不出数
+      - 2026-11 两周核对：创作日报与支付日报的 Agent 访问用户两周合计一致，接入时两条链可共用这个分母；支付日报 App 含端别未知（DW-10）
+
+# ---------------------------------------------------------------- 标准分组拆解（维度下钻 / 两因子 Shapley）
+# method: drilldown = 可加的量按维度拆；shapley = 率 = Σ 占比 × 组内率，拆成效率、结构、未归因
+splits:
+  - id: gmv_by_pay_type
+    name: 支付GMV 按交易类型下钻
+    method: drilldown
+    status: pilot
+    sql: analysis/sql/支付GMV_交易类型.sql
+    ends: [Web, App, 总体]   # DS 2026-12-03：不做端 × 类型两层下钻，需要时按端分别出表
+    value: gmv               # 期间合计，工具折成日均
+    card: M-PAY-001
+    caveats:
+      - 支付GMV 含 API、含自动扣费，交易类型按订单表 pay_type（首订、自动续订、积分包、套餐升级、重置订阅周期、重新订阅、API、套餐降级）
+      - iOS 首次订阅有少量被记成套餐升级（DW-09）
+
+  - id: submit_pay_by_channel
+    name: 提交支付率按支付渠道拆
+    method: shapley
+    status: pilot
+    sql: analysis/sql/提交支付率_支付渠道.sql
+    ends: [Web, App]         # 渠道分端不同（Web：stripe、payinsider、paypal、web；App：apple、google），不出总体
+    num: pay_ud
+    den: submit_ud
+    caveats:
+      - 支付用户取订单表主动支付用户（同大盘主动付费链，DS 2026-12-03），所以整体率等于主动付费链里的提交支付率
+      - 当天在同端有付费墙提交的支付用户归到提交渠道；没有提交的支付用户（含付费墙日表漏掉的，DW-18）单独一行「不经提交直接支付」，记进未归因（DS 2026-12-03）
+      - 「空渠道」只含提交渠道为空的真正提交
+      - 结构项按「占比变化 ×（组平均率 − 整体平均率）」（图 3 写法，DS 2026-12-03 确认沿用）
+

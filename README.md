@@ -42,6 +42,7 @@
 
 ## 检索流程（指标优先，schema 兜底）
 0. AB 实验回收问题（实验 ID、对照组 / 实验组、显著性、SRM、CUPED）走实验域：读 [experiment/README.md](experiment/README.md)，用回收明细 SQL 与回收工具，指标口径以 `experiment/metrics.yaml` 为准；实验指标与大盘同名不同义，不套大盘指标卡。
+0b. 指标为什么变化、拆解、归因、贡献度、维度下钻：读 [analysis/README.md](analysis/README.md)，标准乘法链用 `analysis/run_chain.py`，其余用 `scripts/decompose.py`，输出格式按 `L3_analysis_patterns.md`。
 1. 先查 `L3_glossary.yaml`（可用 `python3 scripts/lookup.py '词'`）：已删除术语按删除说明处理；歧义词按条目的 action 回问或按默认处理；收入、DAU、续费/续订、留存等泛称的默认口径以术语表为准，不自行理解。未命中再查指标卡 synonyms，仍未命中按 R7 处理。
 2. 命中 `L4_verified_queries/K-*.sql` 的，先读SQL状态及对应执行证据，再填参数执行。模板未实跑或执行失败时如实说明，不因目录名就标注「已核验」。
 3. 只命中 M/D 的，读指标卡里的 `expr`/`filters`，再读对应的 `L1_datasets` 表卡，然后组装 SQL。
@@ -60,6 +61,7 @@ L2_metrics/<域>.yaml      M-*
 L3_rules.md               G 基线 + P 陷阱
 L3_glossary.yaml          术语映射、默认口径与歧义规则
 L3_analysis_patterns.md   贡献拆解方法与输出格式（维度下钻 / LMDI / Shapley，脚本 scripts/decompose.py）
+analysis/                 分析工具：标准拆解链路 chains.yaml、两期取数模板 sql/、run_chain.py、回归检查 check_tools.py
 experiment/               实验域：AB 实验回收（README 为入口；sql/ 回收明细、tools/ 回收工具、metrics.yaml 回收指标口径、evals.yaml 实验题）
 L4_verified_queries/      K-*.sql
 L5_evals/golden.yaml      黄金问题集（R2 草案）

@@ -1,0 +1,244 @@
+{
+ "run_at": "2026-12-03",
+ "code": "CNB bigdata_etl main（2026-12-03 拉取，合并请求 #669 之后；Agent 支付链路文件自 12-01 无改动）",
+ "stat_date": "20261130",
+ "c1": [
+  {
+   "platform_group": "APP",
+   "attributed_orders": 415,
+   "attributed_gmv": "9006.969912067199912",
+   "internal_gmv": "0",
+   "internal_orders": 0
+  },
+  {
+   "platform_group": "WEB",
+   "attributed_orders": 47,
+   "attributed_gmv": "1666.51377381439999",
+   "internal_gmv": "0",
+   "internal_orders": 0
+  }
+ ],
+ "c2": [
+  {
+   "platform_type": "ANDROID",
+   "event_step": "EXPOSE",
+   "events": 24883,
+   "with_sub_start_id": 24767,
+   "agent_expose_events": 5016
+  },
+  {
+   "platform_type": "ANDROID",
+   "event_step": "SUBMIT",
+   "events": 1936,
+   "with_sub_start_id": 1933,
+   "agent_expose_events": 0
+  },
+  {
+   "platform_type": "IOS",
+   "event_step": "EXPOSE",
+   "events": 15406,
+   "with_sub_start_id": 15261,
+   "agent_expose_events": 2960
+  },
+  {
+   "platform_type": "IOS",
+   "event_step": "SUBMIT",
+   "events": 1284,
+   "with_sub_start_id": 1274,
+   "agent_expose_events": 0
+  },
+  {
+   "platform_type": "WEB",
+   "event_step": "BILLING",
+   "events": 231,
+   "with_sub_start_id": 0,
+   "agent_expose_events": 0
+  },
+  {
+   "platform_type": "WEB",
+   "event_step": "EXPOSE",
+   "events": 68776,
+   "with_sub_start_id": 68776,
+   "agent_expose_events": 5879
+  },
+  {
+   "platform_type": "WEB",
+   "event_step": "PAGE",
+   "events": 12876,
+   "with_sub_start_id": 0,
+   "agent_expose_events": 319
+  },
+  {
+   "platform_type": "WEB",
+   "event_step": "SUBMIT",
+   "events": 3980,
+   "with_sub_start_id": 3980,
+   "agent_expose_events": 0
+  }
+ ],
+ "c3": [
+  {
+   "platform_group": "APP",
+   "reason": "已归因",
+   "pay_way": "常规",
+   "orders": 409,
+   "gmv": "8885.979912067199912"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "当天无 Agent 曝光",
+   "pay_way": "常规",
+   "orders": 408,
+   "gmv": "17769.594605449299528"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "最近一次提交不来自 Agent 曝光（或混有非 Agent / 无会话ID）",
+   "pay_way": "常规",
+   "orders": 70,
+   "gmv": "1686.608101105500002"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "支付后才有 Agent 曝光",
+   "pay_way": "常规",
+   "orders": 52,
+   "gmv": "931.94601644539997"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "当天无 Agent 曝光",
+   "pay_way": "App 商品网页支付",
+   "orders": 10,
+   "gmv": "529.45665882"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "已归因",
+   "pay_way": "App 商品网页支付",
+   "orders": 6,
+   "gmv": "120.99"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "最近一次提交不来自 Agent 曝光（或混有非 Agent / 无会话ID）",
+   "pay_way": "App 商品网页支付",
+   "orders": 1,
+   "gmv": "13.07274984"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "支付后才有 Agent 曝光",
+   "pay_way": "App 商品网页支付",
+   "orders": 1,
+   "gmv": "15"
+  },
+  {
+   "platform_group": "APP",
+   "reason": "支付端当天无提交",
+   "pay_way": "常规",
+   "orders": 1,
+   "gmv": "29.5203881961"
+  },
+  {
+   "platform_group": "WEB",
+   "reason": "当天无 Agent 曝光",
+   "pay_way": "常规",
+   "orders": 1083,
+   "gmv": "77627.26674203699968"
+  },
+  {
+   "platform_group": "WEB",
+   "reason": "已归因",
+   "pay_way": "常规",
+   "orders": 47,
+   "gmv": "1666.51377381439999"
+  },
+  {
+   "platform_group": "WEB",
+   "reason": "最近一次提交不来自 Agent 曝光（或混有非 Agent / 无会话ID）",
+   "pay_way": "常规",
+   "orders": 33,
+   "gmv": "2254.972039114"
+  },
+  {
+   "platform_group": "WEB",
+   "reason": "支付后才有 Agent 曝光",
+   "pay_way": "常规",
+   "orders": 19,
+   "gmv": "851.439265122"
+  },
+  {
+   "platform_group": "WEB",
+   "reason": "支付端当天无提交",
+   "pay_way": "常规",
+   "orders": 1,
+   "gmv": "25.01377569"
+  }
+ ],
+ "c4": [
+  {
+   "platform_group": "APP",
+   "agent_visit_uv": 7216,
+   "agent_visit_v2_uv": 2110,
+   "agent_visit_v1_uv": 5150,
+   "active_uv": 25818,
+   "paywall_expose_uv": 5017,
+   "paywall_submit_uv": 796,
+   "agent_pay_uv": 343,
+   "agent_pay_order_cnt": 415,
+   "agent_gmv_usd": "9006.9699",
+   "agent_gmv_v2_usd": "955.1894",
+   "agent_gmv_v1_usd": "4362.1607",
+   "agent_gmv_credit_page_usd": "3483.3511",
+   "agent_gmv_other_page_usd": "206.2687",
+   "site_pay_order_cnt": 1489,
+   "site_gmv_usd": "37345.9318",
+   "expose_visit_cover_rate": "0.856488"
+  },
+  {
+   "platform_group": "WEB",
+   "agent_visit_uv": 6875,
+   "agent_visit_v2_uv": 6875,
+   "agent_visit_v1_uv": 0,
+   "active_uv": 67208,
+   "paywall_expose_uv": 3258,
+   "paywall_submit_uv": 227,
+   "agent_pay_uv": 40,
+   "agent_pay_order_cnt": 47,
+   "agent_gmv_usd": "1666.5138",
+   "agent_gmv_v2_usd": "1666.5138",
+   "agent_gmv_v1_usd": "0",
+   "agent_gmv_credit_page_usd": "0",
+   "agent_gmv_other_page_usd": "0",
+   "site_pay_order_cnt": 1885,
+   "site_gmv_usd": "113061.4873",
+   "expose_visit_cover_rate": "0.978821"
+  },
+  {
+   "platform_group": "汇总",
+   "agent_visit_uv": 12053,
+   "agent_visit_v2_uv": 6994,
+   "agent_visit_v1_uv": 5150,
+   "active_uv": 86249,
+   "paywall_expose_uv": 8240,
+   "paywall_submit_uv": 1021,
+   "agent_pay_uv": 383,
+   "agent_pay_order_cnt": 462,
+   "agent_gmv_usd": "10673.4837",
+   "agent_gmv_v2_usd": "2621.7032",
+   "agent_gmv_v1_usd": "4362.1607",
+   "agent_gmv_credit_page_usd": "3483.3511",
+   "agent_gmv_other_page_usd": "206.2687",
+   "site_pay_order_cnt": 3374,
+   "site_gmv_usd": "150407.4191",
+   "expose_visit_cover_rate": "0.904248"
+  }
+ ],
+ "notes": {
+  "c1": "订单来源证据归因订单合计 vs 日报：一致，无内部账号归因订单",
+  "c2": "付费墙事件各端提交是否带 sub_start_id",
+  "c3": "主动付费订单未归因原因（当天有 Agent 曝光的用户）",
+  "c4": "日报 11/30 原子字段（agent_user_type、sub_status 取汇总）"
+ }
+}

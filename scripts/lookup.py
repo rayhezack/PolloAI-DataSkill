@@ -38,7 +38,7 @@ def lookup(term):
     metrics = {m["id"]: m for p in (ROOT / "L2_metrics").glob("*.yaml")
                for m in yaml.safe_load(p.read_text())["metrics"]}
     key = normalize(term)
-    for section in ("unsupported_terms", "ambiguous_terms", "terms", "experiment_terms"):
+    for section in ("unsupported_terms", "ambiguous_terms", "terms", "experiment_terms", "analysis_terms"):
         matched = [entry for entry in glossary.get(section, [])
                    if key in {normalize(v) for v in [entry["term"], *entry.get("aliases", [])]}]
         if matched:
