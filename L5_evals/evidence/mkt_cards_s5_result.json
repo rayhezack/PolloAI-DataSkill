@@ -1,0 +1,178 @@
+{
+ "query_id": "MKT-CARDS-S5",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "Earn": "快照 20261201，发布日 2026-11",
+  "官方社媒": "快照 20261130，发帖日 2026-10~11"
+ },
+ "valid_for_current_definition": true,
+ "results": {
+  "M-MKT-033": {
+   "sql": "-- 投稿数按提交次数（一行一次提交），按投稿类型拆，最后一行是合计；没有发布时间的投稿不在日期窗口里，用 K-130 的 NO_PUBLISHED_AT 行看\nSELECT COALESCE(post_type, '合计') AS post_type, COUNT(*) AS submissions\nFROM mc_prd.dwd_pollo_marketing_earn_post_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照分区\n  AND SUBSTR(CAST(published_at AS STRING), 1, 10) BETWEEN '${start_date}' AND '${end_date}'   -- 按发布时间（没有发布时间的另查）\nGROUP BY post_type\nGROUPING SETS ((post_type), ())\nORDER BY submissions DESC;\n",
+   "rows": [
+    {
+     "post_type": "合计",
+     "submissions": 161
+    },
+    {
+     "post_type": "campaign",
+     "submissions": 126
+    },
+    {
+     "post_type": "viral",
+     "submissions": 35
+    }
+   ]
+  },
+  "M-MKT-034": {
+   "sql": "-- 合格投稿按表里的 is_qualified 计数\nSELECT COALESCE(post_type, '合计') AS post_type, COUNT(*) AS submissions, SUM(is_qualified) AS qualified_posts\nFROM mc_prd.dwd_pollo_marketing_earn_post_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照分区\n  AND SUBSTR(CAST(published_at AS STRING), 1, 10) BETWEEN '${start_date}' AND '${end_date}'   -- 按发布时间（没有发布时间的另查）\nGROUP BY post_type\nGROUPING SETS ((post_type), ())\nORDER BY submissions DESC;\n",
+   "rows": [
+    {
+     "post_type": "合计",
+     "submissions": 161,
+     "qualified_posts": 111
+    },
+    {
+     "post_type": "campaign",
+     "submissions": 126,
+     "qualified_posts": 91
+    },
+    {
+     "post_type": "viral",
+     "submissions": 35,
+     "qualified_posts": 20
+    }
+   ]
+  },
+  "M-MKT-035": {
+   "sql": "-- 可计入曝光：只算 is_exposure_countable = 1（满 7 天抓取值和历史录入值）；超过 7 天才提交的单列参考，不并入\nSELECT COALESCE(post_type, '合计') AS post_type,\n       SUM(CASE WHEN is_exposure_countable = 1 THEN 1 ELSE 0 END) AS countable_posts,\n       SUM(CASE WHEN is_exposure_countable = 1 THEN view_count END) AS countable_views,\n       SUM(CASE WHEN metrics_window = 'submitted_after_7d' THEN 1 ELSE 0 END) AS after_7d_posts,\n       SUM(CASE WHEN metrics_window = 'submitted_after_7d' THEN view_count END) AS after_7d_views_reference\nFROM mc_prd.dwd_pollo_marketing_earn_post_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照分区\n  AND SUBSTR(CAST(published_at AS STRING), 1, 10) BETWEEN '${start_date}' AND '${end_date}'   -- 按发布时间（没有发布时间的另查）\nGROUP BY post_type\nGROUPING SETS ((post_type), ())\nORDER BY countable_views DESC;\n",
+   "rows": [
+    {
+     "post_type": "合计",
+     "countable_posts": 93,
+     "countable_views": 21365400,
+     "after_7d_posts": 7,
+     "after_7d_views_reference": 258395
+    },
+    {
+     "post_type": "campaign",
+     "countable_posts": 86,
+     "countable_views": 20928921,
+     "after_7d_posts": 5,
+     "after_7d_views_reference": 1222
+    },
+    {
+     "post_type": "viral",
+     "countable_posts": 7,
+     "countable_views": 436479,
+     "after_7d_posts": 2,
+     "after_7d_views_reference": 257173
+    }
+   ]
+  },
+  "M-MKT-036": {
+   "sql": "-- 奖励成本只算最终金额（USD）；还在测量或结算中的只有预估金额，单列不算成本\nSELECT COALESCE(post_type, '合计') AS post_type,\n       ROUND(SUM(final_amount), 2) AS final_cost_usd,\n       ROUND(SUM(CASE WHEN final_amount IS NULL THEN estimated_amount END), 2) AS estimated_pending_usd\nFROM mc_prd.dwd_pollo_marketing_earn_post_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照分区\n  AND SUBSTR(CAST(published_at AS STRING), 1, 10) BETWEEN '${start_date}' AND '${end_date}'   -- 按发布时间（没有发布时间的另查）\nGROUP BY post_type\nGROUPING SETS ((post_type), ())\nORDER BY final_cost_usd DESC;\n",
+   "rows": [
+    {
+     "post_type": "合计",
+     "final_cost_usd": 19216.7,
+     "estimated_pending_usd": 25
+    },
+    {
+     "post_type": "campaign",
+     "final_cost_usd": 18680,
+     "estimated_pending_usd": 0
+    },
+    {
+     "post_type": "viral",
+     "final_cost_usd": 536.7,
+     "estimated_pending_usd": 25
+    }
+   ]
+  },
+  "M-MKT-037": {
+   "sql": "-- 发帖数按去重有效链接（每个平台各算一条），按发帖月份；NO_DATE 是没有发帖日的，单列\n-- 前面的 CTE 与 K-131 相同：继承父记录、按链接域名推平台、X/TikTok 用帖子 ID 推算发帖日、同链接取最大播放量\nWITH s AS (\n    SELECT * FROM mc_prd.ods_pollo_feishu_social_promo_post_dfp WHERE p_date = '${snapshot_date}'\n),\nr AS (\n    SELECT\n        c.post_url,\n        c.play_count,\n        CASE WHEN c.parent_bitable_record_id IS NULL OR TRIM(c.parent_bitable_record_id) = '' THEN c.bitable_record_id\n             WHEN p.parent_bitable_record_id IS NULL OR TRIM(p.parent_bitable_record_id) = '' THEN p.bitable_record_id\n             ELSE g.bitable_record_id END AS content_id,\n        COALESCE(NULLIF(TRIM(c.account_name), ''), NULLIF(TRIM(p.account_name), ''), NULLIF(TRIM(g.account_name), ''), '<未填账号>') AS account,\n        COALESCE(NULLIF(TRIM(c.launch_time), ''), NULLIF(TRIM(p.launch_time), ''), NULLIF(TRIM(g.launch_time), '')) AS lt,\n        CASE WHEN c.post_url RLIKE 'instagram\\\\.com' THEN 'INSTAGRAM'\n             WHEN c.post_url RLIKE 'tiktok\\\\.com' THEN 'TIKTOK'\n             WHEN c.post_url RLIKE 'youtube\\\\.com|youtu\\\\.be' THEN 'YOUTUBE'\n             WHEN c.post_url RLIKE '(^|//|\\\\.)(x|twitter)\\\\.com' THEN 'X'\n             WHEN c.post_url RLIKE 'facebook\\\\.com|fb\\\\.watch' THEN 'FACEBOOK'\n             WHEN c.post_url RLIKE 'linkedin\\\\.com' THEN 'LINKEDIN'\n             WHEN c.post_url RLIKE 'threads\\\\.(net|com)' THEN 'THREADS'\n             ELSE 'OTHER' END AS platform,\n        CAST(REGEXP_EXTRACT(c.post_url, '/status/([0-9]+)', 1) AS BIGINT) AS x_id,\n        CAST(REGEXP_EXTRACT(c.post_url, '/video/([0-9]+)', 1) AS BIGINT) AS tk_id\n    FROM s c\n    LEFT JOIN s p ON c.parent_bitable_record_id = p.bitable_record_id\n    LEFT JOIN s g ON p.parent_bitable_record_id = g.bitable_record_id\n    WHERE c.post_url LIKE 'http%'\n),\nd AS (\n    SELECT\n        post_url, play_count, content_id, account, platform,\n        CASE WHEN lt IS NOT NULL THEN SUBSTR(lt, 1, 10)\n             WHEN platform = 'X' AND x_id IS NOT NULL\n                 THEN TO_CHAR(FROM_UNIXTIME(CAST((FLOOR(x_id / 4194304) + 1288834974657) / 1000 AS BIGINT)), 'yyyy-mm-dd')\n             WHEN platform = 'TIKTOK' AND tk_id IS NOT NULL\n                 THEN TO_CHAR(FROM_UNIXTIME(CAST(FLOOR(tk_id / 4294967296) AS BIGINT)), 'yyyy-mm-dd')\n        END AS post_date,\n        CASE WHEN lt IS NOT NULL THEN 'manual'\n             WHEN (platform = 'X' AND x_id IS NOT NULL) OR (platform = 'TIKTOK' AND tk_id IS NOT NULL) THEN 'inferred_from_id'\n        END AS date_source\n    FROM r\n),\nlink AS (\n    SELECT\n        post_url,\n        MAX(account) AS account,\n        MAX(platform) AS platform,\n        MIN(content_id) AS content_id,\n        MIN(post_date) AS post_date,\n        MAX(date_source) AS date_source,\n        MAX(CASE WHEN play_count > 0 THEN play_count END) AS play\n    FROM d\n    GROUP BY post_url\n),\nf AS (\n    SELECT CASE WHEN post_date IS NULL THEN 'NO_DATE' ELSE SUBSTR(post_date, 1, 7) END AS post_month, l.*\n    FROM link l\n    WHERE post_date IS NULL OR post_date BETWEEN '${start_date}' AND '${end_date}'\n)\nSELECT post_month, COUNT(*) AS links,\n       SUM(CASE WHEN date_source = 'inferred_from_id' THEN 1 ELSE 0 END) AS links_date_inferred\nFROM f GROUP BY post_month ORDER BY post_month;\n",
+   "rows": [
+    {
+     "post_month": "2026-10",
+     "links": 704,
+     "links_date_inferred": 116
+    },
+    {
+     "post_month": "2026-11",
+     "links": 655,
+     "links_date_inferred": 219
+    },
+    {
+     "post_month": "NO_DATE",
+     "links": 574,
+     "links_date_inferred": 0
+    }
+   ]
+  },
+  "M-MKT-038": {
+   "sql": "-- 内容数按最上级父记录去重（同一内容发到多个平台算一条），按发帖月份；NO_DATE 单列\n-- 前面的 CTE 与 K-131 相同\nWITH s AS (\n    SELECT * FROM mc_prd.ods_pollo_feishu_social_promo_post_dfp WHERE p_date = '${snapshot_date}'\n),\nr AS (\n    SELECT\n        c.post_url,\n        c.play_count,\n        CASE WHEN c.parent_bitable_record_id IS NULL OR TRIM(c.parent_bitable_record_id) = '' THEN c.bitable_record_id\n             WHEN p.parent_bitable_record_id IS NULL OR TRIM(p.parent_bitable_record_id) = '' THEN p.bitable_record_id\n             ELSE g.bitable_record_id END AS content_id,\n        COALESCE(NULLIF(TRIM(c.account_name), ''), NULLIF(TRIM(p.account_name), ''), NULLIF(TRIM(g.account_name), ''), '<未填账号>') AS account,\n        COALESCE(NULLIF(TRIM(c.launch_time), ''), NULLIF(TRIM(p.launch_time), ''), NULLIF(TRIM(g.launch_time), '')) AS lt,\n        CASE WHEN c.post_url RLIKE 'instagram\\\\.com' THEN 'INSTAGRAM'\n             WHEN c.post_url RLIKE 'tiktok\\\\.com' THEN 'TIKTOK'\n             WHEN c.post_url RLIKE 'youtube\\\\.com|youtu\\\\.be' THEN 'YOUTUBE'\n             WHEN c.post_url RLIKE '(^|//|\\\\.)(x|twitter)\\\\.com' THEN 'X'\n             WHEN c.post_url RLIKE 'facebook\\\\.com|fb\\\\.watch' THEN 'FACEBOOK'\n             WHEN c.post_url RLIKE 'linkedin\\\\.com' THEN 'LINKEDIN'\n             WHEN c.post_url RLIKE 'threads\\\\.(net|com)' THEN 'THREADS'\n             ELSE 'OTHER' END AS platform,\n        CAST(REGEXP_EXTRACT(c.post_url, '/status/([0-9]+)', 1) AS BIGINT) AS x_id,\n        CAST(REGEXP_EXTRACT(c.post_url, '/video/([0-9]+)', 1) AS BIGINT) AS tk_id\n    FROM s c\n    LEFT JOIN s p ON c.parent_bitable_record_id = p.bitable_record_id\n    LEFT JOIN s g ON p.parent_bitable_record_id = g.bitable_record_id\n    WHERE c.post_url LIKE 'http%'\n),\nd AS (\n    SELECT\n        post_url, play_count, content_id, account, platform,\n        CASE WHEN lt IS NOT NULL THEN SUBSTR(lt, 1, 10)\n             WHEN platform = 'X' AND x_id IS NOT NULL\n                 THEN TO_CHAR(FROM_UNIXTIME(CAST((FLOOR(x_id / 4194304) + 1288834974657) / 1000 AS BIGINT)), 'yyyy-mm-dd')\n             WHEN platform = 'TIKTOK' AND tk_id IS NOT NULL\n                 THEN TO_CHAR(FROM_UNIXTIME(CAST(FLOOR(tk_id / 4294967296) AS BIGINT)), 'yyyy-mm-dd')\n        END AS post_date,\n        CASE WHEN lt IS NOT NULL THEN 'manual'\n             WHEN (platform = 'X' AND x_id IS NOT NULL) OR (platform = 'TIKTOK' AND tk_id IS NOT NULL) THEN 'inferred_from_id'\n        END AS date_source\n    FROM r\n),\nlink AS (\n    SELECT\n        post_url,\n        MAX(account) AS account,\n        MAX(platform) AS platform,\n        MIN(content_id) AS content_id,\n        MIN(post_date) AS post_date,\n        MAX(date_source) AS date_source,\n        MAX(CASE WHEN play_count > 0 THEN play_count END) AS play\n    FROM d\n    GROUP BY post_url\n),\nf AS (\n    SELECT CASE WHEN post_date IS NULL THEN 'NO_DATE' ELSE SUBSTR(post_date, 1, 7) END AS post_month, l.*\n    FROM link l\n    WHERE post_date IS NULL OR post_date BETWEEN '${start_date}' AND '${end_date}'\n)\nSELECT post_month, COUNT(DISTINCT content_id) AS contents\nFROM f GROUP BY post_month ORDER BY post_month;\n",
+   "rows": [
+    {
+     "post_month": "2026-10",
+     "contents": 324
+    },
+    {
+     "post_month": "2026-11",
+     "contents": 375
+    },
+    {
+     "post_month": "NO_DATE",
+     "contents": 327
+    }
+   ]
+  },
+  "M-MKT-039": {
+   "sql": "-- 播放量：同一链接多行取最大值，play_count = 0 按空值；同时给有播放的链接数；播放量每周一、每月 1 号手工更新\n-- 前面的 CTE 与 K-131 相同\nWITH s AS (\n    SELECT * FROM mc_prd.ods_pollo_feishu_social_promo_post_dfp WHERE p_date = '${snapshot_date}'\n),\nr AS (\n    SELECT\n        c.post_url,\n        c.play_count,\n        CASE WHEN c.parent_bitable_record_id IS NULL OR TRIM(c.parent_bitable_record_id) = '' THEN c.bitable_record_id\n             WHEN p.parent_bitable_record_id IS NULL OR TRIM(p.parent_bitable_record_id) = '' THEN p.bitable_record_id\n             ELSE g.bitable_record_id END AS content_id,\n        COALESCE(NULLIF(TRIM(c.account_name), ''), NULLIF(TRIM(p.account_name), ''), NULLIF(TRIM(g.account_name), ''), '<未填账号>') AS account,\n        COALESCE(NULLIF(TRIM(c.launch_time), ''), NULLIF(TRIM(p.launch_time), ''), NULLIF(TRIM(g.launch_time), '')) AS lt,\n        CASE WHEN c.post_url RLIKE 'instagram\\\\.com' THEN 'INSTAGRAM'\n             WHEN c.post_url RLIKE 'tiktok\\\\.com' THEN 'TIKTOK'\n             WHEN c.post_url RLIKE 'youtube\\\\.com|youtu\\\\.be' THEN 'YOUTUBE'\n             WHEN c.post_url RLIKE '(^|//|\\\\.)(x|twitter)\\\\.com' THEN 'X'\n             WHEN c.post_url RLIKE 'facebook\\\\.com|fb\\\\.watch' THEN 'FACEBOOK'\n             WHEN c.post_url RLIKE 'linkedin\\\\.com' THEN 'LINKEDIN'\n             WHEN c.post_url RLIKE 'threads\\\\.(net|com)' THEN 'THREADS'\n             ELSE 'OTHER' END AS platform,\n        CAST(REGEXP_EXTRACT(c.post_url, '/status/([0-9]+)', 1) AS BIGINT) AS x_id,\n        CAST(REGEXP_EXTRACT(c.post_url, '/video/([0-9]+)', 1) AS BIGINT) AS tk_id\n    FROM s c\n    LEFT JOIN s p ON c.parent_bitable_record_id = p.bitable_record_id\n    LEFT JOIN s g ON p.parent_bitable_record_id = g.bitable_record_id\n    WHERE c.post_url LIKE 'http%'\n),\nd AS (\n    SELECT\n        post_url, play_count, content_id, account, platform,\n        CASE WHEN lt IS NOT NULL THEN SUBSTR(lt, 1, 10)\n             WHEN platform = 'X' AND x_id IS NOT NULL\n                 THEN TO_CHAR(FROM_UNIXTIME(CAST((FLOOR(x_id / 4194304) + 1288834974657) / 1000 AS BIGINT)), 'yyyy-mm-dd')\n             WHEN platform = 'TIKTOK' AND tk_id IS NOT NULL\n                 THEN TO_CHAR(FROM_UNIXTIME(CAST(FLOOR(tk_id / 4294967296) AS BIGINT)), 'yyyy-mm-dd')\n        END AS post_date,\n        CASE WHEN lt IS NOT NULL THEN 'manual'\n             WHEN (platform = 'X' AND x_id IS NOT NULL) OR (platform = 'TIKTOK' AND tk_id IS NOT NULL) THEN 'inferred_from_id'\n        END AS date_source\n    FROM r\n),\nlink AS (\n    SELECT\n        post_url,\n        MAX(account) AS account,\n        MAX(platform) AS platform,\n        MIN(content_id) AS content_id,\n        MIN(post_date) AS post_date,\n        MAX(date_source) AS date_source,\n        MAX(CASE WHEN play_count > 0 THEN play_count END) AS play\n    FROM d\n    GROUP BY post_url\n),\nf AS (\n    SELECT CASE WHEN post_date IS NULL THEN 'NO_DATE' ELSE SUBSTR(post_date, 1, 7) END AS post_month, l.*\n    FROM link l\n    WHERE post_date IS NULL OR post_date BETWEEN '${start_date}' AND '${end_date}'\n)\nSELECT post_month, COUNT(*) AS links,\n       SUM(CASE WHEN play IS NOT NULL THEN 1 ELSE 0 END) AS links_with_play,\n       SUM(play) AS plays\nFROM f GROUP BY post_month ORDER BY post_month;\n",
+   "rows": [
+    {
+     "post_month": "2026-10",
+     "links": 704,
+     "links_with_play": 653,
+     "plays": 11705764
+    },
+    {
+     "post_month": "2026-11",
+     "links": 655,
+     "links_with_play": 21,
+     "plays": 15726
+    },
+    {
+     "post_month": "NO_DATE",
+     "links": 574,
+     "links_with_play": 115,
+     "plays": 516578
+    }
+   ]
+  },
+  "M-MKT-044": {
+   "sql": "-- 投稿用户数：统计期内发布过投稿的去重创作者；按主站用户 ID 去重，历史表没有用户 ID 的用邮箱兜底（只用于去重，不输出邮箱）\n-- 一个人可能同时有定向活动和爆款激励投稿，各投稿类型的人数不能相加；合计行跨类型去重\nSELECT COALESCE(post_type, '合计') AS post_type,\n       COUNT(DISTINCT creator_key) AS creators,\n       COUNT(*) AS submissions,\n       SUM(CASE WHEN creator_key IS NULL THEN 1 ELSE 0 END) AS submissions_without_creator\nFROM (\n    SELECT post_type,\n           COALESCE(NULLIF(TRIM(CAST(creator_user_id AS STRING)), ''),\n                    CONCAT('email:', NULLIF(LOWER(TRIM(creator_email)), ''))) AS creator_key\n    FROM mc_prd.dwd_pollo_marketing_earn_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND SUBSTR(CAST(published_at AS STRING), 1, 10) BETWEEN '${start_date}' AND '${end_date}'   -- 按发布时间\n) t\nGROUP BY post_type\nGROUPING SETS ((post_type), ())\nORDER BY creators DESC;\n",
+   "rows": [
+    {
+     "post_type": "合计",
+     "creators": 55,
+     "submissions": 161,
+     "submissions_without_creator": 0
+    },
+    {
+     "post_type": "campaign",
+     "creators": 44,
+     "submissions": 126,
+     "submissions_without_creator": 0
+    },
+    {
+     "post_type": "viral",
+     "creators": 18,
+     "submissions": 35,
+     "submissions_without_creator": 0
+    }
+   ],
+   "note": "快照 20261202"
+  }
+ }
+}

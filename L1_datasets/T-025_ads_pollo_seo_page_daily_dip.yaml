@@ -1,0 +1,33 @@
+id: T-025
+table: mc_prd.ads_pollo_seo_page_daily_dip
+domain: MKT
+purpose: SEO 页面日报主表（2026-09-01 起）。同时汇总飞书 SEO 清单页面的 Web 访问量（PV/UV/登录UV，来自 ads_pollo_seo_page_traffic_daily_dip）及自然量/SEO 首访归属的注册、付费与 GMV。
+grain: 一行 = stat_date × normalized_path × locale_code（非快照表，按 p_date 区间读取；无汇总行）
+primary_key: [stat_date, normalized_path, locale_code]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date = TO_CHAR(stat_date, 'yyyymmdd')（UTC+8）；每天整段重写 2026-09-01 至今，按 p_date 区间过滤；可加列（pv/reg_user_cnt/pay_user_cnt_*/gmv_usd_*）可 SUM，uv/login_uv 不可跨页跨天相加（P-56）
+default_filters:
+  - 仅覆盖飞书 SEO 清单内的 Web 页面（2026-09-01 起；11-03 前统一按 11-03 清单映射）
+  - 同一行的访问列与注册付费列不是同一批人，禁止相除算转化率（P-56）
+time_axis: stat_date（北京时间自然日）：访问列为访问日；注册与付费列为首访日（自然量/SEO 档 delivery_date），D30 窗口从首访日起算
+key_fields:
+  canonical_url / normalized_path / base_path: 标准 URL、保留语言前缀的标准路径（主键之一）、去语言前缀的基础路径（跨语言合并用）
+  locale_code: URL 语言码（en|ja|es|de|ko|fr|it|pt|ru|tr|ar|zh）
+  page_category / source_tab: 飞书清单页面分类（本期全为 SEO，不表示访问来源）与来源页签
+  pv / uv / login_uv: 该日该页全部 Web 访问（不区分自然/付费来源）；uv/login_uv 仅单页单日有效，跨页面跨天不可相加（P-56）
+  reg_user_cnt: 首访日=统计日、首访落地页=本页且首访网址无广告参数（自然量/SEO）的已注册用户数（可加）；首访落地页取用户表 first_visit_url（首次访问的落地页，不是注册前最后一页）；首访网址没有广告参数就算自然量，所以落在各语言首页（/、/ja 等）的里面混着品牌词搜索和直接访问、书签、口碑，按 D-033 拆成首页（品牌/直接进站）和内容页（SEO 内容页自然量）两档报（S4、P-63）
+  pay_user_cnt_d0 / pay_user_cnt_d30 / pay_user_cnt_all: 上述自然量首访注册用户在首访日 D0、[0,30] 天、截至目前的付费人数（未满 30 天为部分值）
+  gmv_usd_d0 / gmv_usd_d30 / gmv_usd_all: 上述注册用户的毛支付金额（USD，不扣退款与争议）；gmv_usd_all 是截至观测日的累计；线上列注释把 SUM(gmv_usd_all)/SUM(reg_user_cnt) 叫作 LTV，以本库为准：SEO 首访 LTV 只用 D0、D30 固定窗口（M-MKT-031），累计相除叫累计人均 GMV（M-MKT-032）（S4、P-62）
+not_for:
+  - 严禁用 reg_user_cnt / uv 或 pay_user_cnt_d0 / uv 计算页面转化率（访问列不限来源且按访问日，注册列仅限自然量且按首访日，P-56）。
+  - 严禁把 uv 或 login_uv 跨页面或跨天 SUM。
+traps: [P-56, P-62, P-63]
+producer: MaxCompute mc_prd.ads_pollo_seo_page_daily_dip（每日整段重写 2026-09-01 至今）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 19 列完整 Schema 与列注释，确认访问列与自然量首访注册列不可互除算转化率"
+  - "2026-12-02 复查（营销域重建）：分区 20260901~20261201 共 92 个，线上 19 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"

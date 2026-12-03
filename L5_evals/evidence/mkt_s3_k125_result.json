@@ -1,0 +1,1417 @@
+{
+ "query_id": "K-125",
+ "executed_at": "2026-12-02",
+ "parameters": [
+  {
+   "snapshot_date": "20261201",
+   "start_date": "2026-11-01",
+   "end_date": "2026-11-30"
+  },
+  {
+   "snapshot_date": "20261201",
+   "start_date": "2024-01-01",
+   "end_date": "2026-12-01"
+  }
+ ],
+ "valid_for_current_definition": true,
+ "note": "11 月没填 623 条（X 组 417、日本营销部 202、其他 4）；全部历史 OTHER 约 2%。 加互动率列后重跑 11 月，其他列不变。",
+ "data_nov": [
+  {
+   "feature": "ALL",
+   "posts": 1708,
+   "kol_accounts": 977,
+   "has_cost_posts": 1094,
+   "cost_usd_lower_bound": 210338.08,
+   "total_views": 91742435,
+   "kol_cpm_usd": 2.3816,
+   "sv_likes": 991598,
+   "sv_like_rate": 0.027322,
+   "engagement_rate_pct": 2.7322,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO,X"
+  },
+  {
+   "feature": "NOT_FILLED",
+   "posts": 623,
+   "kol_accounts": 305,
+   "has_cost_posts": 622,
+   "cost_usd_lower_bound": 35537.54,
+   "total_views": 52748617,
+   "kol_cpm_usd": 0.668,
+   "sv_likes": 3581,
+   "sv_like_rate": 0.027108,
+   "engagement_rate_pct": 2.7108,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO,X"
+  },
+  {
+   "feature": "STORY_VIDEO",
+   "posts": 356,
+   "kol_accounts": 298,
+   "has_cost_posts": 135,
+   "cost_usd_lower_bound": 48506.41,
+   "total_views": 12024532,
+   "kol_cpm_usd": 4.7768,
+   "sv_likes": 108572,
+   "sv_like_rate": 0.009385,
+   "engagement_rate_pct": 0.9385,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "CINEMA",
+   "posts": 198,
+   "kol_accounts": 187,
+   "has_cost_posts": 93,
+   "cost_usd_lower_bound": 29778.69,
+   "total_views": 5118470,
+   "kol_cpm_usd": 6.4887,
+   "sv_likes": 33341,
+   "sv_like_rate": 0.007289,
+   "engagement_rate_pct": 0.7289,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "AI_INFLUENCER",
+   "posts": 137,
+   "kol_accounts": 132,
+   "has_cost_posts": 68,
+   "cost_usd_lower_bound": 40573.82,
+   "total_views": 4652980,
+   "kol_cpm_usd": 9.7608,
+   "sv_likes": 23467,
+   "sv_like_rate": 0.0074,
+   "engagement_rate_pct": 0.74,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "MOTION",
+   "posts": 94,
+   "kol_accounts": 90,
+   "has_cost_posts": 31,
+   "cost_usd_lower_bound": 8811.26,
+   "total_views": 1082541,
+   "kol_cpm_usd": 10.685,
+   "sv_likes": 13639,
+   "sv_like_rate": 0.012585,
+   "engagement_rate_pct": 1.2585,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "GENERAL_GENERATION",
+   "posts": 89,
+   "kol_accounts": 78,
+   "has_cost_posts": 37,
+   "cost_usd_lower_bound": 6777.13,
+   "total_views": 8368699,
+   "kol_cpm_usd": 0.82,
+   "sv_likes": 745556,
+   "sv_like_rate": 0.089666,
+   "engagement_rate_pct": 8.9666,
+   "kol_lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "RECAST",
+   "posts": 78,
+   "kol_accounts": 72,
+   "has_cost_posts": 54,
+   "cost_usd_lower_bound": 33992,
+   "total_views": 4715230,
+   "kol_cpm_usd": 7.4504,
+   "sv_likes": 28233,
+   "sv_like_rate": 0.009004,
+   "engagement_rate_pct": 0.9004,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "AGENT",
+   "posts": 67,
+   "kol_accounts": 58,
+   "has_cost_posts": 29,
+   "cost_usd_lower_bound": 6227.88,
+   "total_views": 3301807,
+   "kol_cpm_usd": 1.9073,
+   "sv_likes": 26895,
+   "sv_like_rate": 0.008142,
+   "engagement_rate_pct": 0.8142,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "MCP",
+   "posts": 63,
+   "kol_accounts": 58,
+   "has_cost_posts": 38,
+   "cost_usd_lower_bound": 22502.92,
+   "total_views": 924946,
+   "kol_cpm_usd": 25.4403,
+   "sv_likes": 5267,
+   "sv_like_rate": 0.006985,
+   "engagement_rate_pct": 0.6985,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "SHORT_DRAMA",
+   "posts": 19,
+   "kol_accounts": 19,
+   "has_cost_posts": 5,
+   "cost_usd_lower_bound": 1774.53,
+   "total_views": 140070,
+   "kol_cpm_usd": 22.0595,
+   "sv_likes": 994,
+   "sv_like_rate": 0.007096,
+   "engagement_rate_pct": 0.7096,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:review",
+   "posts": 4,
+   "kol_accounts": 4,
+   "has_cost_posts": 4,
+   "cost_usd_lower_bound": 770,
+   "total_views": 16076,
+   "kol_cpm_usd": 47.8975,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "engagement_rate_pct": null,
+   "kol_lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "MARKETING_STUDIO",
+   "posts": 4,
+   "kol_accounts": 4,
+   "has_cost_posts": 2,
+   "cost_usd_lower_bound": 924.9,
+   "total_views": 121293,
+   "kol_cpm_usd": 7.6494,
+   "sv_likes": 2053,
+   "sv_like_rate": 0.016938,
+   "engagement_rate_pct": 1.6938,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "DIRECTOR",
+   "posts": 1,
+   "kol_accounts": 1,
+   "has_cost_posts": 1,
+   "cost_usd_lower_bound": 375,
+   "total_views": 1706,
+   "kol_cpm_usd": 219.8124,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "engagement_rate_pct": null,
+   "kol_lines": "LONG_VIDEO"
+  }
+ ],
+ "data_all": [
+  {
+   "feature": "ALL",
+   "posts": 21012,
+   "kol_accounts": 5613,
+   "has_cost_posts": 13747,
+   "cost_usd_lower_bound": 2532125.52,
+   "total_views": 1952662946,
+   "kol_cpm_usd": 1.5598,
+   "sv_likes": 64826073,
+   "sv_like_rate": 0.037953,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO,X"
+  },
+  {
+   "feature": "NOT_FILLED",
+   "posts": 12313,
+   "kol_accounts": 3859,
+   "has_cost_posts": 9562,
+   "cost_usd_lower_bound": 1106633.46,
+   "total_views": 1557887830,
+   "kol_cpm_usd": 0.8348,
+   "sv_likes": 58384837,
+   "sv_like_rate": 0.04272,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO,X"
+  },
+  {
+   "feature": "GENERAL_GENERATION",
+   "posts": 4421,
+   "kol_accounts": 1585,
+   "has_cost_posts": 2186,
+   "cost_usd_lower_bound": 616234.1,
+   "total_views": 231007487,
+   "kol_cpm_usd": 3.5187,
+   "sv_likes": 4401193,
+   "sv_like_rate": 0.023192,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "MARKETING_STUDIO",
+   "posts": 1181,
+   "kol_accounts": 638,
+   "has_cost_posts": 512,
+   "cost_usd_lower_bound": 216321.7,
+   "total_views": 36778481,
+   "kol_cpm_usd": 7.9112,
+   "sv_likes": 351477,
+   "sv_like_rate": 0.010722,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "AGENT",
+   "posts": 950,
+   "kol_accounts": 584,
+   "has_cost_posts": 434,
+   "cost_usd_lower_bound": 184789.59,
+   "total_views": 53203061,
+   "kol_cpm_usd": 4.754,
+   "sv_likes": 306197,
+   "sv_like_rate": 0.0059,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "RECAST",
+   "posts": 522,
+   "kol_accounts": 396,
+   "has_cost_posts": 256,
+   "cost_usd_lower_bound": 91864,
+   "total_views": 29492356,
+   "kol_cpm_usd": 5.1434,
+   "sv_likes": 998365,
+   "sv_like_rate": 0.035884,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "STORY_VIDEO",
+   "posts": 378,
+   "kol_accounts": 307,
+   "has_cost_posts": 142,
+   "cost_usd_lower_bound": 50216.41,
+   "total_views": 12472660,
+   "kol_cpm_usd": 4.7724,
+   "sv_likes": 111790,
+   "sv_like_rate": 0.009303,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "MCP",
+   "posts": 282,
+   "kol_accounts": 245,
+   "has_cost_posts": 129,
+   "cost_usd_lower_bound": 73924.59,
+   "total_views": 11317305,
+   "kol_cpm_usd": 8.3047,
+   "sv_likes": 115058,
+   "sv_like_rate": 0.010397,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "AI_INFLUENCER",
+   "posts": 217,
+   "kol_accounts": 194,
+   "has_cost_posts": 111,
+   "cost_usd_lower_bound": 50525.69,
+   "total_views": 5661578,
+   "kol_cpm_usd": 9.8791,
+   "sv_likes": 29127,
+   "sv_like_rate": 0.007077,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "CINEMA",
+   "posts": 198,
+   "kol_accounts": 187,
+   "has_cost_posts": 93,
+   "cost_usd_lower_bound": 29778.69,
+   "total_views": 5118470,
+   "kol_cpm_usd": 6.4887,
+   "sv_likes": 33341,
+   "sv_like_rate": 0.007289,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "MODEL",
+   "posts": 132,
+   "kol_accounts": 37,
+   "has_cost_posts": 106,
+   "cost_usd_lower_bound": 83410,
+   "total_views": 1286837,
+   "kol_cpm_usd": 78.9434,
+   "sv_likes": 6533,
+   "sv_like_rate": 0.018443,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "PLAN",
+   "posts": 102,
+   "kol_accounts": 98,
+   "has_cost_posts": 29,
+   "cost_usd_lower_bound": 19583,
+   "total_views": 2735026,
+   "kol_cpm_usd": 11.5292,
+   "sv_likes": 29591,
+   "sv_like_rate": 0.010345,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "MIMIC",
+   "posts": 99,
+   "kol_accounts": 78,
+   "has_cost_posts": 57,
+   "cost_usd_lower_bound": 13910.5,
+   "total_views": 2636968,
+   "kol_cpm_usd": 10.4126,
+   "sv_likes": 19168,
+   "sv_like_rate": 0.008725,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "MOTION",
+   "posts": 95,
+   "kol_accounts": 91,
+   "has_cost_posts": 32,
+   "cost_usd_lower_bound": 8851.26,
+   "total_views": 1093462,
+   "kol_cpm_usd": 10.5932,
+   "sv_likes": 13642,
+   "sv_like_rate": 0.012462,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "UGC",
+   "posts": 61,
+   "kol_accounts": 6,
+   "has_cost_posts": 56,
+   "cost_usd_lower_bound": 20224,
+   "total_views": 622893,
+   "kol_cpm_usd": 44.6235,
+   "sv_likes": 2663,
+   "sv_like_rate": 0.014236,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:批量爆款",
+   "posts": 55,
+   "kol_accounts": 48,
+   "has_cost_posts": 21,
+   "cost_usd_lower_bound": 7421,
+   "total_views": 918244,
+   "kol_cpm_usd": 10.5862,
+   "sv_likes": 13851,
+   "sv_like_rate": 0.014924,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "AD_TOOLS",
+   "posts": 51,
+   "kol_accounts": 47,
+   "has_cost_posts": 26,
+   "cost_usd_lower_bound": 5018,
+   "total_views": 2320727,
+   "kol_cpm_usd": 5.7104,
+   "sv_likes": 7751,
+   "sv_like_rate": 0.003908,
+   "kol_lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:all",
+   "posts": 25,
+   "kol_accounts": 25,
+   "has_cost_posts": 12,
+   "cost_usd_lower_bound": 1710,
+   "total_views": 2229239,
+   "kol_cpm_usd": 0.7825,
+   "sv_likes": 15908,
+   "sv_like_rate": 0.007136,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:vibe feature",
+   "posts": 20,
+   "kol_accounts": 20,
+   "has_cost_posts": 9,
+   "cost_usd_lower_bound": 1716,
+   "total_views": 285105,
+   "kol_cpm_usd": 9.9898,
+   "sv_likes": 6597,
+   "sv_like_rate": 0.11264,
+   "kol_lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "SHORT_DRAMA",
+   "posts": 19,
+   "kol_accounts": 19,
+   "has_cost_posts": 5,
+   "cost_usd_lower_bound": 1774.53,
+   "total_views": 140070,
+   "kol_cpm_usd": 22.0595,
+   "sv_likes": 994,
+   "sv_like_rate": 0.007096,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:scenarios",
+   "posts": 19,
+   "kol_accounts": 17,
+   "has_cost_posts": 19,
+   "cost_usd_lower_bound": 5128,
+   "total_views": 183386,
+   "kol_cpm_usd": 27.9629,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "EFFECTS",
+   "posts": 18,
+   "kol_accounts": 14,
+   "has_cost_posts": 12,
+   "cost_usd_lower_bound": 3045,
+   "total_views": 1531498,
+   "kol_cpm_usd": 2.1433,
+   "sv_likes": 32937,
+   "sv_like_rate": 0.023649,
+   "kol_lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:ai shorts",
+   "posts": 17,
+   "kol_accounts": 0,
+   "has_cost_posts": 17,
+   "cost_usd_lower_bound": 7450,
+   "total_views": 55644,
+   "kol_cpm_usd": 133.8869,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:数字人",
+   "posts": 16,
+   "kol_accounts": 1,
+   "has_cost_posts": 16,
+   "cost_usd_lower_bound": 10533.5,
+   "total_views": 149655,
+   "kol_cpm_usd": 70.3852,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "JAPAN,LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:angles",
+   "posts": 10,
+   "kol_accounts": 5,
+   "has_cost_posts": 7,
+   "cost_usd_lower_bound": 1554.5,
+   "total_views": 115674,
+   "kol_cpm_usd": 14.7103,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "JAPAN,LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:api",
+   "posts": 8,
+   "kol_accounts": 8,
+   "has_cost_posts": 4,
+   "cost_usd_lower_bound": 1760,
+   "total_views": 302682,
+   "kol_cpm_usd": 10.651,
+   "sv_likes": 16737,
+   "sv_like_rate": 0.055296,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:relight",
+   "posts": 7,
+   "kol_accounts": 2,
+   "has_cost_posts": 6,
+   "cost_usd_lower_bound": 1040,
+   "total_views": 115474,
+   "kol_cpm_usd": 10.9851,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "JAPAN,LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:app",
+   "posts": 7,
+   "kol_accounts": 6,
+   "has_cost_posts": 4,
+   "cost_usd_lower_bound": 759,
+   "total_views": 105992,
+   "kol_cpm_usd": 8.3495,
+   "sv_likes": 1097,
+   "sv_like_rate": 0.010388,
+   "kol_lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:review",
+   "posts": 6,
+   "kol_accounts": 5,
+   "has_cost_posts": 6,
+   "cost_usd_lower_bound": 3620,
+   "total_views": 81413,
+   "kol_cpm_usd": 44.4646,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:all in one",
+   "posts": 5,
+   "kol_accounts": 0,
+   "has_cost_posts": 5,
+   "cost_usd_lower_bound": 2550,
+   "total_views": 17024,
+   "kol_cpm_usd": 149.7885,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:ai mv",
+   "posts": 4,
+   "kol_accounts": 4,
+   "has_cost_posts": 3,
+   "cost_usd_lower_bound": 800,
+   "total_views": 122220,
+   "kol_cpm_usd": 7.4102,
+   "sv_likes": 839,
+   "sv_like_rate": 0.006865,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "OTHER:matting",
+   "posts": 3,
+   "kol_accounts": 3,
+   "has_cost_posts": 3,
+   "cost_usd_lower_bound": 105,
+   "total_views": 2719,
+   "kol_cpm_usd": 38.6171,
+   "sv_likes": 36,
+   "sv_like_rate": 0.01324,
+   "kol_lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "DIRECTOR",
+   "posts": 2,
+   "kol_accounts": 2,
+   "has_cost_posts": 2,
+   "cost_usd_lower_bound": 3875,
+   "total_views": 53563,
+   "kol_cpm_usd": 72.3447,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:shots",
+   "posts": 2,
+   "kol_accounts": 0,
+   "has_cost_posts": 2,
+   "cost_usd_lower_bound": 800,
+   "total_views": 53053,
+   "kol_cpm_usd": 15.0793,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "OTHER:video editor",
+   "posts": 1,
+   "kol_accounts": 0,
+   "has_cost_posts": 1,
+   "cost_usd_lower_bound": 180,
+   "total_views": 987,
+   "kol_cpm_usd": 182.3708,
+   "sv_likes": null,
+   "sv_like_rate": null,
+   "kol_lines": "LONG_VIDEO"
+  }
+ ],
+ "feature_raw_values_all": [
+  {
+   "feature": "视频生成",
+   "posts": 3531,
+   "first_pub": "2024-12-02",
+   "last_pub": "2026-12-01",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "图片生成",
+   "posts": 1054,
+   "first_pub": "2025-11-24",
+   "last_pub": "2026-10-15",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "agent",
+   "posts": 580,
+   "first_pub": "2026-03-09",
+   "last_pub": "2026-09-30",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "marketing studio",
+   "posts": 542,
+   "first_pub": "2026-05-30",
+   "last_pub": "2026-09-20",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "Recast",
+   "posts": 460,
+   "first_pub": "2026-10-15",
+   "last_pub": "2026-11-20",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Story Video",
+   "posts": 361,
+   "first_pub": "2026-10-24",
+   "last_pub": "2026-12-01",
+   "lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "Agent",
+   "posts": 331,
+   "first_pub": "2026-05-28",
+   "last_pub": "2026-11-30",
+   "lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "图生视频",
+   "posts": 312,
+   "first_pub": "2026-04-01",
+   "last_pub": "2026-09-30",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "commerce studio",
+   "posts": 298,
+   "first_pub": "2026-06-12",
+   "last_pub": "2026-08-21",
+   "lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "MCP",
+   "posts": 274,
+   "first_pub": "2026-09-17",
+   "last_pub": "2026-12-01",
+   "lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "Pollo Cinema",
+   "posts": 198,
+   "first_pub": "2026-11-06",
+   "last_pub": "2026-11-30",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "AI Influencer",
+   "posts": 183,
+   "first_pub": "2026-10-21",
+   "last_pub": "2026-11-27",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Marketing Studio",
+   "posts": 104,
+   "first_pub": "2026-06-01",
+   "last_pub": "2026-11-19",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Pollo Motion",
+   "posts": 95,
+   "first_pub": "2026-10-21",
+   "last_pub": "2026-11-26",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Mimic",
+   "posts": 90,
+   "first_pub": "2026-01-22",
+   "last_pub": "2026-09-08",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "图生图+图生视频",
+   "posts": 87,
+   "first_pub": "2026-05-01",
+   "last_pub": "2026-08-15",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Commerce Studio",
+   "posts": 84,
+   "first_pub": "2026-06-12",
+   "last_pub": "2026-08-12",
+   "lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "Pollo Recast",
+   "posts": 62,
+   "first_pub": "2026-10-19",
+   "last_pub": "2026-11-28",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "批量爆款",
+   "posts": 55,
+   "first_pub": "2026-07-11",
+   "last_pub": "2026-09-29",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "图生视频+图生图",
+   "posts": 51,
+   "first_pub": "2026-05-01",
+   "last_pub": "2026-07-15",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "图片生成+视频生成+Ultra Plan",
+   "posts": 50,
+   "first_pub": "2026-04-28",
+   "last_pub": "2026-05-28",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "creative studio",
+   "posts": 50,
+   "first_pub": "2026-06-16",
+   "last_pub": "2026-08-05",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Ultra plan",
+   "posts": 44,
+   "first_pub": "2026-05-09",
+   "last_pub": "2026-05-21",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "UGC",
+   "posts": 40,
+   "first_pub": "2025-11-26",
+   "last_pub": "2026-07-24",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "生图生视频",
+   "posts": 39,
+   "first_pub": "2026-09-28",
+   "last_pub": "2026-11-03",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Pollo AI Influencer",
+   "posts": 34,
+   "first_pub": "2026-10-26",
+   "last_pub": "2026-11-28",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "图片生成+视频生成",
+   "posts": 33,
+   "first_pub": "2026-05-01",
+   "last_pub": "2026-05-22",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "studio",
+   "posts": 33,
+   "first_pub": "2026-05-30",
+   "last_pub": "2026-07-22",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Agent2.0",
+   "posts": 27,
+   "first_pub": "2026-08-17",
+   "last_pub": "2026-09-28",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "seedance2",
+   "posts": 25,
+   "first_pub": "2026-04-08",
+   "last_pub": "2026-05-22",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "all",
+   "posts": 25,
+   "first_pub": "2026-09-14",
+   "last_pub": "2026-09-20",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Product Listing Image Set",
+   "posts": 23,
+   "first_pub": "2026-07-14",
+   "last_pub": "2026-07-31",
+   "lines": "JAPAN"
+  },
+  {
+   "feature": "UGC Video",
+   "posts": 21,
+   "first_pub": "2025-11-26",
+   "last_pub": "2026-02-03",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "seedance 2.0",
+   "posts": 20,
+   "first_pub": "2026-05-03",
+   "last_pub": "2026-05-22",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "vibe feature",
+   "posts": 20,
+   "first_pub": "2026-03-30",
+   "last_pub": "2026-05-09",
+   "lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "Marketing studio",
+   "posts": 20,
+   "first_pub": "2026-06-16",
+   "last_pub": "2026-09-07",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Commerce studio",
+   "posts": 19,
+   "first_pub": "2026-06-14",
+   "last_pub": "2026-07-21",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Short Drama",
+   "posts": 19,
+   "first_pub": "2026-11-19",
+   "last_pub": "2026-11-30",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Scenarios",
+   "posts": 19,
+   "first_pub": "2026-09-07",
+   "last_pub": "2026-10-27",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Pollo Story",
+   "posts": 17,
+   "first_pub": "2026-11-13",
+   "last_pub": "2026-11-28",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "AI Shorts",
+   "posts": 17,
+   "first_pub": "2025-10-03",
+   "last_pub": "2025-11-24",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Seedance 2.0",
+   "posts": 16,
+   "first_pub": "2026-04-14",
+   "last_pub": "2026-07-23",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "GPT Image 2",
+   "posts": 16,
+   "first_pub": "2026-04-23",
+   "last_pub": "2026-04-28",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "数字人",
+   "posts": 16,
+   "first_pub": "2025-10-03",
+   "last_pub": "2026-02-14",
+   "lines": "JAPAN,LONG_VIDEO"
+  },
+  {
+   "feature": "图生图",
+   "posts": 15,
+   "first_pub": "2026-05-01",
+   "last_pub": "2026-07-26",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "video",
+   "posts": 15,
+   "first_pub": "2026-01-05",
+   "last_pub": "2026-05-25",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "seedance2.5",
+   "posts": 15,
+   "first_pub": "2026-08-17",
+   "last_pub": "2026-08-24",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "特效类",
+   "posts": 13,
+   "first_pub": "2025-01-19",
+   "last_pub": "2026-07-02",
+   "lines": "JAPAN,LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "marketing & commerce studio",
+   "posts": 13,
+   "first_pub": "2026-06-23",
+   "last_pub": "2026-07-15",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "nano banana 2",
+   "posts": 11,
+   "first_pub": "2026-03-01",
+   "last_pub": "2026-04-23",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "photo to ad",
+   "posts": 11,
+   "first_pub": "2026-06-08",
+   "last_pub": "2026-07-31",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Image+video",
+   "posts": 10,
+   "first_pub": "2026-05-01",
+   "last_pub": "2026-05-21",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Photo to Video Ads",
+   "posts": 9,
+   "first_pub": "2026-05-26",
+   "last_pub": "2026-08-19",
+   "lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "Video",
+   "posts": 9,
+   "first_pub": "2026-05-06",
+   "last_pub": "2026-05-20",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "文生视频",
+   "posts": 9,
+   "first_pub": "2026-07-13",
+   "last_pub": "2026-07-18",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "brand kit",
+   "posts": 9,
+   "first_pub": "2026-08-04",
+   "last_pub": "2026-08-20",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "API",
+   "posts": 8,
+   "first_pub": "2026-08-12",
+   "last_pub": "2026-08-31",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "MCP2",
+   "posts": 8,
+   "first_pub": "2026-11-29",
+   "last_pub": "2026-12-01",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "GPT Image 2",
+   "posts": 7,
+   "first_pub": "2026-05-05",
+   "last_pub": "2026-05-27",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "app",
+   "posts": 7,
+   "first_pub": "2026-05-30",
+   "last_pub": "2026-09-19",
+   "lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "Creative Studio",
+   "posts": 7,
+   "first_pub": "2026-07-24",
+   "last_pub": "2026-08-08",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "seedance 2.0",
+   "posts": 7,
+   "first_pub": "2026-05-13",
+   "last_pub": "2026-06-16",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "review",
+   "posts": 6,
+   "first_pub": "2026-06-26",
+   "last_pub": "2026-11-29",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "文字生成",
+   "posts": 6,
+   "first_pub": "2026-05-01",
+   "last_pub": "2026-05-08",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Happy horse",
+   "posts": 6,
+   "first_pub": "2026-05-13",
+   "last_pub": "2026-05-20",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Image",
+   "posts": 5,
+   "first_pub": "2026-05-04",
+   "last_pub": "2026-05-28",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Agent 2",
+   "posts": 5,
+   "first_pub": "2026-08-13",
+   "last_pub": "2026-08-27",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "angles",
+   "posts": 5,
+   "first_pub": "2026-02-24",
+   "last_pub": "2026-02-27",
+   "lines": "JAPAN"
+  },
+  {
+   "feature": "pollo mimic",
+   "posts": 5,
+   "first_pub": "2026-04-01",
+   "last_pub": "2026-04-11",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "GPT Image",
+   "posts": 5,
+   "first_pub": "2026-04-27",
+   "last_pub": "2026-05-16",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Relight & Angles",
+   "posts": 5,
+   "first_pub": "2026-02-12",
+   "last_pub": "2026-03-05",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Ultra Plan 图生视频",
+   "posts": 4,
+   "first_pub": "2026-05-09",
+   "last_pub": "2026-05-12",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Brand kit",
+   "posts": 4,
+   "first_pub": "2026-08-04",
+   "last_pub": "2026-08-08",
+   "lines": "JAPAN,SHORT_VIDEO"
+  },
+  {
+   "feature": "AI MV",
+   "posts": 4,
+   "first_pub": "2026-09-09",
+   "last_pub": "2026-09-21",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Seedance 2.0 Mini",
+   "posts": 4,
+   "first_pub": "2026-06-26",
+   "last_pub": "2026-07-01",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "photo to ads",
+   "posts": 4,
+   "first_pub": "2026-06-02",
+   "last_pub": "2026-09-05",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "mimic",
+   "posts": 4,
+   "first_pub": "2026-03-23",
+   "last_pub": "2026-05-08",
+   "lines": "LONG_VIDEO,SHORT_VIDEO"
+  },
+  {
+   "feature": "视频生成+Ultra Plan",
+   "posts": 4,
+   "first_pub": "2026-05-07",
+   "last_pub": "2026-05-08",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "matting",
+   "posts": 3,
+   "first_pub": "2026-04-29",
+   "last_pub": "2026-04-29",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Visual effects",
+   "posts": 3,
+   "first_pub": "2026-04-01",
+   "last_pub": "2026-04-02",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Marketing+Commerce studio",
+   "posts": 3,
+   "first_pub": "2026-07-28",
+   "last_pub": "2026-07-30",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "生成图片",
+   "posts": 3,
+   "first_pub": "2026-04-24",
+   "last_pub": "2026-04-24",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "all in one+agent",
+   "posts": 3,
+   "first_pub": "2026-03-26",
+   "last_pub": "2026-04-02",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "图生图+图生视频+Marketing Studio",
+   "posts": 3,
+   "first_pub": "2026-07-23",
+   "last_pub": "2026-07-23",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "音频生成",
+   "posts": 2,
+   "first_pub": "2026-08-10",
+   "last_pub": "2026-08-11",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "GPT Image 2",
+   "posts": 2,
+   "first_pub": "2026-05-06",
+   "last_pub": "2026-05-18",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Happy Horse 1.0",
+   "posts": 2,
+   "first_pub": "2026-05-07",
+   "last_pub": "2026-05-08",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "图生图+特效",
+   "posts": 2,
+   "first_pub": "2026-07-07",
+   "last_pub": "2026-07-07",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Photo to video ads",
+   "posts": 2,
+   "first_pub": "2026-05-25",
+   "last_pub": "2026-05-26",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Marketing studio+图生视频",
+   "posts": 2,
+   "first_pub": "2026-08-08",
+   "last_pub": "2026-08-08",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "all in one",
+   "posts": 2,
+   "first_pub": "2026-03-17",
+   "last_pub": "2026-04-28",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "kling",
+   "posts": 2,
+   "first_pub": "2026-03-15",
+   "last_pub": "2026-03-17",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "shots",
+   "posts": 2,
+   "first_pub": "2026-03-24",
+   "last_pub": "2026-04-09",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "relight",
+   "posts": 2,
+   "first_pub": "2026-02-25",
+   "last_pub": "2026-02-25",
+   "lines": "JAPAN"
+  },
+  {
+   "feature": "GPT Image 2",
+   "posts": 1,
+   "first_pub": "2026-05-04",
+   "last_pub": "2026-05-04",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Director",
+   "posts": 1,
+   "first_pub": "2026-10-21",
+   "last_pub": "2026-10-21",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Pollo Director",
+   "posts": 1,
+   "first_pub": "2026-11-27",
+   "last_pub": "2026-11-27",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Audio",
+   "posts": 1,
+   "first_pub": "2026-05-28",
+   "last_pub": "2026-05-28",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "pollo agent",
+   "posts": 1,
+   "first_pub": "2026-06-04",
+   "last_pub": "2026-06-04",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "Brand Kit",
+   "posts": 1,
+   "first_pub": "2026-08-17",
+   "last_pub": "2026-08-17",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Video+Agent",
+   "posts": 1,
+   "first_pub": "2026-05-13",
+   "last_pub": "2026-05-13",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Product Showcase Video",
+   "posts": 1,
+   "first_pub": "2026-07-23",
+   "last_pub": "2026-07-23",
+   "lines": "JAPAN"
+  },
+  {
+   "feature": "Clone Video Ads",
+   "posts": 1,
+   "first_pub": "2026-07-30",
+   "last_pub": "2026-07-30",
+   "lines": "JAPAN"
+  },
+  {
+   "feature": "pollo agent & creative studio",
+   "posts": 1,
+   "first_pub": "2026-06-26",
+   "last_pub": "2026-06-26",
+   "lines": "LONG_VIDEO"
+  },
+  {
+   "feature": "minimax h3",
+   "posts": 1,
+   "first_pub": "2026-08-05",
+   "last_pub": "2026-08-05",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Pollo agent",
+   "posts": 1,
+   "first_pub": "2026-05-19",
+   "last_pub": "2026-05-19",
+   "lines": "SHORT_VIDEO"
+  },
+  {
+   "feature": "Video editor",
+   "posts": 1,
+   "first_pub": "2025-11-03",
+   "last_pub": "2025-11-03",
+   "lines": "LONG_VIDEO"
+  }
+ ],
+ "fill_rates_nov": [
+  {
+   "kol_line": "JAPAN",
+   "posts": 270,
+   "has_product": 68,
+   "has_feature": 68,
+   "has_model": 22,
+   "has_end": 68,
+   "has_form": 270,
+   "has_coop_type": 270
+  },
+  {
+   "kol_line": "LONG_VIDEO",
+   "posts": 90,
+   "has_product": 90,
+   "has_feature": 88,
+   "has_model": 2,
+   "has_end": 0,
+   "has_form": 90,
+   "has_coop_type": 90
+  },
+  {
+   "kol_line": "SHORT_VIDEO",
+   "posts": 931,
+   "has_product": 931,
+   "has_feature": 929,
+   "has_model": 207,
+   "has_end": 920,
+   "has_form": 931,
+   "has_coop_type": 931
+  },
+  {
+   "kol_line": "X",
+   "posts": 417,
+   "has_product": 0,
+   "has_feature": 0,
+   "has_model": 0,
+   "has_end": 375,
+   "has_form": 417,
+   "has_coop_type": 417
+  }
+ ]
+}

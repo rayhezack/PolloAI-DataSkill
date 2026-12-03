@@ -1,0 +1,376 @@
+{
+ "query_id": "MKT-S5-CHECKS",
+ "executed_at": "2026-12-02",
+ "valid_for_current_definition": true,
+ "results": {
+  "e1_earn_overview": [
+   {
+    "source_system": "earn_post",
+    "post_type": "campaign",
+    "submissions": 68,
+    "distinct_links": 67,
+    "qualified": 42,
+    "no_published_at": 0,
+    "countable_posts": 20,
+    "countable_views": 813270,
+    "all_views": 5572930,
+    "final_amount": 1145,
+    "final_amount_qualified": 1145,
+    "estimated_amount": 620,
+    "min_pub": "2026-10-10 16:56:02",
+    "max_pub": "2026-11-24 13:27:38",
+    "currencies": 1
+   },
+   {
+    "source_system": "earn_post",
+    "post_type": "viral",
+    "submissions": 43,
+    "distinct_links": 43,
+    "qualified": 22,
+    "no_published_at": 0,
+    "countable_posts": 7,
+    "countable_views": 436479,
+    "all_views": 1397015,
+    "final_amount": 541.7,
+    "final_amount_qualified": 541.7,
+    "estimated_amount": 120,
+    "min_pub": "2026-10-07 01:20:00",
+    "max_pub": "2026-11-29 12:34:47",
+    "currencies": 1
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "post_type": "campaign",
+    "submissions": 2213,
+    "distinct_links": 2213,
+    "qualified": 741,
+    "no_published_at": 7,
+    "countable_posts": 2160,
+    "countable_views": 74766705,
+    "all_views": 74766705,
+    "final_amount": 33380,
+    "final_amount_qualified": 33380,
+    "estimated_amount": null,
+    "min_pub": "2026-04-22 00:00:00",
+    "max_pub": "2026-11-06 00:00:00",
+    "currencies": 1
+   }
+  ],
+  "e2_earn_windows": [
+   {
+    "source_system": "earn_post",
+    "metrics_window": "d7",
+    "is_exposure_countable": 0,
+    "n": 1,
+    "views": null,
+    "view_null": 1,
+    "qualified": 1,
+    "final_amount": 0
+   },
+   {
+    "source_system": "earn_post",
+    "metrics_window": "d7",
+    "is_exposure_countable": 1,
+    "n": 27,
+    "views": 1249749,
+    "view_null": 0,
+    "qualified": 27,
+    "final_amount": 326
+   },
+   {
+    "source_system": "earn_post",
+    "metrics_window": "none",
+    "is_exposure_countable": 0,
+    "n": 30,
+    "views": null,
+    "view_null": 30,
+    "qualified": 16,
+    "final_amount": 1001.6
+   },
+   {
+    "source_system": "earn_post",
+    "metrics_window": "pre_d7",
+    "is_exposure_countable": 0,
+    "n": 29,
+    "views": 716757,
+    "view_null": 4,
+    "qualified": 13,
+    "final_amount": 319.1
+   },
+   {
+    "source_system": "earn_post",
+    "metrics_window": "submitted_after_7d",
+    "is_exposure_countable": 0,
+    "n": 24,
+    "views": 5003439,
+    "view_null": 1,
+    "qualified": 7,
+    "final_amount": 40
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "metrics_window": "history_entry",
+    "is_exposure_countable": 0,
+    "n": 53,
+    "views": null,
+    "view_null": 53,
+    "qualified": 13,
+    "final_amount": 0
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "metrics_window": "history_entry",
+    "is_exposure_countable": 1,
+    "n": 2160,
+    "views": 74766705,
+    "view_null": 0,
+    "qualified": 728,
+    "final_amount": 33380
+   }
+  ],
+  "e3_earn_status": [
+   {
+    "source_system": "earn_post",
+    "status": "available",
+    "review_status": "approved",
+    "is_qualified": 1,
+    "n": 52,
+    "paid_n": 21,
+    "final_amount": 1686.7,
+    "estimated_amount": 170
+   },
+   {
+    "source_system": "earn_post",
+    "status": "manual_review",
+    "review_status": "approved",
+    "is_qualified": 1,
+    "n": 1,
+    "paid_n": 0,
+    "final_amount": null,
+    "estimated_amount": 0
+   },
+   {
+    "source_system": "earn_post",
+    "status": "pending_measurement",
+    "review_status": "approved",
+    "is_qualified": 1,
+    "n": 3,
+    "paid_n": 0,
+    "final_amount": null,
+    "estimated_amount": 450
+   },
+   {
+    "source_system": "earn_post",
+    "status": "pending_measurement",
+    "review_status": "pending",
+    "is_qualified": 0,
+    "n": 10,
+    "paid_n": 0,
+    "final_amount": null,
+    "estimated_amount": 0
+   },
+   {
+    "source_system": "earn_post",
+    "status": "rejected",
+    "review_status": "approved",
+    "is_qualified": 1,
+    "n": 7,
+    "paid_n": 0,
+    "final_amount": null,
+    "estimated_amount": 0
+   },
+   {
+    "source_system": "earn_post",
+    "status": "rejected",
+    "review_status": "pending",
+    "is_qualified": 0,
+    "n": 24,
+    "paid_n": 0,
+    "final_amount": null,
+    "estimated_amount": 120
+   },
+   {
+    "source_system": "earn_post",
+    "status": "revoked",
+    "review_status": "pending",
+    "is_qualified": 0,
+    "n": 13,
+    "paid_n": 0,
+    "final_amount": null,
+    "estimated_amount": 0
+   },
+   {
+    "source_system": "earn_post",
+    "status": "settling",
+    "review_status": "approved",
+    "is_qualified": 1,
+    "n": 1,
+    "paid_n": 0,
+    "final_amount": null,
+    "estimated_amount": 0
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "status": "approved",
+    "review_status": "approved",
+    "is_qualified": 1,
+    "n": 654,
+    "paid_n": 76,
+    "final_amount": 28390,
+    "estimated_amount": null
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "status": "manual_backtrack",
+    "review_status": "<NULL>",
+    "is_qualified": 0,
+    "n": 1228,
+    "paid_n": 0,
+    "final_amount": 0,
+    "estimated_amount": null
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "status": "manual_backtrack",
+    "review_status": "<NULL>",
+    "is_qualified": 1,
+    "n": 82,
+    "paid_n": 82,
+    "final_amount": 4725,
+    "estimated_amount": null
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "status": "rejected",
+    "review_status": "rejected",
+    "is_qualified": 0,
+    "n": 244,
+    "paid_n": 0,
+    "final_amount": 0,
+    "estimated_amount": null
+   },
+   {
+    "source_system": "koc_history_sheet",
+    "status": "rejected",
+    "review_status": "rejected",
+    "is_qualified": 1,
+    "n": 5,
+    "paid_n": 5,
+    "final_amount": 265,
+    "estimated_amount": null
+   }
+  ],
+  "e4_earn_dups_lag": [
+   {
+    "item": "dup_post_key",
+    "groups_or_rows": 1,
+    "rows_in_dups": 2
+   },
+   {
+    "item": "lag_0d",
+    "groups_or_rows": 44,
+    "rows_in_dups": 26
+   },
+   {
+    "item": "lag_1-7d",
+    "groups_or_rows": 46,
+    "rows_in_dups": 32
+   },
+   {
+    "item": "lag_8-30d",
+    "groups_or_rows": 21,
+    "rows_in_dups": 6
+   }
+  ],
+  "e5_earn_monthly": [
+   {
+    "pub_month": "2026-04",
+    "source_system": "koc_history_sheet",
+    "submissions": 24,
+    "qualified": 0,
+    "countable_views": 43213,
+    "final_amount": 0
+   },
+   {
+    "pub_month": "2026-05",
+    "source_system": "koc_history_sheet",
+    "submissions": 101,
+    "qualified": 2,
+    "countable_views": 378396,
+    "final_amount": 150
+   },
+   {
+    "pub_month": "2026-06",
+    "source_system": "koc_history_sheet",
+    "submissions": 210,
+    "qualified": 7,
+    "countable_views": 1066757,
+    "final_amount": 1000
+   },
+   {
+    "pub_month": "2026-07",
+    "source_system": "koc_history_sheet",
+    "submissions": 285,
+    "qualified": 34,
+    "countable_views": 1900785,
+    "final_amount": 1625
+   },
+   {
+    "pub_month": "2026-08",
+    "source_system": "koc_history_sheet",
+    "submissions": 344,
+    "qualified": 78,
+    "countable_views": 5089943,
+    "final_amount": 1545
+   },
+   {
+    "pub_month": "2026-09",
+    "source_system": "koc_history_sheet",
+    "submissions": 604,
+    "qualified": 202,
+    "countable_views": 27172806,
+    "final_amount": 1190
+   },
+   {
+    "pub_month": "2026-10",
+    "source_system": "earn_post",
+    "submissions": 18,
+    "qualified": 7,
+    "countable_views": 138486,
+    "final_amount": 55
+   },
+   {
+    "pub_month": "2026-10",
+    "source_system": "koc_history_sheet",
+    "submissions": 570,
+    "qualified": 357,
+    "countable_views": 14831968,
+    "final_amount": 10285
+   },
+   {
+    "pub_month": "2026-11",
+    "source_system": "earn_post",
+    "submissions": 93,
+    "qualified": 57,
+    "countable_views": 1111263,
+    "final_amount": 1631.7
+   },
+   {
+    "pub_month": "2026-11",
+    "source_system": "koc_history_sheet",
+    "submissions": 68,
+    "qualified": 54,
+    "countable_views": 20254137,
+    "final_amount": 17585
+   },
+   {
+    "pub_month": "<NULL>",
+    "source_system": "koc_history_sheet",
+    "submissions": 7,
+    "qualified": 7,
+    "countable_views": 4028700,
+    "final_amount": 0
+   }
+  ]
+ }
+}

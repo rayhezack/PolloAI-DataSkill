@@ -1,0 +1,1156 @@
+{
+ "query_id": "MKT-S3-CHECKS",
+ "description": "营销域 S3（重建版）只读核验",
+ "executed_at": "2026-12-02",
+ "snapshot_p_date": "20261201",
+ "valid_for_current_definition": true,
+ "note": "历史证据快照；以后重跑数值可能因回填变化。",
+ "results": {
+  "q5_first_week_views": {
+   "description": "T-019：11-17~11-23 上线内容第 7 天累计与逐日新增加总对比",
+   "rows": [
+    {
+     "src": "kol_manager",
+     "kol_line": "SHORT_VIDEO",
+     "posts": 250,
+     "posts_all_8_days": 142,
+     "posts_has_d0": 143,
+     "posts_d0_inc_null": 137,
+     "null_inc_days": 370,
+     "neg_inc_days": 15,
+     "posts_has_d7": 229,
+     "d0_views": 1998282,
+     "d7_views": 9033735,
+     "max_views_d0_7": 9161061,
+     "sum_inc_d0_7": 5873711
+    },
+    {
+     "src": "kol_base_x_ceci",
+     "kol_line": "X",
+     "posts": 51,
+     "posts_all_8_days": 30,
+     "posts_has_d0": 30,
+     "posts_d0_inc_null": 30,
+     "null_inc_days": 151,
+     "neg_inc_days": 0,
+     "posts_has_d7": 49,
+     "d0_views": 300,
+     "d7_views": 5042300,
+     "max_views_d0_7": 5042300,
+     "sum_inc_d0_7": 583300
+    },
+    {
+     "src": "kol_base_x_dawn",
+     "kol_line": "X",
+     "posts": 23,
+     "posts_all_8_days": 16,
+     "posts_has_d0": 16,
+     "posts_d0_inc_null": 16,
+     "null_inc_days": 68,
+     "neg_inc_days": 0,
+     "posts_has_d7": 18,
+     "d0_views": 152120,
+     "d7_views": 485928,
+     "max_views_d0_7": 487878,
+     "sum_inc_d0_7": 149423
+    },
+    {
+     "src": "youtube_base_main",
+     "kol_line": "LONG_VIDEO",
+     "posts": 22,
+     "posts_all_8_days": 6,
+     "posts_has_d0": 6,
+     "posts_d0_inc_null": 6,
+     "null_inc_days": 22,
+     "neg_inc_days": 0,
+     "posts_has_d7": 22,
+     "d0_views": 5041,
+     "d7_views": 337594,
+     "max_views_d0_7": 337594,
+     "sum_inc_d0_7": 181548
+    },
+    {
+     "src": "kol_base_x_jojo",
+     "kol_line": "X",
+     "posts": 20,
+     "posts_all_8_days": 3,
+     "posts_has_d0": 3,
+     "posts_d0_inc_null": 3,
+     "null_inc_days": 91,
+     "neg_inc_days": 0,
+     "posts_has_d7": 20,
+     "d0_views": null,
+     "d7_views": 7452100,
+     "max_views_d0_7": 7452100,
+     "sum_inc_d0_7": 1100
+    },
+    {
+     "src": "kol_base_x_niko",
+     "kol_line": "X",
+     "posts": 18,
+     "posts_all_8_days": 0,
+     "posts_has_d0": 9,
+     "posts_d0_inc_null": 9,
+     "null_inc_days": 20,
+     "neg_inc_days": 0,
+     "posts_has_d7": 0,
+     "d0_views": 12300,
+     "d7_views": null,
+     "max_views_d0_7": 172100,
+     "sum_inc_d0_7": 0
+    },
+    {
+     "src": "kol_base_x_abbey",
+     "kol_line": "X",
+     "posts": 10,
+     "posts_all_8_days": 2,
+     "posts_has_d0": 2,
+     "posts_d0_inc_null": 2,
+     "null_inc_days": 13,
+     "neg_inc_days": 0,
+     "posts_has_d7": 10,
+     "d0_views": 2000,
+     "d7_views": 147100,
+     "max_views_d0_7": 147100,
+     "sum_inc_d0_7": 73900
+    },
+    {
+     "src": "kol_base_x_hina",
+     "kol_line": "X",
+     "posts": 10,
+     "posts_all_8_days": 0,
+     "posts_has_d0": 2,
+     "posts_d0_inc_null": 2,
+     "null_inc_days": 10,
+     "neg_inc_days": 0,
+     "posts_has_d7": 0,
+     "d0_views": 5600,
+     "d7_views": null,
+     "max_views_d0_7": 71470,
+     "sum_inc_d0_7": 1290
+    }
+   ]
+  },
+  "q7_country_values": {
+   "description": "11 月 T-018 国家原值分布",
+   "rows": [
+    {
+     "kol_line": "JAPAN",
+     "country_norm": "日本",
+     "posts": 202,
+     "cost_usd": 9310.98
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "KR",
+     "posts": 91,
+     "cost_usd": 12883.08
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "country_norm": "<NULL>",
+     "posts": 90,
+     "cost_usd": 61062
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "TR",
+     "posts": 88,
+     "cost_usd": 12085
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "FR",
+     "posts": 84,
+     "cost_usd": 15156.98
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "韩国",
+     "posts": 77,
+     "cost_usd": 2695
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "IN",
+     "posts": 76,
+     "cost_usd": 6420
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "BR",
+     "posts": 75,
+     "cost_usd": 6145
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "印度",
+     "posts": 74,
+     "cost_usd": 2490
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "DE",
+     "posts": 73,
+     "cost_usd": 6025.52
+    },
+    {
+     "kol_line": "JAPAN",
+     "country_norm": "<NULL>",
+     "posts": 68,
+     "cost_usd": 8182
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "EG",
+     "posts": 61,
+     "cost_usd": 4630
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "西班牙",
+     "posts": 53,
+     "cost_usd": 3430
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "SOUTH ASIA",
+     "posts": 44,
+     "cost_usd": 3855
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "ES",
+     "posts": 40,
+     "cost_usd": 5964.89
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "ID",
+     "posts": 38,
+     "cost_usd": 4130
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "US",
+     "posts": 37,
+     "cost_usd": 4840
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "GB",
+     "posts": 33,
+     "cost_usd": 4500
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "DZ",
+     "posts": 28,
+     "cost_usd": 1984.66
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "KOREA",
+     "posts": 26,
+     "cost_usd": 1970
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "IT",
+     "posts": 25,
+     "cost_usd": 4143.97
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "PE",
+     "posts": 18,
+     "cost_usd": 1240
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "BD",
+     "posts": 18,
+     "cost_usd": 850
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "NG",
+     "posts": 14,
+     "cost_usd": 1400
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "PL",
+     "posts": 13,
+     "cost_usd": 1750
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "JP",
+     "posts": 13,
+     "cost_usd": 1020
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "CO",
+     "posts": 13,
+     "cost_usd": 1100
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "<NULL>",
+     "posts": 12,
+     "cost_usd": 750
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "CL",
+     "posts": 12,
+     "cost_usd": 600
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "MA",
+     "posts": 12,
+     "cost_usd": 1450
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "AD",
+     "posts": 10,
+     "cost_usd": 1500
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "NL",
+     "posts": 9,
+     "cost_usd": 900
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "PK",
+     "posts": 9,
+     "cost_usd": 430
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "阿根廷",
+     "posts": 9,
+     "cost_usd": 927
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "美国",
+     "posts": 9,
+     "cost_usd": 554
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "巴基斯坦",
+     "posts": 9,
+     "cost_usd": 955
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "INDIA",
+     "posts": 9,
+     "cost_usd": 1010
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "尼日利亚",
+     "posts": 8,
+     "cost_usd": 750
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "非洲",
+     "posts": 8,
+     "cost_usd": 590
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "AU",
+     "posts": 6,
+     "cost_usd": 450
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "AE",
+     "posts": 6,
+     "cost_usd": 1000
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "乌克兰",
+     "posts": 5,
+     "cost_usd": 310
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "印度尼西亚",
+     "posts": 4,
+     "cost_usd": 149
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "RS",
+     "posts": 4,
+     "cost_usd": 300
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "USA",
+     "posts": 4,
+     "cost_usd": 450
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "智利",
+     "posts": 4,
+     "cost_usd": 152
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "JO",
+     "posts": 4,
+     "cost_usd": 500
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "IR",
+     "posts": 4,
+     "cost_usd": 520
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "北美",
+     "posts": 4,
+     "cost_usd": 300
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "土耳其",
+     "posts": 4,
+     "cost_usd": 400
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "MX",
+     "posts": 4,
+     "cost_usd": 500
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "VN",
+     "posts": 3,
+     "cost_usd": 50
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "BANGLADESH",
+     "posts": 3,
+     "cost_usd": 230
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "越南",
+     "posts": 3,
+     "cost_usd": 120
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "AZ",
+     "posts": 3,
+     "cost_usd": 450
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "英国",
+     "posts": 3,
+     "cost_usd": 145
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "印尼",
+     "posts": 3,
+     "cost_usd": 103
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "德国",
+     "posts": 3,
+     "cost_usd": 195
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "中国",
+     "posts": 3,
+     "cost_usd": 225
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "巴西",
+     "posts": 3,
+     "cost_usd": 384
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "TN",
+     "posts": 3,
+     "cost_usd": 305
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "马来西亚",
+     "posts": 2,
+     "cost_usd": 100
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "<NULL>",
+     "posts": 2,
+     "cost_usd": 320
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "country_norm": "KW",
+     "posts": 2,
+     "cost_usd": 200
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "NORTH AMERICA",
+     "posts": 2,
+     "cost_usd": 150
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "POLAND",
+     "posts": 2,
+     "cost_usd": 45
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "日本",
+     "posts": 2,
+     "cost_usd": 100
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "沙特阿拉伯",
+     "posts": 2,
+     "cost_usd": 0
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "肯尼亚",
+     "posts": 2,
+     "cost_usd": 180
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "荷兰",
+     "posts": 2,
+     "cost_usd": 200
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "乌拉圭",
+     "posts": 1,
+     "cost_usd": 70
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "WEST ASIA",
+     "posts": 1,
+     "cost_usd": 100
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "CZECH REPUBLIC",
+     "posts": 1,
+     "cost_usd": 120
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "VIET NAM",
+     "posts": 1,
+     "cost_usd": 90
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "BELARUS",
+     "posts": 1,
+     "cost_usd": 80
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "澳大利亚",
+     "posts": 1,
+     "cost_usd": 200
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "爱沙尼亚",
+     "posts": 1,
+     "cost_usd": 65
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "瑞典",
+     "posts": 1,
+     "cost_usd": 125
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "SPAIN",
+     "posts": 1,
+     "cost_usd": 500
+    },
+    {
+     "kol_line": "X",
+     "country_norm": "ALBANIA",
+     "posts": 1,
+     "cost_usd": 50
+    }
+   ]
+  },
+  "q8_missing_country_lang": {
+   "description": "11 月没有国家的内容按业务线/平台/语言",
+   "rows": [
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "en",
+     "posts": 31,
+     "cost_usd": 28606,
+     "views": 564104
+    },
+    {
+     "kol_line": "JAPAN",
+     "social_platform": "INSTAGRAM",
+     "lang": "jp",
+     "posts": 24,
+     "cost_usd": 7473,
+     "views": 424500
+    },
+    {
+     "kol_line": "JAPAN",
+     "social_platform": "TIKTOK",
+     "lang": "jp",
+     "posts": 21,
+     "cost_usd": 544,
+     "views": 45864
+    },
+    {
+     "kol_line": "JAPAN",
+     "social_platform": "YOUTUBE",
+     "lang": "jp",
+     "posts": 17,
+     "cost_usd": 15,
+     "views": 59087
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "ja",
+     "posts": 15,
+     "cost_usd": 9537,
+     "views": 1435589
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "es",
+     "posts": 12,
+     "cost_usd": 5547,
+     "views": 143076
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "pt",
+     "posts": 8,
+     "cost_usd": 2050,
+     "views": 24917
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "ko",
+     "posts": 8,
+     "cost_usd": 2573,
+     "views": 94950
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "ar",
+     "posts": 5,
+     "cost_usd": 1340,
+     "views": 29295
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "fr",
+     "posts": 3,
+     "cost_usd": 1621,
+     "views": 16219
+    },
+    {
+     "kol_line": "JAPAN",
+     "social_platform": "THREADS",
+     "lang": "jp",
+     "posts": 3,
+     "cost_usd": null,
+     "views": null
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "it",
+     "posts": 2,
+     "cost_usd": 5000,
+     "views": 16994
+    },
+    {
+     "kol_line": "JAPAN",
+     "social_platform": "FACEBOOK",
+     "lang": "jp",
+     "posts": 2,
+     "cost_usd": null,
+     "views": null
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "X",
+     "lang": "es",
+     "posts": 2,
+     "cost_usd": 100,
+     "views": 38276
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "X",
+     "lang": "en",
+     "posts": 2,
+     "cost_usd": 80,
+     "views": 4070
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "MEDIUM",
+     "lang": "en",
+     "posts": 2,
+     "cost_usd": 450,
+     "views": 200
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "tr",
+     "posts": 2,
+     "cost_usd": 600,
+     "views": 2208
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "zh",
+     "posts": 2,
+     "cost_usd": 3733,
+     "views": 6582
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "social_platform": "INSTAGRAM",
+     "lang": "kr",
+     "posts": 2,
+     "cost_usd": 320,
+     "views": 11687
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "YOUTUBE",
+     "lang": "es",
+     "posts": 1,
+     "cost_usd": 20,
+     "views": 200
+    },
+    {
+     "kol_line": "JAPAN",
+     "social_platform": "X",
+     "lang": "jp",
+     "posts": 1,
+     "cost_usd": 150,
+     "views": 722
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "id",
+     "posts": 1,
+     "cost_usd": 80,
+     "views": 1257
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "social_platform": "YOUTUBE",
+     "lang": "pl",
+     "posts": 1,
+     "cost_usd": 375,
+     "views": 1706
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "<NULL>",
+     "lang": "es",
+     "posts": 1,
+     "cost_usd": 0,
+     "views": 92100
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "LINKEDIN",
+     "lang": "en",
+     "posts": 1,
+     "cost_usd": 0,
+     "views": 100
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "LINKEDIN",
+     "lang": "es",
+     "posts": 1,
+     "cost_usd": 100,
+     "views": 100
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "OTHER",
+     "lang": "en",
+     "posts": 1,
+     "cost_usd": 0,
+     "views": 100
+    },
+    {
+     "kol_line": "X",
+     "social_platform": "SUBSTACK",
+     "lang": "en",
+     "posts": 1,
+     "cost_usd": 0,
+     "views": 100
+    }
+   ]
+  },
+  "q9_cost_view_cpm": {
+   "description": "11 月花费、观看、CPM 覆盖与加权/直接平均对比",
+   "rows": [
+    {
+     "kol_line": "JAPAN",
+     "posts": 270,
+     "has_cost": 232,
+     "zero_cost": 51,
+     "cost_lower_bound": 17492.98,
+     "has_view": 254,
+     "views": 5153493,
+     "cpm_posts": 225,
+     "cpm_cost": 17041.98,
+     "cpm_views": 5063242,
+     "cpm_weighted": 3.3658,
+     "cpm_naive_avg": 16.564,
+     "has_asof": 0,
+     "asof_min": null,
+     "asof_max": null
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "posts": 90,
+     "has_cost": 90,
+     "zero_cost": 9,
+     "cost_lower_bound": 61062,
+     "has_view": 90,
+     "views": 2336897,
+     "cpm_posts": 90,
+     "cpm_cost": 61062,
+     "cpm_views": 2336897,
+     "cpm_weighted": 26.1295,
+     "cpm_naive_avg": 257.8123,
+     "has_asof": 90,
+     "asof_min": "2026-12-01",
+     "asof_max": "2026-12-01"
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "posts": 931,
+     "has_cost": 355,
+     "zero_cost": 14,
+     "cost_lower_bound": 105744.1,
+     "has_view": 841,
+     "views": 36337490,
+     "cpm_posts": 340,
+     "cpm_cost": 104019.1,
+     "cpm_views": 31977355,
+     "cpm_weighted": 3.2529,
+     "cpm_naive_avg": 115.2851,
+     "has_asof": 881,
+     "asof_min": "2026-11-05",
+     "asof_max": "2026-12-01"
+    },
+    {
+     "kol_line": "X",
+     "posts": 417,
+     "has_cost": 417,
+     "zero_cost": 91,
+     "cost_lower_bound": 26039,
+     "has_view": 411,
+     "views": 47914555,
+     "cpm_posts": 411,
+     "cpm_cost": 25773,
+     "cpm_views": 47914555,
+     "cpm_weighted": 0.5379,
+     "cpm_naive_avg": 28.0985,
+     "has_asof": 0,
+     "asof_min": null,
+     "asof_max": null
+    }
+   ]
+  },
+  "q10_account_scope": {
+   "description": "T-020 账号按业务线范围与接触状态（快照 20261201）",
+   "rows": [
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "<NULL>",
+     "accounts": 179,
+     "with_coop": 0
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "CANCELLED",
+     "accounts": 7,
+     "with_coop": 0
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "CONTACTED",
+     "accounts": 2737,
+     "with_coop": 0
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "COOPERATED",
+     "accounts": 11004,
+     "with_coop": 10678
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "NEGOTIATING",
+     "accounts": 253,
+     "with_coop": 0
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "NOT_CONSIDERED",
+     "accounts": 99,
+     "with_coop": 0
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "REJECTED",
+     "accounts": 39,
+     "with_coop": 0
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "TO_CONTACT",
+     "accounts": 124,
+     "with_coop": 0
+    },
+    {
+     "scope": "HAS_KOL_LINE",
+     "contact_status": "UNREACHABLE",
+     "accounts": 23,
+     "with_coop": 0
+    },
+    {
+     "scope": "KOC_ONLY",
+     "contact_status": "COOPERATED",
+     "accounts": 296,
+     "with_coop": 296
+    },
+    {
+     "scope": "OTHER_ONLY",
+     "contact_status": "COOPERATED",
+     "accounts": 408,
+     "with_coop": 408
+    }
+   ]
+  },
+  "q11_d7_staleness": {
+   "description": "T-019 第 7 天行的观看截至日滞后",
+   "rows": [
+    {
+     "src": "kol_base_x_abbey",
+     "lag_days": "asof_null",
+     "d7_rows": 10,
+     "view_null_rows": 0
+    },
+    {
+     "src": "kol_base_x_ceci",
+     "lag_days": "asof_null",
+     "d7_rows": 51,
+     "view_null_rows": 2
+    },
+    {
+     "src": "kol_base_x_dawn",
+     "lag_days": "asof_null",
+     "d7_rows": 22,
+     "view_null_rows": 4
+    },
+    {
+     "src": "kol_base_x_jojo",
+     "lag_days": "asof_null",
+     "d7_rows": 20,
+     "view_null_rows": 0
+    },
+    {
+     "src": "kol_manager",
+     "lag_days": 0,
+     "d7_rows": 47,
+     "view_null_rows": 3
+    },
+    {
+     "src": "kol_manager",
+     "lag_days": 1,
+     "d7_rows": 187,
+     "view_null_rows": 4
+    },
+    {
+     "src": "kol_manager",
+     "lag_days": 2,
+     "d7_rows": 1,
+     "view_null_rows": 0
+    },
+    {
+     "src": "kol_manager",
+     "lag_days": 7,
+     "d7_rows": 1,
+     "view_null_rows": 0
+    },
+    {
+     "src": "kol_manager",
+     "lag_days": "asof_null",
+     "d7_rows": 11,
+     "view_null_rows": 11
+    },
+    {
+     "src": "youtube_base_main",
+     "lag_days": 0,
+     "d7_rows": 22,
+     "view_null_rows": 0
+    }
+   ]
+  },
+  "lv_zero": {
+   "description": "长视频花费为 0 或空的内容对照源表价格（快照 20261201）",
+   "rows": [
+    {
+     "dwd_cost": "dwd_zero",
+     "src_class": "src_empty",
+     "source_system": "kol_base_kelsey",
+     "valid_flag": "valid",
+     "posts": 19,
+     "posts_nov": 0,
+     "first_pub": "2026-03-18",
+     "last_pub": "2026-05-10"
+    },
+    {
+     "dwd_cost": "dwd_zero",
+     "src_class": "src_empty",
+     "source_system": "youtube_base_main",
+     "valid_flag": "valid",
+     "posts": 9,
+     "posts_nov": 5,
+     "first_pub": "2026-10-10",
+     "last_pub": "2026-11-23"
+    },
+    {
+     "dwd_cost": "dwd_zero",
+     "src_class": "src_zero",
+     "source_system": "kol_base_moon",
+     "valid_flag": "valid",
+     "posts": 5,
+     "posts_nov": 0,
+     "first_pub": "2025-11-25",
+     "last_pub": "2026-05-12"
+    },
+    {
+     "dwd_cost": "dwd_zero",
+     "src_class": "src_zero",
+     "source_system": "youtube_base_main",
+     "valid_flag": "valid",
+     "posts": 11,
+     "posts_nov": 4,
+     "first_pub": "2026-08-10",
+     "last_pub": "2026-11-29"
+    }
+   ]
+  },
+  "q6_future_dates": {
+   "description": "T-018 上线日晚于快照日或为空的记录（快照 20261201）",
+   "rows": [
+    {
+     "source_system": "kol_base_x_jojo",
+     "pub": "<NULL>",
+     "is_launched": "0",
+     "is_dup_entry": "0",
+     "n": "31",
+     "has_view": "0"
+    },
+    {
+     "source_system": "kol_base_x_dawn",
+     "pub": "<NULL>",
+     "is_launched": "0",
+     "is_dup_entry": "0",
+     "n": "12",
+     "has_view": "0"
+    },
+    {
+     "source_system": "kol_base_x_ceci",
+     "pub": "<NULL>",
+     "is_launched": "0",
+     "is_dup_entry": "0",
+     "n": "3",
+     "has_view": "0"
+    },
+    {
+     "source_system": "kol_base_x_jojo",
+     "pub": "<NULL>",
+     "is_launched": "1",
+     "is_dup_entry": "0",
+     "n": "3",
+     "has_view": "0"
+    },
+    {
+     "source_system": "kol_base_x_abbey",
+     "pub": "<NULL>",
+     "is_launched": "0",
+     "is_dup_entry": "0",
+     "n": "2",
+     "has_view": "0"
+    },
+    {
+     "source_system": "jp_base_ja_jinling",
+     "pub": "<NULL>",
+     "is_launched": "0",
+     "is_dup_entry": "0",
+     "n": "1",
+     "has_view": "0"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,889 @@
+# 营销域（MKT）指标。营销域评审人按 S1~S9 逐步给业务建议，条目一律 pending_review，等 DS 评审 R1 后再定状态。
+# 每张卡 filters 第一条写明端别（S1）；付费广告口径留在广告域，营销卡不重复定义（S1）。
+metrics:
+- id: M-MKT-001
+  name: KOL上线内容数
+  synonyms: [KOL发帖数, KOL上线条数, 红人合作内容数, 红人上线视频数, 自家KOL上线内容数]
+  definition: 统计期内已上线且非重复录入的自家 KOL 合作内容条数，按上线日 published_date 归属（UTC+8）。
+  table: T-018
+  type: atomic
+  expr: COUNT(DISTINCT kol_post_id)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, 按 CAST(published_date AS STRING) 限定上线日期范围]
+  dedup_key: kol_post_id
+  time_axis: published_date（内容上线日，UTC+8）
+  unit: 条
+  aggregation: total
+  dimensions: [D-025, D-026, D-028]
+  traps: [P-46, P-47, P-49]
+  disclaimer: 按国家统计用 D-028 归属：日本营销部整线算日本，其他线按国家字段归一，长视频按语言、区域值单列，不并入国家数；回答某国时附上没并进去的相关部分（S3、P-49）。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑 K-122 快照 20261201、上线日 2026-11-01~11-30：共 1,708 条（短视频 931、X 组 417、日本营销部 270、长视频 90）；按 D-028 日本 286 条、美国 50 条（mkt_s3_k122_result.json）', S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-002
+  name: KOL发布账号数
+  synonyms: [发布红人数, 上线红人账号数, 在发红人数, 统计期发布KOL账号数, 发布KOL账号数]
+  definition: 统计期内发布过内容（有已上线有效合作内容）的去重红人账号数，按 kol_account_key（平台码:账号）去重，按上线日统计。还在排期、没发布的合作看 M-MKT-043；问账号库或累计已合作账号用 M-MKT-008（S2，逐卡评审 2026-12-02 改名：合作和发布分开）。
+  table: T-018
+  type: atomic
+  expr: COUNT(DISTINCT kol_account_key)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, kol_account_key IS NOT NULL, 按 CAST(published_date AS STRING) 限定上线日期范围]
+  dedup_key: kol_account_key
+  time_axis: published_date（UTC+8）
+  unit: 个
+  aggregation: total
+  dimensions: [D-025, D-026, D-028]
+  traps: [P-46, P-47, P-49]
+  disclaimer: 用户问“合作了多少红人”没说清时先回问：发布过内容的（本指标）、排期中还没发的（M-MKT-043），还是账号库累计已合作的（M-MKT-008）（快照 20261201 全历史本指标 5,614 对账号库 11,382，不能互相替代，P-47）。长视频 Moon/Kelsey 8 月前旧表没有账号键；同一红人在不同平台算多个账号，按业务线或国家分组后不能直接相加。按国家统计用 D-028 归属：日本营销部整线算日本，其他线按国家字段归一，长视频按语言、区域值单列，不并入国家数；回答某国时附上没并进去的相关部分（S3、P-49）。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201：全历史有效内容账号 5,614 个，其中 5,609 个也在账号库已合作账号中（mkt_s2_kol_tables_checks_result.json）', 2026-12-02 实跑 K-122 11 月：日本 154 个、美国 38 个账号（mkt_s3_k122_result.json）, S2（2026-12-02）营销域评审人建议与 M-MKT-008 分开命名，裸问先回问；S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-003
+  name: KOL花费下限
+  synonyms: [KOL花费, 红人花费, KOL合作花费, 自家KOL合作花费下限]
+  definition: 已填花费 cost_usd 的合计（USD），包括已发布的和排期中还没发布的合作：已发布的按上线日归属；排期中的按计划上线日归属，没有计划上线日的按快照日归属（逐卡评审 2026-12-02）。0 表示免费或置换，空值表示没填或短视频打包价记在同批另一条上，所以合计只是花费下限；交付时分开给已发布部分和排期部分，并给已发布部分的有花费条数和填写率。
+  table: T-018
+  type: atomic
+  expr: SUM(cost_usd)  -- 已发布（is_launched = 1）+ 排期中（is_launched = 0）
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_dup_entry = 0（P-46）, '已发布：is_launched = 1 且上线日在范围内；排期中：is_launched = 0 且 COALESCE(计划上线日, 快照日) 在范围内']
+  time_axis: published_date（UTC+8）
+  unit: USD
+  aggregation: total
+  dimensions: [D-025, D-026, D-028]
+  traps: [P-46, P-49, P-50]
+  disclaimer: 只是已填金额的下限（11 月短视频已发布部分填写率 38.1%，打包价不分摊，DW-20），交付必须分开给已发布花费和排期花费，并附已发布部分的“有花费条数 / 总条数”。排期花费只有 X 组和日本营销部有（快照 20261201 共 3,498 USD），钱已谈好但内容还没发，没有观看；其中 6 条计划上线日已过还没标上线（595 USD），可能已发但表没更新。长视频源表没填的价格被记成 0，回答长视频花费时注明“0 可能是没填”（DW-22）。KOL CPM 只用已发布部分。不能和广告域广告花费相加（S1）。按国家统计用 D-028 归属：日本营销部整线算日本，其他线按国家字段归一，长视频按语言、区域值单列，不并入国家数；回答某国时附上没并进去的相关部分（S3、P-49）。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、上线日 2026-11：已发布 210,338.08 USD + 排期 395 USD（4 条计划 11 月上线）= 210,733.08 USD；范围到 12-01 时排期部分为全部 3,498 USD（mkt_cards_s3_result.json、mkt_s3_k122_result.json）', 逐卡评审（2026-12-02）营销域评审人选择花费含排期, '2026-12-02 实跑 K-122 11 月：花费下限 210,338.08 USD，有花费 1,094 / 1,708 条；日本 18,672.98 USD（mkt_s3_k122_result.json、mkt_s3_kol_checks_result.json q9）', 2026-12-02 勘查：长视频花费为 0 的 44 条中 28 条源表没填（Kelsey 19、YouTube 汇总 9，其中 11 月 5 条），16 条源表就是 0（mkt_s3_kol_checks_result.json lv_zero）, S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-004
+  name: KOL累计观看量
+  synonyms: [KOL观看量, KOL播放量, 红人曝光量, KOL views, 自家KOL内容累计观看量]
+  definition: 统计期内已上线有效合作内容截至各自观看截至日 view_asof_date 的累计观看量（次）。X 组与日本营销部原按千填，入仓已乘 1000。
+  table: T-018
+  type: atomic
+  expr: SUM(view_count)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, 按 CAST(published_date AS STRING) 限定上线日期范围]
+  time_axis: published_date（上线日）；观看量截至日看 view_asof_date
+  unit: 次
+  aggregation: total
+  dimensions: [D-025, D-026, D-028]
+  traps: [P-46, P-49, P-50]
+  disclaimer: 各业务线观看更新频率不同（KOL Manager、YouTube 日更，X 组不定期手填且没有截至日，日本营销部次月 5 号前回填上月），交付须注明“有观看条数 / 总条数”和截至日；不是广告展示数，也不是 GSC 展示数。按国家统计用 D-028 归属：日本营销部整线算日本，其他线按国家字段归一，长视频按语言、区域值单列，不并入国家数；回答某国时附上没并进去的相关部分（S3、P-49）。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑 K-122 11 月：累计观看 91,742,435 次，有观看 1,596 / 1,708 条（mkt_s3_kol_checks_result.json q9）', S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-005
+  name: KOL CPM（千次观看成本）
+  synonyms: [KOL CPM, 红人CPM, KOL千次观看成本, 千次观看成本, 自家KOL千次观看成本 KOL CPM]
+  definition: 只在花费和观看都有、且观看大于 0 的有效合作内容上，先分别求和花费与观看，再相除乘 1000（USD / 千次观看），不对单条 cpm_usd 求平均（S3）。和广告域已暂停的千次展示成本不是一回事。
+  table: T-018
+  type: ratio
+  expr: SUM(CASE WHEN cost_usd IS NOT NULL AND view_count > 0 THEN cost_usd END) / NULLIF(SUM(CASE WHEN cost_usd IS NOT NULL AND view_count > 0 THEN view_count END), 0) * 1000
+  numerator: M-MKT-003
+  denominator: M-MKT-004
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, 按 CAST(published_date AS STRING) 限定上线日期范围, 分子分母限定同一子集：cost_usd 非空且 view_count > 0]
+  time_axis: published_date（UTC+8）
+  unit: USD/千次观看
+  aggregation: rate
+  dimensions: [D-025, D-026, D-028]
+  traps: [P-46, P-49, P-50, P-51]
+  disclaimer: 只用已发布内容：分子是已发布部分的花费，不含排期花费（排期内容还没有观看）。裸词“CPM”沿用广告域（千次展示成本已暂停），只有明说 KOL CPM / 千次观看成本才用本指标（S1）。短视频打包价记在单条上，按平台拆 CPM 会失真，按整体看；长视频源表没填的价格被记成 0，长视频 CPM 偏低（DW-22）。按国家统计用 D-028 归属：日本营销部整线算日本，其他线按国家字段归一，长视频按语言、区域值单列，不并入国家数；回答某国时附上没并进去的相关部分（S3、P-49）。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: [2026-12-02 实跑 11 月：先求和再相除短视频 3.25、X 组 0.54、日本营销部 3.37、长视频 26.13 USD；直接平均单条分别为 115.29、28.10、16.56、257.81（mkt_s3_kol_checks_result.json q9）；K-122 日本 2.66 USD, S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-006
+  name: KOL首周观看量（上线后7日累计）
+  synonyms: [KOL首周观看量, 首周观看量, 7日累计观看, KOL7日观看, 自家KOL上线后7日累计观看量]
+  definition: 按上线日统计的合作内容在上线后第 7 天（days_after_launch = 7）读到的累计观看量之和（次）。逐日新增 view_increase 只用来看走势，不加总（S3）。
+  table: T-019
+  type: atomic
+  expr: SUM(view_count)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, days_after_launch = 7, 分区 p_date = 上线日 + 7 天（按上线日窗口换算分区范围），并用 CAST(published_date AS STRING) 限定上线日, 只统计已满 7 天的内容：上线日不晚于最新分区日减 7 天, 没有第 7 天记录或第 7 天观看为空的内容单列条数，不当成 0]
+  dedup_key: kol_post_id
+  time_axis: published_date（上线日，UTC+8）；观看截至上线后第 7 天
+  unit: 次
+  aggregation: total
+  dimensions: [D-025, D-026]
+  traps: [P-47, P-52]
+  disclaimer: T-019 不含日本营销部；KOL Manager 10-01~11-16 上线的内容没有逐日数据，第 7 天读数多数滞后 1 天；X 组手填且没有截至日，第 7 天的值可能是更早的手填值；Hina、Niko 在 11-23 前记在 X 线的内容没有第 7 天记录（P-52）。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑 K-123 上线日 2026-11-17~11-23：404 条，348 条第 7 天有观看，合计 22,498,757 次；同批逐日新增加总只有 6,864,272 次（mkt_s3_k123_result.json、mkt_s3_kol_checks_result.json q5）', S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-007
+  name: KOL已接触账号数
+  synonyms: [已接触红人账号数, 红人资源库数, 已建联KOL数, 接触过多少红人, 账号库已接触账号数, 已接触账号数]
+  definition: 截至快照日，红人账号库里的全部去重平台账号数，含已合作、沟通中、已联系、拒绝等 8 类接触状态及状态为空的账号，已排除 Pollo 官方号；范围包括 KOL 业务线和 KOC、社媒运营、广告组等来源（S3）。只看 KOL 时按业务线筛。范围含 KOC、社媒运营、广告组等来源（逐卡评审 2026-12-03 改名，名字里不再写“账号库”“含KOC等”，范围写在定义里）。
+  table: T-020
+  type: atomic
+  expr: COUNT(DISTINCT kol_account_key)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）]
+  dedup_key: kol_account_key
+  time_axis: p_date（截至快照日的累计状态，不能按时间窗口统计）
+  unit: 个
+  aggregation: snapshot
+  dimensions: [D-026, D-027]
+  traps: [P-46, P-47, P-48]
+  disclaimer: 业务线 business_lines 是逗号分隔的多值字段，只看 KOL 时筛 X、JAPAN、LONG_VIDEO、SHORT_VIDEO，各业务线账号数不能相加；状态为空的账号单列；长视频 Moon/Kelsey 旧表约 270 个 YouTube KOL 不在表内。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201：15,169 个账号；属于 KOL 业务线 14,465 个，只属于 KOC 296 个，只属于社媒运营或广告组 408 个；状态为空 179 个（mkt_s3_kol_checks_result.json q10）；K-124 同快照 TOTAL 行 15,169（mkt_s3_k124_result.json）', S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：改名为“已接触账号数”, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-008
+  name: KOL已合作账号数
+  synonyms: [账号库已合作账号数, 累计合作账号数, 红人库已合作账号数, 已合作账号数]
+  definition: 截至快照日，红人账号库里有已上线合作记录（cooperation_cnt > 0）的去重平台账号数。范围比 T-018 大，含 coco 全部负责人、KOL Manager 资源库、Pollo Earn 投稿、运营组 KOC、社媒运营、广告组等来源。问账号库或累计已合作账号时用本指标；带时间窗口的发布红人数用 M-MKT-002（S2）（逐卡评审 2026-12-03 改名为“已合作账号数”，范围写在定义里）。
+  table: T-020
+  type: atomic
+  expr: COUNT(DISTINCT kol_account_key)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, cooperation_cnt > 0]
+  dedup_key: kol_account_key
+  time_axis: p_date（截至快照日的累计值，不能按时间窗口统计）
+  unit: 个
+  aggregation: snapshot
+  dimensions: [D-026]
+  traps: [P-46, P-47]
+  disclaimer: 用户没说时间和范围时先回问是本指标、KOL 发布账号数 M-MKT-002 还是KOL 排期合作账号数 M-MKT-043（P-47）。不等于接触状态为已合作（contact_status = COOPERATED）的账号数，两者来源不同；业务线、状态来源是多值字段，分组后不能相加；同一个人在不同平台算多个账号。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201：cooperation_cnt > 0 的账号 11,382 个；与 T-018 有效内容账号重合 5,609 个（mkt_s2_kol_tables_checks_result.json）；K-124 同快照 TOTAL 行 11,382（mkt_s3_k124_result.json）', S2（2026-12-02）营销域评审人建议与 M-MKT-002 分开命名，裸问先回问；S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：改名为“已合作账号数”, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-009
+  name: KOL短视频点赞数
+  synonyms: [KOL点赞数, 红人点赞数, 短视频点赞数, 短视频KOL点赞数]
+  definition: 统计期内上线的短视频合作内容截至观看截至日的累计点赞数之和（次）。只有短视频（KOL Manager、10 月前 coco）有点赞数据，X 组、日本营销部、长视频没有，所以只统计短视频（S3）。
+  table: T-018
+  type: atomic
+  expr: SUM(like_count)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, kol_line = 'SHORT_VIDEO', 按 CAST(published_date AS STRING) 限定上线日期范围]
+  time_axis: published_date（上线日，UTC+8）；点赞截至日同 view_asof_date
+  unit: 次
+  aggregation: total
+  dimensions: [D-026, D-028]
+  traps: [P-46, P-47, P-53]
+  disclaimer: 用户问“KOL 点赞”时只能给短视频的数，并说明 X 组、日本营销部、长视频没有点赞数据；评论数、转发数字段目前全部为空，不提供（P-53）。同时给有点赞的条数。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、上线日 2026-11：短视频 931 条中 841 条有点赞，合计 991,598 次（英语组 154,290、多语言组 837,308）；X 组、日本营销部、长视频点赞全空，三条业务线评论、转发全空（mkt_cards_s3_result.json、mkt_s3_k122_result.json）', S3（2026-12-02）营销域评审人业务建议：建短视频 KOL 点赞数，范围写死为短视频，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-010
+  name: Google Trends品牌搜索相对兴趣指数
+  synonyms: [Google Trends, 搜索热度, 品牌搜索热度, 搜索指数]
+  definition: Google Trends 返回的 0~100 相对搜索兴趣指数，用来看 Pollo AI 和竞品（OpenArt、Everygen、Higgsfield 等）在全球及分国家的搜索热度趋势和拐点。只是相对值，不是搜索次数。
+  table: TBD
+  type: atomic
+  expr: AVG(interest_index)  -- 只能在同一采集批次、同一锚定词、同一地区、同一时间窗内比较
+  filters: [端（G-20）：站外数据，不分 Web/App 端；用户按端问时说明不适用, 必须限定同一采集批次 batch_id、同一比较组和锚定词 anchor_term、同一地区 geo_code, 标注最近一个周期是否不完整 is_partial, 不能当绝对搜索量，要和 GSC 品牌词点击交叉验证]
+  time_axis: date（自然日）
+  unit: 指数（0~100 相对值）
+  aggregation: snapshot
+  open_question: OQ-25
+  disclaimer: 问到 Google Trends 时，到 Google Trends 网站（trends.google.com）现查（逐卡评审 2026-12-03 营销域评审人）：用浏览器打开，按用户问的搜索词、对比词、地区、时间范围查询；回答写明数据来源是 Google Trends 网站现查、查询时间、地区、时间范围、对比的词，以及“0~100 是相对热度，不是搜索次数”；不同次查询（对比词或时间范围不同）的指数不能横向比较；现查结果不入库，也不当作生产数据。网站要求验证或打不开时，如实说明查不到，不绕过验证、不编数。需要和 Pollo 自己的搜索数据对照时，用 GSC 品牌词点击交叉验证。没有生产表（OQ-25），数据建设建议优先推进这一项；建表后改用生产表。
+  status: draft
+  owner: 数据组
+  evidence: [飞书《Google Trends、GSC与竞品KOL数据建设需求》：规划 dwd_search_interest_daily，固定比较批次与锚定词, S1（2026-12-02）营销域评审人业务建议：没有生产表的只登记 draft 定义，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：有人问 Google Trends 时去 Google Trends 网站现查]
+- id: M-MKT-011
+  name: 竞品KOL与KOC矩阵内容量及播放量
+  synonyms: [竞品红人发帖量, 竞品KOC矩阵, partner话题播放量, 竞品爆款视频]
+  definition: '竞品品牌（Everygen/Viewmax、OpenArt、Higgsfield、Picsart 等）在 Instagram、TikTok、YouTube、X 上的 KOL/KOC 合作或 #partner 话题内容数、创作者数和播放量。'
+  table: TBD
+  type: atomic
+  expr: COUNT(DISTINCT content_id), COUNT(DISTINCT creator_id), SUM(views)
+  filters: [端（G-20）：站外数据，不分 Web/App 端；用户按端问时说明不适用, 按竞品品牌、平台、表现快照时间区分, 创作者国家、语言、受众国家分开存，不用语言代替受众国]
+  time_axis: publish_time（发布时间）；表现指标按快照时间
+  unit: 条 / 人 / 次
+  aggregation: total
+  open_question: OQ-25
+  disclaimer: Instagram、X 的竞品合作内容已有生产表（T-030），问到时用 M-MKT-045~051（帖子数、播放、X 曝光、点赞、评论、分享、互动率），按 KOL / KOC 拆时关联竞品红人比对表（T-029）的均播层级 tier；YouTube、TikTok 一期不抓，问到时答暂无数据（逐卡评审 2026-12-03 营销域评审人：本卡并入）。
+  status: draft
+  owner: 数据组
+  evidence: [飞书《Google Trends、GSC与竞品KOL数据建设需求》：规划 dwd_influencer_content_daily；飞书《Everygen 搜索飙升研究》, S1（2026-12-02）营销域评审人业务建议：没有生产表的只登记 draft 定义，待 DS 评审, '2026-12-03 实查 T-030 快照 20261202：竞品合作帖 Instagram 被标记页 2,428 条、话题 780 条，X 搜索 1,048 条；逐卡评审营销域评审人：本卡并入 M-MKT-045~051', 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-012
+  name: 竞品信息流活跃素材与合创广告数
+  synonyms: [竞品Meta广告数, 竞品合创广告, 竞品广告库素材数]
+  definition: 竞品在 Meta Ad Library 等公开广告库里的累计和在投广告素材数、月新增素材数、和红人合作的广告（Partnership Ads）占比。属于营销竞品情报，不是自家广告域的账。
+  table: TBD
+  type: atomic
+  expr: COUNT(DISTINCT ad_id)
+  filters: [端（G-20）：站外数据，不分 Web/App 端；用户按端问时说明不适用, 按竞品品牌、广告平台、观测日期区分, 只能看素材活跃度和卖点方向，不能代表竞品实际花费或 ROI]
+  time_axis: 观测日期
+  unit: 条
+  aggregation: snapshot
+  open_question: OQ-25
+  disclaimer: 没有生产表。问到时去 Meta Ad Library 网站（facebook.com/ads/library）现查（逐卡评审 2026-12-03 营销域评审人）：按竞品主页搜在投广告，回答写明数据来源是网站现查、查询时间、地区、查的竞品主页；只能看在投素材数量和卖点方向，不能推算竞品花费或 ROI；现查结果不入库。网站要求登录、验证或打不开时，如实说明查不到，不绕过、不编数。
+  status: draft
+  owner: 数据组
+  evidence: [飞书《Everygen 搜索飙升研究》：通过第三方工具观测竞品 Meta 广告素材（数字不复述）, S1（2026-12-02）营销域评审人业务建议：没有生产表的只登记 draft 定义，待 DS 评审, 2026-12-03 实查 mc_prd：ad_library、meta_ad、competitor_ad 等关键词均无表；逐卡评审营销域评审人：问到时去 Meta Ad Library 网站现查, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-013
+  name: KOL短视频点赞率
+  synonyms: [KOL点赞率, 红人点赞率, 短视频点赞率, 短视频KOL点赞率]
+  definition: 只用有点赞、观看大于 0 的短视频合作内容，先分别求和点赞与观看，再相除（点赞 ÷ 观看）。评论、转发数据为空，所以“互动率”目前只能用点赞代替；完整的互动率见 M-MKT-014（S3）。
+  table: T-018
+  type: ratio
+  expr: SUM(CASE WHEN like_count IS NOT NULL AND view_count > 0 THEN like_count END) / NULLIF(SUM(CASE WHEN like_count IS NOT NULL AND view_count > 0 THEN view_count END), 0)
+  numerator: M-MKT-009
+  denominator: M-MKT-004
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, kol_line = 'SHORT_VIDEO', 分子分母限定同一子集：like_count 非空且 view_count > 0, 按 CAST(published_date AS STRING) 限定上线日期范围]
+  time_axis: published_date（上线日，UTC+8）
+  unit: '%'
+  aggregation: rate
+  dimensions: [D-026, D-028, D-029]
+  traps: [P-46, P-47, P-53]
+  disclaimer: 用户问“互动率”时用 M-MKT-014；本指标只看点赞。X 组、日本营销部、长视频没有点赞（DW-24）。不对单条点赞率求平均（11 月先求和再相除 2.73%，直接平均 1.73%）。英语组和多语言组差异很大（0.77% 对 5.15%），回答时按负责组拆开给。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、上线日 2026-11：801 条有点赞且有观看，点赞 991,486、观看 36,288,538，点赞率 2.73%（英语组 0.77%、多语言组 5.15%）；直接平均单条 1.73%（mkt_cards_s3_result.json、mkt_s3_k122_result.json）', S3（2026-12-02）营销域评审人业务建议：叫点赞率，用户问互动率时给它并说明只含点赞，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-014
+  name: KOL互动率
+  synonyms: [KOL互动率, 红人互动率, 短视频互动率, 互动率]
+  definition: （点赞数 + 评论数 + 分享数 + 收藏数）÷ 播放量 × 100%，先分别求和再相除。四项不齐时有哪项算哪项，缺的项按 0；只算至少有一项互动数据、且观看大于 0 的内容，没有任何互动数据的内容不进分子分母（S3）。
+  table: T-018
+  type: ratio
+  expr: SUM(COALESCE(like_count, 0) + COALESCE(comment_count, 0) + COALESCE(repost_count, 0)) * 100.0 / NULLIF(SUM(view_count), 0)  -- 收藏暂无字段，按 0
+  numerator: M-MKT-009
+  denominator: M-MKT-004
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, 按 CAST(published_date AS STRING) 限定上线日期范围, view_count > 0, 至少有一项互动数据：like_count、comment_count、repost_count 任一非空]
+  time_axis: published_date（上线日，UTC+8）
+  unit: '%'
+  aggregation: rate
+  dimensions: [D-025, D-026, D-028, D-029]
+  traps: [P-46, P-47, P-53]
+  disclaimer: 回答时必须列明这次算进去了哪几项、哪几项没有数据：11 月评论、分享全部为空，表里没有收藏字段，所以实际只含短视频的点赞，数值等于短视频点赞率；X 组、日本营销部、长视频没有任何互动数据，不在统计范围内（DW-24）。补上评论、分享、收藏后数会变大，不同时期比较要注明包含的项。短视频仅含 Ines 团队 12 人（S2、P-47）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、上线日 2026-11：801 条有互动数据（全是短视频，只有点赞），互动 991,486、播放 36,288,538，互动率 2.7322%（mkt_cards_s3_result.json、mkt_s3_k122_result.json）', S3（2026-12-02）营销域评审人定义：互动率 =（点赞+评论+分享+收藏）÷ 播放 × 100%，四项不齐时有哪项算哪项；S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-015
+  name: KOL评论数
+  synonyms: [KOL评论数, 红人评论数, 评论数]
+  definition: 统计期内上线的有效合作内容截至观看截至日的累计评论数之和（次）。
+  table: T-018
+  type: atomic
+  expr: SUM(comment_count)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, 按 CAST(published_date AS STRING) 限定上线日期范围]
+  time_axis: published_date（上线日，UTC+8）
+  unit: 次
+  aggregation: total
+  dimensions: [D-025, D-026, D-028, D-029]
+  traps: [P-46, P-53]
+  disclaimer: 字段 comment_count 11 月全部为空，没有数时答“暂无数据”，不说成 0 条评论；同时给有评论数的条数（DW-24）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、上线日 2026-11：1,708 条中 0 条有评论数（mkt_cards_s3_result.json）', S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-016
+  name: KOL分享数
+  synonyms: [KOL分享数, KOL转发数, 红人分享数, 分享数, 转发数]
+  definition: 统计期内上线的有效合作内容截至观看截至日的累计分享（转发）数之和（次），取 repost_count。
+  table: T-018
+  type: atomic
+  expr: SUM(repost_count)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, 按 CAST(published_date AS STRING) 限定上线日期范围]
+  time_axis: published_date（上线日，UTC+8）
+  unit: 次
+  aggregation: total
+  dimensions: [D-025, D-026, D-028, D-029]
+  traps: [P-46, P-53]
+  disclaimer: 字段 repost_count 11 月全部为空，没有数时答“暂无数据”，不说成 0；同时给有分享数的条数（DW-24）。is_repost 是“这条内容是不是转发的帖子”，不是分享数，不要混用。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、上线日 2026-11：1,708 条中 0 条有分享数（mkt_cards_s3_result.json）', S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-017
+  name: KOL收藏数
+  synonyms: [KOL收藏数, 红人收藏数, 收藏数]
+  definition: 统计期内上线的有效合作内容截至观看截至日的累计收藏数之和（次）。合作内容表目前没有收藏字段，等数仓加字段后启用（S3）。
+  table: T-018
+  type: atomic
+  expr: SUM(save_count)  -- 字段待数仓新增，名称以实际字段为准
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 1 AND is_dup_entry = 0（P-46）, 按 CAST(published_date AS STRING) 限定上线日期范围]
+  time_axis: published_date（上线日，UTC+8）
+  unit: 次
+  aggregation: total
+  dimensions: [D-025, D-026, D-028, D-029]
+  traps: [P-53]
+  disclaimer: 合作内容表没有收藏字段，问到时答“暂无数据”，不编数；字段上线后建 SQL 再提交评审（DW-24）。
+  status: draft
+  owner: 数据组
+  evidence: [2026-12-02 查合作内容表 41 列：有 like_count、comment_count、repost_count，没有收藏字段（mkt_s2_kol_tables_checks_result.json 列数）, S3（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-018
+  name: GSC全站搜索展示数
+  synonyms: [GSC展示, GSC曝光, 自然搜索展示, Google搜索展示]
+  definition: pollo.ai 链接出现在 Google 网页搜索结果中的次数（https://pollo.ai/ 网页搜索）。
+  table: T-021
+  type: atomic
+  expr: SUM(impressions)
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: 次
+  aggregation: total
+  dimensions: [D-030]
+  traps: [P-54, P-55]
+  disclaimer: 不是全网搜索量，也不是 Google Trends 指数；分国家、设备用国家×设备表（加总等于全站）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['太平洋时间 2026-10-30~11-29 终值：26,244,158（mkt_cards_s4_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-019
+  name: GSC全站搜索点击数
+  synonyms: [GSC点击, 自然搜索点击, Google搜索点击]
+  definition: Google 网页搜索结果被点击进入 pollo.ai 的次数（https://pollo.ai/ 网页搜索）。
+  table: T-021
+  type: atomic
+  expr: SUM(clicks)
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: 次
+  aggregation: total
+  dimensions: [D-030]
+  traps: [P-54, P-55]
+  disclaimer: 分国家、设备用国家×设备表（加总等于全站）；落地页表和搜索词表不能加总当全站（P-54）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['太平洋时间 2026-10-30~11-29 终值：753,645；国家×设备表加总逐天相等（mkt_cards_s4_result.json、mkt_s4_gsc_seo_checks_result.json g3）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-020
+  name: GSC全站搜索点击率 CTR
+  synonyms: [GSC点击率, GSC CTR, 自然搜索点击率]
+  definition: 搜索点击数 ÷ 搜索展示数，先分别求和再相除。
+  table: T-021
+  type: ratio
+  expr: SUM(clicks) / NULLIF(SUM(impressions), 0)
+  numerator: M-MKT-019
+  denominator: M-MKT-018
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: '%'
+  aggregation: rate
+  dimensions: [D-030]
+  traps: [P-54, P-55]
+  disclaimer: 不对每天的 ctr 字段求平均。裸词“点击率 / CTR”要先问是广告点击率还是 GSC 自然搜索点击率（S1）。
+  status: pending_review
+  owner: 数据组
+  evidence: [太平洋时间 2026-10-30~11-29 终值：2.87%（mkt_cards_s4_result.json）, S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-021
+  name: GSC加权平均排名
+  synonyms: [GSC平均排名, 搜索排名, Google排名]
+  definition: pollo.ai 在 Google 搜索结果中的平均位置，按展示加权：SUM(position × 展示) ÷ SUM(展示)；越小越靠前。
+  table: T-021
+  type: derived
+  expr: SUM(position * impressions) / NULLIF(SUM(impressions), 0)
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: 位
+  aggregation: rate
+  dimensions: [D-030]
+  traps: [P-54, P-55]
+  disclaimer: 不直接平均 position。按展示加权和 Google 官方算法一致（平均排名 = 每次展示的最靠前位置之和 ÷ 总展示数）。全站表只取网站在每次搜索里最好的位置，落地页表按每个页面各算，全站排名通常比页面排名好看，两者不能直接比；Google 建议多看展示和点击的趋势，少单看排名。
+  status: pending_review
+  owner: 数据组
+  evidence: [太平洋时间 2026-10-30~11-29 终值：7.45（mkt_cards_s4_result.json）, S4（2026-12-02）营销域评审人业务建议，待 DS 评审, Google Search Console 帮助文档：平均排名为每次展示中网站最靠前位置的平均；批量导出口径 SUM(sum_position)/SUM(impressions)+1（support.google.com/webmasters/answer/7042828、12917174）；逐卡评审（2026-12-03）营销域评审人确认保留, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-022
+  name: GSC落地页展示与点击数
+  synonyms: [落地页展示, 落地页点击, 页面搜索表现, GSC页面表现]
+  definition: 每个 pollo.ai 落地页（或语言目录）在 Google 搜索中的展示数和点击数，用来比较页面。
+  table: T-023
+  type: atomic
+  expr: SUM(impressions), SUM(clicks)
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: 次
+  aggregation: total
+  dimensions: [D-031]
+  traps: [P-54, P-55]
+  disclaimer: 一次搜索出现两个 pollo 页面算两次展示，落地页合计比全站多（近 31 天展示多 5.9%、点击多 1.1%），只用来比较页面，不当全站总量（P-54）；只有展示没有点击的冷门页面不在表里。逐卡评审未通过（2026-12-03）：按语言目录拆时靠语言码名单归类，穷尽不了所有语言，网站新增语言会被算进英语；回答按语言拆的问题时注明这一点。语言字段已请数仓补（DW-28）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['太平洋时间 2026-10-30~11-29 终值：落地页合计展示 27,791,007、点击 762,123（mkt_cards_s4_result.json、mkt_s4_k127_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, '2026-12-03 逐卡评审发现语言码名单漏了 id、tw、th、pl、nl、da、nb，约 273 万次展示被算进英语；补全名单后重跑：en 13,923,638、es 2,986,576、id 2,080,901，合计不变（mkt_s4_k127_result.json）', 逐卡评审（2026-12-03）营销域评审人：不通过，原因是语言归类穷尽不了所有语言；改进方案暂不做, 营销域评审人逐卡评审（2026-12-03）：不通过，等数仓处理后再评（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-023
+  name: GSC品牌词搜索展示数
+  synonyms: [品牌词曝光, 品牌词展示, 品牌搜索展示]
+  definition: 搜索词命中品牌词规则（D-032：含 pollo 或拼写、音译变体，去掉非品牌词）的 Google 搜索展示数。
+  table: T-024
+  type: atomic
+  expr: SUM(impressions)
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）, 品牌词按 D-032（写法清单见 K-126）]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: 次
+  aggregation: total
+  dimensions: [D-030, D-032]
+  traps: [P-54, P-55, P-61]
+  disclaimer: 搜索词表每天只给 5 万行，只覆盖部分展示，不能当全站品牌搜索总量；搜索词表按“搜索词 × 页面”计展示，单日品牌展示可能高于该国全站展示，不能用品牌展示 ÷ 全站展示算占比（P-61）。逐卡评审未通过（2026-12-03）：品牌词靠 SQL 正则和排除词名单判断，应由数仓在搜索词表加品牌词标记（DW-29）；数仓处理前回答注明规则是名单式的，新拼法可能漏算。
+  status: pending_review
+  owner: 数据组
+  evidence: ['太平洋时间 2026-10-30~11-29 终值：3,330,067；日本 434,511（mkt_cards_s4_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：不通过，品牌词归类应由数仓处理（DW-29）, 营销域评审人逐卡评审（2026-12-03）：不通过，等数仓处理后再评（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-024
+  name: GSC品牌词搜索点击数
+  synonyms: [品牌词点击, 品牌搜索点击, 品牌词自然搜索点击数]
+  definition: 搜索词命中品牌词规则（D-032）的 Google 搜索点击数。
+  table: T-024
+  type: atomic
+  expr: SUM(clicks)
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）, 品牌词按 D-032（写法清单见 K-126）]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: 次
+  aggregation: total
+  dimensions: [D-030, D-032]
+  traps: [P-54, P-55, P-61]
+  disclaimer: 只统计搜索词表覆盖到的部分（全站点击的六成左右）；不能用全站点击减品牌词点击算非品牌词（P-61）。逐卡评审未通过（2026-12-03）：品牌词靠 SQL 正则和排除词名单判断，应由数仓在搜索词表加品牌词标记（DW-29）；数仓处理前回答注明规则是名单式的，新拼法可能漏算。
+  status: pending_review
+  owner: 数据组
+  evidence: ['太平洋时间 2026-10-30~11-29 终值：138,744（只认含 pollo 为 123,756，加变体后 +12.1%）；日本 37,399、美国 5,405（mkt_cards_s4_result.json、mkt_s4_gsc_seo_checks_result.json g8）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：不通过，和品牌词展示数同一原因（DW-29）, 营销域评审人逐卡评审（2026-12-03）：不通过，等数仓处理后再评（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-025
+  name: GSC品牌词搜索点击率 CTR
+  synonyms: [品牌词点击率, 品牌词CTR, 品牌搜索点击率, GSC品牌词点击率 CTR]
+  definition: 品牌词搜索点击数 ÷ 品牌词搜索展示数，先分别求和再相除。
+  table: T-024
+  type: ratio
+  expr: SUM(clicks) / NULLIF(SUM(impressions), 0)
+  numerator: M-MKT-024
+  denominator: M-MKT-023
+  filters: ['端（G-20）：Google 网页搜索数据（https://pollo.ai/），不分 Pollo 的 Web/App 端；设备维度是搜索设备（桌面/手机/平板），不是 Pollo 端', 'p_date 与 REPLACE(data_date,''-'','''') 双约束（太平洋时间日期）', is_final = 1（只用终值；最近两天是临时值，用时要标注，P-55）, 品牌词按 D-032]
+  time_axis: data_date（太平洋时间自然日）；和北京时间日度数据并排时后移一天近似对齐（S4、P-55）
+  unit: '%'
+  aggregation: rate
+  dimensions: [D-030, D-032]
+  traps: [P-54, P-55, P-61]
+  disclaimer: 首页改版等影响的是点击率，不是品牌搜索次数。逐卡评审未通过（2026-12-03）：品牌词靠 SQL 正则和排除词名单判断，应由数仓在搜索词表加品牌词标记（DW-29）；数仓处理前回答注明规则是名单式的，新拼法可能漏算。
+  status: pending_review
+  owner: 数据组
+  evidence: [太平洋时间 2026-10-30~11-29 终值：4.17%；日本 8.61%（mkt_cards_s4_result.json）, S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：不通过，和品牌词展示数同一原因（DW-29）, 营销域评审人逐卡评审（2026-12-03）：不通过，等数仓处理后再评（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-026
+  name: SEO页面浏览量 PV
+  synonyms: [SEO页面PV, SEO浏览量, SEO PV]
+  definition: 飞书 SEO 清单里的 Web 页面被浏览的次数（全部来源，不分自然和付费），按访问日累加。
+  table: T-025
+  type: atomic
+  expr: SUM(pv)
+  filters: [端（G-20）：只有 Web（SEO 落地页都是网页）；用户问 App 时说明不适用, 'p_date 与 TO_CHAR(stat_date,''yyyymmdd'') 双约束（北京时间）']
+  time_axis: stat_date（访问日，北京时间）
+  unit: 次
+  aggregation: total
+  dimensions: [D-031, D-033]
+  traps: [P-56]
+  disclaimer: 是全部 Web 访问，不只是搜索进来的；不能和同一行的注册数相除算转化率（P-56）。逐卡评审未通过（2026-12-03）：首页 / 内容页分档靠 SQL 按网址判断，站内功能页（/home、/sign-up 等）被算成内容页，应由数仓加页面类型字段（DW-30）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['统计日 2026-11-01~11-30：10,787,084（mkt_cards_s4_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：不通过，分档应由数仓处理（DW-30）, 营销域评审人逐卡评审（2026-12-03）：不通过，等数仓处理后再评（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-027
+  name: SEO单页单日访问UV
+  synonyms: [SEO页面UV, SEO访客数]
+  definition: 某个 SEO 页面某一天的去重访问人数（全部来源）。只在单页单日有效。
+  table: T-025
+  type: atomic
+  expr: uv
+  filters: [端（G-20）：只有 Web（SEO 落地页都是网页）；用户问 App 时说明不适用, 'p_date 与 TO_CHAR(stat_date,''yyyymmdd'') 双约束（北京时间）', 只能按单个页面、单天读取，不能跨页面或跨天相加]
+  time_axis: stat_date（访问日，北京时间）
+  unit: 人
+  aggregation: snapshot
+  dimensions: [D-031]
+  traps: [P-56]
+  disclaimer: 不能跨页面、跨天相加，也不能当全站 SEO 访客数；不能和注册数相除（P-56）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['统计日 2026-11 单页单日最大 UV 为 /home 29,582（mkt_cards_s4_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-028
+  name: SEO自然首访注册数
+  synonyms: [SEO注册数, SEO自然注册, 自然首访注册]
+  definition: 首访日在统计期内、首次访问的落地页是 SEO 清单页面、首访网址没有广告参数的已注册用户数，按首访日归属。
+  table: T-025
+  type: atomic
+  expr: SUM(reg_user_cnt)
+  filters: [端（G-20）：只有 Web（SEO 落地页都是网页）；用户问 App 时说明不适用, 'p_date 与 TO_CHAR(stat_date,''yyyymmdd'') 双约束（北京时间）', 按首页 / 内容页两档报（D-033）：问 SEO 效果默认给内容页，注明首页一档；两档合计 = 数仓口径]
+  time_axis: stat_date（首访日，北京时间）
+  unit: 人
+  aggregation: total
+  dimensions: [D-031, D-033]
+  traps: [P-56, P-63]
+  disclaimer: 首页一档混着品牌词搜索和直接访问，不全是 SEO（P-63）；不能和同一行的 uv 相除（P-56）。逐卡评审未通过（2026-12-03）：“自然首访”只看首访网址有没有广告参数，直接访问、书签、口碑都算进来，没有区分是否来自搜索引擎（DW-32，首访网址核实见 DW-31）；首页 / 内容页分档靠 SQL 判断（DW-30）。首访网址是访客账号第一次访问时记下的落地页，注册后沿用；App 注册没有首访网址，只覆盖 Web。
+  status: pending_review
+  owner: 数据组
+  evidence: ['首访日 2026-09：合计 119,927（内容页 82,050、首页 37,877）；首访日 2026-11：125,801（mkt_cards_s4_result.json、mkt_s4_k128_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, '2026-12-03 实查：first_visit_url 注释为“首次访问页面URL”；未注册访客账号 3,167 万个也有该字段；11 月注册用户首访网址带广告参数 43.7 万、其他页面 24.1 万、空 22.3 万（App 注册为主）、注册 / 登录页 4.9 万、首页 3.8 万；逐卡评审营销域评审人：不通过，记 DW-31', 营销域评审人逐卡评审（2026-12-03）：不通过，等数仓处理后再评（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-029
+  name: SEO自然首访付费人数
+  synonyms: [SEO付费人数, SEO自然付费用户]
+  definition: SEO 自然首访注册用户在首访当天（D0）或首访后 30 天内（D30）付过费的人数，按首访日归属；D30 只算首访日 + 30 天不晚于观测日的首访日。
+  table: T-025
+  type: atomic
+  expr: SUM(pay_user_cnt_d0) / SUM(pay_user_cnt_d30)
+  filters: [端（G-20）：只有 Web（SEO 落地页都是网页）；用户问 App 时说明不适用, 'p_date 与 TO_CHAR(stat_date,''yyyymmdd'') 双约束（北京时间）', 'D30 只含成熟首访日：TO_CHAR(DATEADD(stat_date, 30, ''dd''), ''yyyymmdd'') <= 观测分区日', 按首页 / 内容页两档报（D-033）]
+  time_axis: stat_date（首访日，北京时间）
+  unit: 人
+  aggregation: total
+  dimensions: [D-031, D-033]
+  traps: [P-56, P-63]
+  disclaimer: 截至观测日的累计付费人数 pay_user_cnt_all 随观测日变化，要写明观测日。“自然量”= 首访网址没有广告参数，直接访问、书签、外链、社媒都算在内，不全是搜索带来的；数仓加首访来源分类后改为只算自然搜索（DW-32），首页 / 内容页分档见 DW-30。
+  status: pending_review
+  owner: 数据组
+  evidence: ['首访日 2026-09、观测分区 20261201：D0 822、D30 1,182 人（内容页 329 / 468）（mkt_cards_s4_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-030
+  name: SEO自然首访GMV
+  synonyms: [SEO GMV, SEO自然付费金额, SEO首访GMV]
+  definition: SEO 自然首访注册用户的毛支付金额（USD，不扣退款），按首访日归属，分 D0、D30 和截至观测日累计三档；D30 只算满 30 天的首访日，累计必须写明观测日。
+  table: T-025
+  type: atomic
+  expr: SUM(gmv_usd_{window})  -- window ∈ d0 / d30 / all
+  filters: [端（G-20）：只有 Web（SEO 落地页都是网页）；用户问 App 时说明不适用, 'p_date 与 TO_CHAR(stat_date,''yyyymmdd'') 双约束（北京时间）', D30 只含成熟首访日, 按首页 / 内容页两档报（D-033）]
+  time_axis: stat_date（首访日，北京时间）
+  unit: USD
+  aggregation: total
+  dimensions: [D-031, D-033]
+  traps: [P-56, P-62, P-63]
+  disclaimer: 首页一档占 9 月首访 D30 GMV 的 70.3%，不分档会高估 SEO（P-63）；累计值随观测日上涨，不同首访月不能直接比（P-62）。“自然量”= 首访网址没有广告参数，直接访问、书签、外链、社媒都算在内，不全是搜索带来的；数仓加首访来源分类后改为只算自然搜索（DW-32），首页 / 内容页分档见 DW-30。
+  status: pending_review
+  owner: 数据组
+  evidence: ['首访日 2026-09、观测分区 20261201：D0 62,888.31、D30 152,239.61、累计 208,495.14 USD（mkt_cards_s4_result.json）', S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-031
+  name: SEO自然首访LTV（D0/D30）
+  synonyms: [SEO LTV, SEO D30 LTV, SEO D0 LTV, SEO首访LTV]
+  definition: SEO 自然首访注册用户在首访后 N 天（N = 0 或 30）的毛 GMV ÷ 这批注册用户数；D30 的分子分母只算满 30 天的首访日（和广告域 LTV 一样是固定窗口）。
+  table: T-025
+  type: ratio
+  expr: SUM(gmv_usd_d{N}) / NULLIF(SUM(reg_user_cnt), 0)  -- N ∈ 0 / 30；D30 分子分母只含成熟首访日
+  numerator: M-MKT-030
+  denominator: M-MKT-028
+  filters: [端（G-20）：只有 Web（SEO 落地页都是网页）；用户问 App 时说明不适用, 'p_date 与 TO_CHAR(stat_date,''yyyymmdd'') 双约束（北京时间）', D30 只含成熟首访日, 先按查询范围分别求和再相除, 按首页 / 内容页两档报（D-033）]
+  time_axis: stat_date（首访日，北京时间）
+  unit: USD/人
+  aggregation: rate
+  dimensions: [D-031, D-033]
+  traps: [P-56, P-62, P-63]
+  disclaimer: 截至观测日的累计人均 GMV 是 M-MKT-032，不叫 LTV（P-62）；GMV 不扣退款。“自然量”= 首访网址没有广告参数，直接访问、书签、外链、社媒都算在内，不全是搜索带来的；数仓加首访来源分类后改为只算自然搜索（DW-32），首页 / 内容页分档见 DW-30。
+  status: pending_review
+  owner: 数据组
+  evidence: [首访日 2026-09、观测分区 20261201：合计 D0 0.5244、D30 1.2694；内容页 0.2593 / 0.5503；首页 D30 2.8272 USD（mkt_cards_s4_result.json、mkt_s4_k128_result.json）, S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-032
+  name: SEO自然首访累计人均GMV
+  synonyms: [SEO累计人均GMV, SEO人均GMV]
+  definition: SEO 自然首访注册用户截至观测日的累计毛 GMV ÷ 注册数，按首访日归属；随观测日上涨，必须写明观测日，不叫 LTV。
+  table: T-025
+  type: ratio
+  expr: SUM(gmv_usd_all) / NULLIF(SUM(reg_user_cnt), 0)
+  numerator: M-MKT-030
+  denominator: M-MKT-028
+  filters: [端（G-20）：只有 Web（SEO 落地页都是网页）；用户问 App 时说明不适用, 'p_date 与 TO_CHAR(stat_date,''yyyymmdd'') 双约束（北京时间）', 交付写明观测分区日, 按首页 / 内容页两档报（D-033）]
+  time_axis: stat_date（首访日，北京时间）；累计截至观测分区日
+  unit: USD/人
+  aggregation: rate
+  dimensions: [D-031, D-033]
+  traps: [P-62, P-63]
+  disclaimer: 不同首访月观察时长不同，不能直接比较；固定窗口的比较用 M-MKT-031（P-62）。“自然量”= 首访网址没有广告参数，直接访问、书签、外链、社媒都算在内，不全是搜索带来的；数仓加首访来源分类后改为只算自然搜索（DW-32），首页 / 内容页分档见 DW-30。
+  status: pending_review
+  owner: 数据组
+  evidence: [首访日 2026-09、观测分区 20261201：1.7385 USD（内容页 0.7722）（mkt_cards_s4_result.json）, S4（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-033
+  name: Earn KOC投稿数
+  synonyms: [Earn投稿数, KOC投稿数, Earn投稿量]
+  definition: 统计期内发布的 Pollo Earn KOC 投稿提交次数（一行一次提交，同一链接重复提交算多次），按发布时间归属。
+  table: T-026
+  type: atomic
+  expr: COUNT(*)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合, 默认按发布时间 published_at 限定范围；没有发布时间的单列（S5）]
+  time_axis: published_at（发布时间；历史表只有日期）
+  unit: 次
+  aggregation: total
+  dimensions: [D-034]
+  traps: [P-58]
+  disclaimer: 没有发布时间的投稿（历史表 7 条）单列；同一链接重复提交极少（快照 20261201 只有 1 组），按提交次数计。
+  status: pending_review
+  owner: 数据组
+  evidence: [2026-12-02 实跑快照 20261201、发布日 2026-11：161 次（campaign 126、viral 35）（mkt_cards_s5_result.json、mkt_s5_k130_result.json）, S5（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-034
+  name: Earn KOC合格投稿数
+  synonyms: [Earn合格稿件数, KOC合格稿件, Earn合格数]
+  definition: 统计期内发布的 Earn 投稿中，表里合格标记 is_qualified = 1 的条数（主站取内容审核通过，历史表取审核通过或最终金额 > 0）。
+  table: T-026
+  type: atomic
+  expr: SUM(is_qualified)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合, 默认按发布时间 published_at 限定范围；没有发布时间的单列（S5）]
+  time_axis: published_at（发布时间）
+  unit: 条
+  aggregation: total
+  dimensions: [D-034]
+  traps: [P-58]
+  disclaimer: 主站有 7 条审核通过、最终被拒的投稿仍记为合格，都没有奖励，待业务确认（DW-25）。审核结果会陆续更新，最近一个月的合格数会随快照变（11 月发布的投稿：快照 20261201 为 111 条，20261202 为 119 条，投稿总数不变），回答写明快照日。
+  status: pending_review
+  owner: 数据组
+  evidence: [2026-12-02 实跑快照 20261201、发布日 2026-11：111 条（campaign 91、viral 20）（mkt_cards_s5_result.json）, S5（2026-12-02）营销域评审人业务建议，待 DS 评审, 2026-12-03 实跑 K-130 快照 20261202：11 月发布合格 119 条（快照 20261201 为 111 条）；逐卡评审营销域评审人：通过, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-035
+  name: Earn KOC可计入曝光量
+  synonyms: [Earn曝光, KOC曝光, Earn播放量, KOC播放量]
+  definition: 统计期内发布的 Earn 投稿里，可计入曝光的播放量之和：只算满 7 天抓取值（d7）和历史表录入值（is_exposure_countable = 1）。
+  table: T-026
+  type: atomic
+  expr: SUM(CASE WHEN is_exposure_countable = 1 THEN view_count END)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合, 默认按发布时间 published_at 限定范围；没有发布时间的单列（S5）, is_exposure_countable = 1（超过 7 天才提交的抓取值单列参考，不并入）]
+  time_axis: published_at（发布时间）
+  unit: 次
+  aggregation: total
+  dimensions: [D-034]
+  traps: [P-58]
+  disclaimer: 超过 7 天才提交的帖子抓取时已积累很久的播放，观察时长不一致，只单列条数和播放供参考；未满 7 天的是临时值，不计入。不是 KOL 观看量，也不是广告展示数。可信度待数仓核实（DW-26）：历史表录入值占全部可计入曝光 98.4%，观察时长不明，还混进了 1,432 条不合格稿件；回答时把主站满 7 天抓取和历史表录入值分开给并注明。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、发布日 2026-11：93 条可计入、21,365,400 次；超过 7 天才提交 7 条、258,395 次单列（mkt_cards_s5_result.json）', S5（2026-12-02）营销域评审人业务建议，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-036
+  name: Earn KOC奖励成本
+  synonyms: [Earn成本, KOC成本, Earn奖励金额, KOC激励成本]
+  definition: 统计期内发布的 Earn 投稿的最终奖励金额之和（USD）。还在测量或结算中的只有预估金额，单列，不算成本。
+  table: T-026
+  type: atomic
+  expr: SUM(final_amount)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合, 默认按发布时间 published_at 限定范围；没有发布时间的单列（S5）]
+  time_axis: published_at（发布时间）
+  unit: USD
+  aggregation: total
+  dimensions: [D-034]
+  traps: [P-58]
+  disclaimer: 只算最终金额；预估金额单列。裸词“成本”要先问是 Earn 奖励、KOL 花费、广告花费还是生成成本（S1）。可信度待数仓核实（DW-27）：6 条单条 1,000 美元以上的奖励共 18,000 美元（占全部 51%），可能是 KOL 签约费；578 条合格稿件金额为 0 说不清是否没录；回答时注明。逐卡评审未通过（2026-12-03）：奖励金额的数据源（主站结算表、历史飞书表人工填写）待数仓核实并和实际发放记录对账（DW-33），核实前只作参考。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201、发布日 2026-11：19,216.70 USD（campaign 18,680、viral 536.70），预估待结算 25 USD 单列（mkt_cards_s5_result.json）', S5（2026-12-02）营销域评审人业务建议，待 DS 评审, 逐卡评审（2026-12-03）营销域评审人：不通过，请数仓核实数据源（DW-33）, 营销域评审人逐卡评审（2026-12-03）：不通过，等数仓处理后再评（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-037
+  name: 官方社媒推广发帖数
+  synonyms: [官方社媒发帖数, 官媒发帖数, 社媒发帖数, 官方号发帖数]
+  definition: 统计期内官方社媒账号发布的推广帖子数，按去重后的有效链接计（同一内容发到多个平台，每个平台各算一条）。
+  table: T-027
+  type: atomic
+  expr: COUNT(DISTINCT post_url)  -- 按 K-131 的有效链接去重
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个分区 p_date，最新分区是前天不是昨天（P-57）, 子记录缺账号或上线时间时继承父记录（最多两级）；发帖日手填优先，为空时 X、TikTok 用帖子 ID 推算并注明，其他平台单列 NO_DATE（S5）]
+  time_axis: 发帖日（手填上线时间；X、TikTok 为空时按帖子 ID 推算）
+  unit: 条
+  aggregation: total
+  dimensions: [D-035]
+  traps: [P-57]
+  disclaimer: 官方社媒条目回答时必须标“未评审”，并报出没有发帖日（NO_DATE）的条数（DW-23）。内容数（同一内容只算一条）用 M-MKT-038。
+  status: pending_review
+  owner: 数据组
+  evidence: [2026-12-02 实跑快照 20261130：10 月 704 条（推算发帖日 116 条）、11 月 655 条（推算 219 条），没有发帖日 574 条（mkt_cards_s5_result.json、mkt_s5_k131_result.json）, S5（2026-12-02）营销域评审人业务建议；没有发帖日的帖子降到 5% 以下后再提交 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-038
+  name: 官方社媒推广内容数
+  synonyms: [官方社媒内容数, 官媒内容数, 社媒内容数]
+  definition: 统计期内官方社媒发布的推广内容数，按最上级父记录去重（同一内容发到多个平台算一条）。
+  table: T-027
+  type: atomic
+  expr: COUNT(DISTINCT content_id)  -- content_id = 最上级父记录
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个分区 p_date，最新分区是前天不是昨天（P-57）, 子记录缺账号或上线时间时继承父记录（最多两级）；发帖日手填优先，为空时 X、TikTok 用帖子 ID 推算并注明，其他平台单列 NO_DATE（S5）]
+  time_axis: 发帖日（同 M-MKT-037）
+  unit: 条
+  aggregation: total
+  dimensions: [D-035]
+  traps: [P-57]
+  disclaimer: 官方社媒条目回答时必须标“未评审”，并报出没有发帖日（NO_DATE）的条数（DW-23）。
+  status: pending_review
+  owner: 数据组
+  evidence: [2026-12-02 实跑快照 20261130：10 月 324 条、11 月 375 条，没有发帖日 327 条（mkt_cards_s5_result.json）, S5（2026-12-02）营销域评审人业务建议；没有发帖日的帖子降到 5% 以下后再提交 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-039
+  name: 官方社媒推广播放量
+  synonyms: [官方社媒播放量, 官媒播放量, 社媒播放量]
+  definition: 统计期内官方社媒推广帖子的累计播放量之和；同一链接多行取最大值，play_count = 0 按空值（多是没取到数）。
+  table: T-027
+  type: atomic
+  expr: SUM(play)  -- play = 同一链接 MAX(play_count)，0 按空值
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个分区 p_date，最新分区是前天不是昨天（P-57）, 子记录缺账号或上线时间时继承父记录（最多两级）；发帖日手填优先，为空时 X、TikTok 用帖子 ID 推算并注明，其他平台单列 NO_DATE（S5）, play_count = 0 按空值]
+  time_axis: 发帖日（同 M-MKT-037）；播放截至最近一次手工更新
+  unit: 次
+  aggregation: total
+  dimensions: [D-035]
+  traps: [P-57]
+  disclaimer: 官方社媒条目回答时必须标“未评审”，并报出没有发帖日（NO_DATE）的条数（DW-23）。播放量每周一更新上周、每月 1 号更新上月，近期帖子多半还没有播放量，交付写明快照日并给有播放的链接数。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261130：10 月 653 / 704 条有播放，合计 11,705,764 次；11 月只有 21 条有播放（mkt_cards_s5_result.json）', S5（2026-12-02）营销域评审人业务建议；没有发帖日的帖子降到 5% 以下后再提交 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-040
+  name: 竞品合作红人数
+  synonyms: [竞品合作红人, 竞品红人数, 竞品合作KOL数]
+  definition: 截至快照日，和至少一家竞品合作过的红人账号数（is_competitor_coop = 1：合作等级 A～C 或来自 11-20 人工名单）。只被提及的（D 级）不算，单列（S6）。
+  table: T-029
+  type: atomic
+  expr: COUNT(DISTINCT CASE WHEN is_competitor_coop = 1 THEN creator_account_key END)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势（P-59）, is_competitor_coop = 1]
+  time_axis: p_date（快照日的累计状态）
+  unit: 个
+  aggregation: snapshot
+  dimensions: [D-036]
+  traps: [P-48, P-59]
+  disclaimer: 竞品红人条目回答时标“未评审”和快照日。采集从 11-25 开始累积，账号数每天在涨（11-30 到 12-01 合作红人 7,206 → 7,283）；只覆盖 Instagram 和 X。按竞品展开时一个账号会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201：7,283 个（Instagram 6,704、X 579）；只被提及 1,052 个（全在 X）（mkt_cards_s6_result.json、mkt_s6_k132_result.json）', S6（2026-12-02）营销域评审人业务建议；连续 7 个快照稳定后（最早 12-07 前后）再提交 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-041
+  name: 竞品红人缺口数
+  synonyms: [竞品红人缺口, 竞品未合作红人缺口, 竞品合作我们没接触过的红人]
+  definition: 截至快照日，竞品合作过、我们从没接触过（is_contacted = 0）的红人账号数。接触过但没合作成的、已和我们合作的单列（S6）。
+  table: T-029
+  type: atomic
+  expr: COUNT(DISTINCT CASE WHEN is_competitor_coop = 1 AND is_contacted = 0 THEN creator_account_key END)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势（P-59）, is_competitor_coop = 1 AND is_contacted = 0]
+  time_axis: p_date（快照日的累计状态）
+  unit: 个
+  aggregation: snapshot
+  dimensions: [D-036]
+  traps: [P-59]
+  disclaimer: 竞品红人条目回答时标“未评审”和快照日。采集从 11-25 开始累积，账号数每天在涨（11-30 到 12-01 合作红人 7,206 → 7,283）；只覆盖 Instagram 和 X。“接触过”按我们的红人账号库（T-020）判断，也认外链页找到的其他平台账号。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201：缺口 6,798 个（Instagram 6,396、X 402）；接触过没合作成 81 个、已合作 404 个单列（mkt_cards_s6_result.json）', S6（2026-12-02）营销域评审人业务建议；连续 7 个快照稳定后（最早 12-07 前后）再提交 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-042
+  name: KOL排期合作内容数
+  synonyms: [排期中的合作内容, 未发布的合作内容, KOL排期内容数, 已合作未发布内容数, 排期中的KOL合作内容数]
+  definition: 截至快照日，已登记合作、还没上线发布的自家 KOL 合作内容条数（is_launched = 0，去掉重复录入）。和已发布的上线内容数（M-MKT-001）分开看。
+  table: T-018
+  type: atomic
+  expr: COUNT(DISTINCT kol_post_id)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 0 AND is_dup_entry = 0]
+  dedup_key: kol_post_id
+  time_axis: p_date（截至快照日的状态，不能按时间窗口统计）
+  unit: 条
+  aggregation: snapshot
+  dimensions: [D-025]
+  traps: [P-46, P-47]
+  disclaimer: 只有 X 组、日本营销部的飞书表登记排期；短视频（KOL Manager、coco）和长视频的数据源只收已发布内容，没有排期数据，回答时必须注明覆盖范围。表里没有签约日、合作日期，大多排期行也没有上线日，所以只能看截至快照日还没发的，不能按时间窗口统计。有花费的排期内容可以给花费下限，但这些钱还没对应发布。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实跑快照 20261201：排期中的合作内容 55 条（X 组 54、日本营销部 1），其中 6 条有计划上线日、50 条填了花费（下限 3,498 USD）；涉及 28 个账号，25 条没有账号键（mkt_cards_s3_result.json）', 逐卡评审（2026-12-02）营销域评审人建议：合作和发布分开看，新建排期中的合作指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-043
+  name: KOL排期合作账号数
+  synonyms: [排期中的合作红人, 已合作未发布红人数, KOL排期账号数, 排期中的KOL合作账号数]
+  definition: 截至快照日，有已登记合作、还没上线发布内容的去重红人账号数（按 kol_account_key 去重）。
+  table: T-018
+  type: atomic
+  expr: COUNT(DISTINCT kol_account_key)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（一般为昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合（P-46）, is_launched = 0 AND is_dup_entry = 0, kol_account_key IS NOT NULL（没有账号键的排期内容单列条数）]
+  dedup_key: kol_account_key
+  time_axis: p_date（截至快照日的状态，不能按时间窗口统计）
+  unit: 个
+  aggregation: snapshot
+  dimensions: [D-025]
+  traps: [P-46, P-47]
+  disclaimer: 只有 X 组、日本营销部的飞书表登记排期；短视频（KOL Manager、coco）和长视频的数据源只收已发布内容，没有排期数据，回答时必须注明覆盖范围。表里没有签约日、合作日期，大多排期行也没有上线日，所以只能看截至快照日还没发的，不能按时间窗口统计。排期行大多没有账号键（55 条里 25 条），账号数会偏少，同时报出没有账号键的条数。和KOL 发布账号数 M-MKT-002 有重合（同一红人前一条已发、下一条在排期，快照 20261201 的 28 个里 16 个发布过），两个数不能相加；另给“其中从没发布过的账号数”（12 个），回答“新谈下来还没发的红人”用它。
+  status: pending_review
+  owner: 数据组
+  evidence: [2026-12-02 实跑：28 个排期账号里 16 个发布过内容（4 个 11 月发过），12 个从没发布过；逐卡评审营销域评审人同意写明重合并加“从没发布过”一列, '2026-12-02 实跑快照 20261201：排期中的合作内容 55 条（X 组 54、日本营销部 1），其中 6 条有计划上线日、50 条填了花费（下限 3,498 USD）；涉及 28 个账号，25 条没有账号键（mkt_cards_s3_result.json）', 逐卡评审（2026-12-02）营销域评审人建议：合作和发布分开看，新建排期中的合作指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-044
+  name: Earn KOC投稿用户数
+  synonyms: [Earn投稿人数, KOC投稿人数, Earn创作者数, Earn参与创作者数]
+  definition: 统计期内发布过 Pollo Earn 投稿的去重创作者数，按发布时间归属。按主站用户 ID 去重，历史表没有用户 ID 的用邮箱兜底（只用于去重，不输出邮箱）（逐卡评审 2026-12-03 新增）。
+  table: T-026
+  type: atomic
+  expr: COUNT(DISTINCT COALESCE(creator_user_id, CONCAT('email:', LOWER(TRIM(creator_email)))))
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date（昨日；未产出时改读前一天并写明快照日），禁止跨分区聚合, 默认按发布时间 published_at 限定范围；没有发布时间的单列（S5）]
+  dedup_key: creator_user_id（没有时用邮箱兜底）
+  time_axis: published_at（发布时间）
+  unit: 人
+  aggregation: total
+  dimensions: [D-034]
+  traps: [P-58]
+  disclaimer: 一个人可能同时投定向活动和爆款激励，各投稿类型、各活动的人数不能相加，合计跨类型去重。两个来源里同一个人（快照 20261202 有 23 人两边都有）按用户 ID / 邮箱合并成一人。严禁输出创作者邮箱等个人信息。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-02 实查快照 20261202：主站 111 条投稿全部有用户 ID（41 人）；历史表 2,213 条中 1,993 条有用户 ID、2,037 条有邮箱；两边都有的 23 人', 2026-12-03 实跑：11 月发布 161 次投稿来自 55 人（定向活动 44、爆款激励 18），按用户 ID 和按邮箱去重结果一致（mkt_cards_s5_result.json）, 逐卡评审（2026-12-03）营销域评审人：新增投稿用户数]
+- id: M-MKT-045
+  name: 竞品合作帖子数
+  synonyms: [竞品帖子数, 竞品合作内容数, 竞品红人发帖数]
+  definition: 统计期内发布的竞品合作帖（A～C 级）条数，按帖子去重。
+  table: T-030
+  type: atomic
+  expr: COUNT(DISTINCT post_id)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势, is_competitor_coop = 1（竞品合作，A～C 级）, 发布日按北京时间（posted_at_utc + 8 小时）限定范围, 先按 post_id 去重：同一帖子合作多家竞品只算一次（P-64）]
+  time_axis: posted_at_utc（发布时间，按北京时间归日）；互动指标截至 metrics_at_utc
+  unit: 条
+  aggregation: total
+  dimensions: [D-036]
+  traps: [P-59, P-64]
+  disclaimer: 竞品条目回答标“未评审”和快照日，连续 7 个快照稳定后再交 DS；只覆盖 Instagram 和 X；互动数据只刷新发布 1～30 天的帖子；按竞品拆时同一帖子会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-03 实跑快照 20261202、发布日 2026-11：2,363 条（Instagram 1,661、X 702）（mkt_cards_s6_result.json）', 逐卡评审（2026-12-03）营销域评审人：竞品要加播放、点赞、互动等指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-046
+  name: 竞品合作帖播放量
+  synonyms: [竞品播放量, 竞品帖子播放, 竞品Instagram播放量]
+  definition: 统计期内发布的竞品合作帖在 Instagram 上的播放数之和（play_count，含重播）。X 没有播放，只有曝光（M-MKT-047）。
+  table: T-030
+  type: atomic
+  expr: SUM(play_count)  -- 只有 Instagram
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势, is_competitor_coop = 1（竞品合作，A～C 级）, 发布日按北京时间（posted_at_utc + 8 小时）限定范围, 先按 post_id 去重：同一帖子合作多家竞品只算一次（P-64）, 只取 Instagram：post_platform = 'INSTAGRAM']
+  time_axis: posted_at_utc（发布时间，按北京时间归日）；互动指标截至 metrics_at_utc
+  unit: 次
+  aggregation: total
+  dimensions: [D-036]
+  traps: [P-59, P-64]
+  disclaimer: Instagram 播放覆盖率很低（11 月 1,661 条里只有 147 条有播放，DW-34），必须同时报出有播放的帖子数；view_count 是旧口径、偏小，不能当播放。竞品条目回答标“未评审”和快照日，连续 7 个快照稳定后再交 DS；只覆盖 Instagram 和 X；互动数据只刷新发布 1～30 天的帖子；按竞品拆时同一帖子会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-03 实跑：11 月 Instagram 1,661 条中 147 条有播放，合计 551,095,678 次（mkt_cards_s6_result.json）', 逐卡评审（2026-12-03）营销域评审人：竞品要加播放、点赞、互动等指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-047
+  name: 竞品合作帖X曝光量
+  synonyms: [竞品X曝光, 竞品推文曝光]
+  definition: 统计期内发布的竞品合作帖在 X 上的曝光数之和（impression_count）。是曝光，不是播放。
+  table: T-030
+  type: atomic
+  expr: SUM(impression_count)  -- 只有 X
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势, is_competitor_coop = 1（竞品合作，A～C 级）, 发布日按北京时间（posted_at_utc + 8 小时）限定范围, 先按 post_id 去重：同一帖子合作多家竞品只算一次（P-64）, 只取 X：post_platform = 'X']
+  time_axis: posted_at_utc（发布时间，按北京时间归日）；互动指标截至 metrics_at_utc
+  unit: 次
+  aggregation: total
+  dimensions: [D-036]
+  traps: [P-59, P-64]
+  disclaimer: 不能和 Instagram 播放相加。竞品条目回答标“未评审”和快照日，连续 7 个快照稳定后再交 DS；只覆盖 Instagram 和 X；互动数据只刷新发布 1～30 天的帖子；按竞品拆时同一帖子会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-03 实跑：11 月 X 702 条全部有曝光，合计 7,853,499 次（mkt_cards_s6_result.json）', 逐卡评审（2026-12-03）营销域评审人：竞品要加播放、点赞、互动等指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-048
+  name: 竞品合作帖点赞数
+  synonyms: [竞品点赞数, 竞品帖子点赞]
+  definition: 统计期内发布的竞品合作帖的点赞数之和。
+  table: T-030
+  type: atomic
+  expr: SUM(like_count)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势, is_competitor_coop = 1（竞品合作，A～C 级）, 发布日按北京时间（posted_at_utc + 8 小时）限定范围, 先按 post_id 去重：同一帖子合作多家竞品只算一次（P-64）]
+  time_axis: posted_at_utc（发布时间，按北京时间归日）；互动指标截至 metrics_at_utc
+  unit: 次
+  aggregation: total
+  dimensions: [D-036]
+  traps: [P-59, P-64]
+  disclaimer: 同时报出有点赞数的帖子数（Instagram 约九成有）。竞品条目回答标“未评审”和快照日，连续 7 个快照稳定后再交 DS；只覆盖 Instagram 和 X；互动数据只刷新发布 1～30 天的帖子；按竞品拆时同一帖子会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-03 实跑：11 月 2,183 / 2,363 条有点赞，合计 31,497,062 次（Instagram 31,455,866、X 41,196）（mkt_cards_s6_result.json）', 逐卡评审（2026-12-03）营销域评审人：竞品要加播放、点赞、互动等指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-049
+  name: 竞品合作帖评论数
+  synonyms: [竞品评论数, 竞品帖子评论]
+  definition: 统计期内发布的竞品合作帖的评论数之和。
+  table: T-030
+  type: atomic
+  expr: SUM(comment_count)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势, is_competitor_coop = 1（竞品合作，A～C 级）, 发布日按北京时间（posted_at_utc + 8 小时）限定范围, 先按 post_id 去重：同一帖子合作多家竞品只算一次（P-64）]
+  time_axis: posted_at_utc（发布时间，按北京时间归日）；互动指标截至 metrics_at_utc
+  unit: 次
+  aggregation: total
+  dimensions: [D-036]
+  traps: [P-59, P-64]
+  disclaimer: 同时报出有评论数的帖子数。竞品条目回答标“未评审”和快照日，连续 7 个快照稳定后再交 DS；只覆盖 Instagram 和 X；互动数据只刷新发布 1～30 天的帖子；按竞品拆时同一帖子会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-03 实跑：11 月 2,183 / 2,363 条有评论，合计 425,596 条（Instagram 420,162、X 5,434）（mkt_cards_s6_result.json）', 逐卡评审（2026-12-03）营销域评审人：竞品要加播放、点赞、互动等指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-050
+  name: 竞品合作帖分享数
+  synonyms: [竞品分享数, 竞品转发数, 竞品转推数]
+  definition: 统计期内发布的竞品合作帖的分享数之和：Instagram 用分享数 share_count，X 用转推 repost_count + 引用 quote_count。
+  table: T-030
+  type: atomic
+  expr: SUM(CASE WHEN post_platform = 'INSTAGRAM' THEN share_count ELSE repost_count + quote_count END)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势, is_competitor_coop = 1（竞品合作，A～C 级）, 发布日按北京时间（posted_at_utc + 8 小时）限定范围, 先按 post_id 去重：同一帖子合作多家竞品只算一次（P-64）]
+  time_axis: posted_at_utc（发布时间，按北京时间归日）；互动指标截至 metrics_at_utc
+  unit: 次
+  aggregation: total
+  dimensions: [D-036]
+  traps: [P-59, P-64]
+  disclaimer: Instagram 分享数接口有才有，覆盖率低（11 月 1,661 条里 156 条有），同时报出有值的帖子数。竞品条目回答标“未评审”和快照日，连续 7 个快照稳定后再交 DS；只覆盖 Instagram 和 X；互动数据只刷新发布 1～30 天的帖子；按竞品拆时同一帖子会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: ['2026-12-03 实跑：11 月 Instagram 5,020,920（156 条有值）、X 7,006（mkt_cards_s6_result.json）', 逐卡评审（2026-12-03）营销域评审人：竞品要加播放、点赞、互动等指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]
+- id: M-MKT-051
+  name: 竞品合作帖互动率
+  synonyms: [竞品互动率, 竞品帖子互动率]
+  definition: （点赞 + 评论 + 分享 + 收藏）÷ 分母 × 100%，两个平台分开报：Instagram 分母是播放（只算有播放的帖子），X 分母是曝光。收藏没有数据，按 0；有哪项算哪项，缺的项按 0；先分别求和再相除。
+  table: T-030
+  type: ratio
+  expr: SUM(like_count + comment_count + shares) * 100.0 / SUM(CASE WHEN post_platform = 'INSTAGRAM' THEN play_count ELSE impression_count END)
+  filters: [端（G-20）：站外营销数据，不分 Web/App 端；用户按端问时说明不适用, 只取最新单个快照分区 p_date，结果写明快照日；不能用单个快照讲趋势, is_competitor_coop = 1（竞品合作，A～C 级）, 发布日按北京时间（posted_at_utc + 8 小时）限定范围, 先按 post_id 去重：同一帖子合作多家竞品只算一次（P-64）, 只算分母大于 0 的帖子]
+  time_axis: posted_at_utc（发布时间，按北京时间归日）；互动指标截至 metrics_at_utc
+  unit: '%'
+  aggregation: rate
+  dimensions: [D-036]
+  traps: [P-59, P-64]
+  disclaimer: 两个平台分母不同（播放 vs 曝光），不能合并成一个数；Instagram 只有约一成帖子有播放，样本偏向大号（DW-34）。和自家 KOL 互动率（M-MKT-014）比较时注明分母和覆盖范围不同。竞品条目回答标“未评审”和快照日，连续 7 个快照稳定后再交 DS；只覆盖 Instagram 和 X；互动数据只刷新发布 1～30 天的帖子；按竞品拆时同一帖子会出现在多个竞品下，竞品之间不能相加。合作等级：A = 平台官方“付费合作”标记（Paid partnership）；B = 合作伙伴标签（partner_tag）；C = Instagram 标记了竞品官方账号（tagged）或 X @ 了竞品官方账号（mention）；D = 只在文案或话题里提到竞品名（brand_tag / keyword），不算合作。A～C 算竞品合作（按每级命中证据推断，正式规则以飞书《自家 KOL 合作数据交付说明》第七节为准）。
+  status: pending_review
+  owner: 数据组
+  evidence: [2026-12-03 实跑：11 月 Instagram 147 条 5.55%，X 702 条 0.68%（mkt_cards_s6_result.json）, 逐卡评审（2026-12-03）营销域评审人：竞品要加播放、点赞、互动等指标，待 DS 评审, 营销域评审人逐卡评审（2026-12-02~03）：通过，待 DS 评审（review/R1_营销域_逐卡评审.md）]

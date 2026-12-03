@@ -1,0 +1,29 @@
+id: T-022
+table: mc_prd.ods_pollo_gsc_country_device_metrics_dip
+domain: MKT
+purpose: GSC 国家×设备每日汇总表，数据完整且加总等于 T-021 站点总量，用于分国家（如美国 usa、日本 jpn）与分设备查看自然搜索展示、点击、CTR 与排名。
+grain: 一行 = data_date × country × device（PT 自然日）
+primary_key: [data_date, country, device]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date = REPLACE(data_date, '-', '')（PT 自然日）；节点每天回刷近 5 天，近 2~3 天 is_final=0 为临时值（P-55）
+default_filters:
+  - 正式复盘/终值口径建议筛选 is_final = 1；含近 2~3 天时须标注临时值（P-55）
+time_axis: data_date（美国太平洋时间 PT 自然日，yyyy-mm-dd）；和北京时间日度数据并排时后移一天近似对齐（K-126 的 bj_aligned_date，S4）（P-55）
+key_fields:
+  data_date / is_final / site_url / search_type: 同 T-021（PT 自然日、终值标志、https://pollo.ai/、web）
+  country: 搜索者所在国家，ISO 3166-1 alpha-3 小写（usa、jpn、bra 等；zzz 为未知），注意不是端内两位码 US/JP（P-55）
+  device: 搜索设备：DESKTOP / MOBILE / TABLET
+  clicks / impressions: 点击与展示（可跨国家/设备/日期求和，全量加总等于 T-021）
+  ctr / position: 跨行汇总须分别按 SUM(clicks)/SUM(impressions) 与按 impressions 加权平均重算（P-54）
+not_for:
+  - 不支持按品牌词/非品牌词或落地页拆分（请用 T-023 / T-024）。
+traps: [P-54, P-55]
+producer: MaxCompute mc_prd.ods_pollo_gsc_country_device_metrics_dip（每日回刷近 5 天）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 12 列完整 Schema 与列注释，确认加总等于站点总量及 alpha-3 小写国家码"
+  - "2026-12-02 复查（营销域重建）：分区 20260101~20261201 共 335 个，线上 12 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"

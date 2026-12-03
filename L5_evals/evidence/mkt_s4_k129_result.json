@@ -1,0 +1,5052 @@
+{
+ "query_id": "K-129",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "start_date": "20261101",
+  "end_date": "20261130",
+  "path_like": "%"
+ },
+ "valid_for_current_definition": true,
+ "data": [
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-01",
+   "item": "content",
+   "locale_code": null,
+   "pv": 404770,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-01",
+   "item": "home",
+   "locale_code": null,
+   "pv": 16472,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-02",
+   "item": "content",
+   "locale_code": null,
+   "pv": 398966,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-02",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17396,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-03",
+   "item": "content",
+   "locale_code": null,
+   "pv": 415261,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-03",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17823,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-04",
+   "item": "content",
+   "locale_code": null,
+   "pv": 370105,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-04",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17661,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-05",
+   "item": "content",
+   "locale_code": null,
+   "pv": 376153,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-05",
+   "item": "home",
+   "locale_code": null,
+   "pv": 19528,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-06",
+   "item": "content",
+   "locale_code": null,
+   "pv": 348527,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-06",
+   "item": "home",
+   "locale_code": null,
+   "pv": 16173,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-07",
+   "item": "content",
+   "locale_code": null,
+   "pv": 345570,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-07",
+   "item": "home",
+   "locale_code": null,
+   "pv": 15717,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-08",
+   "item": "content",
+   "locale_code": null,
+   "pv": 336855,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-08",
+   "item": "home",
+   "locale_code": null,
+   "pv": 14467,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-09",
+   "item": "content",
+   "locale_code": null,
+   "pv": 329404,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-09",
+   "item": "home",
+   "locale_code": null,
+   "pv": 15621,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-10",
+   "item": "content",
+   "locale_code": null,
+   "pv": 337295,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-10",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17130,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-11",
+   "item": "content",
+   "locale_code": null,
+   "pv": 331491,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-11",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17265,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-12",
+   "item": "content",
+   "locale_code": null,
+   "pv": 328726,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-12",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17220,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-13",
+   "item": "content",
+   "locale_code": null,
+   "pv": 308429,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-13",
+   "item": "home",
+   "locale_code": null,
+   "pv": 15600,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-14",
+   "item": "content",
+   "locale_code": null,
+   "pv": 335899,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-14",
+   "item": "home",
+   "locale_code": null,
+   "pv": 14897,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-15",
+   "item": "content",
+   "locale_code": null,
+   "pv": 356477,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-15",
+   "item": "home",
+   "locale_code": null,
+   "pv": 16447,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-16",
+   "item": "content",
+   "locale_code": null,
+   "pv": 346354,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-16",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17547,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-17",
+   "item": "content",
+   "locale_code": null,
+   "pv": 346507,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-17",
+   "item": "home",
+   "locale_code": null,
+   "pv": 18298,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-18",
+   "item": "content",
+   "locale_code": null,
+   "pv": 350570,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-18",
+   "item": "home",
+   "locale_code": null,
+   "pv": 18611,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-19",
+   "item": "content",
+   "locale_code": null,
+   "pv": 331179,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-19",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17308,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-20",
+   "item": "content",
+   "locale_code": null,
+   "pv": 317758,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-20",
+   "item": "home",
+   "locale_code": null,
+   "pv": 16838,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-21",
+   "item": "content",
+   "locale_code": null,
+   "pv": 331767,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-21",
+   "item": "home",
+   "locale_code": null,
+   "pv": 15757,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-22",
+   "item": "content",
+   "locale_code": null,
+   "pv": 338731,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-22",
+   "item": "home",
+   "locale_code": null,
+   "pv": 15892,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-23",
+   "item": "content",
+   "locale_code": null,
+   "pv": 357822,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-23",
+   "item": "home",
+   "locale_code": null,
+   "pv": 16795,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-24",
+   "item": "content",
+   "locale_code": null,
+   "pv": 329724,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-24",
+   "item": "home",
+   "locale_code": null,
+   "pv": 17101,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-25",
+   "item": "content",
+   "locale_code": null,
+   "pv": 313942,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-25",
+   "item": "home",
+   "locale_code": null,
+   "pv": 16228,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-26",
+   "item": "content",
+   "locale_code": null,
+   "pv": 317842,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-26",
+   "item": "home",
+   "locale_code": null,
+   "pv": 19352,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-27",
+   "item": "content",
+   "locale_code": null,
+   "pv": 304640,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-27",
+   "item": "home",
+   "locale_code": null,
+   "pv": 16008,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-28",
+   "item": "content",
+   "locale_code": null,
+   "pv": 327144,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-28",
+   "item": "home",
+   "locale_code": null,
+   "pv": 14737,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-29",
+   "item": "content",
+   "locale_code": null,
+   "pv": 334525,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-29",
+   "item": "home",
+   "locale_code": null,
+   "pv": 14950,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-30",
+   "item": "content",
+   "locale_code": null,
+   "pv": 314443,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "DAY",
+   "stat_day": "2026-11-30",
+   "item": "home",
+   "locale_code": null,
+   "pv": 15369,
+   "uv": null,
+   "login_uv": null
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 135950,
+   "uv": 5386,
+   "login_uv": 4936
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 59135,
+   "uv": 29582,
+   "login_uv": 25713
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 27020,
+   "uv": 3094,
+   "login_uv": 2870
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 19319,
+   "uv": 11228,
+   "login_uv": 4502
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 14829,
+   "uv": 6831,
+   "login_uv": 5941
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11812,
+   "uv": 9794,
+   "login_uv": 1196
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 10455,
+   "uv": 518,
+   "login_uv": 485
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7691,
+   "uv": 3918,
+   "login_uv": 3571
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7036,
+   "uv": 3094,
+   "login_uv": 2119
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 6479,
+   "uv": 915,
+   "login_uv": 866
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 4623,
+   "uv": 2092,
+   "login_uv": 798
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 4600,
+   "uv": 3015,
+   "login_uv": 1116
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4482,
+   "uv": 1888,
+   "login_uv": 1259
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/text-to-video",
+   "locale_code": "en",
+   "pv": 4469,
+   "uv": 3578,
+   "login_uv": 1124
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 3585,
+   "uv": 1565,
+   "login_uv": 925
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/ai-photo-editor",
+   "locale_code": "en",
+   "pv": 3573,
+   "uv": 2830,
+   "login_uv": 651
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/ja/image",
+   "locale_code": "ja",
+   "pv": 2818,
+   "uv": 1602,
+   "login_uv": 696
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2805,
+   "uv": 1491,
+   "login_uv": 1283
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 2567,
+   "uv": 1372,
+   "login_uv": 635
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-01",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 2546,
+   "uv": 1584,
+   "login_uv": 508
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 124100,
+   "uv": 4985,
+   "login_uv": 4586
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 60657,
+   "uv": 28740,
+   "login_uv": 25748
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 28468,
+   "uv": 3454,
+   "login_uv": 3186
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 19665,
+   "uv": 11319,
+   "login_uv": 4458
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 14077,
+   "uv": 6435,
+   "login_uv": 5620
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 12426,
+   "uv": 10320,
+   "login_uv": 1150
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9430,
+   "uv": 559,
+   "login_uv": 513
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8776,
+   "uv": 4323,
+   "login_uv": 3960
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7673,
+   "uv": 3489,
+   "login_uv": 2250
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 6086,
+   "uv": 973,
+   "login_uv": 893
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 4755,
+   "uv": 2243,
+   "login_uv": 856
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 4720,
+   "uv": 3172,
+   "login_uv": 1149
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4469,
+   "uv": 2061,
+   "login_uv": 1380
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/text-to-video",
+   "locale_code": "en",
+   "pv": 4154,
+   "uv": 3359,
+   "login_uv": 1101
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/ai-photo-editor",
+   "locale_code": "en",
+   "pv": 3960,
+   "uv": 3138,
+   "login_uv": 682
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 3301,
+   "uv": 1460,
+   "login_uv": 871
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 2973,
+   "uv": 1794,
+   "login_uv": 584
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2705,
+   "uv": 1414,
+   "login_uv": 1244
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-02",
+   "item": "/ja/image",
+   "locale_code": "ja",
+   "pv": 2610,
+   "uv": 1464,
+   "login_uv": 638
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 142942,
+   "uv": 5513,
+   "login_uv": 5108
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 58604,
+   "uv": 27762,
+   "login_uv": 24928
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25904,
+   "uv": 3302,
+   "login_uv": 3031
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 18591,
+   "uv": 10954,
+   "login_uv": 4396
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 16503,
+   "uv": 7204,
+   "login_uv": 6231
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 12982,
+   "uv": 10584,
+   "login_uv": 1107
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9376,
+   "uv": 555,
+   "login_uv": 515
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8702,
+   "uv": 4475,
+   "login_uv": 4070
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7941,
+   "uv": 3654,
+   "login_uv": 2313
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 7288,
+   "uv": 1077,
+   "login_uv": 987
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 4984,
+   "uv": 2334,
+   "login_uv": 897
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 4667,
+   "uv": 3163,
+   "login_uv": 1184
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4356,
+   "uv": 1991,
+   "login_uv": 1375
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 3914,
+   "uv": 1621,
+   "login_uv": 992
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/text-to-video",
+   "locale_code": "en",
+   "pv": 3853,
+   "uv": 3247,
+   "login_uv": 1066
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/m/flow",
+   "locale_code": "en",
+   "pv": 3838,
+   "uv": 2788,
+   "login_uv": 569
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3047,
+   "uv": 1587,
+   "login_uv": 1374
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/ja/image",
+   "locale_code": "ja",
+   "pv": 2718,
+   "uv": 1563,
+   "login_uv": 723
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-03",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 2653,
+   "uv": 1699,
+   "login_uv": 535
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 112661,
+   "uv": 4895,
+   "login_uv": 4508
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 57819,
+   "uv": 27686,
+   "login_uv": 24869
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 26136,
+   "uv": 3226,
+   "login_uv": 2991
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 18793,
+   "uv": 11059,
+   "login_uv": 4350
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 13746,
+   "uv": 6437,
+   "login_uv": 5648
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 12868,
+   "uv": 10500,
+   "login_uv": 1118
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9077,
+   "uv": 547,
+   "login_uv": 508
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8219,
+   "uv": 4279,
+   "login_uv": 3899
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7784,
+   "uv": 3695,
+   "login_uv": 2307
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 6665,
+   "uv": 1086,
+   "login_uv": 1005
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 4910,
+   "uv": 3356,
+   "login_uv": 1215
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 4582,
+   "uv": 2124,
+   "login_uv": 808
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4030,
+   "uv": 2025,
+   "login_uv": 1292
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/text-to-video",
+   "locale_code": "en",
+   "pv": 3618,
+   "uv": 2998,
+   "login_uv": 949
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/m/flow",
+   "locale_code": "en",
+   "pv": 3128,
+   "uv": 2323,
+   "login_uv": 485
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3128,
+   "uv": 1604,
+   "login_uv": 693
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3026,
+   "uv": 1575,
+   "login_uv": 1376
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-04",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2792,
+   "uv": 1375,
+   "login_uv": 846
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 119632,
+   "uv": 4857,
+   "login_uv": 4495
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 57430,
+   "uv": 27430,
+   "login_uv": 24672
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 24702,
+   "uv": 3022,
+   "login_uv": 2772
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 17027,
+   "uv": 9999,
+   "login_uv": 4065
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 14518,
+   "uv": 11632,
+   "login_uv": 1283
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 13639,
+   "uv": 6434,
+   "login_uv": 5664
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9087,
+   "uv": 529,
+   "login_uv": 497
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7612,
+   "uv": 3987,
+   "login_uv": 3651
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7447,
+   "uv": 3447,
+   "login_uv": 2198
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 6255,
+   "uv": 913,
+   "login_uv": 839
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 5234,
+   "uv": 3551,
+   "login_uv": 1253
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 4580,
+   "uv": 2112,
+   "login_uv": 848
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4146,
+   "uv": 2140,
+   "login_uv": 1299
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3172,
+   "uv": 1609,
+   "login_uv": 1409
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/text-to-video",
+   "locale_code": "en",
+   "pv": 3092,
+   "uv": 2483,
+   "login_uv": 906
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/m/flow",
+   "locale_code": "en",
+   "pv": 2947,
+   "uv": 2163,
+   "login_uv": 458
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2907,
+   "uv": 1289,
+   "login_uv": 792
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 2784,
+   "uv": 1795,
+   "login_uv": 566
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-05",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 2668,
+   "uv": 1588,
+   "login_uv": 678
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 113559,
+   "uv": 4962,
+   "login_uv": 4417
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 51286,
+   "uv": 24424,
+   "login_uv": 22203
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 23836,
+   "uv": 3158,
+   "login_uv": 2805
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 12463,
+   "uv": 6788,
+   "login_uv": 3226
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 12308,
+   "uv": 6033,
+   "login_uv": 5301
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11007,
+   "uv": 9100,
+   "login_uv": 872
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8031,
+   "uv": 4245,
+   "login_uv": 3861
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7556,
+   "uv": 3414,
+   "login_uv": 2216
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7296,
+   "uv": 499,
+   "login_uv": 447
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5617,
+   "uv": 909,
+   "login_uv": 833
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 4562,
+   "uv": 2188,
+   "login_uv": 850
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4454,
+   "uv": 2259,
+   "login_uv": 1367
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 3838,
+   "uv": 2630,
+   "login_uv": 1021
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3214,
+   "uv": 1676,
+   "login_uv": 1478
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2965,
+   "uv": 1405,
+   "login_uv": 839
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 2806,
+   "uv": 1676,
+   "login_uv": 537
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 2547,
+   "uv": 1502,
+   "login_uv": 664
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/ja/image",
+   "locale_code": "ja",
+   "pv": 2522,
+   "uv": 1545,
+   "login_uv": 586
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-06",
+   "item": "/es/ai-photo-editor",
+   "locale_code": "es",
+   "pv": 2490,
+   "uv": 1615,
+   "login_uv": 376
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 123180,
+   "uv": 5119,
+   "login_uv": 4590
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 47037,
+   "uv": 22699,
+   "login_uv": 20582
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 23470,
+   "uv": 2843,
+   "login_uv": 2545
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 12778,
+   "uv": 5891,
+   "login_uv": 5231
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11398,
+   "uv": 6219,
+   "login_uv": 3075
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10438,
+   "uv": 8720,
+   "login_uv": 915
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7828,
+   "uv": 3680,
+   "login_uv": 2622
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7607,
+   "uv": 512,
+   "login_uv": 473
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7026,
+   "uv": 3672,
+   "login_uv": 3363
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5597,
+   "uv": 850,
+   "login_uv": 788
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4249,
+   "uv": 2096,
+   "login_uv": 1258
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 3422,
+   "uv": 2347,
+   "login_uv": 912
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 3158,
+   "uv": 1389,
+   "login_uv": 811
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 2845,
+   "uv": 1567,
+   "login_uv": 667
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2666,
+   "uv": 1422,
+   "login_uv": 1235
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 2557,
+   "uv": 1532,
+   "login_uv": 641
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/ja/image",
+   "locale_code": "ja",
+   "pv": 2550,
+   "uv": 1511,
+   "login_uv": 607
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-07",
+   "item": "/app/ai-story-video-generator",
+   "locale_code": "en",
+   "pv": 2426,
+   "uv": 1536,
+   "login_uv": 728
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 123061,
+   "uv": 4980,
+   "login_uv": 4543
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 45809,
+   "uv": 21682,
+   "login_uv": 19789
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 22771,
+   "uv": 2696,
+   "login_uv": 2445
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 13381,
+   "uv": 5965,
+   "login_uv": 5281
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11101,
+   "uv": 5882,
+   "login_uv": 3012
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10005,
+   "uv": 8290,
+   "login_uv": 856
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7626,
+   "uv": 478,
+   "login_uv": 444
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 6620,
+   "uv": 3469,
+   "login_uv": 3198
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 6598,
+   "uv": 2884,
+   "login_uv": 2099
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5126,
+   "uv": 800,
+   "login_uv": 743
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3855,
+   "uv": 1744,
+   "login_uv": 1111
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 3257,
+   "uv": 2292,
+   "login_uv": 942
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 3171,
+   "uv": 1302,
+   "login_uv": 787
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 2870,
+   "uv": 1553,
+   "login_uv": 675
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/ja/image",
+   "locale_code": "ja",
+   "pv": 2867,
+   "uv": 1511,
+   "login_uv": 614
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-08",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2418,
+   "uv": 1273,
+   "login_uv": 1102
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 106799,
+   "uv": 4785,
+   "login_uv": 4330
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 48177,
+   "uv": 23216,
+   "login_uv": 21120
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 24603,
+   "uv": 3033,
+   "login_uv": 2746
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11916,
+   "uv": 5679,
+   "login_uv": 5038
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11055,
+   "uv": 5849,
+   "login_uv": 3054
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10400,
+   "uv": 8707,
+   "login_uv": 803
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8456,
+   "uv": 486,
+   "login_uv": 454
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7647,
+   "uv": 3944,
+   "login_uv": 3603
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7232,
+   "uv": 3331,
+   "login_uv": 2373
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5700,
+   "uv": 990,
+   "login_uv": 908
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4135,
+   "uv": 1846,
+   "login_uv": 1166
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 3142,
+   "uv": 1296,
+   "login_uv": 834
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2975,
+   "uv": 2098,
+   "login_uv": 840
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 2923,
+   "uv": 1646,
+   "login_uv": 735
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2501,
+   "uv": 1337,
+   "login_uv": 1133
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-09",
+   "item": "/app/ai-story-video-generator",
+   "locale_code": "en",
+   "pv": 2484,
+   "uv": 1571,
+   "login_uv": 745
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 105967,
+   "uv": 4850,
+   "login_uv": 4416
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 49375,
+   "uv": 23713,
+   "login_uv": 21532
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25103,
+   "uv": 3187,
+   "login_uv": 2907
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 12091,
+   "uv": 5746,
+   "login_uv": 5131
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11267,
+   "uv": 6029,
+   "login_uv": 3100
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11130,
+   "uv": 9267,
+   "login_uv": 879
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 8398,
+   "uv": 3665,
+   "login_uv": 2608
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7811,
+   "uv": 4150,
+   "login_uv": 3799
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7730,
+   "uv": 483,
+   "login_uv": 449
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4999,
+   "uv": 963,
+   "login_uv": 905
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4322,
+   "uv": 2206,
+   "login_uv": 1268
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3272,
+   "uv": 1770,
+   "login_uv": 793
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3218,
+   "uv": 1639,
+   "login_uv": 1445
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2908,
+   "uv": 2074,
+   "login_uv": 800
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 2898,
+   "uv": 1759,
+   "login_uv": 545
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2760,
+   "uv": 1259,
+   "login_uv": 795
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/app/ai-story-video-generator",
+   "locale_code": "en",
+   "pv": 2633,
+   "uv": 1579,
+   "login_uv": 758
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/ja/image",
+   "locale_code": "ja",
+   "pv": 2482,
+   "uv": 1311,
+   "login_uv": 574
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-10",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 2427,
+   "uv": 1517,
+   "login_uv": 672
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 106586,
+   "uv": 4641,
+   "login_uv": 4298
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 47320,
+   "uv": 22921,
+   "login_uv": 20749
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 26208,
+   "uv": 3345,
+   "login_uv": 3022
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 12344,
+   "uv": 5634,
+   "login_uv": 5036
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11480,
+   "uv": 5855,
+   "login_uv": 2950
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10835,
+   "uv": 8923,
+   "login_uv": 879
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7890,
+   "uv": 4209,
+   "login_uv": 3812
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7677,
+   "uv": 518,
+   "login_uv": 477
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7599,
+   "uv": 3240,
+   "login_uv": 2319
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4365,
+   "uv": 928,
+   "login_uv": 874
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3984,
+   "uv": 1883,
+   "login_uv": 1209
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3570,
+   "uv": 1774,
+   "login_uv": 1571
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3145,
+   "uv": 1770,
+   "login_uv": 793
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 2904,
+   "uv": 1836,
+   "login_uv": 567
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2796,
+   "uv": 2010,
+   "login_uv": 808
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2757,
+   "uv": 1234,
+   "login_uv": 761
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 2708,
+   "uv": 1733,
+   "login_uv": 759
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-11",
+   "item": "/es",
+   "locale_code": "es",
+   "pv": 2428,
+   "uv": 2096,
+   "login_uv": 231
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 103957,
+   "uv": 4636,
+   "login_uv": 4220
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 46961,
+   "uv": 22546,
+   "login_uv": 20511
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25210,
+   "uv": 3327,
+   "login_uv": 2996
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11697,
+   "uv": 5420,
+   "login_uv": 4840
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10860,
+   "uv": 9061,
+   "login_uv": 848
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 10805,
+   "uv": 5968,
+   "login_uv": 2995
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8335,
+   "uv": 511,
+   "login_uv": 466
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8279,
+   "uv": 4295,
+   "login_uv": 3875
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7635,
+   "uv": 3201,
+   "login_uv": 2276
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5304,
+   "uv": 976,
+   "login_uv": 911
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3958,
+   "uv": 1920,
+   "login_uv": 1204
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3393,
+   "uv": 2134,
+   "login_uv": 928
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3292,
+   "uv": 1816,
+   "login_uv": 784
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3211,
+   "uv": 1626,
+   "login_uv": 1413
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/es/image-to-video",
+   "locale_code": "es",
+   "pv": 3144,
+   "uv": 2001,
+   "login_uv": 581
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2733,
+   "uv": 1959,
+   "login_uv": 767
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2685,
+   "uv": 1251,
+   "login_uv": 763
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-12",
+   "item": "/es",
+   "locale_code": "es",
+   "pv": 2502,
+   "uv": 2121,
+   "login_uv": 234
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 97571,
+   "uv": 4462,
+   "login_uv": 4086
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 46635,
+   "uv": 22275,
+   "login_uv": 20258
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 26327,
+   "uv": 3021,
+   "login_uv": 2752
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11547,
+   "uv": 5324,
+   "login_uv": 4788
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10732,
+   "uv": 9071,
+   "login_uv": 876
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 10510,
+   "uv": 5952,
+   "login_uv": 3068
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8252,
+   "uv": 465,
+   "login_uv": 424
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7865,
+   "uv": 3989,
+   "login_uv": 3659
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7044,
+   "uv": 2873,
+   "login_uv": 2076
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4745,
+   "uv": 1004,
+   "login_uv": 945
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3948,
+   "uv": 2070,
+   "login_uv": 1346
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3544,
+   "uv": 2243,
+   "login_uv": 1026
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3511,
+   "uv": 1795,
+   "login_uv": 755
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2961,
+   "uv": 1580,
+   "login_uv": 1377
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2737,
+   "uv": 1176,
+   "login_uv": 751
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-13",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2527,
+   "uv": 1851,
+   "login_uv": 756
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 123316,
+   "uv": 4797,
+   "login_uv": 4432
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 46044,
+   "uv": 22722,
+   "login_uv": 20198
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 26367,
+   "uv": 3001,
+   "login_uv": 2755
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11781,
+   "uv": 5586,
+   "login_uv": 5045
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 10977,
+   "uv": 6027,
+   "login_uv": 3086
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10041,
+   "uv": 8406,
+   "login_uv": 912
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9248,
+   "uv": 504,
+   "login_uv": 467
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7588,
+   "uv": 3849,
+   "login_uv": 3564
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7383,
+   "uv": 3210,
+   "login_uv": 2286
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5131,
+   "uv": 973,
+   "login_uv": 920
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4024,
+   "uv": 2099,
+   "login_uv": 1331
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3368,
+   "uv": 2271,
+   "login_uv": 977
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3191,
+   "uv": 1715,
+   "login_uv": 705
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3041,
+   "uv": 1541,
+   "login_uv": 1341
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2956,
+   "uv": 1353,
+   "login_uv": 813
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-14",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2816,
+   "uv": 1935,
+   "login_uv": 769
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 132836,
+   "uv": 5048,
+   "login_uv": 4653
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 46999,
+   "uv": 23144,
+   "login_uv": 20756
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 27628,
+   "uv": 3082,
+   "login_uv": 2839
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 13390,
+   "uv": 5883,
+   "login_uv": 5233
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 12088,
+   "uv": 6591,
+   "login_uv": 3275
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11097,
+   "uv": 9247,
+   "login_uv": 924
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8793,
+   "uv": 461,
+   "login_uv": 424
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 8150,
+   "uv": 3518,
+   "login_uv": 2453
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7932,
+   "uv": 4050,
+   "login_uv": 3731
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4945,
+   "uv": 948,
+   "login_uv": 902
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4012,
+   "uv": 2025,
+   "login_uv": 1294
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3739,
+   "uv": 2400,
+   "login_uv": 1024
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3382,
+   "uv": 1735,
+   "login_uv": 719
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3161,
+   "uv": 1679,
+   "login_uv": 1481
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 3124,
+   "uv": 1463,
+   "login_uv": 842
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-15",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2786,
+   "uv": 1997,
+   "login_uv": 808
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 110861,
+   "uv": 4662,
+   "login_uv": 4299
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 47447,
+   "uv": 22960,
+   "login_uv": 20831
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 33609,
+   "uv": 3529,
+   "login_uv": 3226
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 12175,
+   "uv": 6715,
+   "login_uv": 3379
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11814,
+   "uv": 5479,
+   "login_uv": 4942
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11091,
+   "uv": 9293,
+   "login_uv": 821
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 9623,
+   "uv": 4386,
+   "login_uv": 2877
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9465,
+   "uv": 515,
+   "login_uv": 470
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 9206,
+   "uv": 4677,
+   "login_uv": 4302
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5380,
+   "uv": 1152,
+   "login_uv": 1084
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4385,
+   "uv": 2145,
+   "login_uv": 1348
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3880,
+   "uv": 2561,
+   "login_uv": 1100
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3848,
+   "uv": 1982,
+   "login_uv": 1710
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3589,
+   "uv": 1919,
+   "login_uv": 811
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/es",
+   "locale_code": "es",
+   "pv": 2722,
+   "uv": 2312,
+   "login_uv": 294
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-16",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2664,
+   "uv": 1914,
+   "login_uv": 765
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 110975,
+   "uv": 4661,
+   "login_uv": 4282
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 49810,
+   "uv": 23944,
+   "login_uv": 21572
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 30961,
+   "uv": 3522,
+   "login_uv": 3196
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11847,
+   "uv": 5552,
+   "login_uv": 4991
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11648,
+   "uv": 9780,
+   "login_uv": 886
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11234,
+   "uv": 6281,
+   "login_uv": 3251
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 9937,
+   "uv": 4127,
+   "login_uv": 3020
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 9368,
+   "uv": 4671,
+   "login_uv": 4323
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8314,
+   "uv": 539,
+   "login_uv": 509
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5187,
+   "uv": 1105,
+   "login_uv": 1042
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4385,
+   "uv": 2174,
+   "login_uv": 1362
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3850,
+   "uv": 2437,
+   "login_uv": 1058
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3709,
+   "uv": 1902,
+   "login_uv": 1626
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3579,
+   "uv": 1892,
+   "login_uv": 795
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 3188,
+   "uv": 1241,
+   "login_uv": 1083
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/es",
+   "locale_code": "es",
+   "pv": 3027,
+   "uv": 2524,
+   "login_uv": 305
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2733,
+   "uv": 1303,
+   "login_uv": 780
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/app/ai-story-video-generator",
+   "locale_code": "en",
+   "pv": 2636,
+   "uv": 1627,
+   "login_uv": 633
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-17",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2566,
+   "uv": 1859,
+   "login_uv": 757
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 112643,
+   "uv": 4701,
+   "login_uv": 4299
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 50687,
+   "uv": 24107,
+   "login_uv": 21841
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 30136,
+   "uv": 3433,
+   "login_uv": 3052
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 12674,
+   "uv": 10674,
+   "login_uv": 988
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 12481,
+   "uv": 6961,
+   "login_uv": 3463
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11736,
+   "uv": 5537,
+   "login_uv": 4980
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 11172,
+   "uv": 4668,
+   "login_uv": 3480
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8977,
+   "uv": 4587,
+   "login_uv": 4231
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8138,
+   "uv": 484,
+   "login_uv": 456
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5207,
+   "uv": 1079,
+   "login_uv": 1026
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4543,
+   "uv": 2617,
+   "login_uv": 1401
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3572,
+   "uv": 1895,
+   "login_uv": 1616
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3454,
+   "uv": 1929,
+   "login_uv": 744
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/app/ai-story-video-generator",
+   "locale_code": "en",
+   "pv": 3429,
+   "uv": 2147,
+   "login_uv": 774
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3167,
+   "uv": 2118,
+   "login_uv": 857
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 2783,
+   "uv": 1172,
+   "login_uv": 1016
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2718,
+   "uv": 1322,
+   "login_uv": 820
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2663,
+   "uv": 1850,
+   "login_uv": 757
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/ko/home",
+   "locale_code": "ko",
+   "pv": 2545,
+   "uv": 1173,
+   "login_uv": 714
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-18",
+   "item": "/es",
+   "locale_code": "es",
+   "pv": 2465,
+   "uv": 2150,
+   "login_uv": 207
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 107257,
+   "uv": 4697,
+   "login_uv": 4310
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 47985,
+   "uv": 23331,
+   "login_uv": 21245
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 26416,
+   "uv": 3328,
+   "login_uv": 3016
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11956,
+   "uv": 10084,
+   "login_uv": 968
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11445,
+   "uv": 6658,
+   "login_uv": 3228
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11306,
+   "uv": 5456,
+   "login_uv": 4941
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 11209,
+   "uv": 4540,
+   "login_uv": 3370
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8361,
+   "uv": 4269,
+   "login_uv": 3975
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8134,
+   "uv": 538,
+   "login_uv": 495
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5279,
+   "uv": 1037,
+   "login_uv": 959
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4683,
+   "uv": 2892,
+   "login_uv": 1436
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3526,
+   "uv": 2230,
+   "login_uv": 902
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3438,
+   "uv": 1802,
+   "login_uv": 1513
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3346,
+   "uv": 1832,
+   "login_uv": 742
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2905,
+   "uv": 1295,
+   "login_uv": 824
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 2650,
+   "uv": 1094,
+   "login_uv": 961
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-19",
+   "item": "/app/ai-story-video-generator",
+   "locale_code": "en",
+   "pv": 2606,
+   "uv": 1635,
+   "login_uv": 570
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 104909,
+   "uv": 4710,
+   "login_uv": 4219
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 46736,
+   "uv": 22393,
+   "login_uv": 20377
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 24742,
+   "uv": 3441,
+   "login_uv": 3073
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11546,
+   "uv": 6571,
+   "login_uv": 3232
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 11330,
+   "uv": 4491,
+   "login_uv": 3493
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 11289,
+   "uv": 9567,
+   "login_uv": 987
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 10880,
+   "uv": 5205,
+   "login_uv": 4646
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7675,
+   "uv": 4061,
+   "login_uv": 3798
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7059,
+   "uv": 550,
+   "login_uv": 479
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4576,
+   "uv": 893,
+   "login_uv": 832
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4097,
+   "uv": 2475,
+   "login_uv": 1282
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/image-to-image-ai",
+   "locale_code": "en",
+   "pv": 3402,
+   "uv": 1816,
+   "login_uv": 773
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3272,
+   "uv": 1883,
+   "login_uv": 744
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3078,
+   "uv": 1656,
+   "login_uv": 1421
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 2896,
+   "uv": 1163,
+   "login_uv": 1027
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-20",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2667,
+   "uv": 1205,
+   "login_uv": 772
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 120688,
+   "uv": 5076,
+   "login_uv": 4549
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 44706,
+   "uv": 21554,
+   "login_uv": 19515
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 29805,
+   "uv": 3463,
+   "login_uv": 2998
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11195,
+   "uv": 5220,
+   "login_uv": 4690
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11113,
+   "uv": 6001,
+   "login_uv": 2837
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 10729,
+   "uv": 3961,
+   "login_uv": 3128
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10320,
+   "uv": 8640,
+   "login_uv": 939
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7457,
+   "uv": 512,
+   "login_uv": 446
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7312,
+   "uv": 3793,
+   "login_uv": 3536
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5120,
+   "uv": 904,
+   "login_uv": 841
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4267,
+   "uv": 2045,
+   "login_uv": 1221
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3350,
+   "uv": 1705,
+   "login_uv": 1463
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3249,
+   "uv": 1805,
+   "login_uv": 695
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2676,
+   "uv": 1237,
+   "login_uv": 784
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 2530,
+   "uv": 981,
+   "login_uv": 868
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-21",
+   "item": "/mobile",
+   "locale_code": "en",
+   "pv": 2446,
+   "uv": 1736,
+   "login_uv": 678
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 130415,
+   "uv": 5277,
+   "login_uv": 4660
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 44551,
+   "uv": 21143,
+   "login_uv": 19312
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 26529,
+   "uv": 3386,
+   "login_uv": 2956
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 12013,
+   "uv": 5420,
+   "login_uv": 4869
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11301,
+   "uv": 6464,
+   "login_uv": 3070
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 10228,
+   "uv": 3946,
+   "login_uv": 3149
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 9965,
+   "uv": 8337,
+   "login_uv": 914
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7586,
+   "uv": 568,
+   "login_uv": 491
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7458,
+   "uv": 3787,
+   "login_uv": 3530
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4724,
+   "uv": 879,
+   "login_uv": 815
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3662,
+   "uv": 1800,
+   "login_uv": 1142
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3376,
+   "uv": 1776,
+   "login_uv": 1507
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3145,
+   "uv": 1787,
+   "login_uv": 691
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2898,
+   "uv": 1259,
+   "login_uv": 770
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-22",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 2860,
+   "uv": 1086,
+   "login_uv": 966
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 134528,
+   "uv": 5015,
+   "login_uv": 4596
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 45973,
+   "uv": 21977,
+   "login_uv": 20182
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 33684,
+   "uv": 3519,
+   "login_uv": 3101
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 12075,
+   "uv": 5386,
+   "login_uv": 4861
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 11727,
+   "uv": 6531,
+   "login_uv": 3090
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10829,
+   "uv": 8983,
+   "login_uv": 882
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 10742,
+   "uv": 4003,
+   "login_uv": 3119
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9059,
+   "uv": 531,
+   "login_uv": 488
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8455,
+   "uv": 4208,
+   "login_uv": 3891
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5199,
+   "uv": 930,
+   "login_uv": 869
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3753,
+   "uv": 1995,
+   "login_uv": 1694
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3629,
+   "uv": 1735,
+   "login_uv": 1238
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3501,
+   "uv": 1949,
+   "login_uv": 767
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 3196,
+   "uv": 1203,
+   "login_uv": 1099
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2850,
+   "uv": 1213,
+   "login_uv": 780
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-23",
+   "item": "/es",
+   "locale_code": "es",
+   "pv": 2474,
+   "uv": 2116,
+   "login_uv": 238
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 113735,
+   "uv": 4710,
+   "login_uv": 4302
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 46314,
+   "uv": 22242,
+   "login_uv": 20319
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 27479,
+   "uv": 3052,
+   "login_uv": 2737
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 12037,
+   "uv": 6529,
+   "login_uv": 3262
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11487,
+   "uv": 5319,
+   "login_uv": 4818
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10859,
+   "uv": 9140,
+   "login_uv": 940
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 9663,
+   "uv": 3640,
+   "login_uv": 2886
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8514,
+   "uv": 4267,
+   "login_uv": 3961
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 8512,
+   "uv": 511,
+   "login_uv": 467
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5120,
+   "uv": 920,
+   "login_uv": 858
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3802,
+   "uv": 1677,
+   "login_uv": 1146
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3713,
+   "uv": 1925,
+   "login_uv": 1619
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 3353,
+   "uv": 1271,
+   "login_uv": 1136
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3184,
+   "uv": 1855,
+   "login_uv": 710
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/es",
+   "locale_code": "es",
+   "pv": 2828,
+   "uv": 2457,
+   "login_uv": 296
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-24",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2590,
+   "uv": 1131,
+   "login_uv": 722
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 114759,
+   "uv": 4702,
+   "login_uv": 4283
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 45053,
+   "uv": 22018,
+   "login_uv": 20111
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25596,
+   "uv": 3054,
+   "login_uv": 2755
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 10983,
+   "uv": 5121,
+   "login_uv": 4631
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10485,
+   "uv": 8772,
+   "login_uv": 902
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 9074,
+   "uv": 5111,
+   "login_uv": 2707
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 9050,
+   "uv": 3239,
+   "login_uv": 2704
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 8393,
+   "uv": 4295,
+   "login_uv": 3976
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 7463,
+   "uv": 473,
+   "login_uv": 444
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 5159,
+   "uv": 1043,
+   "login_uv": 979
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4089,
+   "uv": 1650,
+   "login_uv": 1189
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3520,
+   "uv": 1847,
+   "login_uv": 1594
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3473,
+   "uv": 2045,
+   "login_uv": 757
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-25",
+   "item": "/es/agent",
+   "locale_code": "es",
+   "pv": 2681,
+   "uv": 999,
+   "login_uv": 906
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 119774,
+   "uv": 5409,
+   "login_uv": 4923
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 42573,
+   "uv": 21756,
+   "login_uv": 19853
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25575,
+   "uv": 2979,
+   "login_uv": 2733
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 13027,
+   "uv": 6277,
+   "login_uv": 5541
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10190,
+   "uv": 8772,
+   "login_uv": 894
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 9800,
+   "uv": 479,
+   "login_uv": 459
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 9268,
+   "uv": 5515,
+   "login_uv": 2804
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7963,
+   "uv": 2910,
+   "login_uv": 2477
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7405,
+   "uv": 3960,
+   "login_uv": 3683
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4792,
+   "uv": 990,
+   "login_uv": 939
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/ja",
+   "locale_code": "ja",
+   "pv": 4626,
+   "uv": 3947,
+   "login_uv": 201
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 4025,
+   "uv": 1813,
+   "login_uv": 1184
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3597,
+   "uv": 1901,
+   "login_uv": 1619
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-26",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3156,
+   "uv": 1906,
+   "login_uv": 722
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 113750,
+   "uv": 5150,
+   "login_uv": 4556
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 41905,
+   "uv": 21240,
+   "login_uv": 19325
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25222,
+   "uv": 2862,
+   "login_uv": 2623
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11567,
+   "uv": 5548,
+   "login_uv": 4917
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 10618,
+   "uv": 518,
+   "login_uv": 469
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 9716,
+   "uv": 8166,
+   "login_uv": 798
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 9030,
+   "uv": 5031,
+   "login_uv": 2674
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7777,
+   "uv": 2721,
+   "login_uv": 2355
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 6894,
+   "uv": 3808,
+   "login_uv": 3552
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4412,
+   "uv": 967,
+   "login_uv": 896
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3633,
+   "uv": 1604,
+   "login_uv": 1156
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 3467,
+   "uv": 1889,
+   "login_uv": 1609
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-27",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3077,
+   "uv": 1851,
+   "login_uv": 671
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 132195,
+   "uv": 5160,
+   "login_uv": 4667
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 42613,
+   "uv": 21379,
+   "login_uv": 19526
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25842,
+   "uv": 2786,
+   "login_uv": 2564
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11831,
+   "uv": 5510,
+   "login_uv": 4949
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 11355,
+   "uv": 469,
+   "login_uv": 434
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 9755,
+   "uv": 8302,
+   "login_uv": 876
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 9504,
+   "uv": 5431,
+   "login_uv": 2796
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 7991,
+   "uv": 2907,
+   "login_uv": 2545
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 6933,
+   "uv": 3700,
+   "login_uv": 3447
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4665,
+   "uv": 996,
+   "login_uv": 960
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3649,
+   "uv": 1566,
+   "login_uv": 1171
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3104,
+   "uv": 1813,
+   "login_uv": 690
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-28",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2996,
+   "uv": 1646,
+   "login_uv": 1382
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 137218,
+   "uv": 5328,
+   "login_uv": 4848
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 43955,
+   "uv": 21983,
+   "login_uv": 19994
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 22098,
+   "uv": 2570,
+   "login_uv": 2336
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 12658,
+   "uv": 5762,
+   "login_uv": 5116
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 11247,
+   "uv": 507,
+   "login_uv": 484
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 10358,
+   "uv": 6240,
+   "login_uv": 2934
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 9927,
+   "uv": 8368,
+   "login_uv": 838
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 8242,
+   "uv": 2938,
+   "login_uv": 2575
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 6755,
+   "uv": 3579,
+   "login_uv": 3337
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4115,
+   "uv": 923,
+   "login_uv": 868
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3738,
+   "uv": 1630,
+   "login_uv": 1154
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 2988,
+   "uv": 1804,
+   "login_uv": 699
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2676,
+   "uv": 1478,
+   "login_uv": 1234
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-29",
+   "item": "/ja/image-to-video",
+   "locale_code": "ja",
+   "pv": 2605,
+   "uv": 1353,
+   "login_uv": 900
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/ja/create",
+   "locale_code": "ja",
+   "pv": 114675,
+   "uv": 5098,
+   "login_uv": 4602
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/home",
+   "locale_code": "en",
+   "pv": 44366,
+   "uv": 22154,
+   "login_uv": 20166
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/es/create",
+   "locale_code": "es",
+   "pv": 25936,
+   "uv": 2681,
+   "login_uv": 2418
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/ko/create",
+   "locale_code": "ko",
+   "pv": 12142,
+   "uv": 562,
+   "login_uv": 512
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/ja/home",
+   "locale_code": "ja",
+   "pv": 11823,
+   "uv": 5589,
+   "login_uv": 4942
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/",
+   "locale_code": "en",
+   "pv": 10281,
+   "uv": 8688,
+   "login_uv": 873
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/image-to-video",
+   "locale_code": "en",
+   "pv": 9710,
+   "uv": 5683,
+   "login_uv": 2813
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/agent",
+   "locale_code": "en",
+   "pv": 8662,
+   "uv": 2900,
+   "login_uv": 2497
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/es/home",
+   "locale_code": "es",
+   "pv": 7164,
+   "uv": 3789,
+   "login_uv": 3537
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/es/assets",
+   "locale_code": "es",
+   "pv": 4329,
+   "uv": 894,
+   "login_uv": 838
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/ai-image-generator",
+   "locale_code": "en",
+   "pv": 3574,
+   "uv": 1643,
+   "login_uv": 1173
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/ko/home",
+   "locale_code": "ko",
+   "pv": 3118,
+   "uv": 1785,
+   "login_uv": 706
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/es/sign-in",
+   "locale_code": "es",
+   "pv": 3033,
+   "uv": 1756,
+   "login_uv": 644
+  },
+  {
+   "row_type": "PAGE_DAY",
+   "stat_day": "2026-11-30",
+   "item": "/pt/home",
+   "locale_code": "pt",
+   "pv": 2938,
+   "uv": 1597,
+   "login_uv": 1304
+  }
+ ]
+}

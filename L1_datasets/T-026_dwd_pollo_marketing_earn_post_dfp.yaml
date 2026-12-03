@@ -1,0 +1,37 @@
+id: T-026
+table: mc_prd.dwd_pollo_marketing_earn_post_dfp
+domain: MKT
+purpose: Pollo Earn 创作者（KOC）投稿明细全量快照表。合并主站 EarnPost（2026-11-05 起）与 Sue 历史飞书 KOC 表（11-05 前，已丢弃与后台重复链接），用于统计 KOC 激励活动投稿量、合格稿件、D7 可计入曝光与奖励成本。
+grain: 一行 = 一次投稿提交（唯一键 source_system + src_id；post_key 非唯一，后台同链接重复提交有多行）
+primary_key: [source_system, src_id]
+partition:
+  field: p_date
+  suffix: _dfp
+  read_rule: 每日全量快照（保留 365 天），只取最新昨日分区 p_date = TO_CHAR(DATEADD(GETDATE(), -1, 'dd'), 'yyyymmdd')；禁止跨分区 SUM 或 COUNT
+default_filters:
+  - 统计合格投稿用 is_qualified = 1
+  - 统计曝光（view_count）必须过滤 is_exposure_countable = 1（只有 d7 满 7 天抓取值和 history_entry 历史录入值为 1；未满 7 天的临时值和超 7 天才提交的为 0）；投稿数和成本不看此列（P-58）
+time_axis: published_at（帖子发布时间，历史表仅日期；默认按发布时间统计，没有发布时间的单列（S5））；submitted_at（提交时间，仅 EarnPost，需要时单独给出）
+key_fields:
+  source_system / src_id: 来源（earn_post / koc_history_sheet）与源主键
+  post_key / post_url: 归一链接（非唯一键）与原链接
+  creator_user_id / creator_country / creator_reg_country: 创作者主站 ID、个人资料国家、注册 IP 国家（三者不互相补齐；严禁输出 creator_email 明细）
+  campaign_id / campaign_name_std / post_type: 活动 ID、标准活动名（统计必用 campaign_name_std，P-58）、投稿类型（campaign / viral）
+  platform / post_format: 小写平台（instagram/tiktok/youtube，历史表含 x/threads/facebook/linkedin/reddit）与帖子形式（reel/video/short/post）
+  status / content_review_status / is_qualified: 状态、审核状态与是否合格稿件（1/0）
+  view_count / like_count / comment_count / metrics_window / is_exposure_countable: 播放量（曝光）、点赞/评论、指标窗口（d7/pre_d7/submitted_after_7d/none/history_entry）及曝光计入标志（1/0，P-58）
+  estimated_amount / final_amount / currency: 预估奖励、最终奖励金额（成本，USD）
+  dq_flags: 历史表数据质量标记（email_missing/tiktok_short_link/no_published_date 等）
+not_for:
+  - 严禁 SELECT 展示 creator_email 等个人隐私信息。
+  - 严禁不加 is_exposure_countable = 1 直接 SUM(view_count) 作为正式曝光（P-58）。
+  - 超过 7 天才提交的抓取值不并入曝光，只单列参考（S5）。
+traps: [P-58]
+producer: MaxCompute mc_prd.dwd_pollo_marketing_earn_post_dfp（每日全量快照，保留 365 天）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 33 列完整 Schema 与列注释，确认唯一键 source_system+src_id、is_exposure_countable 与 campaign_name_std 规则"
+  - "2026-12-02 复查（营销域重建）：分区 20261111~20261201 共 21 个，线上 33 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"
+  - "2026-12-02 可信度勘查快照 20261201：可计入曝光 98.4% 来自历史表录入值，1,432 条不合格稿件计入；578 条合格稿件金额为 0；6 条单条 1,000 美元以上奖励占全部金额 51%；18 条帖子同时在 KOL 合作内容表。已整理成核实清单交数仓（governance/earn_dw_check_20261202.md，DW-26、DW-27）"

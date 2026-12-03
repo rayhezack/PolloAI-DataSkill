@@ -1,0 +1,29 @@
+id: T-028
+table: mc_prd.ods_pollo_feishu_social_account_dfp
+domain: MKT
+purpose: 营销部 Pollo AI 官方社媒账号清单全量快照（源为飞书表格「Pollo AI社媒账号」）。宽表转长表，列出各语种官方社媒账号与社群链接，用于与 T-027 官媒发帖记录关联映射账号体系。
+grain: 一行 = 一个语言地区（lang_region）在一个社媒平台（social_platform）的官方账号
+primary_key: [lang_region, social_platform]
+partition:
+  field: p_date
+  suffix: _dfp
+  read_rule: 每天 00:30 同步，取最新昨日分区 p_date = TO_CHAR(DATEADD(GETDATE(), -1, 'dd'), 'yyyymmdd')；禁止跨分区 COUNT
+default_filters:
+  - 无默认过滤；DISCORD / 其他 列为社群邀请链接，按需排除
+time_axis: p_date（快照业务日，UTC+8）
+key_fields:
+  lang_region: 语言地区码（EN-OFFICIAL / EN-CREATOR / FR / DE / PT / ES / JP / KR），对应 T-027 的 account_name 中文名
+  social_platform: 社媒平台原值（INS / FB / X / TK / YT / Linkedin / DISCORD / 其他；注意不是产品端 platform_type）
+  account_url: 账号主页链接（单格多链接用 | 连接）
+  sheet_row_no: 源表格行号（仅回查用）
+not_for:
+  - 不包含发帖数据与播放量（发帖数据在 T-027）。
+traps: [P-57]
+producer: MaxCompute mc_prd.ods_pollo_feishu_social_account_dfp（每日 00:30 同步飞书电子表格，保留 100 天，无下游 DWD）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 6 列完整 Schema 与列注释，确认 lang_region 与 T-022 account_name 对应关系"
+  - "2026-12-02 复查（营销域重建）：分区 20261111~20261201 共 21 个，线上 6 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"
+  - "2026-12-02 勘查快照 20261201：8 个语言地区、38 个官方账号和社群链接（mkt_social_survey_20261202_result.json）"

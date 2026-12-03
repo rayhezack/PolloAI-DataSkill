@@ -1,0 +1,31 @@
+{
+ "query_id": "MKT-S6-CHECKS",
+ "executed_at": "2026-12-02",
+ "valid_for_current_definition": true,
+ "results": {
+  "snapshots": [
+   {
+    "p_date": 20261130,
+    "accounts": 8175,
+    "coop": 7206,
+    "gap": 6733,
+    "contacted_not_coop": 74,
+    "coop_with_us": 399,
+    "mention_only": 969,
+    "ig": 6675,
+    "x": 1500
+   },
+   {
+    "p_date": 20261201,
+    "accounts": 8335,
+    "coop": 7283,
+    "gap": 6798,
+    "contacted_not_coop": 81,
+    "coop_with_us": 404,
+    "mention_only": 1052,
+    "ig": 6704,
+    "x": 1631
+   }
+  ]
+ }
+}

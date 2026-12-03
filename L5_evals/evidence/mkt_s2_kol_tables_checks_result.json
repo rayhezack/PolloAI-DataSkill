@@ -1,0 +1,124 @@
+{
+ "query_id": "MKT-S2-CHECKS",
+ "description": "营销域 S2（重建版）只读核验：最新分区、线上列数、账号差额、各业务线规模与短视频负责人数。",
+ "executed_at": "2026-12-02",
+ "snapshot_p_date": "20261201",
+ "valid_for_current_definition": true,
+ "note": "历史证据快照；以后重跑数值可能因回填变化。",
+ "column_counts": {
+  "dwd_pollo_marketing_kol_post_dfp": 41,
+  "dwd_pollo_marketing_kol_post_view_daily_dip": 15,
+  "dim_pollo_marketing_kol_account_dfp": 21,
+  "ads_pollo_marketing_competitor_kol_dfp": 35
+ },
+ "results": {
+  "s2_partitions": [
+   {
+    "tbl": "post",
+    "latest_p": 20261201,
+    "n_parts": 16
+   },
+   {
+    "tbl": "view_daily",
+    "latest_p": 20261201,
+    "n_parts": 16
+   },
+   {
+    "tbl": "account",
+    "latest_p": 20261201,
+    "n_parts": 9
+   },
+   {
+    "tbl": "competitor",
+    "latest_p": 20261201,
+    "n_parts": 2
+   }
+  ],
+  "s2_account_gap": [
+   {
+    "grp": "both",
+    "accounts": 5609,
+    "coop_cnt_sum": 23254,
+    "cost_sum": 2363901.27,
+    "line_short_video": 4338,
+    "line_x": 864,
+    "line_japan": 476,
+    "line_long_video": 208,
+    "line_social_ops": 51,
+    "line_ops_koc": 24,
+    "line_earn_koc": 21,
+    "line_ad": 17
+   },
+   {
+    "grp": "account_table_only",
+    "accounts": 5773,
+    "coop_cnt_sum": 13339,
+    "cost_sum": 979812.46,
+    "line_short_video": 5063,
+    "line_x": 20,
+    "line_japan": 4,
+    "line_long_video": 0,
+    "line_social_ops": 394,
+    "line_ops_koc": 366,
+    "line_earn_koc": 180,
+    "line_ad": 71
+   },
+   {
+    "grp": "post_table_only",
+    "accounts": 5,
+    "coop_cnt_sum": null,
+    "cost_sum": null,
+    "line_short_video": 0,
+    "line_x": 0,
+    "line_japan": 0,
+    "line_long_video": 0,
+    "line_social_ops": 0,
+    "line_ops_koc": 0,
+    "line_earn_koc": 0,
+    "line_ad": 0
+   }
+  ],
+  "s2_post_lines": [
+   {
+    "kol_line": "JAPAN",
+    "posts": 2114,
+    "accounts": 450,
+    "sv_owners": 0,
+    "first_pub": "2026-02-12",
+    "last_pub": "2026-12-01"
+   },
+   {
+    "kol_line": "LONG_VIDEO",
+    "posts": 756,
+    "accounts": 208,
+    "sv_owners": 0,
+    "first_pub": "2024-12-02",
+    "last_pub": "2026-11-30"
+   },
+   {
+    "kol_line": "SHORT_VIDEO",
+    "posts": 14453,
+    "accounts": 4144,
+    "sv_owners": 12,
+    "first_pub": "2024-04-13",
+    "last_pub": "2026-12-01"
+   },
+   {
+    "kol_line": "X",
+    "posts": 3692,
+    "accounts": 836,
+    "sv_owners": 0,
+    "first_pub": "2025-09-15",
+    "last_pub": "2026-12-01"
+   },
+   {
+    "kol_line": "ALL",
+    "posts": 21015,
+    "accounts": 5614,
+    "sv_owners": 12,
+    "first_pub": "2024-04-13",
+    "last_pub": "2026-12-01"
+   }
+  ]
+ }
+}

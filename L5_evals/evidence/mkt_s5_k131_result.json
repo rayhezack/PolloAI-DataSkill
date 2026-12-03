@@ -1,0 +1,822 @@
+{
+ "query_id": "K-131",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "snapshot_date": "20261130",
+  "start_date": "2026-10-01",
+  "end_date": "2026-11-30"
+ },
+ "valid_for_current_definition": true,
+ "data": [
+  {
+   "post_month": "2026-10",
+   "account": "ALL",
+   "platform": "ALL",
+   "links": 704,
+   "contents": 324,
+   "links_date_inferred": 116,
+   "links_with_play": 653,
+   "plays": 11705764
+  },
+  {
+   "post_month": "2026-10",
+   "account": "creator",
+   "platform": "FACEBOOK",
+   "links": 40,
+   "contents": 40,
+   "links_date_inferred": 0,
+   "links_with_play": 39,
+   "plays": 547892
+  },
+  {
+   "post_month": "2026-10",
+   "account": "creator",
+   "platform": "INSTAGRAM",
+   "links": 40,
+   "contents": 40,
+   "links_date_inferred": 0,
+   "links_with_play": 40,
+   "plays": 441748
+  },
+  {
+   "post_month": "2026-10",
+   "account": "creator",
+   "platform": "X",
+   "links": 53,
+   "contents": 53,
+   "links_date_inferred": 14,
+   "links_with_play": 53,
+   "plays": 14748
+  },
+  {
+   "post_month": "2026-10",
+   "account": "德语官媒",
+   "platform": "INSTAGRAM",
+   "links": 21,
+   "contents": 21,
+   "links_date_inferred": 0,
+   "links_with_play": 20,
+   "plays": 1780397
+  },
+  {
+   "post_month": "2026-10",
+   "account": "德语官媒",
+   "platform": "X",
+   "links": 21,
+   "contents": 21,
+   "links_date_inferred": 0,
+   "links_with_play": 21,
+   "plays": 5247
+  },
+  {
+   "post_month": "2026-10",
+   "account": "日语官媒",
+   "platform": "X",
+   "links": 77,
+   "contents": 77,
+   "links_date_inferred": 77,
+   "links_with_play": 77,
+   "plays": 372093
+  },
+  {
+   "post_month": "2026-10",
+   "account": "法语官媒",
+   "platform": "FACEBOOK",
+   "links": 38,
+   "contents": 38,
+   "links_date_inferred": 0,
+   "links_with_play": 4,
+   "plays": 71052
+  },
+  {
+   "post_month": "2026-10",
+   "account": "法语官媒",
+   "platform": "INSTAGRAM",
+   "links": 36,
+   "contents": 36,
+   "links_date_inferred": 0,
+   "links_with_play": 36,
+   "plays": 3070875
+  },
+  {
+   "post_month": "2026-10",
+   "account": "法语官媒",
+   "platform": "X",
+   "links": 39,
+   "contents": 39,
+   "links_date_inferred": 0,
+   "links_with_play": 39,
+   "plays": 4370
+  },
+  {
+   "post_month": "2026-10",
+   "account": "英语官媒",
+   "platform": "FACEBOOK",
+   "links": 12,
+   "contents": 10,
+   "links_date_inferred": 0,
+   "links_with_play": 10,
+   "plays": 2038
+  },
+  {
+   "post_month": "2026-10",
+   "account": "英语官媒",
+   "platform": "INSTAGRAM",
+   "links": 10,
+   "contents": 10,
+   "links_date_inferred": 0,
+   "links_with_play": 9,
+   "plays": 57907
+  },
+  {
+   "post_month": "2026-10",
+   "account": "英语官媒",
+   "platform": "LINKEDIN",
+   "links": 4,
+   "contents": 4,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-10",
+   "account": "英语官媒",
+   "platform": "TIKTOK",
+   "links": 16,
+   "contents": 16,
+   "links_date_inferred": 7,
+   "links_with_play": 10,
+   "plays": 2894
+  },
+  {
+   "post_month": "2026-10",
+   "account": "英语官媒",
+   "platform": "X",
+   "links": 28,
+   "contents": 28,
+   "links_date_inferred": 18,
+   "links_with_play": 28,
+   "plays": 468088
+  },
+  {
+   "post_month": "2026-10",
+   "account": "英语官媒",
+   "platform": "YOUTUBE",
+   "links": 4,
+   "contents": 4,
+   "links_date_inferred": 0,
+   "links_with_play": 4,
+   "plays": 5975
+  },
+  {
+   "post_month": "2026-10",
+   "account": "葡语官媒",
+   "platform": "FACEBOOK",
+   "links": 41,
+   "contents": 41,
+   "links_date_inferred": 0,
+   "links_with_play": 40,
+   "plays": 3889200
+  },
+  {
+   "post_month": "2026-10",
+   "account": "葡语官媒",
+   "platform": "INSTAGRAM",
+   "links": 40,
+   "contents": 40,
+   "links_date_inferred": 0,
+   "links_with_play": 40,
+   "plays": 80010
+  },
+  {
+   "post_month": "2026-10",
+   "account": "葡语官媒",
+   "platform": "X",
+   "links": 41,
+   "contents": 41,
+   "links_date_inferred": 0,
+   "links_with_play": 41,
+   "plays": 8050
+  },
+  {
+   "post_month": "2026-10",
+   "account": "葡语官媒",
+   "platform": "YOUTUBE",
+   "links": 40,
+   "contents": 40,
+   "links_date_inferred": 0,
+   "links_with_play": 40,
+   "plays": 438469
+  },
+  {
+   "post_month": "2026-10",
+   "account": "西语官媒",
+   "platform": "INSTAGRAM",
+   "links": 31,
+   "contents": 31,
+   "links_date_inferred": 0,
+   "links_with_play": 30,
+   "plays": 182972
+  },
+  {
+   "post_month": "2026-10",
+   "account": "西语官媒",
+   "platform": "X",
+   "links": 14,
+   "contents": 14,
+   "links_date_inferred": 0,
+   "links_with_play": 14,
+   "plays": 11224
+  },
+  {
+   "post_month": "2026-10",
+   "account": "韩语官媒",
+   "platform": "INSTAGRAM",
+   "links": 29,
+   "contents": 29,
+   "links_date_inferred": 0,
+   "links_with_play": 29,
+   "plays": 238203
+  },
+  {
+   "post_month": "2026-10",
+   "account": "韩语官媒",
+   "platform": "TIKTOK",
+   "links": 11,
+   "contents": 11,
+   "links_date_inferred": 0,
+   "links_with_play": 11,
+   "plays": 6446
+  },
+  {
+   "post_month": "2026-10",
+   "account": "韩语官媒",
+   "platform": "X",
+   "links": 18,
+   "contents": 18,
+   "links_date_inferred": 0,
+   "links_with_play": 18,
+   "plays": 5866
+  },
+  {
+   "post_month": "2026-11",
+   "account": "<未填账号>",
+   "platform": "FACEBOOK",
+   "links": 9,
+   "contents": 9,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "<未填账号>",
+   "platform": "INSTAGRAM",
+   "links": 9,
+   "contents": 9,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "<未填账号>",
+   "platform": "LINKEDIN",
+   "links": 3,
+   "contents": 3,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "<未填账号>",
+   "platform": "TIKTOK",
+   "links": 12,
+   "contents": 12,
+   "links_date_inferred": 9,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "<未填账号>",
+   "platform": "X",
+   "links": 45,
+   "contents": 45,
+   "links_date_inferred": 36,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "<未填账号>",
+   "platform": "YOUTUBE",
+   "links": 2,
+   "contents": 2,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "ALL",
+   "platform": "ALL",
+   "links": 655,
+   "contents": 375,
+   "links_date_inferred": 219,
+   "links_with_play": 21,
+   "plays": 15726
+  },
+  {
+   "post_month": "2026-11",
+   "account": "creator",
+   "platform": "FACEBOOK",
+   "links": 11,
+   "contents": 11,
+   "links_date_inferred": 0,
+   "links_with_play": 4,
+   "plays": 1240
+  },
+  {
+   "post_month": "2026-11",
+   "account": "creator",
+   "platform": "INSTAGRAM",
+   "links": 10,
+   "contents": 10,
+   "links_date_inferred": 0,
+   "links_with_play": 4,
+   "plays": 7903
+  },
+  {
+   "post_month": "2026-11",
+   "account": "creator",
+   "platform": "X",
+   "links": 11,
+   "contents": 11,
+   "links_date_inferred": 0,
+   "links_with_play": 4,
+   "plays": 664
+  },
+  {
+   "post_month": "2026-11",
+   "account": "德语官媒",
+   "platform": "FACEBOOK",
+   "links": 30,
+   "contents": 29,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "德语官媒",
+   "platform": "INSTAGRAM",
+   "links": 31,
+   "contents": 30,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "德语官媒",
+   "platform": "X",
+   "links": 46,
+   "contents": 46,
+   "links_date_inferred": 16,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "日语官媒",
+   "platform": "X",
+   "links": 49,
+   "contents": 49,
+   "links_date_inferred": 49,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "法语官媒",
+   "platform": "FACEBOOK",
+   "links": 38,
+   "contents": 38,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "法语官媒",
+   "platform": "INSTAGRAM",
+   "links": 52,
+   "contents": 52,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "法语官媒",
+   "platform": "X",
+   "links": 52,
+   "contents": 52,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "英语官媒",
+   "platform": "FACEBOOK",
+   "links": 2,
+   "contents": 2,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "英语官媒",
+   "platform": "INSTAGRAM",
+   "links": 2,
+   "contents": 2,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "英语官媒",
+   "platform": "LINKEDIN",
+   "links": 1,
+   "contents": 1,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "英语官媒",
+   "platform": "TIKTOK",
+   "links": 5,
+   "contents": 5,
+   "links_date_inferred": 4,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "英语官媒",
+   "platform": "X",
+   "links": 22,
+   "contents": 20,
+   "links_date_inferred": 18,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "英语官媒",
+   "platform": "YOUTUBE",
+   "links": 2,
+   "contents": 2,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "葡语官媒",
+   "platform": "FACEBOOK",
+   "links": 13,
+   "contents": 13,
+   "links_date_inferred": 0,
+   "links_with_play": 3,
+   "plays": 1639
+  },
+  {
+   "post_month": "2026-11",
+   "account": "葡语官媒",
+   "platform": "INSTAGRAM",
+   "links": 13,
+   "contents": 13,
+   "links_date_inferred": 0,
+   "links_with_play": 3,
+   "plays": 2715
+  },
+  {
+   "post_month": "2026-11",
+   "account": "葡语官媒",
+   "platform": "X",
+   "links": 39,
+   "contents": 39,
+   "links_date_inferred": 29,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "葡语官媒",
+   "platform": "YOUTUBE",
+   "links": 13,
+   "contents": 13,
+   "links_date_inferred": 0,
+   "links_with_play": 3,
+   "plays": 1565
+  },
+  {
+   "post_month": "2026-11",
+   "account": "西语官媒",
+   "platform": "INSTAGRAM",
+   "links": 52,
+   "contents": 52,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "西语官媒",
+   "platform": "X",
+   "links": 17,
+   "contents": 17,
+   "links_date_inferred": 1,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "韩语官媒",
+   "platform": "FACEBOOK",
+   "links": 2,
+   "contents": 2,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "韩语官媒",
+   "platform": "INSTAGRAM",
+   "links": 2,
+   "contents": 2,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "韩语官媒",
+   "platform": "TIKTOK",
+   "links": 29,
+   "contents": 29,
+   "links_date_inferred": 27,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "2026-11",
+   "account": "韩语官媒",
+   "platform": "X",
+   "links": 31,
+   "contents": 31,
+   "links_date_inferred": 30,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "<未填账号>",
+   "platform": "FACEBOOK",
+   "links": 43,
+   "contents": 43,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "<未填账号>",
+   "platform": "INSTAGRAM",
+   "links": 59,
+   "contents": 59,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "<未填账号>",
+   "platform": "LINKEDIN",
+   "links": 4,
+   "contents": 4,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "<未填账号>",
+   "platform": "THREADS",
+   "links": 3,
+   "contents": 3,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "<未填账号>",
+   "platform": "YOUTUBE",
+   "links": 10,
+   "contents": 10,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "ALL",
+   "platform": "ALL",
+   "links": 574,
+   "contents": 327,
+   "links_date_inferred": 0,
+   "links_with_play": 115,
+   "plays": 516578
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "creator",
+   "platform": "FACEBOOK",
+   "links": 15,
+   "contents": 15,
+   "links_date_inferred": 0,
+   "links_with_play": 15,
+   "plays": 6526
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "creator",
+   "platform": "INSTAGRAM",
+   "links": 15,
+   "contents": 15,
+   "links_date_inferred": 0,
+   "links_with_play": 15,
+   "plays": 63982
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "德语官媒",
+   "platform": "FACEBOOK",
+   "links": 17,
+   "contents": 17,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "德语官媒",
+   "platform": "INSTAGRAM",
+   "links": 16,
+   "contents": 16,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "日语官媒",
+   "platform": "INSTAGRAM",
+   "links": 97,
+   "contents": 97,
+   "links_date_inferred": 0,
+   "links_with_play": 51,
+   "plays": 356445
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "英语官媒",
+   "platform": "FACEBOOK",
+   "links": 33,
+   "contents": 32,
+   "links_date_inferred": 0,
+   "links_with_play": 18,
+   "plays": 10300
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "英语官媒",
+   "platform": "INSTAGRAM",
+   "links": 34,
+   "contents": 32,
+   "links_date_inferred": 0,
+   "links_with_play": 14,
+   "plays": 78884
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "英语官媒",
+   "platform": "LINKEDIN",
+   "links": 15,
+   "contents": 13,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "英语官媒",
+   "platform": "OTHER",
+   "links": 3,
+   "contents": 2,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "英语官媒",
+   "platform": "TIKTOK",
+   "links": 5,
+   "contents": 5,
+   "links_date_inferred": 0,
+   "links_with_play": 2,
+   "plays": 441
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "英语官媒",
+   "platform": "YOUTUBE",
+   "links": 13,
+   "contents": 12,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "葡语官媒",
+   "platform": "FACEBOOK",
+   "links": 30,
+   "contents": 30,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "葡语官媒",
+   "platform": "YOUTUBE",
+   "links": 21,
+   "contents": 21,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "西语官媒",
+   "platform": "INSTAGRAM",
+   "links": 6,
+   "contents": 6,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "韩语官媒",
+   "platform": "FACEBOOK",
+   "links": 56,
+   "contents": 56,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "韩语官媒",
+   "platform": "INSTAGRAM",
+   "links": 57,
+   "contents": 57,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  },
+  {
+   "post_month": "NO_DATE",
+   "account": "韩语官媒",
+   "platform": "THREADS",
+   "links": 22,
+   "contents": 22,
+   "links_date_inferred": 0,
+   "links_with_play": 0,
+   "plays": null
+  }
+ ]
+}

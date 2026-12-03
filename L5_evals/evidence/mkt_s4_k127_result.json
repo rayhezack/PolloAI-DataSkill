@@ -1,0 +1,1765 @@
+{
+ "query_id": "K-127",
+ "executed_at": "2026-12-03",
+ "parameters": {
+  "start_date": "20261030",
+  "end_date": "20261129",
+  "page_like": "%"
+ },
+ "valid_for_current_definition": true,
+ "data": [
+  {
+   "row_type": "LANG",
+   "item": "en",
+   "impressions": 13923638,
+   "clicks": 241735,
+   "ctr": 0.0174,
+   "weighted_position": 6.53
+  },
+  {
+   "row_type": "LANG",
+   "item": "es",
+   "impressions": 2986576,
+   "clicks": 92693,
+   "ctr": 0.031,
+   "weighted_position": 7.13
+  },
+  {
+   "row_type": "LANG",
+   "item": "id",
+   "impressions": 2080901,
+   "clicks": 31736,
+   "ctr": 0.0153,
+   "weighted_position": 6.28
+  },
+  {
+   "row_type": "LANG",
+   "item": "ru",
+   "impressions": 1397787,
+   "clicks": 100912,
+   "ctr": 0.0722,
+   "weighted_position": 8.28
+  },
+  {
+   "row_type": "LANG",
+   "item": "pt",
+   "impressions": 1187868,
+   "clicks": 31465,
+   "ctr": 0.0265,
+   "weighted_position": 8.44
+  },
+  {
+   "row_type": "LANG",
+   "item": "tr",
+   "impressions": 1080796,
+   "clicks": 46089,
+   "ctr": 0.0426,
+   "weighted_position": 5.97
+  },
+  {
+   "row_type": "LANG",
+   "item": "ar",
+   "impressions": 1043459,
+   "clicks": 40046,
+   "ctr": 0.0384,
+   "weighted_position": 7.82
+  },
+  {
+   "row_type": "LANG",
+   "item": "ja",
+   "impressions": 999308,
+   "clicks": 63633,
+   "ctr": 0.0637,
+   "weighted_position": 6.74
+  },
+  {
+   "row_type": "LANG",
+   "item": "fr",
+   "impressions": 901604,
+   "clicks": 22899,
+   "ctr": 0.0254,
+   "weighted_position": 7.1
+  },
+  {
+   "row_type": "LANG",
+   "item": "de",
+   "impressions": 507674,
+   "clicks": 18894,
+   "ctr": 0.0372,
+   "weighted_position": 9.56
+  },
+  {
+   "row_type": "LANG",
+   "item": "ko",
+   "impressions": 499887,
+   "clicks": 9819,
+   "ctr": 0.0196,
+   "weighted_position": 5.98
+  },
+  {
+   "row_type": "LANG",
+   "item": "it",
+   "impressions": 475169,
+   "clicks": 19781,
+   "ctr": 0.0416,
+   "weighted_position": 7.3
+  },
+  {
+   "row_type": "LANG",
+   "item": "tw",
+   "impressions": 171803,
+   "clicks": 9368,
+   "ctr": 0.0545,
+   "weighted_position": 8.29
+  },
+  {
+   "row_type": "LANG",
+   "item": "th",
+   "impressions": 167189,
+   "clicks": 8963,
+   "ctr": 0.0536,
+   "weighted_position": 11.77
+  },
+  {
+   "row_type": "LANG",
+   "item": "pl",
+   "impressions": 160219,
+   "clicks": 9714,
+   "ctr": 0.0606,
+   "weighted_position": 7.6
+  },
+  {
+   "row_type": "LANG",
+   "item": "zh",
+   "impressions": 85097,
+   "clicks": 8131,
+   "ctr": 0.0955,
+   "weighted_position": 10.32
+  },
+  {
+   "row_type": "LANG",
+   "item": "nl",
+   "impressions": 80998,
+   "clicks": 3669,
+   "ctr": 0.0453,
+   "weighted_position": 8.22
+  },
+  {
+   "row_type": "LANG",
+   "item": "da",
+   "impressions": 26199,
+   "clicks": 1690,
+   "ctr": 0.0645,
+   "weighted_position": 7.26
+  },
+  {
+   "row_type": "LANG",
+   "item": "nb",
+   "impressions": 14835,
+   "clicks": 886,
+   "ctr": 0.0597,
+   "weighted_position": 7.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/id/m/flow",
+   "impressions": 1303838,
+   "clicks": 6703,
+   "ctr": 0.0051,
+   "weighted_position": 6.08
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/flow",
+   "impressions": 872932,
+   "clicks": 5369,
+   "ctr": 0.0062,
+   "weighted_position": 6.57
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/",
+   "impressions": 538133,
+   "clicks": 52591,
+   "ctr": 0.0977,
+   "weighted_position": 7.95
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/deep-ai",
+   "impressions": 490276,
+   "clicks": 2823,
+   "ctr": 0.0058,
+   "weighted_position": 5.39
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/pixai",
+   "impressions": 473275,
+   "clicks": 1184,
+   "ctr": 0.0025,
+   "weighted_position": 4.24
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/everygen-ai",
+   "impressions": 456324,
+   "clicks": 2405,
+   "ctr": 0.0053,
+   "weighted_position": 4.68
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/flow",
+   "impressions": 451031,
+   "clicks": 1706,
+   "ctr": 0.0038,
+   "weighted_position": 6.47
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ar/m/flow",
+   "impressions": 442943,
+   "clicks": 4037,
+   "ctr": 0.0091,
+   "weighted_position": 6.6
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/home",
+   "impressions": 395679,
+   "clicks": 850,
+   "ctr": 0.0021,
+   "weighted_position": 1.43
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/image-to-video",
+   "impressions": 379620,
+   "clicks": 12612,
+   "ctr": 0.0332,
+   "weighted_position": 8.34
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/invideo-ai",
+   "impressions": 348060,
+   "clicks": 2002,
+   "ctr": 0.0058,
+   "weighted_position": 5.26
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/image-to-image-ai",
+   "impressions": 311825,
+   "clicks": 7162,
+   "ctr": 0.023,
+   "weighted_position": 9.69
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ai-video",
+   "impressions": 289725,
+   "clicks": 3837,
+   "ctr": 0.0132,
+   "weighted_position": 3.96
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/a2e-ai",
+   "impressions": 287036,
+   "clicks": 2145,
+   "ctr": 0.0075,
+   "weighted_position": 3.76
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/pika-ai",
+   "impressions": 278666,
+   "clicks": 4078,
+   "ctr": 0.0146,
+   "weighted_position": 5.07
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/luma-ai",
+   "impressions": 263657,
+   "clicks": 1074,
+   "ctr": 0.0041,
+   "weighted_position": 5.98
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/runway-ai",
+   "impressions": 246036,
+   "clicks": 1141,
+   "ctr": 0.0046,
+   "weighted_position": 6.81
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ko/m/flow",
+   "impressions": 242843,
+   "clicks": 280,
+   "ctr": 0.0012,
+   "weighted_position": 4.81
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/syntx-ai",
+   "impressions": 242776,
+   "clicks": 547,
+   "ctr": 0.0023,
+   "weighted_position": 5.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/dreamina",
+   "impressions": 242586,
+   "clicks": 1449,
+   "ctr": 0.006,
+   "weighted_position": 6.0
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/magic-hour",
+   "impressions": 240672,
+   "clicks": 1826,
+   "ctr": 0.0076,
+   "weighted_position": 5.2
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/image-to-video",
+   "impressions": 235194,
+   "clicks": 15715,
+   "ctr": 0.0668,
+   "weighted_position": 13.33
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/unlucid-ai",
+   "impressions": 228380,
+   "clicks": 3864,
+   "ctr": 0.0169,
+   "weighted_position": 2.51
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/ai-video",
+   "impressions": 198196,
+   "clicks": 10703,
+   "ctr": 0.054,
+   "weighted_position": 8.91
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es",
+   "impressions": 190775,
+   "clicks": 22592,
+   "ctr": 0.1184,
+   "weighted_position": 12.91
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/hailuo-ai",
+   "impressions": 186978,
+   "clicks": 2139,
+   "ctr": 0.0114,
+   "weighted_position": 5.2
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/civitai",
+   "impressions": 186528,
+   "clicks": 782,
+   "ctr": 0.0042,
+   "weighted_position": 5.59
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/text-to-video",
+   "impressions": 181875,
+   "clicks": 1995,
+   "ctr": 0.011,
+   "weighted_position": 4.59
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/pixverse-ai",
+   "impressions": 176231,
+   "clicks": 829,
+   "ctr": 0.0047,
+   "weighted_position": 6.42
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/remaker-ai",
+   "impressions": 168961,
+   "clicks": 759,
+   "ctr": 0.0045,
+   "weighted_position": 5.52
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/vidnoz",
+   "impressions": 154268,
+   "clicks": 958,
+   "ctr": 0.0062,
+   "weighted_position": 4.09
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/tensor-art",
+   "impressions": 147135,
+   "clicks": 403,
+   "ctr": 0.0027,
+   "weighted_position": 4.02
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/m/flow",
+   "impressions": 144005,
+   "clicks": 262,
+   "ctr": 0.0018,
+   "weighted_position": 6.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/chat-to-image",
+   "impressions": 142337,
+   "clicks": 962,
+   "ctr": 0.0068,
+   "weighted_position": 3.58
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/image-to-image-ai",
+   "impressions": 139733,
+   "clicks": 6476,
+   "ctr": 0.0463,
+   "weighted_position": 6.93
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/pixlr",
+   "impressions": 137785,
+   "clicks": 263,
+   "ctr": 0.0019,
+   "weighted_position": 6.35
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/magiclight-ai",
+   "impressions": 134373,
+   "clicks": 766,
+   "ctr": 0.0057,
+   "weighted_position": 5.36
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/fr/m/flow",
+   "impressions": 130233,
+   "clicks": 1111,
+   "ctr": 0.0085,
+   "weighted_position": 5.58
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ai-photo-editor",
+   "impressions": 121176,
+   "clicks": 8107,
+   "ctr": 0.0669,
+   "weighted_position": 22.03
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja",
+   "impressions": 116499,
+   "clicks": 36694,
+   "ctr": 0.315,
+   "weighted_position": 10.89
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/image-to-image-ai",
+   "impressions": 116249,
+   "clicks": 2608,
+   "ctr": 0.0224,
+   "weighted_position": 5.73
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/flashloop",
+   "impressions": 115870,
+   "clicks": 550,
+   "ctr": 0.0047,
+   "weighted_position": 5.89
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/vidrush",
+   "impressions": 114353,
+   "clicks": 636,
+   "ctr": 0.0056,
+   "weighted_position": 5.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/vheer",
+   "impressions": 114258,
+   "clicks": 993,
+   "ctr": 0.0087,
+   "weighted_position": 3.88
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/viblo",
+   "impressions": 113842,
+   "clicks": 617,
+   "ctr": 0.0054,
+   "weighted_position": 6.02
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/m/flow",
+   "impressions": 113021,
+   "clicks": 436,
+   "ctr": 0.0039,
+   "weighted_position": 4.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/wayinvideo",
+   "impressions": 102636,
+   "clicks": 483,
+   "ctr": 0.0047,
+   "weighted_position": 4.24
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/veo",
+   "impressions": 102593,
+   "clicks": 1002,
+   "ctr": 0.0098,
+   "weighted_position": 6.25
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/hub/prompt-to-improve-image-quality",
+   "impressions": 95979,
+   "clicks": 3456,
+   "ctr": 0.036,
+   "weighted_position": 2.78
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/image-to-video",
+   "impressions": 95856,
+   "clicks": 10373,
+   "ctr": 0.1082,
+   "weighted_position": 16.95
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/home",
+   "impressions": 89455,
+   "clicks": 452,
+   "ctr": 0.0051,
+   "weighted_position": 1.36
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/create",
+   "impressions": 88899,
+   "clicks": 109,
+   "ctr": 0.0012,
+   "weighted_position": 2.04
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/krea-ai",
+   "impressions": 83401,
+   "clicks": 516,
+   "ctr": 0.0062,
+   "weighted_position": 6.09
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/zencreator",
+   "impressions": 83100,
+   "clicks": 453,
+   "ctr": 0.0055,
+   "weighted_position": 4.4
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/hunyuan",
+   "impressions": 82955,
+   "clicks": 1301,
+   "ctr": 0.0157,
+   "weighted_position": 6.17
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/im/magnific",
+   "impressions": 81039,
+   "clicks": 46,
+   "ctr": 0.0006,
+   "weighted_position": 6.53
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/pippit-ai",
+   "impressions": 80627,
+   "clicks": 414,
+   "ctr": 0.0051,
+   "weighted_position": 5.38
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/akool",
+   "impressions": 79951,
+   "clicks": 260,
+   "ctr": 0.0033,
+   "weighted_position": 5.0
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/image-to-video",
+   "impressions": 79332,
+   "clicks": 5353,
+   "ctr": 0.0675,
+   "weighted_position": 20.72
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/kapwing",
+   "impressions": 78950,
+   "clicks": 194,
+   "ctr": 0.0025,
+   "weighted_position": 5.88
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/joyfun-ai",
+   "impressions": 78599,
+   "clicks": 2173,
+   "ctr": 0.0276,
+   "weighted_position": 3.17
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/arena-ai",
+   "impressions": 76752,
+   "clicks": 628,
+   "ctr": 0.0082,
+   "weighted_position": 5.56
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/face-swap-video",
+   "impressions": 74574,
+   "clicks": 6104,
+   "ctr": 0.0819,
+   "weighted_position": 27.71
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/kling-ai",
+   "impressions": 72933,
+   "clicks": 541,
+   "ctr": 0.0074,
+   "weighted_position": 7.11
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/ai-video",
+   "impressions": 72418,
+   "clicks": 830,
+   "ctr": 0.0115,
+   "weighted_position": 5.46
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/animaker",
+   "impressions": 71491,
+   "clicks": 334,
+   "ctr": 0.0047,
+   "weighted_position": 5.89
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/vidu-ai",
+   "impressions": 70408,
+   "clicks": 667,
+   "ctr": 0.0095,
+   "weighted_position": 5.51
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/wavespeed-ai",
+   "impressions": 69272,
+   "clicks": 280,
+   "ctr": 0.004,
+   "weighted_position": 4.02
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/de/image-to-image-ai",
+   "impressions": 68759,
+   "clicks": 4245,
+   "ctr": 0.0617,
+   "weighted_position": 14.03
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/pricing",
+   "impressions": 67591,
+   "clicks": 918,
+   "ctr": 0.0136,
+   "weighted_position": 1.39
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/novelai",
+   "impressions": 65025,
+   "clicks": 501,
+   "ctr": 0.0077,
+   "weighted_position": 6.58
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/face-swap-video",
+   "impressions": 64703,
+   "clicks": 5177,
+   "ctr": 0.08,
+   "weighted_position": 8.46
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/id/m/pippit-ai",
+   "impressions": 64321,
+   "clicks": 816,
+   "ctr": 0.0127,
+   "weighted_position": 3.28
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/domoai",
+   "impressions": 64220,
+   "clicks": 644,
+   "ctr": 0.01,
+   "weighted_position": 4.61
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/pollo-ai",
+   "impressions": 64133,
+   "clicks": 153,
+   "ctr": 0.0024,
+   "weighted_position": 1.2
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ai-video-editor",
+   "impressions": 62271,
+   "clicks": 2396,
+   "ctr": 0.0385,
+   "weighted_position": 11.28
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/media-io",
+   "impressions": 61949,
+   "clicks": 394,
+   "ctr": 0.0064,
+   "weighted_position": 4.32
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/id/im/pixelcut",
+   "impressions": 60570,
+   "clicks": 187,
+   "ctr": 0.0031,
+   "weighted_position": 4.8
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/ai-image-generator",
+   "impressions": 60276,
+   "clicks": 467,
+   "ctr": 0.0077,
+   "weighted_position": 3.62
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr",
+   "impressions": 60265,
+   "clicks": 8371,
+   "ctr": 0.1389,
+   "weighted_position": 3.34
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/home",
+   "impressions": 59041,
+   "clicks": 396,
+   "ctr": 0.0067,
+   "weighted_position": 1.43
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt",
+   "impressions": 58427,
+   "clicks": 4931,
+   "ctr": 0.0844,
+   "weighted_position": 8.73
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/m/arena-ai",
+   "impressions": 57470,
+   "clicks": 113,
+   "ctr": 0.002,
+   "weighted_position": 5.51
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/m/kling-ai",
+   "impressions": 56483,
+   "clicks": 308,
+   "ctr": 0.0055,
+   "weighted_position": 6.36
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/deepswap",
+   "impressions": 55320,
+   "clicks": 915,
+   "ctr": 0.0165,
+   "weighted_position": 5.04
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/id/m/kling-ai",
+   "impressions": 55134,
+   "clicks": 216,
+   "ctr": 0.0039,
+   "weighted_position": 6.59
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/digen-ai",
+   "impressions": 54883,
+   "clicks": 415,
+   "ctr": 0.0076,
+   "weighted_position": 4.08
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/fr/m/kling-ai",
+   "impressions": 53969,
+   "clicks": 183,
+   "ctr": 0.0034,
+   "weighted_position": 6.02
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/topview-ai",
+   "impressions": 53848,
+   "clicks": 234,
+   "ctr": 0.0043,
+   "weighted_position": 5.04
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/app/ai-cartoon-video-generator",
+   "impressions": 52819,
+   "clicks": 5903,
+   "ctr": 0.1118,
+   "weighted_position": 5.03
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/image-to-video",
+   "impressions": 52784,
+   "clicks": 2241,
+   "ctr": 0.0425,
+   "weighted_position": 17.36
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/m/kling-ai",
+   "impressions": 51984,
+   "clicks": 108,
+   "ctr": 0.0021,
+   "weighted_position": 7.01
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/soulgen",
+   "impressions": 51713,
+   "clicks": 1375,
+   "ctr": 0.0266,
+   "weighted_position": 3.44
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/toonbee",
+   "impressions": 49658,
+   "clicks": 323,
+   "ctr": 0.0065,
+   "weighted_position": 4.83
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/home",
+   "impressions": 48882,
+   "clicks": 281,
+   "ctr": 0.0057,
+   "weighted_position": 1.47
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/magi-2",
+   "impressions": 47532,
+   "clicks": 1553,
+   "ctr": 0.0327,
+   "weighted_position": 8.0
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/hub/8-best-free-ai-image-generator-no-restrictions",
+   "impressions": 47273,
+   "clicks": 2517,
+   "ctr": 0.0532,
+   "weighted_position": 11.93
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/create",
+   "impressions": 47230,
+   "clicks": 112,
+   "ctr": 0.0024,
+   "weighted_position": 1.14
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/raphael-ai",
+   "impressions": 46752,
+   "clicks": 596,
+   "ctr": 0.0127,
+   "weighted_position": 6.79
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/fr/image-to-image-ai",
+   "impressions": 44773,
+   "clicks": 1740,
+   "ctr": 0.0389,
+   "weighted_position": 6.39
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/ai-video",
+   "impressions": 44665,
+   "clicks": 2809,
+   "ctr": 0.0629,
+   "weighted_position": 9.44
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/fr",
+   "impressions": 44006,
+   "clicks": 5508,
+   "ctr": 0.1252,
+   "weighted_position": 1.94
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/lumen5",
+   "impressions": 43334,
+   "clicks": 233,
+   "ctr": 0.0054,
+   "weighted_position": 3.47
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/app/chatgpt-video-generator",
+   "impressions": 42410,
+   "clicks": 544,
+   "ctr": 0.0128,
+   "weighted_position": 8.23
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/animate-a-picture",
+   "impressions": 42151,
+   "clicks": 3016,
+   "ctr": 0.0716,
+   "weighted_position": 7.29
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/fr/home",
+   "impressions": 41918,
+   "clicks": 106,
+   "ctr": 0.0025,
+   "weighted_position": 1.88
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/ai-video",
+   "impressions": 41582,
+   "clicks": 1310,
+   "ctr": 0.0315,
+   "weighted_position": 11.31
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/m/hailuo-ai",
+   "impressions": 41571,
+   "clicks": 200,
+   "ctr": 0.0048,
+   "weighted_position": 5.92
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/m/sora",
+   "impressions": 40985,
+   "clicks": 1213,
+   "ctr": 0.0296,
+   "weighted_position": 7.94
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/parrot-ai",
+   "impressions": 40599,
+   "clicks": 408,
+   "ctr": 0.01,
+   "weighted_position": 5.72
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/runway-gen-3-alpha",
+   "impressions": 40579,
+   "clicks": 164,
+   "ctr": 0.004,
+   "weighted_position": 7.78
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/deevid-ai",
+   "impressions": 39801,
+   "clicks": 575,
+   "ctr": 0.0144,
+   "weighted_position": 3.68
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/ideogram",
+   "impressions": 39752,
+   "clicks": 190,
+   "ctr": 0.0048,
+   "weighted_position": 6.25
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru",
+   "impressions": 38605,
+   "clicks": 4558,
+   "ctr": 0.1181,
+   "weighted_position": 7.8
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pricing",
+   "impressions": 38564,
+   "clicks": 545,
+   "ctr": 0.0141,
+   "weighted_position": 2.94
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/dreamina",
+   "impressions": 38431,
+   "clicks": 167,
+   "ctr": 0.0043,
+   "weighted_position": 6.53
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/veed-io",
+   "impressions": 38421,
+   "clicks": 254,
+   "ctr": 0.0066,
+   "weighted_position": 5.95
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/it/photo-effects/ai-gta-filter",
+   "impressions": 38036,
+   "clicks": 2085,
+   "ctr": 0.0548,
+   "weighted_position": 4.88
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/it/image-to-video",
+   "impressions": 38014,
+   "clicks": 1796,
+   "ctr": 0.0472,
+   "weighted_position": 10.16
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/noiz",
+   "impressions": 37746,
+   "clicks": 161,
+   "ctr": 0.0043,
+   "weighted_position": 5.53
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/video-effects/ai-kissing",
+   "impressions": 37511,
+   "clicks": 3876,
+   "ctr": 0.1033,
+   "weighted_position": 14.2
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/fr/m/veo-3",
+   "impressions": 36925,
+   "clicks": 341,
+   "ctr": 0.0092,
+   "weighted_position": 6.97
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/seedance-2-5",
+   "impressions": 36777,
+   "clicks": 1358,
+   "ctr": 0.0369,
+   "weighted_position": 9.33
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/popvid-ai",
+   "impressions": 34793,
+   "clicks": 1256,
+   "ctr": 0.0361,
+   "weighted_position": 3.59
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/artlist",
+   "impressions": 34727,
+   "clicks": 39,
+   "ctr": 0.0011,
+   "weighted_position": 6.2
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/animate-a-picture",
+   "impressions": 34619,
+   "clicks": 5003,
+   "ctr": 0.1445,
+   "weighted_position": 7.19
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/anijam-ai",
+   "impressions": 34279,
+   "clicks": 253,
+   "ctr": 0.0074,
+   "weighted_position": 5.28
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ar/home",
+   "impressions": 34054,
+   "clicks": 191,
+   "ctr": 0.0056,
+   "weighted_position": 1.81
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/vyond",
+   "impressions": 33321,
+   "clicks": 133,
+   "ctr": 0.004,
+   "weighted_position": 6.4
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/face-swap-video",
+   "impressions": 33198,
+   "clicks": 3665,
+   "ctr": 0.1104,
+   "weighted_position": 10.1
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/steve-ai",
+   "impressions": 32815,
+   "clicks": 170,
+   "ctr": 0.0052,
+   "weighted_position": 4.67
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/m/flow",
+   "impressions": 32302,
+   "clicks": 439,
+   "ctr": 0.0136,
+   "weighted_position": 6.46
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/pricing",
+   "impressions": 31767,
+   "clicks": 210,
+   "ctr": 0.0066,
+   "weighted_position": 1.54
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/kaze-ai",
+   "impressions": 31515,
+   "clicks": 473,
+   "ctr": 0.015,
+   "weighted_position": 2.88
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/weshop-ai",
+   "impressions": 31427,
+   "clicks": 610,
+   "ctr": 0.0194,
+   "weighted_position": 4.81
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ai-image-generator",
+   "impressions": 31414,
+   "clicks": 1402,
+   "ctr": 0.0446,
+   "weighted_position": 18.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/de/m/flow",
+   "impressions": 30402,
+   "clicks": 91,
+   "ctr": 0.003,
+   "weighted_position": 7.12
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/app/gta-6-ai-video-generator",
+   "impressions": 30347,
+   "clicks": 2755,
+   "ctr": 0.0908,
+   "weighted_position": 6.73
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/m/dreamina",
+   "impressions": 30215,
+   "clicks": 362,
+   "ctr": 0.012,
+   "weighted_position": 4.51
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/video-effects/ai-twerk-video-generator",
+   "impressions": 30079,
+   "clicks": 3350,
+   "ctr": 0.1114,
+   "weighted_position": 8.07
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/apob-ai",
+   "impressions": 30005,
+   "clicks": 128,
+   "ctr": 0.0043,
+   "weighted_position": 4.82
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/pika-ai",
+   "impressions": 29989,
+   "clicks": 176,
+   "ctr": 0.0059,
+   "weighted_position": 5.21
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/renderforest",
+   "impressions": 29810,
+   "clicks": 277,
+   "ctr": 0.0093,
+   "weighted_position": 6.29
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/fr/image-to-video",
+   "impressions": 29527,
+   "clicks": 2341,
+   "ctr": 0.0793,
+   "weighted_position": 14.12
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ar",
+   "impressions": 29198,
+   "clicks": 3098,
+   "ctr": 0.1061,
+   "weighted_position": 9.89
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/powtoon",
+   "impressions": 28518,
+   "clicks": 129,
+   "ctr": 0.0045,
+   "weighted_position": 6.22
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/ai-video",
+   "impressions": 28394,
+   "clicks": 361,
+   "ctr": 0.0127,
+   "weighted_position": 5.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/de/image-to-video",
+   "impressions": 28129,
+   "clicks": 1937,
+   "ctr": 0.0689,
+   "weighted_position": 11.48
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/m",
+   "impressions": 27599,
+   "clicks": 37,
+   "ctr": 0.0013,
+   "weighted_position": 1.84
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/hotpot-ai",
+   "impressions": 27529,
+   "clicks": 254,
+   "ctr": 0.0092,
+   "weighted_position": 4.7
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/visualgpt",
+   "impressions": 27272,
+   "clicks": 167,
+   "ctr": 0.0061,
+   "weighted_position": 4.75
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/home",
+   "impressions": 27142,
+   "clicks": 38,
+   "ctr": 0.0014,
+   "weighted_position": 1.62
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/im/pixai",
+   "impressions": 26954,
+   "clicks": 20,
+   "ctr": 0.0007,
+   "weighted_position": 4.66
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/pixelbin",
+   "impressions": 26939,
+   "clicks": 221,
+   "ctr": 0.0082,
+   "weighted_position": 5.28
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/video",
+   "impressions": 26923,
+   "clicks": 58,
+   "ctr": 0.0022,
+   "weighted_position": 2.87
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/krea-ai",
+   "impressions": 26859,
+   "clicks": 70,
+   "ctr": 0.0026,
+   "weighted_position": 5.38
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ai-video-extender",
+   "impressions": 26646,
+   "clicks": 2044,
+   "ctr": 0.0767,
+   "weighted_position": 8.19
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/image-to-video",
+   "impressions": 26499,
+   "clicks": 2033,
+   "ctr": 0.0767,
+   "weighted_position": 10.47
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ai-influencer",
+   "impressions": 26017,
+   "clicks": 611,
+   "ctr": 0.0235,
+   "weighted_position": 7.25
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/unlucid-ai",
+   "impressions": 25907,
+   "clicks": 305,
+   "ctr": 0.0118,
+   "weighted_position": 2.44
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/d-id",
+   "impressions": 25839,
+   "clicks": 109,
+   "ctr": 0.0042,
+   "weighted_position": 7.31
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/haiper-ai",
+   "impressions": 25774,
+   "clicks": 749,
+   "ctr": 0.0291,
+   "weighted_position": 5.03
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/promeai",
+   "impressions": 25771,
+   "clicks": 265,
+   "ctr": 0.0103,
+   "weighted_position": 5.63
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/image-to-image-ai",
+   "impressions": 25136,
+   "clicks": 3031,
+   "ctr": 0.1206,
+   "weighted_position": 14.18
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/sjinn-ai",
+   "impressions": 25069,
+   "clicks": 191,
+   "ctr": 0.0076,
+   "weighted_position": 3.63
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/craiyon-ai",
+   "impressions": 25056,
+   "clicks": 310,
+   "ctr": 0.0124,
+   "weighted_position": 4.86
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/it",
+   "impressions": 25007,
+   "clicks": 2297,
+   "ctr": 0.0919,
+   "weighted_position": 5.18
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/vidnoz",
+   "impressions": 24994,
+   "clicks": 172,
+   "ctr": 0.0069,
+   "weighted_position": 4.1
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/id/image-to-video",
+   "impressions": 24894,
+   "clicks": 1711,
+   "ctr": 0.0687,
+   "weighted_position": 12.11
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/sora",
+   "impressions": 24337,
+   "clicks": 333,
+   "ctr": 0.0137,
+   "weighted_position": 11.26
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/id/m/hailuo-ai",
+   "impressions": 24187,
+   "clicks": 395,
+   "ctr": 0.0163,
+   "weighted_position": 4.85
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/vizard-ai",
+   "impressions": 24147,
+   "clicks": 131,
+   "ctr": 0.0054,
+   "weighted_position": 5.92
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/background-remover",
+   "impressions": 24116,
+   "clicks": 61,
+   "ctr": 0.0025,
+   "weighted_position": 10.46
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/m/pika-ai",
+   "impressions": 24080,
+   "clicks": 416,
+   "ctr": 0.0173,
+   "weighted_position": 5.93
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/clideo",
+   "impressions": 23822,
+   "clicks": 103,
+   "ctr": 0.0043,
+   "weighted_position": 6.09
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/im/leonardo-ai",
+   "impressions": 23706,
+   "clicks": 93,
+   "ctr": 0.0039,
+   "weighted_position": 7.04
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/deepai",
+   "impressions": 23642,
+   "clicks": 180,
+   "ctr": 0.0076,
+   "weighted_position": 5.48
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/create",
+   "impressions": 23577,
+   "clicks": 37,
+   "ctr": 0.0016,
+   "weighted_position": 2.0
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/zh/face-swap-video",
+   "impressions": 23509,
+   "clicks": 2572,
+   "ctr": 0.1094,
+   "weighted_position": 11.06
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ar/download",
+   "impressions": 23482,
+   "clicks": 464,
+   "ctr": 0.0198,
+   "weighted_position": 2.22
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/m/luma-ai",
+   "impressions": 23296,
+   "clicks": 156,
+   "ctr": 0.0067,
+   "weighted_position": 4.96
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/komiko",
+   "impressions": 23206,
+   "clicks": 88,
+   "ctr": 0.0038,
+   "weighted_position": 5.26
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/easemate",
+   "impressions": 23114,
+   "clicks": 110,
+   "ctr": 0.0048,
+   "weighted_position": 5.68
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/tr/m/kling-ai",
+   "impressions": 23083,
+   "clicks": 213,
+   "ctr": 0.0092,
+   "weighted_position": 5.08
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/veo-3",
+   "impressions": 23018,
+   "clicks": 109,
+   "ctr": 0.0047,
+   "weighted_position": 8.34
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/id/m/unlucid-ai",
+   "impressions": 22592,
+   "clicks": 325,
+   "ctr": 0.0144,
+   "weighted_position": 3.04
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/m/pippit-ai",
+   "impressions": 22160,
+   "clicks": 140,
+   "ctr": 0.0063,
+   "weighted_position": 5.21
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/m/pixverse-ai",
+   "impressions": 22020,
+   "clicks": 66,
+   "ctr": 0.003,
+   "weighted_position": 7.88
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/ai-image-generator/girl",
+   "impressions": 21901,
+   "clicks": 2793,
+   "ctr": 0.1275,
+   "weighted_position": 7.42
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/pt/m/pika-ai",
+   "impressions": 21840,
+   "clicks": 74,
+   "ctr": 0.0034,
+   "weighted_position": 6.56
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ar/image-to-video",
+   "impressions": 21364,
+   "clicks": 2272,
+   "ctr": 0.1063,
+   "weighted_position": 28.36
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/m/luma-ai",
+   "impressions": 21346,
+   "clicks": 96,
+   "ctr": 0.0045,
+   "weighted_position": 6.02
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/video-effects/ai-kissing",
+   "impressions": 21307,
+   "clicks": 1551,
+   "ctr": 0.0728,
+   "weighted_position": 7.5
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/im/deep-dream-generator",
+   "impressions": 21246,
+   "clicks": 225,
+   "ctr": 0.0106,
+   "weighted_position": 4.47
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/mindvideo",
+   "impressions": 21082,
+   "clicks": 130,
+   "ctr": 0.0062,
+   "weighted_position": 5.35
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/m/mango-animate",
+   "impressions": 20961,
+   "clicks": 224,
+   "ctr": 0.0107,
+   "weighted_position": 5.64
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ja/hub/how-to-see-your-subscribers-on-youtube",
+   "impressions": 20892,
+   "clicks": 75,
+   "ctr": 0.0036,
+   "weighted_position": 7.79
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ar/im/gpt-4o",
+   "impressions": 20718,
+   "clicks": 323,
+   "ctr": 0.0156,
+   "weighted_position": 7.7
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/es/app/chatgpt-video-generator",
+   "impressions": 20667,
+   "clicks": 361,
+   "ctr": 0.0175,
+   "weighted_position": 7.44
+  },
+  {
+   "row_type": "PAGE",
+   "item": "https://pollo.ai/ru/ai-photo-editor",
+   "impressions": 20524,
+   "clicks": 1861,
+   "ctr": 0.0907,
+   "weighted_position": 14.3
+  }
+ ],
+ "note": "2026-12-03 语言码名单补 id、tw、th、pl、nl、da、nb 等后重跑：原先这些目录约 273 万次展示被算进 en，en 由 16,625,782 降为 13,923,638；合计不变 27,791,007 / 762,123"
+}

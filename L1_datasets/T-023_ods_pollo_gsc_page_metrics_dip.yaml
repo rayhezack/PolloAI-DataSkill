@@ -1,0 +1,29 @@
+id: T-023
+table: mc_prd.ods_pollo_gsc_page_metrics_dip
+domain: MKT
+purpose: GSC 落地页每日表现表，用于分析单个页面、语言目录（路径首段如 /ja/）或页面分类在 Google 搜索结果中的展示、点击、CTR 与平均排名。
+grain: 一行 = data_date × page（PT 自然日 × 完整落地页 URL）
+primary_key: [data_date, page]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date = REPLACE(data_date, '-', '')（PT 自然日）；节点每天回刷近 5 天，近 2~3 天 is_final=0 为临时值（P-55）
+default_filters:
+  - 正式复盘/终值口径建议筛选 is_final = 1；含近 2~3 天时须标注临时值（P-55）
+time_axis: data_date（美国太平洋时间 PT 自然日，yyyy-mm-dd）；和北京时间日度数据并排时后移一天近似对齐（K-126 的 bj_aligned_date，S4）（P-55）
+key_fields:
+  data_date / is_final / site_url / search_type: 同 T-021
+  page: 落地页完整 URL（GSC 原值，可能带  锚点；语言目录取路径首段）
+  clicks: 页面级点击（全部页面合计比 T-021 站点总量高约 1%）；只有展示、没有点击的少量冷门页面不在本表
+  impressions: 页面级展示（同一次搜索出现两个 pollo 页面算 2 次，合计与 T-021 站点总量口径不同，严禁直接比或当全站总量，P-54）
+  ctr / position: 跨行汇总须重算 CTR 与按 impressions 加权排名（P-54）
+not_for:
+  - 严禁把本表 clicks/impressions 全表加总当作全站搜索总量（全站总量用 T-021，P-54）。
+traps: [P-54, P-55]
+producer: MaxCompute mc_prd.ods_pollo_gsc_page_metrics_dip（每日回刷近 5 天）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 11 列完整 Schema 与列注释，确认页面口径展示重复计数与 clicks 约 +1% 差异"
+  - "2026-12-02 复查（营销域重建）：分区 20260101~20261201 共 335 个，线上 11 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"

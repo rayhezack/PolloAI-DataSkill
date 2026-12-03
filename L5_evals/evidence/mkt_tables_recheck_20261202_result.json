@@ -1,0 +1,62 @@
+{
+ "query_id": "MKT-TABLES-RECHECK",
+ "description": "营销域重建：GSC、SEO、Earn、官方社媒、竞品 9 张表的分区范围和线上列数复查",
+ "executed_at": "2026-12-02",
+ "valid_for_current_definition": true,
+ "results": {
+  "ods_pollo_gsc_site_metrics_dip": {
+   "min_p": "20260101",
+   "max_p": "20261201",
+   "n_parts": 335,
+   "n_cols": 10
+  },
+  "ods_pollo_gsc_country_device_metrics_dip": {
+   "min_p": "20260101",
+   "max_p": "20261201",
+   "n_parts": 335,
+   "n_cols": 12
+  },
+  "ods_pollo_gsc_page_metrics_dip": {
+   "min_p": "20260101",
+   "max_p": "20261201",
+   "n_parts": 335,
+   "n_cols": 11
+  },
+  "ods_pollo_gsc_query_page_metrics_dip": {
+   "min_p": "20260101",
+   "max_p": "20261201",
+   "n_parts": 335,
+   "n_cols": 14
+  },
+  "ads_pollo_seo_page_daily_dip": {
+   "min_p": "20260901",
+   "max_p": "20261201",
+   "n_parts": 92,
+   "n_cols": 19
+  },
+  "dwd_pollo_marketing_earn_post_dfp": {
+   "min_p": "20261111",
+   "max_p": "20261201",
+   "n_parts": 21,
+   "n_cols": 33
+  },
+  "ods_pollo_feishu_social_promo_post_dfp": {
+   "min_p": "20261110",
+   "max_p": "20261130",
+   "n_parts": 21,
+   "n_cols": 11
+  },
+  "ods_pollo_feishu_social_account_dfp": {
+   "min_p": "20261111",
+   "max_p": "20261201",
+   "n_parts": 21,
+   "n_cols": 6
+  },
+  "ads_pollo_marketing_competitor_kol_dfp": {
+   "min_p": "20261130",
+   "max_p": "20261201",
+   "n_parts": 2,
+   "n_cols": 35
+  }
+ }
+}

@@ -1,0 +1,370 @@
+{
+ "query_id": "K-132",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "snapshot_date": "20261201"
+ },
+ "valid_for_current_definition": true,
+ "data": [
+  {
+   "group_type": "platform_tier",
+   "platform": "ALL",
+   "group_value": "ALL",
+   "competitor_coop_accounts": 7283,
+   "gap_never_contacted": 6798,
+   "contacted_not_cooperated": 81,
+   "already_cooperated": 404,
+   "mention_only_accounts": 1052
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "INSTAGRAM",
+   "group_value": "ALL",
+   "competitor_coop_accounts": 6704,
+   "gap_never_contacted": 6396,
+   "contacted_not_cooperated": 7,
+   "already_cooperated": 301,
+   "mention_only_accounts": 0
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "INSTAGRAM",
+   "group_value": "KOC",
+   "competitor_coop_accounts": 2610,
+   "gap_never_contacted": 2450,
+   "contacted_not_cooperated": 1,
+   "already_cooperated": 159,
+   "mention_only_accounts": 0
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "INSTAGRAM",
+   "group_value": "长尾",
+   "competitor_coop_accounts": 2152,
+   "gap_never_contacted": 2136,
+   "contacted_not_cooperated": 1,
+   "already_cooperated": 15,
+   "mention_only_accounts": 0
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "INSTAGRAM",
+   "group_value": "KOL",
+   "competitor_coop_accounts": 959,
+   "gap_never_contacted": 856,
+   "contacted_not_cooperated": 4,
+   "already_cooperated": 99,
+   "mention_only_accounts": 0
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "INSTAGRAM",
+   "group_value": "未拉主页",
+   "competitor_coop_accounts": 821,
+   "gap_never_contacted": 792,
+   "contacted_not_cooperated": 1,
+   "already_cooperated": 28,
+   "mention_only_accounts": 0
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "INSTAGRAM",
+   "group_value": "样本不足",
+   "competitor_coop_accounts": 162,
+   "gap_never_contacted": 162,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 0,
+   "mention_only_accounts": 0
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "X",
+   "group_value": "ALL",
+   "competitor_coop_accounts": 579,
+   "gap_never_contacted": 402,
+   "contacted_not_cooperated": 74,
+   "already_cooperated": 103,
+   "mention_only_accounts": 1052
+  },
+  {
+   "group_type": "platform_tier",
+   "platform": "X",
+   "group_value": "待定",
+   "competitor_coop_accounts": 579,
+   "gap_never_contacted": 402,
+   "contacted_not_cooperated": 74,
+   "already_cooperated": 103,
+   "mention_only_accounts": 1052
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Picsart",
+   "competitor_coop_accounts": 1261,
+   "gap_never_contacted": 1243,
+   "contacted_not_cooperated": 2,
+   "already_cooperated": 16,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Dreamina",
+   "competitor_coop_accounts": 1170,
+   "gap_never_contacted": 979,
+   "contacted_not_cooperated": 25,
+   "already_cooperated": 166,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Runway",
+   "competitor_coop_accounts": 733,
+   "gap_never_contacted": 695,
+   "contacted_not_cooperated": 10,
+   "already_cooperated": 28,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Higgsfield",
+   "competitor_coop_accounts": 536,
+   "gap_never_contacted": 505,
+   "contacted_not_cooperated": 6,
+   "already_cooperated": 25,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "CapCut",
+   "competitor_coop_accounts": 482,
+   "gap_never_contacted": 438,
+   "contacted_not_cooperated": 1,
+   "already_cooperated": 43,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "HeyGen",
+   "competitor_coop_accounts": 480,
+   "gap_never_contacted": 458,
+   "contacted_not_cooperated": 2,
+   "already_cooperated": 20,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Captions",
+   "competitor_coop_accounts": 410,
+   "gap_never_contacted": 407,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 3,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "InVideo",
+   "competitor_coop_accounts": 404,
+   "gap_never_contacted": 381,
+   "contacted_not_cooperated": 5,
+   "already_cooperated": 18,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Pippit",
+   "competitor_coop_accounts": 399,
+   "gap_never_contacted": 295,
+   "contacted_not_cooperated": 5,
+   "already_cooperated": 99,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "OpenArt",
+   "competitor_coop_accounts": 393,
+   "gap_never_contacted": 359,
+   "contacted_not_cooperated": 8,
+   "already_cooperated": 26,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Opus Clip",
+   "competitor_coop_accounts": 364,
+   "gap_never_contacted": 334,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 30,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Submagic",
+   "competitor_coop_accounts": 283,
+   "gap_never_contacted": 265,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 18,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "TopView",
+   "competitor_coop_accounts": 277,
+   "gap_never_contacted": 208,
+   "contacted_not_cooperated": 6,
+   "already_cooperated": 63,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Artlist",
+   "competitor_coop_accounts": 184,
+   "gap_never_contacted": 161,
+   "contacted_not_cooperated": 5,
+   "already_cooperated": 18,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Deevid",
+   "competitor_coop_accounts": 149,
+   "gap_never_contacted": 113,
+   "contacted_not_cooperated": 12,
+   "already_cooperated": 24,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Everygen (Viewmax)",
+   "competitor_coop_accounts": 143,
+   "gap_never_contacted": 143,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 0,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "ChatCut",
+   "competitor_coop_accounts": 132,
+   "gap_never_contacted": 128,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 4,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Magnific AI",
+   "competitor_coop_accounts": 115,
+   "gap_never_contacted": 104,
+   "contacted_not_cooperated": 6,
+   "already_cooperated": 5,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "VEED",
+   "competitor_coop_accounts": 111,
+   "gap_never_contacted": 105,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 6,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Vizard",
+   "competitor_coop_accounts": 72,
+   "gap_never_contacted": 66,
+   "contacted_not_cooperated": 1,
+   "already_cooperated": 5,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Descript",
+   "competitor_coop_accounts": 33,
+   "gap_never_contacted": 29,
+   "contacted_not_cooperated": 1,
+   "already_cooperated": 3,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Palmier",
+   "competitor_coop_accounts": 20,
+   "gap_never_contacted": 18,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 2,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Buzzy (buzzy.now)",
+   "competitor_coop_accounts": 14,
+   "gap_never_contacted": 10,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 4,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Narrative",
+   "competitor_coop_accounts": 8,
+   "gap_never_contacted": 8,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 0,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "LoopDesk",
+   "competitor_coop_accounts": 5,
+   "gap_never_contacted": 5,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 0,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Vyra",
+   "competitor_coop_accounts": 2,
+   "gap_never_contacted": 2,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 0,
+   "mention_only_accounts": null
+  },
+  {
+   "group_type": "competitor",
+   "platform": "ALL",
+   "group_value": "Sparki",
+   "competitor_coop_accounts": 2,
+   "gap_never_contacted": 2,
+   "contacted_not_cooperated": 0,
+   "already_cooperated": 0,
+   "mention_only_accounts": null
+  }
+ ]
+}

@@ -7,7 +7,7 @@
     "id": {"type": "string", "pattern": "^T-[0-9]{3}$"},
     "table": {"type": "string", "pattern": "^mc_prd\\.[a-z0-9_]+$"},
     "purpose": {"type": "string"},
-    "domain": {"enum": ["PAY", "CRE", "USR", "AD", "AGT"]},
+    "domain": {"enum": ["PAY", "CRE", "USR", "AD", "AGT", "MKT"]},
     "grain": {"type": "string"},
     "primary_key": {"type": "array", "items": {"type": "string"}},
     "partition": {

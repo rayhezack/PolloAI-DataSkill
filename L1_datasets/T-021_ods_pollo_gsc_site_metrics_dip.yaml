@@ -1,0 +1,33 @@
+id: T-021
+table: mc_prd.ods_pollo_gsc_site_metrics_dip
+domain: MKT
+purpose: Google Search Console（GSC）站点每日总量主表。记录 https://pollo.ai/ 在 Google 网页搜索中的全站展示、点击、CTR 与平均排名，是 GSC 全站总量的唯一权威来源。
+grain: 一行 = 一天（data_date，美国太平洋时间自然日）的站点汇总
+primary_key: [data_date]
+partition:
+  field: p_date
+  suffix: _dip
+  read_rule: p_date = REPLACE(data_date, '-', '')（美国太平洋时间 PT，非 UTC+8！）；节点每天回刷最近 5 天，最近 2~3 天 is_final=0 为临时值（P-55）
+default_filters:
+  - site_url = 'https://pollo.ai/' 且 search_type = 'web'（表内固定范围，不含 www/http 与图片/视频/Discover）
+  - 正式复盘/终值口径建议筛选 is_final = 1；包含近 2~3 天时须标注临时值（P-55）
+time_axis: data_date（美国太平洋时间 PT 自然日，yyyy-mm-dd；与端内 UTC+8 表存在 15~16 小时时差，和北京时间日度数据并排时后移一天近似对齐（K-126 的 bj_aligned_date，S4），P-55）
+key_fields:
+  data_date: 数据日期（PT 自然日，yyyy-mm-dd）
+  site_url / search_type: 固定 https://pollo.ai/（URL 前缀资源，含 /ja/ 等目录，不含 www/http）与 web（网页搜索）
+  is_final: 1=终值 / 0=临时值（近 2~3 天，后续回刷覆盖）
+  clicks: Google 搜索结果点击进入 pollo.ai 的次数（可加）
+  impressions: pollo.ai 链接出现在 Google 搜索结果中的展示次数（可加；≠ 全网搜索量或 Google Trends）
+  ctr: 点击率（0~1 接口原值）；多日汇总须用 SUM(clicks) / NULLIF(SUM(impressions), 0) 重算（P-54）
+  position: 平均排名（1 起，越小越靠前）；多日汇总须按 impressions 加权 SUM(position * impressions) / NULLIF(SUM(impressions), 0)，禁止 AVG（P-54）
+not_for:
+  - 不支持按国家、设备、落地页或搜索词拆分（分国设备用 T-022，落地页用 T-023，搜索词/品牌词用 T-024）。
+  - 不能把 impressions 当作全网绝对搜索量或 Google Trends 指数。
+traps: [P-54, P-55]
+producer: MaxCompute mc_prd.ods_pollo_gsc_site_metrics_dip（每日回刷近 5 天，URL 前缀资源 https://pollo.ai/）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 10 列完整 Schema 与列注释，确认 PT 时区、is_final 临时值与 https://pollo.ai/ 资源范围"
+  - "2026-12-02 复查（营销域重建）：分区 20260101~20261201 共 335 个，线上 10 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"

@@ -1,0 +1,775 @@
+{
+ "query_id": "MKT-CARDS-S6",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "snapshot_date": "20261201"
+ },
+ "valid_for_current_definition": true,
+ "results": {
+  "M-MKT-040": {
+   "sql": "-- 竞品合作红人：is_competitor_coop = 1（合作等级 A～C 或 11-20 人工名单）；按平台拆，最后一行是合计；只被提及的单列\nSELECT COALESCE(creator_platform, '合计') AS platform,\n       COUNT(DISTINCT CASE WHEN is_competitor_coop = 1 THEN creator_account_key END) AS competitor_coop_accounts,\n       COUNT(DISTINCT CASE WHEN is_competitor_coop = 0 THEN creator_account_key END) AS mention_only_accounts\nFROM mc_prd.ads_pollo_marketing_competitor_kol_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照，结果写明快照日\nGROUP BY creator_platform\nGROUPING SETS ((creator_platform), ())\nORDER BY competitor_coop_accounts DESC;\n",
+   "rows": [
+    {
+     "platform": "合计",
+     "competitor_coop_accounts": 7283,
+     "mention_only_accounts": 1052
+    },
+    {
+     "platform": "INSTAGRAM",
+     "competitor_coop_accounts": 6704,
+     "mention_only_accounts": 0
+    },
+    {
+     "platform": "X",
+     "competitor_coop_accounts": 579,
+     "mention_only_accounts": 1052
+    }
+   ]
+  },
+  "M-MKT-041": {
+   "sql": "-- 缺口 = 竞品合作过、我们从没接触过；接触过没合作成、已合作的单列；按平台拆，最后一行是合计\nSELECT COALESCE(creator_platform, '合计') AS platform,\n       COUNT(DISTINCT CASE WHEN is_competitor_coop = 1 AND is_contacted = 0 THEN creator_account_key END) AS gap_never_contacted,\n       COUNT(DISTINCT CASE WHEN is_competitor_coop = 1 AND is_contacted = 1\n                            AND (contact_status IS NULL OR contact_status <> 'COOPERATED') THEN creator_account_key END) AS contacted_not_cooperated,\n       COUNT(DISTINCT CASE WHEN is_competitor_coop = 1 AND contact_status = 'COOPERATED' THEN creator_account_key END) AS already_cooperated\nFROM mc_prd.ads_pollo_marketing_competitor_kol_dfp\nWHERE p_date = '${snapshot_date}'\nGROUP BY creator_platform\nGROUPING SETS ((creator_platform), ())\nORDER BY gap_never_contacted DESC;\n",
+   "rows": [
+    {
+     "platform": "合计",
+     "gap_never_contacted": 6798,
+     "contacted_not_cooperated": 81,
+     "already_cooperated": 404
+    },
+    {
+     "platform": "INSTAGRAM",
+     "gap_never_contacted": 6396,
+     "contacted_not_cooperated": 7,
+     "already_cooperated": 301
+    },
+    {
+     "platform": "X",
+     "gap_never_contacted": 402,
+     "contacted_not_cooperated": 74,
+     "already_cooperated": 103
+    }
+   ]
+  },
+  "M-MKT-045": {
+   "sql": "-- 竞品合作帖子数：按平台，最后一行是合计（按竞品拆用 K-134）\nWITH post AS (   -- 一行是“帖子 × 竞品”，先按帖子去重：同一条帖子合作多家竞品只算一次；指标取同一帖子的最大读数\n    SELECT post_id, MAX(post_platform) AS post_platform,\n           MAX(play_count) AS play_count, MAX(impression_count) AS impression_count,\n           MAX(like_count) AS like_count, MAX(comment_count) AS comment_count,\n           MAX(share_count) AS share_count, MAX(repost_count) AS repost_count, MAX(quote_count) AS quote_count\n    FROM mc_prd.dwd_pollo_marketing_competitor_kol_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND is_competitor_coop = 1                                     -- 竞品合作（A～C 级），只被提及的不算\n      AND TO_CHAR(DATEADD(posted_at_utc, 8, 'hh'), 'yyyy-mm-dd') BETWEEN '${start_date}' AND '${end_date}'   -- 发布日按北京时间\n    GROUP BY post_id\n)\nSELECT COALESCE(post_platform, '合计') AS post_platform, COUNT(*) AS posts\nFROM post GROUP BY post_platform GROUPING SETS ((post_platform), ()) ORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "post_platform": "合计",
+     "posts": 2363
+    },
+    {
+     "post_platform": "INSTAGRAM",
+     "posts": 1661
+    },
+    {
+     "post_platform": "X",
+     "posts": 702
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  },
+  "M-MKT-046": {
+   "sql": "-- 竞品合作帖播放量：只有 Instagram 有播放（play_count），X 没有播放；同时给有播放的帖子数（覆盖率很低）\nWITH post AS (   -- 一行是“帖子 × 竞品”，先按帖子去重：同一条帖子合作多家竞品只算一次；指标取同一帖子的最大读数\n    SELECT post_id, MAX(post_platform) AS post_platform,\n           MAX(play_count) AS play_count, MAX(impression_count) AS impression_count,\n           MAX(like_count) AS like_count, MAX(comment_count) AS comment_count,\n           MAX(share_count) AS share_count, MAX(repost_count) AS repost_count, MAX(quote_count) AS quote_count\n    FROM mc_prd.dwd_pollo_marketing_competitor_kol_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND is_competitor_coop = 1                                     -- 竞品合作（A～C 级），只被提及的不算\n      AND TO_CHAR(DATEADD(posted_at_utc, 8, 'hh'), 'yyyy-mm-dd') BETWEEN '${start_date}' AND '${end_date}'   -- 发布日按北京时间\n    GROUP BY post_id\n)\nSELECT COUNT(*) AS ig_posts, COUNT(play_count) AS ig_posts_with_play, SUM(play_count) AS ig_plays\nFROM post WHERE post_platform = 'INSTAGRAM';\n",
+   "rows": [
+    {
+     "ig_posts": 1661,
+     "ig_posts_with_play": 147,
+     "ig_plays": 551095678
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  },
+  "M-MKT-047": {
+   "sql": "-- 竞品合作帖 X 曝光量：X 的 impression_count 是曝光，不是播放\nWITH post AS (   -- 一行是“帖子 × 竞品”，先按帖子去重：同一条帖子合作多家竞品只算一次；指标取同一帖子的最大读数\n    SELECT post_id, MAX(post_platform) AS post_platform,\n           MAX(play_count) AS play_count, MAX(impression_count) AS impression_count,\n           MAX(like_count) AS like_count, MAX(comment_count) AS comment_count,\n           MAX(share_count) AS share_count, MAX(repost_count) AS repost_count, MAX(quote_count) AS quote_count\n    FROM mc_prd.dwd_pollo_marketing_competitor_kol_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND is_competitor_coop = 1                                     -- 竞品合作（A～C 级），只被提及的不算\n      AND TO_CHAR(DATEADD(posted_at_utc, 8, 'hh'), 'yyyy-mm-dd') BETWEEN '${start_date}' AND '${end_date}'   -- 发布日按北京时间\n    GROUP BY post_id\n)\nSELECT COUNT(*) AS x_posts, COUNT(impression_count) AS x_posts_with_impressions, SUM(impression_count) AS x_impressions\nFROM post WHERE post_platform = 'X';\n",
+   "rows": [
+    {
+     "x_posts": 702,
+     "x_posts_with_impressions": 702,
+     "x_impressions": 7853499
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  },
+  "M-MKT-048": {
+   "sql": "-- 竞品合作帖点赞数：按平台，最后一行是合计；同时给有点赞数的帖子数\nWITH post AS (   -- 一行是“帖子 × 竞品”，先按帖子去重：同一条帖子合作多家竞品只算一次；指标取同一帖子的最大读数\n    SELECT post_id, MAX(post_platform) AS post_platform,\n           MAX(play_count) AS play_count, MAX(impression_count) AS impression_count,\n           MAX(like_count) AS like_count, MAX(comment_count) AS comment_count,\n           MAX(share_count) AS share_count, MAX(repost_count) AS repost_count, MAX(quote_count) AS quote_count\n    FROM mc_prd.dwd_pollo_marketing_competitor_kol_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND is_competitor_coop = 1                                     -- 竞品合作（A～C 级），只被提及的不算\n      AND TO_CHAR(DATEADD(posted_at_utc, 8, 'hh'), 'yyyy-mm-dd') BETWEEN '${start_date}' AND '${end_date}'   -- 发布日按北京时间\n    GROUP BY post_id\n)\nSELECT COALESCE(post_platform, '合计') AS post_platform, COUNT(*) AS posts, COUNT(like_count) AS posts_with_value, SUM(like_count) AS likes\nFROM post GROUP BY post_platform GROUPING SETS ((post_platform), ()) ORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "post_platform": "合计",
+     "posts": 2363,
+     "posts_with_value": 2183,
+     "likes": 31497062
+    },
+    {
+     "post_platform": "INSTAGRAM",
+     "posts": 1661,
+     "posts_with_value": 1481,
+     "likes": 31455866
+    },
+    {
+     "post_platform": "X",
+     "posts": 702,
+     "posts_with_value": 702,
+     "likes": 41196
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  },
+  "M-MKT-049": {
+   "sql": "-- 竞品合作帖评论数：按平台，最后一行是合计；同时给有评论数的帖子数\nWITH post AS (   -- 一行是“帖子 × 竞品”，先按帖子去重：同一条帖子合作多家竞品只算一次；指标取同一帖子的最大读数\n    SELECT post_id, MAX(post_platform) AS post_platform,\n           MAX(play_count) AS play_count, MAX(impression_count) AS impression_count,\n           MAX(like_count) AS like_count, MAX(comment_count) AS comment_count,\n           MAX(share_count) AS share_count, MAX(repost_count) AS repost_count, MAX(quote_count) AS quote_count\n    FROM mc_prd.dwd_pollo_marketing_competitor_kol_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND is_competitor_coop = 1                                     -- 竞品合作（A～C 级），只被提及的不算\n      AND TO_CHAR(DATEADD(posted_at_utc, 8, 'hh'), 'yyyy-mm-dd') BETWEEN '${start_date}' AND '${end_date}'   -- 发布日按北京时间\n    GROUP BY post_id\n)\nSELECT COALESCE(post_platform, '合计') AS post_platform, COUNT(*) AS posts, COUNT(comment_count) AS posts_with_value, SUM(comment_count) AS comments\nFROM post GROUP BY post_platform GROUPING SETS ((post_platform), ()) ORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "post_platform": "合计",
+     "posts": 2363,
+     "posts_with_value": 2183,
+     "comments": 425596
+    },
+    {
+     "post_platform": "INSTAGRAM",
+     "posts": 1661,
+     "posts_with_value": 1481,
+     "comments": 420162
+    },
+    {
+     "post_platform": "X",
+     "posts": 702,
+     "posts_with_value": 702,
+     "comments": 5434
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  },
+  "M-MKT-050": {
+   "sql": "-- 竞品合作帖分享数：Instagram 用分享数 share_count（接口有才有），X 用转推 + 引用；按平台，最后一行是合计\nWITH post AS (   -- 一行是“帖子 × 竞品”，先按帖子去重：同一条帖子合作多家竞品只算一次；指标取同一帖子的最大读数\n    SELECT post_id, MAX(post_platform) AS post_platform,\n           MAX(play_count) AS play_count, MAX(impression_count) AS impression_count,\n           MAX(like_count) AS like_count, MAX(comment_count) AS comment_count,\n           MAX(share_count) AS share_count, MAX(repost_count) AS repost_count, MAX(quote_count) AS quote_count\n    FROM mc_prd.dwd_pollo_marketing_competitor_kol_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND is_competitor_coop = 1                                     -- 竞品合作（A～C 级），只被提及的不算\n      AND TO_CHAR(DATEADD(posted_at_utc, 8, 'hh'), 'yyyy-mm-dd') BETWEEN '${start_date}' AND '${end_date}'   -- 发布日按北京时间\n    GROUP BY post_id\n)\nSELECT COALESCE(post_platform, '合计') AS post_platform, COUNT(*) AS posts,\n       COUNT(CASE WHEN post_platform = 'INSTAGRAM' THEN share_count WHEN post_platform = 'X' THEN COALESCE(repost_count, quote_count) END) AS posts_with_value,\n       SUM(CASE WHEN post_platform = 'INSTAGRAM' THEN share_count ELSE COALESCE(repost_count, 0) + COALESCE(quote_count, 0) END) AS shares\nFROM post GROUP BY post_platform GROUPING SETS ((post_platform), ()) ORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "post_platform": "合计",
+     "posts": 2363,
+     "posts_with_value": 858,
+     "shares": 5027926
+    },
+    {
+     "post_platform": "INSTAGRAM",
+     "posts": 1661,
+     "posts_with_value": 156,
+     "shares": 5020920
+    },
+    {
+     "post_platform": "X",
+     "posts": 702,
+     "posts_with_value": 702,
+     "shares": 7006
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  },
+  "M-MKT-051": {
+   "sql": "-- 竞品合作帖互动率 =（点赞 + 评论 + 分享）÷ 分母 × 100%，两个平台分开报，不合并：\n--   Instagram 分母是播放 play_count（只算有播放的帖子，覆盖率很低）；X 分母是曝光 impression_count；收藏没有数据，按 0\n--   有哪项算哪项，缺的项按 0；先分别求和再相除\nWITH post AS (   -- 一行是“帖子 × 竞品”，先按帖子去重：同一条帖子合作多家竞品只算一次；指标取同一帖子的最大读数\n    SELECT post_id, MAX(post_platform) AS post_platform,\n           MAX(play_count) AS play_count, MAX(impression_count) AS impression_count,\n           MAX(like_count) AS like_count, MAX(comment_count) AS comment_count,\n           MAX(share_count) AS share_count, MAX(repost_count) AS repost_count, MAX(quote_count) AS quote_count\n    FROM mc_prd.dwd_pollo_marketing_competitor_kol_post_dfp\n    WHERE p_date = '${snapshot_date}'                               -- 只读一个快照分区\n      AND is_competitor_coop = 1                                     -- 竞品合作（A～C 级），只被提及的不算\n      AND TO_CHAR(DATEADD(posted_at_utc, 8, 'hh'), 'yyyy-mm-dd') BETWEEN '${start_date}' AND '${end_date}'   -- 发布日按北京时间\n    GROUP BY post_id\n)\nSELECT post_platform,\n       COUNT(*) AS rate_posts,\n       SUM(COALESCE(like_count, 0) + COALESCE(comment_count, 0)\n           + CASE WHEN post_platform = 'INSTAGRAM' THEN COALESCE(share_count, 0) ELSE COALESCE(repost_count, 0) + COALESCE(quote_count, 0) END) AS interactions,\n       SUM(CASE WHEN post_platform = 'INSTAGRAM' THEN play_count ELSE impression_count END) AS denominator,\n       ROUND(SUM(COALESCE(like_count, 0) + COALESCE(comment_count, 0)\n                 + CASE WHEN post_platform = 'INSTAGRAM' THEN COALESCE(share_count, 0) ELSE COALESCE(repost_count, 0) + COALESCE(quote_count, 0) END) * 100.0\n             / NULLIF(SUM(CASE WHEN post_platform = 'INSTAGRAM' THEN play_count ELSE impression_count END), 0), 4) AS engagement_rate_pct\nFROM post\nWHERE (post_platform = 'INSTAGRAM' AND play_count > 0) OR (post_platform = 'X' AND impression_count > 0)\nGROUP BY post_platform ORDER BY post_platform;\n",
+   "rows": [
+    {
+     "post_platform": "INSTAGRAM",
+     "rate_posts": 147,
+     "interactions": 30582821,
+     "denominator": 551095678,
+     "engagement_rate_pct": 5.5495
+    },
+    {
+     "post_platform": "X",
+     "rate_posts": 702,
+     "interactions": 53636,
+     "denominator": 7853499,
+     "engagement_rate_pct": 0.683
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  },
+  "K-134": {
+   "rows": [
+    {
+     "competitor_name": "ALL",
+     "post_platform": "INSTAGRAM",
+     "posts": 1661,
+     "creators": 1057,
+     "posts_with_play": 147,
+     "ig_plays": 551095678,
+     "x_impressions": null,
+     "likes": 31455866,
+     "comments": 420162,
+     "shares": 5020920,
+     "engagement_rate_pct": 5.5495
+    },
+    {
+     "competitor_name": "ALL",
+     "post_platform": "X",
+     "posts": 702,
+     "creators": 469,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 7853499,
+     "likes": 41196,
+     "comments": 5434,
+     "shares": 7006,
+     "engagement_rate_pct": 0.683
+    },
+    {
+     "competitor_name": "Dreamina",
+     "post_platform": "INSTAGRAM",
+     "posts": 294,
+     "creators": 230,
+     "posts_with_play": 70,
+     "ig_plays": 378492021,
+     "x_impressions": null,
+     "likes": 17649213,
+     "comments": 199954,
+     "shares": 3833140,
+     "engagement_rate_pct": 5.3993
+    },
+    {
+     "competitor_name": "Artlist",
+     "post_platform": "INSTAGRAM",
+     "posts": 189,
+     "creators": 109,
+     "posts_with_play": 9,
+     "ig_plays": 7934790,
+     "x_impressions": null,
+     "likes": 562326,
+     "comments": 12635,
+     "shares": 211458,
+     "engagement_rate_pct": 3.2468
+    },
+    {
+     "competitor_name": "HeyGen",
+     "post_platform": "INSTAGRAM",
+     "posts": 189,
+     "creators": 124,
+     "posts_with_play": 5,
+     "ig_plays": 3176924,
+     "x_impressions": null,
+     "likes": 28024,
+     "comments": 6662,
+     "shares": 10438,
+     "engagement_rate_pct": 0.5497
+    },
+    {
+     "competitor_name": "Higgsfield",
+     "post_platform": "INSTAGRAM",
+     "posts": 184,
+     "creators": 137,
+     "posts_with_play": 26,
+     "ig_plays": 127425325,
+     "x_impressions": null,
+     "likes": 8619426,
+     "comments": 134248,
+     "shares": 581078,
+     "engagement_rate_pct": 6.2414
+    },
+    {
+     "competitor_name": "OpenArt",
+     "post_platform": "INSTAGRAM",
+     "posts": 164,
+     "creators": 129,
+     "posts_with_play": 6,
+     "ig_plays": 12244676,
+     "x_impressions": null,
+     "likes": 2852414,
+     "comments": 41502,
+     "shares": 146732,
+     "engagement_rate_pct": 7.1503
+    },
+    {
+     "competitor_name": "InVideo",
+     "post_platform": "INSTAGRAM",
+     "posts": 163,
+     "creators": 64,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": 55230,
+     "comments": 3654,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Runway",
+     "post_platform": "INSTAGRAM",
+     "posts": 161,
+     "creators": 100,
+     "posts_with_play": 5,
+     "ig_plays": 6201058,
+     "x_impressions": null,
+     "likes": 1001332,
+     "comments": 13314,
+     "shares": 125603,
+     "engagement_rate_pct": 7.1351
+    },
+    {
+     "competitor_name": "Magnific AI",
+     "post_platform": "INSTAGRAM",
+     "posts": 119,
+     "creators": 65,
+     "posts_with_play": 4,
+     "ig_plays": 4085790,
+     "x_impressions": null,
+     "likes": 370318,
+     "comments": 3882,
+     "shares": 5362,
+     "engagement_rate_pct": 4.8664
+    },
+    {
+     "competitor_name": "Dreamina",
+     "post_platform": "X",
+     "posts": 110,
+     "creators": 89,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 1919023,
+     "likes": 6599,
+     "comments": 1072,
+     "shares": 1205,
+     "engagement_rate_pct": 0.4625
+    },
+    {
+     "competitor_name": "OpenArt",
+     "post_platform": "X",
+     "posts": 103,
+     "creators": 71,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 186604,
+     "likes": 3972,
+     "comments": 601,
+     "shares": 387,
+     "engagement_rate_pct": 2.658
+    },
+    {
+     "competitor_name": "Picsart",
+     "post_platform": "X",
+     "posts": 101,
+     "creators": 50,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 1803070,
+     "likes": 2715,
+     "comments": 451,
+     "shares": 106,
+     "engagement_rate_pct": 0.1815
+    },
+    {
+     "competitor_name": "Runway",
+     "post_platform": "X",
+     "posts": 99,
+     "creators": 54,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 359056,
+     "likes": 4304,
+     "comments": 645,
+     "shares": 454,
+     "engagement_rate_pct": 1.5048
+    },
+    {
+     "competitor_name": "Magnific AI",
+     "post_platform": "X",
+     "posts": 65,
+     "creators": 38,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 23768,
+     "likes": 469,
+     "comments": 106,
+     "shares": 84,
+     "engagement_rate_pct": 2.7726
+    },
+    {
+     "competitor_name": "CapCut",
+     "post_platform": "INSTAGRAM",
+     "posts": 62,
+     "creators": 51,
+     "posts_with_play": 15,
+     "ig_plays": 10250319,
+     "x_impressions": null,
+     "likes": 183653,
+     "comments": 2378,
+     "shares": 88102,
+     "engagement_rate_pct": 2.5074
+    },
+    {
+     "competitor_name": "TopView",
+     "post_platform": "X",
+     "posts": 60,
+     "creators": 50,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 349973,
+     "likes": 3820,
+     "comments": 775,
+     "shares": 586,
+     "engagement_rate_pct": 1.4804
+    },
+    {
+     "competitor_name": "Opus Clip",
+     "post_platform": "INSTAGRAM",
+     "posts": 57,
+     "creators": 45,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": 5770,
+     "comments": 999,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Higgsfield",
+     "post_platform": "X",
+     "posts": 46,
+     "creators": 31,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 102694,
+     "likes": 923,
+     "comments": 157,
+     "shares": 185,
+     "engagement_rate_pct": 1.2318
+    },
+    {
+     "competitor_name": "LoopDesk",
+     "post_platform": "INSTAGRAM",
+     "posts": 41,
+     "creators": 3,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": 5222,
+     "comments": 17,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Pippit",
+     "post_platform": "INSTAGRAM",
+     "posts": 25,
+     "creators": 17,
+     "posts_with_play": 2,
+     "ig_plays": 522996,
+     "x_impressions": null,
+     "likes": 310902,
+     "comments": 17086,
+     "shares": 1944,
+     "engagement_rate_pct": 4.9381
+    },
+    {
+     "competitor_name": "CapCut",
+     "post_platform": "X",
+     "posts": 24,
+     "creators": 19,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 16488,
+     "likes": 400,
+     "comments": 70,
+     "shares": 94,
+     "engagement_rate_pct": 3.4207
+    },
+    {
+     "competitor_name": "HeyGen",
+     "post_platform": "X",
+     "posts": 23,
+     "creators": 21,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 146257,
+     "likes": 930,
+     "comments": 354,
+     "shares": 196,
+     "engagement_rate_pct": 1.0119
+    },
+    {
+     "competitor_name": "ChatCut",
+     "post_platform": "INSTAGRAM",
+     "posts": 22,
+     "creators": 11,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": 205,
+     "comments": 239,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Artlist",
+     "post_platform": "X",
+     "posts": 22,
+     "creators": 20,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 1679565,
+     "likes": 13646,
+     "comments": 675,
+     "shares": 1747,
+     "engagement_rate_pct": 0.9567
+    },
+    {
+     "competitor_name": "InVideo",
+     "post_platform": "X",
+     "posts": 21,
+     "creators": 13,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 176012,
+     "likes": 338,
+     "comments": 92,
+     "shares": 54,
+     "engagement_rate_pct": 0.275
+    },
+    {
+     "competitor_name": "TopView",
+     "post_platform": "INSTAGRAM",
+     "posts": 20,
+     "creators": 18,
+     "posts_with_play": 7,
+     "ig_plays": 1869401,
+     "x_impressions": null,
+     "likes": 46020,
+     "comments": 1645,
+     "shares": 12854,
+     "engagement_rate_pct": 3.2373
+    },
+    {
+     "competitor_name": "Deevid",
+     "post_platform": "X",
+     "posts": 20,
+     "creators": 20,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 550896,
+     "likes": 1902,
+     "comments": 290,
+     "shares": 1671,
+     "engagement_rate_pct": 0.7012
+    },
+    {
+     "competitor_name": "Vizard",
+     "post_platform": "INSTAGRAM",
+     "posts": 16,
+     "creators": 7,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Deevid",
+     "post_platform": "INSTAGRAM",
+     "posts": 15,
+     "creators": 8,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": 18240,
+     "comments": 770,
+     "shares": 3,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Buzzy (buzzy.now)",
+     "post_platform": "INSTAGRAM",
+     "posts": 14,
+     "creators": 2,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Submagic",
+     "post_platform": "INSTAGRAM",
+     "posts": 12,
+     "creators": 12,
+     "posts_with_play": 1,
+     "ig_plays": 9241,
+     "x_impressions": null,
+     "likes": 1171,
+     "comments": 393,
+     "shares": 43,
+     "engagement_rate_pct": 2.965
+    },
+    {
+     "competitor_name": "VEED",
+     "post_platform": "X",
+     "posts": 8,
+     "creators": 8,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 50737,
+     "likes": 142,
+     "comments": 22,
+     "shares": 17,
+     "engagement_rate_pct": 0.3567
+    },
+    {
+     "competitor_name": "Opus Clip",
+     "post_platform": "X",
+     "posts": 7,
+     "creators": 7,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 6483,
+     "likes": 30,
+     "comments": 9,
+     "shares": 5,
+     "engagement_rate_pct": 0.6787
+    },
+    {
+     "competitor_name": "Pippit",
+     "post_platform": "X",
+     "posts": 6,
+     "creators": 5,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 452528,
+     "likes": 687,
+     "comments": 111,
+     "shares": 186,
+     "engagement_rate_pct": 0.2174
+    },
+    {
+     "competitor_name": "Palmier",
+     "post_platform": "INSTAGRAM",
+     "posts": 5,
+     "creators": 2,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": 9,
+     "comments": 3,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "ChatCut",
+     "post_platform": "X",
+     "posts": 4,
+     "creators": 4,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 16132,
+     "likes": 155,
+     "comments": 33,
+     "shares": 35,
+     "engagement_rate_pct": 1.3823
+    },
+    {
+     "competitor_name": "Everygen (Viewmax)",
+     "post_platform": "X",
+     "posts": 4,
+     "creators": 1,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 512,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "engagement_rate_pct": 0.1953
+    },
+    {
+     "competitor_name": "Descript",
+     "post_platform": "INSTAGRAM",
+     "posts": 3,
+     "creators": 2,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "Descript",
+     "post_platform": "X",
+     "posts": 3,
+     "creators": 2,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 5142,
+     "likes": 31,
+     "comments": 6,
+     "shares": 3,
+     "engagement_rate_pct": 0.7779
+    },
+    {
+     "competitor_name": "Captions",
+     "post_platform": "INSTAGRAM",
+     "posts": 3,
+     "creators": 3,
+     "posts_with_play": 1,
+     "ig_plays": 718598,
+     "x_impressions": null,
+     "likes": 71310,
+     "comments": 545,
+     "shares": 15611,
+     "engagement_rate_pct": 12.1718
+    },
+    {
+     "competitor_name": "Vyra",
+     "post_platform": "INSTAGRAM",
+     "posts": 2,
+     "creators": 1,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "VEED",
+     "post_platform": "INSTAGRAM",
+     "posts": 2,
+     "creators": 2,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "engagement_rate_pct": null
+    },
+    {
+     "competitor_name": "LoopDesk",
+     "post_platform": "X",
+     "posts": 2,
+     "creators": 2,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 166,
+     "likes": 4,
+     "comments": 0,
+     "shares": 2,
+     "engagement_rate_pct": 3.6145
+    },
+    {
+     "competitor_name": "Palmier",
+     "post_platform": "X",
+     "posts": 1,
+     "creators": 1,
+     "posts_with_play": 0,
+     "ig_plays": null,
+     "x_impressions": 13901,
+     "likes": 246,
+     "comments": 14,
+     "shares": 17,
+     "engagement_rate_pct": 1.9927
+    }
+   ],
+   "note": "快照 20261202、发布日 2026-11"
+  }
+ }
+}

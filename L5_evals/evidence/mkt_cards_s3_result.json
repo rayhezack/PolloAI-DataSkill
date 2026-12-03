@@ -1,0 +1,443 @@
+{
+ "query_id": "MKT-CARDS-S3",
+ "description": "营销域指标卡全览 S3 部分：8 张卡附带 SQL 的生产实跑",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "snapshot_date": "20261201",
+  "start_date": "2026-11-01",
+  "end_date": "2026-11-30",
+  "M-MKT-006": "start_date 2026-11-17, end_date 2026-11-23"
+ },
+ "valid_for_current_definition": true,
+ "results": {
+  "M-MKT-001": {
+   "sql": "-- 有效内容（已上线、非重复录入），按上线日、业务线；最后一行是合计\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_post_id) AS posts\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照分区\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "posts": "1708"
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "posts": "931"
+    },
+    {
+     "kol_line": "X",
+     "posts": "417"
+    },
+    {
+     "kol_line": "JAPAN",
+     "posts": "270"
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "posts": "90"
+    }
+   ]
+  },
+  "M-MKT-002": {
+   "sql": "-- 有效内容里的去重红人账号（平台码:账号），按业务线；合计行跨业务线去重，不等于各线相加\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_account_key) AS kol_accounts\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND kol_account_key IS NOT NULL\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY kol_accounts DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "kol_accounts": "977"
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "kol_accounts": "553"
+    },
+    {
+     "kol_line": "X",
+     "kol_accounts": "206"
+    },
+    {
+     "kol_line": "JAPAN",
+     "kol_accounts": "141"
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "kol_accounts": "77"
+    }
+   ]
+  },
+  "M-MKT-003": {
+   "sql": "-- 花费下限 = 已发布 + 排期中（还没发布）的已填花费；已发布按上线日，排期中的按计划上线日，没有计划上线日的按快照日归属\n-- 同时给已发布部分的有花费条数和填写率；按业务线，最后一行是合计\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT CASE WHEN is_launched = 1 THEN kol_post_id END) AS published_posts,\n       COUNT(DISTINCT CASE WHEN is_launched = 1 AND cost_usd IS NOT NULL THEN kol_post_id END) AS published_has_cost_posts,\n       ROUND(COUNT(DISTINCT CASE WHEN is_launched = 1 AND cost_usd IS NOT NULL THEN kol_post_id END)\n             / NULLIF(COUNT(DISTINCT CASE WHEN is_launched = 1 THEN kol_post_id END), 0), 4) AS published_cost_fill_rate,\n       ROUND(SUM(CASE WHEN is_launched = 1 THEN cost_usd END), 2) AS published_cost_usd,\n       ROUND(SUM(CASE WHEN is_launched = 0 THEN cost_usd END), 2) AS scheduled_cost_usd,\n       ROUND(SUM(cost_usd), 2) AS cost_usd_lower_bound\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照分区\n  AND is_dup_entry = 0\n  AND (   (is_launched = 1 AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}')\n       OR (is_launched = 0 AND COALESCE(CAST(published_date AS STRING), TO_CHAR(TO_DATE('${snapshot_date}', 'yyyymmdd'), 'yyyy-mm-dd'))\n                               BETWEEN '${start_date}' AND '${end_date}'))\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY cost_usd_lower_bound DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "published_posts": 1708,
+     "published_has_cost_posts": 1094,
+     "published_cost_fill_rate": 0.6405,
+     "published_cost_usd": 210338.08,
+     "scheduled_cost_usd": 395,
+     "cost_usd_lower_bound": 210733.08
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "published_posts": 931,
+     "published_has_cost_posts": 355,
+     "published_cost_fill_rate": 0.3813,
+     "published_cost_usd": 105744.1,
+     "scheduled_cost_usd": null,
+     "cost_usd_lower_bound": 105744.1
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "published_posts": 90,
+     "published_has_cost_posts": 90,
+     "published_cost_fill_rate": 1.0,
+     "published_cost_usd": 61062,
+     "scheduled_cost_usd": null,
+     "cost_usd_lower_bound": 61062
+    },
+    {
+     "kol_line": "X",
+     "published_posts": 417,
+     "published_has_cost_posts": 417,
+     "published_cost_fill_rate": 1.0,
+     "published_cost_usd": 26039,
+     "scheduled_cost_usd": 395,
+     "cost_usd_lower_bound": 26434
+    },
+    {
+     "kol_line": "JAPAN",
+     "published_posts": 270,
+     "published_has_cost_posts": 232,
+     "published_cost_fill_rate": 0.8593,
+     "published_cost_usd": 17492.98,
+     "scheduled_cost_usd": null,
+     "cost_usd_lower_bound": 17492.98
+    }
+   ]
+  },
+  "M-MKT-004": {
+   "sql": "-- 累计观看（截至各自观看截至日），同时给有观看条数和截至日范围\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_post_id) AS posts,\n       COUNT(DISTINCT CASE WHEN view_count IS NOT NULL THEN kol_post_id END) AS has_view_posts,\n       SUM(view_count) AS total_views,\n       MIN(CAST(view_asof_date AS STRING)) AS asof_min,\n       MAX(CAST(view_asof_date AS STRING)) AS asof_max\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY total_views DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "posts": "1708",
+     "has_view_posts": "1596",
+     "total_views": "91742435",
+     "asof_min": "2026-11-05",
+     "asof_max": "2026-12-01"
+    },
+    {
+     "kol_line": "X",
+     "posts": "417",
+     "has_view_posts": "411",
+     "total_views": "47914555",
+     "asof_min": "",
+     "asof_max": ""
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "posts": "931",
+     "has_view_posts": "841",
+     "total_views": "36337490",
+     "asof_min": "2026-11-05",
+     "asof_max": "2026-12-01"
+    },
+    {
+     "kol_line": "JAPAN",
+     "posts": "270",
+     "has_view_posts": "254",
+     "total_views": "5153493",
+     "asof_min": "",
+     "asof_max": ""
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "posts": "90",
+     "has_view_posts": "90",
+     "total_views": "2336897",
+     "asof_min": "2026-12-01",
+     "asof_max": "2026-12-01"
+    }
+   ]
+  },
+  "M-MKT-005": {
+   "sql": "-- 只用花费和观看都有、观看 > 0 的内容，先分别求和再相除 ×1000\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_post_id) AS cpm_posts,\n       ROUND(SUM(cost_usd), 2) AS cpm_cost_usd,\n       SUM(view_count) AS cpm_views,\n       ROUND(SUM(cost_usd) * 1000.0 / NULLIF(SUM(view_count), 0), 4) AS kol_cpm_usd\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\n  AND cost_usd IS NOT NULL AND view_count > 0\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY cpm_views DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "cpm_posts": "1066",
+     "cpm_cost_usd": "207896.08",
+     "cpm_views": "87292049",
+     "kol_cpm_usd": "2.3816"
+    },
+    {
+     "kol_line": "X",
+     "cpm_posts": "411",
+     "cpm_cost_usd": "25773",
+     "cpm_views": "47914555",
+     "kol_cpm_usd": "0.5379"
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "cpm_posts": "340",
+     "cpm_cost_usd": "104019.1",
+     "cpm_views": "31977355",
+     "kol_cpm_usd": "3.2529"
+    },
+    {
+     "kol_line": "JAPAN",
+     "cpm_posts": "225",
+     "cpm_cost_usd": "17041.98",
+     "cpm_views": "5063242",
+     "kol_cpm_usd": "3.3658"
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "cpm_posts": "90",
+     "cpm_cost_usd": "61062",
+     "cpm_views": "2336897",
+     "kol_cpm_usd": "26.1295"
+    }
+   ]
+  },
+  "M-MKT-006": {
+   "sql": "-- 上线后第 7 天的累计观看；第 7 天的行在分区 p_date = 上线日 + 7 天；没有第 7 天记录的单列\nWITH posts AS (     -- 窗口内上线、在逐日观看表有任意一天记录的内容\n    SELECT kol_post_id, MAX(kol_line) AS kol_line\n    FROM mc_prd.dwd_pollo_marketing_kol_post_view_daily_dip\n    WHERE p_date BETWEEN REPLACE('${start_date}', '-', '')\n                     AND TO_CHAR(DATEADD(TO_DATE('${end_date}', 'yyyy-mm-dd'), 7, 'dd'), 'yyyymmdd')\n      AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\n      AND days_after_launch BETWEEN 0 AND 7\n    GROUP BY kol_post_id\n),\nd7 AS (             -- 第 7 天读到的累计观看\n    SELECT kol_post_id, view_count AS d7_views\n    FROM mc_prd.dwd_pollo_marketing_kol_post_view_daily_dip\n    WHERE p_date BETWEEN TO_CHAR(DATEADD(TO_DATE('${start_date}', 'yyyy-mm-dd'), 7, 'dd'), 'yyyymmdd')\n                     AND TO_CHAR(DATEADD(TO_DATE('${end_date}', 'yyyy-mm-dd'), 7, 'dd'), 'yyyymmdd')\n      AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\n      AND days_after_launch = 7\n)\nSELECT COALESCE(p.kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT p.kol_post_id) AS posts,\n       COUNT(DISTINCT CASE WHEN d.d7_views IS NOT NULL THEN p.kol_post_id END) AS posts_with_d7_views,\n       COUNT(DISTINCT CASE WHEN d.d7_views IS NULL THEN p.kol_post_id END) AS posts_without_d7_views,\n       SUM(d.d7_views) AS d7_cumulative_views\nFROM posts p\nLEFT JOIN d7 d ON p.kol_post_id = d.kol_post_id\nGROUP BY p.kol_line\nGROUPING SETS ((p.kol_line), ())\nORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "posts": "404",
+     "posts_with_d7_views": "348",
+     "posts_without_d7_views": "56",
+     "d7_cumulative_views": "22498757"
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "posts": "250",
+     "posts_with_d7_views": "229",
+     "posts_without_d7_views": "21",
+     "d7_cumulative_views": "9033735"
+    },
+    {
+     "kol_line": "X",
+     "posts": "132",
+     "posts_with_d7_views": "97",
+     "posts_without_d7_views": "35",
+     "d7_cumulative_views": "13127428"
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "posts": "22",
+     "posts_with_d7_views": "22",
+     "posts_without_d7_views": "0",
+     "d7_cumulative_views": "337594"
+    }
+   ]
+  },
+  "M-MKT-007": {
+   "sql": "-- 账号库全部账号（含 KOC、社媒运营、广告组），截至快照日；另给只看 KOL 业务线的数\nSELECT COUNT(DISTINCT kol_account_key) AS contacted_accounts,\n       COUNT(DISTINCT CASE WHEN business_lines RLIKE '(^|,)(X|JAPAN|LONG_VIDEO|SHORT_VIDEO)(,|$)' THEN kol_account_key END) AS contacted_accounts_kol_lines\nFROM mc_prd.dim_pollo_marketing_kol_account_dfp\nWHERE p_date = '${snapshot_date}';\n",
+   "rows": [
+    {
+     "contacted_accounts": "15169",
+     "contacted_accounts_kol_lines": "14465"
+    }
+   ]
+  },
+  "M-MKT-008": {
+   "sql": "-- 账号库里有已上线合作记录的账号，截至快照日；另给只看 KOL 业务线的数\nSELECT COUNT(DISTINCT kol_account_key) AS cooperated_accounts,\n       COUNT(DISTINCT CASE WHEN business_lines RLIKE '(^|,)(X|JAPAN|LONG_VIDEO|SHORT_VIDEO)(,|$)' THEN kol_account_key END) AS cooperated_accounts_kol_lines\nFROM mc_prd.dim_pollo_marketing_kol_account_dfp\nWHERE p_date = '${snapshot_date}'\n  AND cooperation_cnt > 0;\n",
+   "rows": [
+    {
+     "cooperated_accounts": "11382",
+     "cooperated_accounts_kol_lines": "10678"
+    }
+   ]
+  },
+  "M-MKT-009": {
+   "sql": "-- 只统计短视频（其他业务线没有点赞数据），同时给有点赞的条数；按负责组拆，最后一行是合计\nSELECT COALESCE(owner_group, '合计') AS owner_group,\n       COUNT(DISTINCT kol_post_id) AS posts,\n       COUNT(DISTINCT CASE WHEN like_count IS NOT NULL THEN kol_post_id END) AS has_like_posts,\n       SUM(like_count) AS likes\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND kol_line = 'SHORT_VIDEO'\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY owner_group\nGROUPING SETS ((owner_group), ())\nORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "owner_group": "合计",
+     "posts": "931",
+     "has_like_posts": "841",
+     "likes": "991598"
+    },
+    {
+     "owner_group": "英语组",
+     "posts": "480",
+     "has_like_posts": "441",
+     "likes": "154290"
+    },
+    {
+     "owner_group": "多语言组",
+     "posts": "451",
+     "has_like_posts": "400",
+     "likes": "837308"
+    }
+   ]
+  },
+  "M-MKT-013": {
+   "sql": "-- 只用有点赞、观看大于 0 的短视频内容，先分别求和点赞与观看，再相除；按负责组拆，最后一行是合计\nSELECT COALESCE(owner_group, '合计') AS owner_group,\n       COUNT(DISTINCT kol_post_id) AS rate_posts,\n       SUM(like_count) AS likes,\n       SUM(view_count) AS views,\n       ROUND(SUM(like_count) / NULLIF(SUM(view_count), 0), 6) AS like_rate\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND kol_line = 'SHORT_VIDEO'\n  AND like_count IS NOT NULL AND view_count > 0\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY owner_group\nGROUPING SETS ((owner_group), ())\nORDER BY views DESC;\n",
+   "rows": [
+    {
+     "owner_group": "合计",
+     "rate_posts": 801,
+     "likes": 991486,
+     "views": 36288538,
+     "like_rate": 0.027322
+    },
+    {
+     "owner_group": "英语组",
+     "rate_posts": 416,
+     "likes": 154212,
+     "views": 20017514,
+     "like_rate": 0.007704
+    },
+    {
+     "owner_group": "多语言组",
+     "rate_posts": 385,
+     "likes": 837274,
+     "views": 16271024,
+     "like_rate": 0.051458
+    }
+   ]
+  },
+  "M-MKT-014": {
+   "sql": "-- 互动 = 点赞 + 评论 + 分享（转发）+ 收藏（表里暂无收藏字段，按 0）；缺的项按 0 计\n-- 只算至少有一项互动数据、且观看大于 0 的内容，先分别求和再相除；同时给各项有数的条数，回答时列明哪几项没算进去\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_post_id) AS eng_posts,\n       COUNT(DISTINCT CASE WHEN like_count IS NOT NULL THEN kol_post_id END) AS has_like_posts,\n       COUNT(DISTINCT CASE WHEN comment_count IS NOT NULL THEN kol_post_id END) AS has_comment_posts,\n       COUNT(DISTINCT CASE WHEN repost_count IS NOT NULL THEN kol_post_id END) AS has_share_posts,\n       SUM(COALESCE(like_count, 0) + COALESCE(comment_count, 0) + COALESCE(repost_count, 0)) AS interactions,\n       SUM(view_count) AS views,\n       ROUND(SUM(COALESCE(like_count, 0) + COALESCE(comment_count, 0) + COALESCE(repost_count, 0)) * 100.0\n             / NULLIF(SUM(view_count), 0), 4) AS engagement_rate_pct\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND view_count > 0\n  AND (like_count IS NOT NULL OR comment_count IS NOT NULL OR repost_count IS NOT NULL)\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY views DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "eng_posts": 801,
+     "has_like_posts": 801,
+     "has_comment_posts": 0,
+     "has_share_posts": 0,
+     "interactions": 991486,
+     "views": 36288538,
+     "engagement_rate_pct": 2.7322
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "eng_posts": 801,
+     "has_like_posts": 801,
+     "has_comment_posts": 0,
+     "has_share_posts": 0,
+     "interactions": 991486,
+     "views": 36288538,
+     "engagement_rate_pct": 2.7322
+    }
+   ]
+  },
+  "M-MKT-015": {
+   "sql": "-- 有效内容的累计评论数（截至观看截至日）；同时给有评论数的条数，没有数时不填 0\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_post_id) AS posts,\n       COUNT(DISTINCT CASE WHEN comment_count IS NOT NULL THEN kol_post_id END) AS has_comment_posts,\n       SUM(comment_count) AS comments\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "posts": 1708,
+     "has_comment_posts": 0,
+     "comments": null
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "posts": 931,
+     "has_comment_posts": 0,
+     "comments": null
+    },
+    {
+     "kol_line": "X",
+     "posts": 417,
+     "has_comment_posts": 0,
+     "comments": null
+    },
+    {
+     "kol_line": "JAPAN",
+     "posts": 270,
+     "has_comment_posts": 0,
+     "comments": null
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "posts": 90,
+     "has_comment_posts": 0,
+     "comments": null
+    }
+   ]
+  },
+  "M-MKT-016": {
+   "sql": "-- 有效内容的累计分享（转发）数（截至观看截至日）；同时给有分享数的条数，没有数时不填 0\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_post_id) AS posts,\n       COUNT(DISTINCT CASE WHEN repost_count IS NOT NULL THEN kol_post_id END) AS has_share_posts,\n       SUM(repost_count) AS shares\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'\n  AND is_launched = 1 AND is_dup_entry = 0\n  AND CAST(published_date AS STRING) BETWEEN '${start_date}' AND '${end_date}'\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY posts DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "posts": 1708,
+     "has_share_posts": 0,
+     "shares": null
+    },
+    {
+     "kol_line": "SHORT_VIDEO",
+     "posts": 931,
+     "has_share_posts": 0,
+     "shares": null
+    },
+    {
+     "kol_line": "X",
+     "posts": 417,
+     "has_share_posts": 0,
+     "shares": null
+    },
+    {
+     "kol_line": "JAPAN",
+     "posts": 270,
+     "has_share_posts": 0,
+     "shares": null
+    },
+    {
+     "kol_line": "LONG_VIDEO",
+     "posts": 90,
+     "has_share_posts": 0,
+     "shares": null
+    }
+   ]
+  },
+  "M-MKT-042": {
+   "sql": "-- 排期中的合作内容：已登记、还没上线（is_launched = 0），去掉重复录入；截至快照日，按业务线，最后一行是合计\n-- 只有 X 组、日本营销部的飞书表登记排期；短视频、长视频的数据源只收已发布内容，没有排期数据\nSELECT COALESCE(kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT kol_post_id) AS scheduled_posts,\n       COUNT(DISTINCT CASE WHEN published_date IS NOT NULL THEN kol_post_id END) AS with_planned_date,\n       COUNT(DISTINCT CASE WHEN cost_usd IS NOT NULL THEN kol_post_id END) AS with_cost,\n       ROUND(SUM(cost_usd), 2) AS cost_usd_lower_bound\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp\nWHERE p_date = '${snapshot_date}'                                   -- 只读一个快照分区，结果写明快照日\n  AND is_launched = 0 AND is_dup_entry = 0\nGROUP BY kol_line\nGROUPING SETS ((kol_line), ())\nORDER BY scheduled_posts DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "scheduled_posts": 55,
+     "with_planned_date": 6,
+     "with_cost": 50,
+     "cost_usd_lower_bound": 3498
+    },
+    {
+     "kol_line": "X",
+     "scheduled_posts": 54,
+     "with_planned_date": 6,
+     "with_cost": 50,
+     "cost_usd_lower_bound": 3498
+    },
+    {
+     "kol_line": "JAPAN",
+     "scheduled_posts": 1,
+     "with_planned_date": 0,
+     "with_cost": 0,
+     "cost_usd_lower_bound": null
+    }
+   ]
+  },
+  "M-MKT-043": {
+   "sql": "-- 排期中的合作账号：有排期内容的去重红人账号（平台码:账号），截至快照日；\n-- 另给其中“从没发布过任何内容”的账号数（新合作），和没有账号键的排期内容条数\n-- 和发布 KOL 账号数有重合（同一红人前一条已发、下一条在排期），两个数不能相加\nWITH published AS (   -- 截至快照日发布过内容的账号\n    SELECT DISTINCT kol_account_key\n    FROM mc_prd.dwd_pollo_marketing_kol_post_dfp\n    WHERE p_date = '${snapshot_date}' AND is_launched = 1 AND is_dup_entry = 0 AND kol_account_key IS NOT NULL\n)\nSELECT COALESCE(s.kol_line, '合计') AS kol_line,\n       COUNT(DISTINCT s.kol_account_key) AS scheduled_kol_accounts,\n       COUNT(DISTINCT CASE WHEN s.kol_account_key IS NOT NULL AND p.kol_account_key IS NULL THEN s.kol_account_key END) AS never_published_accounts,\n       COUNT(DISTINCT CASE WHEN s.kol_account_key IS NULL THEN s.kol_post_id END) AS posts_without_account\nFROM mc_prd.dwd_pollo_marketing_kol_post_dfp s\nLEFT JOIN published p ON s.kol_account_key = p.kol_account_key\nWHERE s.p_date = '${snapshot_date}'\n  AND s.is_launched = 0 AND s.is_dup_entry = 0\nGROUP BY s.kol_line\nGROUPING SETS ((s.kol_line), ())\nORDER BY scheduled_kol_accounts DESC;\n",
+   "rows": [
+    {
+     "kol_line": "合计",
+     "scheduled_kol_accounts": "28",
+     "never_published_accounts": "12",
+     "posts_without_account": "25"
+    },
+    {
+     "kol_line": "X",
+     "scheduled_kol_accounts": "28",
+     "never_published_accounts": "12",
+     "posts_without_account": "24"
+    },
+    {
+     "kol_line": "JAPAN",
+     "scheduled_kol_accounts": "0",
+     "never_published_accounts": "0",
+     "posts_without_account": "1"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "query_id": "K-124",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "snapshot_date": "20261201"
+ },
+ "valid_for_current_definition": true,
+ "note": "TOTAL 15,169 / 11,382 与 M-MKT-007/008 一致；SCOPE 三组相加等于 TOTAL。",
+ "data": [
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "X",
+   "contacted_accounts": 4699,
+   "cooperated_accounts": 1233
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "TIKTOK",
+   "contacted_accounts": 3845,
+   "cooperated_accounts": 3802
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "INSTAGRAM",
+   "contacted_accounts": 3637,
+   "cooperated_accounts": 3438
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "YOUTUBE",
+   "contacted_accounts": 2287,
+   "cooperated_accounts": 2247
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "FACEBOOK",
+   "contacted_accounts": 605,
+   "cooperated_accounts": 601
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "THREADS",
+   "contacted_accounts": 48,
+   "cooperated_accounts": 22
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "NAVER_BLOG",
+   "contacted_accounts": 35,
+   "cooperated_accounts": 26
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "LINKEDIN",
+   "contacted_accounts": 4,
+   "cooperated_accounts": 4
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "OTHER",
+   "contacted_accounts": 4,
+   "cooperated_accounts": 4
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "MEDIUM",
+   "contacted_accounts": 3,
+   "cooperated_accounts": 3
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "PINTEREST",
+   "contacted_accounts": 1,
+   "cooperated_accounts": 1
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "PLATFORM",
+   "group_value": "SUBSTACK",
+   "contacted_accounts": 1,
+   "cooperated_accounts": 1
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "SCOPE",
+   "group_value": "HAS_KOL_LINE",
+   "contacted_accounts": 14465,
+   "cooperated_accounts": 10678
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "SCOPE",
+   "group_value": "OTHER_ONLY",
+   "contacted_accounts": 408,
+   "cooperated_accounts": 408
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "SCOPE",
+   "group_value": "KOC_ONLY",
+   "contacted_accounts": 296,
+   "cooperated_accounts": 296
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "COOPERATED",
+   "contacted_accounts": 11708,
+   "cooperated_accounts": 11382
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "CONTACTED",
+   "contacted_accounts": 2737,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "NEGOTIATING",
+   "contacted_accounts": 253,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "<NULL>",
+   "contacted_accounts": 179,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "TO_CONTACT",
+   "contacted_accounts": 124,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "NOT_CONSIDERED",
+   "contacted_accounts": 99,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "REJECTED",
+   "contacted_accounts": 39,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "UNREACHABLE",
+   "contacted_accounts": 23,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "STATUS",
+   "group_value": "CANCELLED",
+   "contacted_accounts": 7,
+   "cooperated_accounts": 0
+  },
+  {
+   "snapshot_date": 20261201,
+   "group_type": "TOTAL",
+   "group_value": "ALL",
+   "contacted_accounts": 15169,
+   "cooperated_accounts": 11382
+  }
+ ]
+}

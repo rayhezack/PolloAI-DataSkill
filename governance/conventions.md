@@ -15,7 +15,7 @@
 |---|---|---|---|
 | `T-nnn` | 表卡 | T-001 | `L1_datasets/T-001_<表名>.yaml` |
 | `D-nnn` | 维度 | D-001 | `L2_dimensions.yaml` |
-| `M-<域>-nnn` | 指标，域 ∈ PAY / CRE / USR / AD / AGT | M-PAY-001 | `L2_metrics/<域>.yaml` |
+| `M-<域>-nnn` | 指标，域 ∈ PAY / CRE / USR / AD / AGT / MKT | M-PAY-001 | `L2_metrics/<域>.yaml` |
 | `G-nn` / `P-nn` | 基线 / 陷阱，沿用 v1 编号续排 | P-19 | `L3_rules.md` |
 | `K-nnn` | SQL 模板，本库从 K-101 起编号；v1 的 K-0xx 未收录，规则中出现时仅作历史出处 | K-107 | `L4_verified_queries/K-107.sql` |
 

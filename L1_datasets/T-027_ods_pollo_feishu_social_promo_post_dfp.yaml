@@ -1,0 +1,33 @@
+id: T-027
+table: mc_prd.ods_pollo_feishu_social_promo_post_dfp
+domain: MKT
+purpose: 营销部官方社媒账号推广帖子上线记录全量快照（源为飞书多维表格「社媒推广上线记录」）。记录英语/法/德/葡/西/日/韩官媒与 creator 号的发帖链接、上线时间、推广项目与播放量，当前暂无下游 DWD，本表即直接取数口。
+grain: 一行 = 一条帖子记录（主键 bitable_record_id）；同一内容发多平台时子记录通过 parent_bitable_record_id 指向父记录
+primary_key: [bitable_record_id]
+partition:
+  field: p_date
+  suffix: _dfp
+  read_rule: 每天 00:30 同步，⚠️ 最新分区是前天 T-2（p_date = TO_CHAR(DATEADD(GETDATE(), -2, 'dd'), 'yyyymmdd')），不是昨天！只取最新单个分区，禁止跨分区 SUM/COUNT（P-57）；分区 D 里的帖子行截至 D+1、播放量截至 D；业务会陆续修正源表，同一条记录早晚分区的值可能不同，以最新分区为准
+default_filters:
+  - 排除空链接或占位文本（如 http://TK ?）及提前排期行（launch_time 晚于统计日）
+  - 统计播放量时 play_count = 0 表示没取到数（以 Facebook 为主），须按 NULL 处理，不可当 0 播放拉低均值（P-57）
+time_axis: launch_time（业务手填北京时间发帖时间，yyyy-MM-dd HH:mm:ss；子记录为空须继承父记录）；为空时 X、TikTok 用链接里的帖子 ID 推算发帖日并注明，其他平台单列 NO_DATE（S5，K-131）
+key_fields:
+  bitable_record_id / parent_bitable_record_id: 飞书记录主键与父记录 ID（子记录缺 account_name/launch_time 时继承最高级父记录，P-57）
+  post_url: 帖子链接（存在同链接误录重复行，按链接去重可规避重复计数，DW-23）
+  play_count: 手动复制的平台累计播放量（每周一更上周、每月 1 号更上月，非日更）；0 表示未取到数应视作 NULL（P-57）
+  account_name: 发帖账号原值（英语官媒/法语官媒/德语官媒/葡语官媒/西语官媒/日语官媒/韩语官媒/creator），对应 T-028 的 lang_region
+  project_names / owner_names / clip_source: 推广项目、负责人、剪辑素材来源（多人/多项目以 | 连接；存在漏填，多于月初补填）
+  launch_time: 帖子实际发帖时间（北京时间；晚于当前日期的为提前排期）
+not_for:
+  - 不代表全网 KOL 合作（KOL 用 T-018，Earn KOC 用 T-026）。
+  - 不可取 T-1 昨日分区（最新分区固定为 T-2 前天，P-57）。
+traps: [P-57]
+producer: MaxCompute mc_prd.ods_pollo_feishu_social_promo_post_dfp（每日 00:30 同步飞书多维表格，保留 100 天，无下游 DWD）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 11 列完整 Schema 与列注释，确认 T-2 分区规则、父子继承逻辑、play_count=0 为缺失及误录重复行问题（DW-23）"
+  - "2026-12-02 复查（营销域重建）：分区 20261110~20261130 共 21 个，线上 11 列、表卡提到的字段都在（mkt_tables_recheck_20261202_result.json）"
+  - "表卡里的覆盖率、条数等数值来自 2026-12-01 旧分支 docs/marketing-domain 的实跑，对应口径步骤（S4~S6）重跑时更新"
+  - "2026-12-02 勘查快照 20261130：有效链接 1,959 行、去重 1,933 条，重复录入 25 组 51 行；表里没有平台列，按链接域名推；补父记录后仍有 925 行没有上线时间、200 行没有账号，和 11-29 快照完全一样；X、TikTok 用帖子 ID 推算的发帖日和手填时间吻合 X 317/320、TikTok 23/23，推算后仍约 583 条没有日期；11 月只有 21 行有播放（mkt_social_survey_20261202_result.json）"

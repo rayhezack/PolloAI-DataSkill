@@ -1,0 +1,48 @@
+{
+ "query_id": "K-123",
+ "executed_at": "2026-12-02",
+ "parameters": {
+  "start_date": "2026-11-17",
+  "end_date": "2026-11-23"
+ },
+ "valid_for_current_definition": true,
+ "note": "同批逐日新增加总 6,864,272 次（mkt_s3_kol_checks_result.json q5）。",
+ "data": [
+  {
+   "kol_line": "X",
+   "posts_in_t014": 132,
+   "posts_with_d7": 103,
+   "posts_with_d7_views": 97,
+   "posts_without_d7": 29,
+   "d7_cumulative_views": 13127428,
+   "d7_stale_posts": 0
+  },
+  {
+   "kol_line": "SHORT_VIDEO",
+   "posts_in_t014": 250,
+   "posts_with_d7": 247,
+   "posts_with_d7_views": 229,
+   "posts_without_d7": 3,
+   "d7_cumulative_views": 9033735,
+   "d7_stale_posts": 189
+  },
+  {
+   "kol_line": "LONG_VIDEO",
+   "posts_in_t014": 22,
+   "posts_with_d7": 22,
+   "posts_with_d7_views": 22,
+   "posts_without_d7": 0,
+   "d7_cumulative_views": 337594,
+   "d7_stale_posts": 0
+  },
+  {
+   "kol_line": "ALL",
+   "posts_in_t014": 404,
+   "posts_with_d7": 372,
+   "posts_with_d7_views": 348,
+   "posts_without_d7": 32,
+   "d7_cumulative_views": 22498757,
+   "d7_stale_posts": 189
+  }
+ ]
+}

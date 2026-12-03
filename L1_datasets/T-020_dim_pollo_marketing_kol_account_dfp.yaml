@@ -1,0 +1,33 @@
+id: T-020
+table: mc_prd.dim_pollo_marketing_kol_account_dfp
+domain: MKT
+purpose: 自家 KOL / KOC 接触红人账号维表（每日全量快照）。汇集上线记录（T-018）、coco 全量负责人、KOL Manager 资源库、Pollo Earn 投稿以及 X 组/日本部资源库，已剔除 Pollo 官方号，用于查询红人接触状态、账号库累计已合作账号数与竞品红人比对。本表范围比 T-018 大、只有累计值，不能替代带时间窗口的KOL 发布账号数（P-47）。已知缺口：长视频 Moon/Kelsey 旧表约 270 个 YouTube KOL 没有账号；作品链接没有账号名的少量作品（Facebook、YouTube 为主）未入表。
+grain: 一行 = 一个接触过的平台红人账号（主键 kol_account_key = 平台码:账号）
+primary_key: [kol_account_key]
+partition:
+  field: p_date
+  suffix: _dfp
+  read_rule: 每日 06:30 产出全量快照，只取最新单个分区 p_date = TO_CHAR(DATEADD(GETDATE(), -1, 'dd'), 'yyyymmdd')；禁止跨分区 COUNT 或 SUM（P-46）；当天早上未产出时改读前一天分区并写明实际快照日；最早快照 20261123（11-24 建表），分区保留 35 天
+default_filters:
+  - 无默认过滤；按接触进度筛选使用 contact_status（资源库非标准状态原值置空，但账号仍保留）
+time_axis: p_date（快照业务日，与 T-018 同日）；含 first_cooperation_date / last_cooperation_date
+key_fields:
+  kol_account_key: 主键 = 平台码:账号（Facebook/YouTube 优先数字 ID / 频道 ID，其余小写账号名）
+  kol_account_platform（→ D-026） / kol_handle / kol_platform_uid / kol_homepage_url / kol_name: 账号平台码、账号名、平台数字/频道 ID、主页链接与最近名称
+  contact_status: 接触状态：COOPERATED / NEGOTIATING / CONTACTED / REJECTED / CANCELLED / NOT_CONSIDERED / UNREACHABLE / TO_CONTACT（多来源取最进一步）→ D-027
+  status_sources / business_lines / owners: 状态来源、业务线（含 AD/OPS_KOC/EARN_KOC/SOCIAL_OPS 等）、接触负责人，逗号分隔；业务线是多值字段，各业务线账号数不能相加
+  cooperation_cnt / first_cooperation_date / last_cooperation_date / total_cost_usd: 累计已上线条数、首末上线日、累计花费（USD，打包价记单条）
+  coop_median_view_count: 合作内容观看量中位数；仅作参考，不可用于红人分层、不可与竞品红人均播直接对比（P-48）
+  follower_count / country_raw / language_raw / kol_type_raw: 最近粉丝数与未统一编码的国家、语言、红人类型原值
+not_for:
+  - 不用于按时间窗口（如近 30 天）统计发帖数、花费或合作红人数（本表为全历史累计状态，按周期统计请用 T-018，见 P-47）。
+  - 严禁用 coop_median_view_count 做红人分层或与竞品均播直接对比（P-48）。
+traps: [P-46, P-47, P-48]
+producer: MaxCompute mc_prd.dim_pollo_marketing_kol_account_dfp（每日 06:30 全量快照，保留 35 天）
+status: pending_review
+owner: 数据组
+evidence:
+  - "2026-11-27 通过 MaxCompute 只读元数据实查 21 列完整 Schema 与列注释，确认主键、8 种接触状态及约 270 个旧 YouTube KOL 缺口；2026-12-02 复查线上仍为 21 列"
+  - "2026-12-02 实跑快照 20261201：已合作账号（cooperation_cnt > 0）11,382 个，与 T-018 有效内容账号重合 5,609 个；只在本表的 5,773 个中 5,063 个是 Ines 团队以外的短视频账号，其余为社媒运营、运营组 KOC、Earn、广告组；只在 T-018 的 5 个待查（mkt_s2_kol_tables_checks_result.json）"
+  - "S2（2026-12-02）营销域评审人建议：问资源库或累计已合作账号用本表，命名为账号库已合作账号数（含 KOC 等），与 T-018 的合作 KOL 账号数分开（待 DS 评审）"
+  - "2026-12-02 实跑快照 20261201：15,169 个账号，属于 KOL 业务线 14,465、只属于 KOC 296、只属于社媒运营或广告组 408；S3 营销域评审人建议已接触账号数统计全部账号并标明含 KOC；取数模板 K-124（mkt_s3_kol_checks_result.json q10、mkt_s3_k124_result.json）"
