@@ -153,3 +153,4 @@
 | 2026-12-03 | L3_analysis_patterns.md、analysis/chains.yaml、scripts/decompose.py 注释、分析工具总览 | 两因子 Shapley 结构项沿用图 3 写法：占比变化 ×（组平均率 − 整体平均率）；代码不变 | DS 2026-12-03：沿用图 3 写法 |
 | 2026-12-03 | analysis/sql/支付GMV_交易类型.sql、analysis/sql/提交支付率_支付渠道.sql、analysis/chains.yaml splits、README、总览、HANDOFF | 两个标准分组拆解转 pilot，分析工具待确认事项结清 | DS 2026-12-03：转试用并提交 |
 | 2026-12-03 | review/Section15_Agent支付日报生产口径.md、section15_agent_pay_funnel_production_check、Agent 全览 | 为 Agent 多人评审逐层整理支付漏斗日报原子指标的生产口径（CNB main 12-03）；生产核对：日报归因 GMV 与订单来源证据一致，App 提交 99% 带会话 ID，11/30 App 归因 GMV 41% 来自积分包页与其他页面的 Agent 曝光，列为评审重点 | DS 2026-12-03：评审需要看生产代码口径 |
+| 2026-12-03 | reference/warehouse_code_20261203/、Agent 支付日报生产口径 | 存 Agent 支付链路 11 个生产 SQL 快照（CNB main 12-03），文档里的代码路径改为可点开的链接 | DS 2026-12-03：文档里的代码文件打不开 |
